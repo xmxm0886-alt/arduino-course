@@ -1,10 +1,10 @@
 import { PART_CATEGORIES } from '../../content/partCatalog';
 import { anyCurrent } from '../../circuit/evaluate';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { BB_HOLES, UNO_PINS } from '../../circuit/board';
 import { pinLabel } from '../../circuit/pointLabel';
 import { componentThumb } from '../../content/projects/thumbs';
-import { partPoints } from '../../circuit/parts';
+import { PART_DEFS, partPoints } from '../../circuit/parts';
 import type { PartInstance, PartType } from '../../circuit/types';
 import { t, type StringKey } from '../../i18n/en';
 import { BuzzerSound } from '../../sim/buzzerSound';
@@ -14,7 +14,9 @@ import { useBuildStore, type BuildStore } from '../../state/buildStore';
 import { useWorkbenchStore } from '../../state/workbenchStore';
 import { isTestMode } from '../../three/shared/motion';
 import { BuildScene } from '../../three/build/BuildScene';
+import { PlacementProjection, type PlacementProjectionFn } from '../../three/build/PlacementProjection';
 import { WireDragger } from '../../three/build/WireDragger';
+import { DRAG_SLOP_PX } from '../../three/build/moveDrag';
 import { GlErrorBoundary } from '../../three/workbench/GlErrorBoundary';
 import { GlGuardCard, useContextGuard } from '../../three/workbench/ContextGuard';
 import { Workbench } from '../../three/workbench/Workbench';
@@ -73,6 +75,21 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
   const [tab, setTab] = useState<Tab>(project ? 'about' : 'parts');
   const tabs: Tab[] = project ? ['about', 'parts', 'wiring', 'code'] : ['parts', 'wiring', 'code'];
   const [panel, setPanel] = useState<Panel>(null);
+  const [movingId, setMovingId] = useState<string | null>(null);
+  const [placementError, setPlacementError] = useState(false);
+  const placementPress = useRef<{ x: number; y: number } | null>(null);
+  const projectPlacement = useRef<PlacementProjectionFn | null>(null);
+  const movingPart = movingId && movingId === selected ? parts.find(part => part.id === movingId) : undefined;
+  const cancelPlacement = () => { setMovingId(null); setPlacementError(false); };
+  const placePart = (clientX: number, clientY: number) => {
+    if (!movingPart) return;
+    const position = projectPlacement.current?.(clientX, clientY);
+    if (position && api.getState().movePart(movingPart.id, position)) cancelPlacement();
+    else setPlacementError(true);
+  };
+  useEffect(() => {
+    if (movingId && !movingPart) setMovingId(null);
+  }, [movingId, movingPart]);
   const guard = useContextGuard(true);
   const circuit = useMemo(() => ({ parts, wires }), [parts, wires]); // sent to the simulator only when it changes
   // points a wire can be dragged from/to: every UNO pin, and the holes nothing sits in yet
@@ -104,6 +121,7 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
   // Shortcuts for circuit edits leave the code editor and other form fields alone.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && movingId) { cancelPlacement(); return; }
       const target = e.target;
       if (e.defaultPrevented || e.altKey || (target instanceof HTMLElement && (target.isContentEditable || target.closest('input, textarea, select')))) return;
       const state = api.getState();
@@ -119,7 +137,7 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [api]);
+  }, [api, movingId]);
 
   return (
     <main className={project ? "app layout build-layout" : "app layout build-layout free-build"} data-testid="build-screen">
@@ -128,6 +146,7 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
       <section className="viewer" data-testid="viewer" aria-label={t('viewer.toolbar')}>
         <GlErrorBoundary onReload={guard.reload}>
           <Workbench key={guard.canvasKey} recoveryMode={guard.canvasKey > 0} onCanvas={guard.onCanvas} onBackgroundTap={() => select(null)}>
+            {movingPart && <PlacementProjection projection={projectPlacement} boards={PART_DEFS[movingPart.type].bench ? undefined : parts} />}
             <SimClock circuit={circuit} inputs={inputs} burns={burns} onBurns={setBurns} />
             <WireDragger targets={targets} parts={parts} color="#F28C16" onWire={(a, b) => { if (addWire(a, b)) setTab('wiring'); }} />
             <BuildScene burns={burns} parts={parts} wires={wires} inputs={inputs} partStates={circuitState?.parts ?? {}} wireVolts={labels && running ? circuitState?.wireVolts : undefined} flow={{ active: showCurrent && !!circuitState && anyCurrent(circuitState.parts), volts: circuitState?.wireVolts ?? {} }} pin13={pinHigh} rx={rxLed} tx={txLed} onPick={select} onMove={dragPart} selected={selected} onInput={setInput} />
@@ -135,7 +154,24 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
         </GlErrorBoundary>
         {guard.state === 'ok' && <StatusPill pin13={false} />}
         <ViewerToolbar parts={parts} />
-        {guard.state === 'ok' && <SelectionTools />}
+        {guard.state === 'ok' && (movingPart ? (
+          <>
+            <div className="viewer-placement-target"
+              onPointerDown={event => { placementPress.current = { x: event.clientX, y: event.clientY }; }}
+              onPointerCancel={() => { placementPress.current = null; }}
+              onClick={event => {
+                const start = placementPress.current;
+                placementPress.current = null;
+                if (start && Math.hypot(event.clientX - start.x, event.clientY - start.y) < DRAG_SLOP_PX) {
+                  placePart(event.clientX, event.clientY);
+                }
+              }} />
+            <div className="viewer-selection">
+              <span role="status">{placementError ? '这里放不下，请换个位置' : '点击图中目标位置'}</span>
+              <button className="viewer-selection__move" type="button" onClick={cancelPlacement}>取消移动</button>
+            </div>
+          </>
+        ) : <SelectionTools onMove={id => { setPlacementError(false); setMovingId(id); }} />)}
         <BuzzerSound />
         <GlGuardCard state={guard.state} onReload={guard.reload} />
       </section>
@@ -167,7 +203,7 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
   );
 }
 
-function SelectionTools() {
+function SelectionTools({ onMove }: { onMove(id: string): void }) {
   const part = useBuild(state => state.parts.find(item => item.id === state.selected));
   const wire = useBuild(state => state.wires.find(item => item.id === state.selected));
   const removePart = useBuild(state => state.removePart);
@@ -179,6 +215,7 @@ function SelectionTools() {
   return (
     <div className="viewer-selection">
       <span title={name}>{name}</span>
+      {part && <button className="viewer-selection__move" type="button" onClick={() => onMove(part.id)}>移动</button>}
       <button type="button" aria-label={`删除所选${part ? '元件' : '跳线'}`} onClick={remove}>删除</button>
     </div>
   );

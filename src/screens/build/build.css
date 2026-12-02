@@ -192,3 +192,7 @@
   .free-build .header .brand { flex: 1 1 160px; }
   .free-build .header h1 { font-size: 14px; }
 }
+
+.viewer-placement-target { position: absolute; inset: 0; z-index: 1; cursor: crosshair; touch-action: manipulation; }
+.viewer-selection .viewer-selection__move { background: var(--accent-soft); color: #185a45; }
+.viewer-selection .viewer-selection__move:hover { background: #d0eee0; }

@@ -151,6 +151,8 @@ export function createBuildStore(storage?: Storage, key = KEY, start?: BuildStar
           && !get().parts.some((o) => o.id !== ignore && o.id !== p.id && isFree(o) && overlaps(r, partRect(o, o.at as { x: number; z: number }, o.rot ?? 0)));
       }
       // in a breadboard's holes: the board must be on the bench and every hole the part covers free
+      // Direct wires on loose legs have no matching terminal reference once the part is in breadboard holes.
+      if (isFree(p) && get().wires.some(w => w.from.startsWith(`${p.id}.`) || w.to.startsWith(`${p.id}.`))) return false;
       if (PART_DEFS[p.type].bench || !get().parts.some((o) => o.type === 'breadboard' && o.id === (at.board ?? DEFAULT_BOARD)) || !footprintOf({ ...p, rot }, at)) return false;
       const used = taken(ignore);
       return coveredHoles(p, at, rot).every((h) => !used.has(h));
