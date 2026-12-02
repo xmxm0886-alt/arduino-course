@@ -1,13 +1,12 @@
 // Every user-facing string lives here so the app can be translated later.
 export const en = {
-  'app.name': '造物实验室 Arduino',
+  'app.name': '开源硬件与创意编程 · 3D 实验台',
   'credits.boardLayout': 'Board layout based on Arduino UNO Rev3 design files (CC BY-SA 4.0)',
   'credits.avr8js': 'Chip simulation: avr8js, Copyright (c) 2019-2025 Uri Shaked (MIT licence; notice in licenses/avr8js.txt)',
   'credits.source': 'Source code of the compiler we ship (GPL): github.com/ajeetjain94608/avr-toolchain-wasm',
   'credits.gcc': 'Compiler: GNU GCC 7.3.0 and GNU binutils 2.42 (GPL 3), with GMP, MPFR and MPC (LGPL 3); licence texts and source list in avr/toolchain/',
   'credits.core': 'Arduino AVR core 1.8.7 (GNU LGPL 2.1), precompiled for the UNO',
   'credits.avrlibc': 'AVR-LibC (Modified BSD licence) and libgcc (GPL 3 with the GCC Runtime Library Exception)',
-  'app.tagline': '开源硬件与创意编程 · 3D 实验台',
 
   'view.board': '主板', 'view.circuit': '电路',
   'theme.lab': '实验室主题', 'theme.night': '夜间工坊主题', 'theme.mint': '薄荷主题',
@@ -143,7 +142,7 @@ export const en = {
   'settings.title': '设置',
   'menu.open': '打开菜单', 'menu.close': '关闭', 'menu.view': '视图', 'menu.theme': '主题配色',
   'themeName.lab': '创意实验室', 'themeName.night': '夜间工坊', 'themeName.mint': '薄荷',
-  'about.open': '关于与许可', 'about.title': '关于造物实验室 Arduino', 'about.close': '关闭',
+  'about.open': '关于与许可', 'about.title': '关于开源硬件与创意编程 · 3D 实验台', 'about.close': '关闭',
   'about.body': 'Learn electronics and coding by building real circuits in 3D — free, with nothing to sign up for.', 'about.madeBy': 'Made by Ajeet Jain.', 'about.github': 'GitHub', 'about.privacy': 'Privacy', 'about.terms': 'Terms of use', 'about.aboutPage': 'About', 'about.contact': 'Contact', 'about.disclaimer': 'Disclaimer',
   'gl.restoring': '正在恢复 3D 画面…', 'gl.reload': '点击重新加载 3D',
 

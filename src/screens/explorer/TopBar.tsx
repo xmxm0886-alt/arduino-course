@@ -25,7 +25,7 @@ export function Header() {
         <div className="brand__logo" aria-hidden>
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="5" y="7" width="14" height="11" rx="3" /><path d="M12 7V4M9 12h.01M15 12h.01M9.5 15.5h5" /></svg>
         </div>
-        <div><h1>{t('app.name')}</h1><p>{t('app.tagline')}</p></div>
+        <h1>{t('app.name')}</h1>
       </div>
       {SHOW_FPS && <FpsChip />}
     </header>

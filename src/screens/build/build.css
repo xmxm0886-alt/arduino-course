@@ -196,7 +196,6 @@
 }
 
 @media (max-width: 760px) and (orientation: portrait) {
-  .free-build .header p { display: none; }
   .free-build .header .brand { flex: 1 1 160px; }
   .free-build .header h1 { font-size: 14px; }
 }
