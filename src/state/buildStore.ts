@@ -56,6 +56,7 @@ export type BuildState = {
   setParam(id: string, key: string, value: string | number): void;
   setInput(id: string, key: string, value: number): void;
   addWire(from: PinRef, to: PinRef, color?: string): string | null;
+  reconnectWire(id: string, previous: PinRef, next: PinRef): boolean;
   removeWire(id: string): void;
   setWireColor(id: string, color: string): void;
   select(id: string | null): void;
@@ -138,10 +139,10 @@ export function createBuildStore(storage?: Storage, key = KEY, start?: BuildStar
   const saved = load(storage, key) ?? (start ? { v: 1 as const, parts: withBoard(start.parts, start.wires), wires: start.wires, inputs: startInputs(start), code: start.code, counters: {}, burns: [], schem: EMPTY_SCHEM } : null);
   const store = create<BuildState>((set, get) => {
     // holes taken by part bodies and legs (except `ignore`'s), and holes and module pins taken by wire ends
-    const taken = (ignore?: string) => {
+    const taken = (ignore?: string, ignoreWire?: string) => {
       const used = new Set<PinRef>();
       for (const p of get().parts) if (p.id !== ignore) for (const h of coveredHoles(p)) used.add(h);
-      for (const w of get().wires) for (const end of [w.from, w.to]) if (!end.startsWith('uno.')) used.add(end);
+      for (const w of get().wires) if (w.id !== ignoreWire) for (const end of [w.from, w.to]) if (!end.startsWith('uno.')) used.add(end);
       return used;
     };
     const fits = (p: PartInstance, at: Placement, ignore?: string, rot = p.rot ?? 0) => {
@@ -151,8 +152,6 @@ export function createBuildStore(storage?: Storage, key = KEY, start?: BuildStar
           && !get().parts.some((o) => o.id !== ignore && o.id !== p.id && isFree(o) && overlaps(r, partRect(o, o.at as { x: number; z: number }, o.rot ?? 0)));
       }
       // in a breadboard's holes: the board must be on the bench and every hole the part covers free
-      // Direct wires on loose legs have no matching terminal reference once the part is in breadboard holes.
-      if (isFree(p) && get().wires.some(w => w.from.startsWith(`${p.id}.`) || w.to.startsWith(`${p.id}.`))) return false;
       if (PART_DEFS[p.type].bench || !get().parts.some((o) => o.type === 'breadboard' && o.id === (at.board ?? DEFAULT_BOARD)) || !footprintOf({ ...p, rot }, at)) return false;
       const used = taken(ignore);
       return coveredHoles(p, at, rot).every((h) => !used.has(h));
@@ -176,6 +175,16 @@ export function createBuildStore(storage?: Storage, key = KEY, start?: BuildStar
     const put = (id: string, to: { at: Placement; rot: number }) =>
       set({ parts: get().parts.map((x) => (x.id === id ? { ...x, at: to.at, rot: to.rot || undefined } : x)), message: null });
     const refuse = (key: Parameters<typeof t>[0]) => { set({ message: t(key) }); return null; };
+    const validConnection = (from: PinRef, to: PinRef, ignoreWire?: string) => {
+      if (from === to) return refuse('build.msg.self');
+      if (get().wires.some(w => w.id !== ignoreWire && ((w.from === from && w.to === to) || (w.from === to && w.to === from)))) {
+        return refuse('build.msg.duplicate');
+      }
+      if (![from, to].every(end => isPoint(end, get().parts))) return refuse('build.msg.noPoint');
+      const used = taken(undefined, ignoreWire);
+      if ([from, to].some(end => !end.startsWith('uno.') && used.has(end))) return refuse('build.msg.holeTaken');
+      return true;
+    };
     let nextWire = 0;
     // Undo history: a snapshot is kept before each change. Changes that come as a stream (dragging a part, sliding its
     // angle) make one step: the same `tag` again within a moment belongs to the same step.
@@ -308,15 +317,27 @@ export function createBuildStore(storage?: Storage, key = KEY, start?: BuildStar
         set({ inputs: { ...get().inputs, [id]: { ...get().inputs[id], [key]: v } } });
       },
       addWire(from, to, color) {
-        if (from === to) return refuse('build.msg.self');
-        if (get().wires.some((w) => (w.from === from && w.to === to) || (w.from === to && w.to === from))) return refuse('build.msg.duplicate');
-        if (![from, to].every((end) => isPoint(end, get().parts))) return refuse('build.msg.noPoint');
-        const used = taken();
-        if ([from, to].some((end) => !end.startsWith('uno.') && used.has(end))) return refuse('build.msg.holeTaken');
+        if (!validConnection(from, to)) return null;
         const id = `w${Date.now().toString(36)}${nextWire++}`;
         record('wire');
         set({ wires: [...get().wires, { id, from, to, color: color ?? WIRE_COLORS[get().wires.length % WIRE_COLORS.length] }], message: null });
         return id;
+      },
+      reconnectWire(id, previous, next) {
+        const { wires, schem } = get();
+        const wire = wires.find(item => item.id === id);
+        if (!wire || previous === next || (wire.from !== previous && wire.to !== previous)) return false;
+        const from = wire.from === previous ? next : wire.from;
+        const to = wire.to === previous ? next : wire.to;
+        if (!validConnection(from, to, id)) return false;
+        record();
+        set({
+          wires: wires.map(item => item.id === id ? { ...item, from, to } : item),
+          schem: { ...schem, wires: schem.wires.filter(item => item.wire !== id) },
+          selected: id,
+          message: null,
+        });
+        return true;
       },
       removeWire(id) {
         if (!get().wires.some((w) => w.id === id)) return;

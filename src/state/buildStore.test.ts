@@ -62,6 +62,30 @@ describe('the build store', () => {
     expect(s().wires).toEqual([]);
   });
 
+  it('reconnects one end in place, clears the old schematic path, and supports undo', () => {
+    const state = createBuildStore().getState;
+    state().addPart('breadboard');
+    const id = state().addWire('uno.D13', 'bb.8c', '#2563EB')!;
+    state().addSchemWire({ id: 'route', wire: id, from: 'uno.D13', to: 'bb.8c', pts: [] });
+    const before = state().wires[0];
+    const oldRoute = state().schem.wires[0];
+    state().addWire('uno.D5', 'bb.12c');
+    const history = state().past.length;
+
+    expect(state().reconnectWire(id, 'bb.8c', 'bb.12c')).toBe(false);
+    expect(state().past).toHaveLength(history);
+    expect(state().wires[0]).toEqual(before);
+    expect(state().reconnectWire(id, 'bb.8c', 'bb.20c')).toBe(true);
+    expect(state().wires[0]).toEqual({ ...before, to: 'bb.20c' });
+    expect(state().schem.wires).not.toContainEqual(oldRoute);
+
+    state().undo();
+    expect(state().wires[0]).toEqual(before);
+    expect(state().schem.wires).toContainEqual(oldRoute);
+    state().redo();
+    expect(state().wires[0].to).toBe('bb.20c');
+  });
+
   it('wires: self and duplicate connections are refused', () => {
     const s = fresh();
     expect(s().addWire('uno.D13', 'uno.D13')).toBeNull();
