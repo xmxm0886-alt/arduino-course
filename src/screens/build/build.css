@@ -160,6 +160,7 @@
 .free-build .build-area { flex: 0 1 auto; }
 .free-build .build-card { flex: 1 0 auto; overflow: visible; }
 .free-build .build-card--tabs-only { flex: none; }
+.free-build .parts-panel > h3:first-child { display: none; }
 .free-build .part-library {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
@@ -191,7 +192,6 @@
   .free-build .build-area { gap: 4px; }
   .free-build .build-area span { margin-right: 0; font-size: 13px; }
   .free-build .build-area button { padding-inline: 4px; font-size: 13px; }
-  .free-build .parts-panel > h3:first-child { margin-top: 6px; }
   .free-build .parts-panel .build-note { font-size: 13px; }
 }
 
