@@ -101,7 +101,7 @@ export const en = {
   'serial.title': '串口监视器', 'serial.baud': '9600 baud', 'serial.clear': '清空', 'serial.input': '向主板发送消息', 'serial.placeholder': '输入要发送的文字…', 'serial.send': '发送到主板', 'serial.sendShort': '发送', 'status.speed': 'Running at {x}× speed', 'serial.expand': 'Expand serial monitor', 'serial.shrink': 'Shrink serial monitor', 'serial.empty': '还没有输出，请点击运行。', 'code.uploading': '正在上传',
   'status.high': '13 号引脚高电平，LED 点亮', 'status.low': '13 号引脚低电平，LED 熄灭',
   'status.currentOn': 'Current: pin 13 → LED → resistor → GND', 'status.currentOff': 'Pin 13 LOW · no current',
-  'nav.main': '主导航', 'nav.tutorials': '课程教程', 'nav.expand': '展开导航栏', 'nav.collapse': '收起导航栏', 'nav.home': '首页', 'nav.projects': '课程实验', 'nav.components': '元件图鉴', 'nav.build': '自由搭建', 'nav.showcase': '课程成果', 'nav.settings': '设置',
+  'nav.main': '主导航', 'nav.tutorials': '课程教程', 'nav.home': '首页', 'nav.projects': '课程实验', 'nav.components': '元件图鉴', 'nav.build': '自由搭建', 'nav.showcase': '课程成果', 'nav.settings': '设置',
   'toast.soon': '即将推出',
   'viewer.toolbar': '3D 视图', 'viewer.rotateLeft': '向左旋转', 'viewer.rotateRight': '向右旋转', 'viewer.zoomOut': '缩小', 'viewer.zoomIn': '放大',
   'projects.title': '课程实验', 'projects.earlier': '前面的实验', 'projects.more': '更多实验', 'projects.all': '全部实验',

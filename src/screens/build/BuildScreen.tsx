@@ -119,7 +119,7 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
   }, [api]);
 
   return (
-    <main className="app layout build-layout" data-area={area} data-testid="build-screen">
+    <main className={project ? "app layout build-layout" : "app layout build-layout free-build"} data-area={area} data-testid="build-screen">
       <NavBar current={project ? 'projects' : 'build'} onNavigate={onNavigate} onSettings={() => setSettings(true)} />
       <Header />
       <section className="viewer" data-testid="viewer" aria-label={t('viewer.toolbar')}>
@@ -136,22 +136,24 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
         <GlGuardCard state={guard.state} onReload={guard.reload} />
       </section>
       <div className="side build-side" data-expand={panel ?? undefined}>
-        <div className="build-history" role="toolbar" aria-label={t('build.history')}>
-          <button type="button" onClick={() => api.getState().undo()} disabled={!canUndo} title={t('build.undo.key')}>
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" /></svg>
-            {t('build.undo')}
-          </button>
-          <button type="button" onClick={() => api.getState().redo()} disabled={!canRedo} title={t('build.redo.key')}>
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m15 14 5-5-5-5" /><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" /></svg>
-            {t('build.redo')}
-          </button>
-        </div>
-        <div className="build-area" role="group" aria-label="界面区域大小">
-          <span className="build-area__desktop">操作区大小</span>
-          <span className="build-area__mobile">3D 区域高度</span>
-          {([['small', '小'], ['normal', '默认'], ['large', '大']] as const).map(([size, label]) => (
-            <button type="button" key={size} aria-pressed={area === size} onClick={() => setArea(size)}>{label}</button>
-          ))}
+        <div className="build-controls">
+          <div className="build-history" role="toolbar" aria-label={t('build.history')}>
+            <button type="button" onClick={() => api.getState().undo()} disabled={!canUndo} title={t('build.undo.key')}>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" /></svg>
+              {t('build.undo')}
+            </button>
+            <button type="button" onClick={() => api.getState().redo()} disabled={!canRedo} title={t('build.redo.key')}>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m15 14 5-5-5-5" /><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" /></svg>
+              {t('build.redo')}
+            </button>
+          </div>
+          <div className="build-area" role="group" aria-label="界面区域大小">
+            <span className="build-area__desktop">操作区大小</span>
+            <span className="build-area__mobile">3D 区域高度</span>
+            {([['small', '小'], ['normal', '默认'], ['large', '大']] as const).map(([size, label]) => (
+              <button type="button" key={size} aria-pressed={area === size} onClick={() => setArea(size)}>{label}</button>
+            ))}
+          </div>
         </div>
         <BurnCard />
         {message && <p className="build-message" role="status">{message}</p>}

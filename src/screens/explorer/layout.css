@@ -14,11 +14,6 @@
   min-height: 56px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; }
 .navbar :is(button, a) span { font-size: 12px; line-height: 1.2; display: inline; }
 .navbar .navbar__short { display: none !important; } /* (only in the phone's bottom bar) */
-/* Navigation labels remain visible when the rail is collapsed. */
-.navbar__toggle { min-height: 48px !important; margin-bottom: 6px; border: 1px solid var(--line) !important; }
-.navbar.is-expanded { position: relative; z-index: 5; width: 200px; box-shadow: 12px 0 32px rgba(0,0,0,0.12); }
-.navbar.is-expanded :is(button, a):not(.navbar__toggle) { flex-direction: row; justify-content: flex-start; gap: 12px; padding: 0 14px; }
-.navbar.is-expanded :is(button, a) span { display: inline; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 800; }
 .navbar button.is-on { color: var(--accent); background: var(--accent-soft); }
 .header { grid-area: header; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .header .brand { display: flex; align-items: center; gap: 10px; }
@@ -178,7 +173,6 @@ html.embed .viewer { order: 0; height: 100% !important; min-height: 0 !important
   .navbar .navbar__long { display: none !important; }
   .navbar .navbar__short { display: inline !important; }
   .navbar :is(button, a) span { display: inline; }
-  .navbar__toggle { display: none !important; }
   .toast { bottom: calc(96px + env(safe-area-inset-bottom)); }
 }
 /* Short landscape phones (like the reference): the 3D card keeps the full height on the left; the header,
@@ -278,7 +272,7 @@ html.embed .viewer { order: 0; height: 100% !important; min-height: 0 !important
   .header { flex-wrap: wrap; }
   .header h1 { white-space: normal; }
   .header .brand { flex: 1 1 200px; }
-  .code-view-switch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .code-view-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .code-view-switch button { min-height: 44px; padding-inline: 4px; font-size: 14px; }
   .code-card .run-btn { width: auto; min-width: 60px; padding-inline: 10px; }
   .code-card .run-btn__text { display: inline; }
@@ -300,13 +294,5 @@ html.embed .mobile-lab-jumps { display: none; }
   .info-card--sized { max-height: 80svh; }
 }
 
-.sketch-import { flex: none; display: grid; gap: 5px; margin: 0 0 10px; padding: 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
-.sketch-import label { display: grid; gap: 5px; font-weight: 750; }
-.sketch-import input { max-width: 100%; font: inherit; font-size: 14px; }
-.sketch-import small { color: var(--ink-2); }
-.sketch-import p { margin: 0; overflow-wrap: anywhere; }
-.sketch-import [role="alert"] { color: var(--ink); font-weight: 700; }
 
 .sketch-paste-tip { flex: none; margin: 0 0 8px; color: var(--ink-2); font-size: 14px; }
-.sketch-import summary { cursor: pointer; font-weight: 750; }
-.sketch-import[open] label { margin-top: 8px; }

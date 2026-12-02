@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { t, type StringKey } from '../../i18n/en';
 
 const ICONS: Record<string, string> = {
@@ -20,26 +19,19 @@ export type Screen = 'home' | 'projects' | 'components' | 'build' | 'showcase';
 // Home, Projects, Components and Build are pages; Tutorials is the written tutorials (their own pages, /learn/); Settings holds
 // themes and About.
 export function NavBar({ current = 'home', onNavigate, onSettings }: { current?: Screen; onNavigate?(s: Screen): void; onSettings(): void }) {
-  const [expanded, setExpanded] = useState(false); // rail only: icons, or icons + names
   return (
-    <>
-      <nav className={`navbar${expanded ? ' is-expanded' : ''}`} aria-label={t('nav.main')}>
-        <button type="button" className="navbar__toggle" aria-label={t(expanded ? 'nav.collapse' : 'nav.expand')} aria-expanded={expanded} onClick={() => setExpanded((e) => !e)}>
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={expanded ? 'M15 6l-6 6 6 6' : 'M9 6l6 6-6 6'} /></svg>
+    <nav className="navbar" aria-label={t('nav.main')}>
+      {(['home', 'projects', 'components', 'build', 'showcase', 'settings'] as const).map((id) => (
+        <button key={id} type="button" aria-label={t(`nav.${id}` as StringKey)} aria-current={id === current ? 'page' : undefined}
+          className={id === current ? 'is-on' : ''}
+          onClick={() => {
+            if (id === 'settings') onSettings();
+            else onNavigate?.(id);
+          }}>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={ICONS[id]} /></svg>
+          <span className={SHORT[id] ? "navbar__long" : undefined}>{t(`nav.${id}` as StringKey)}</span>{SHORT[id] && <span className="navbar__short" aria-hidden>{SHORT[id]}</span>}
         </button>
-        {(['home', 'projects', 'components', 'build', 'showcase', 'settings'] as const).map((id) => (
-          <button key={id} type="button" aria-label={t(`nav.${id}` as StringKey)} aria-current={id === current ? 'page' : undefined}
-            className={id === current ? 'is-on' : ''}
-            onClick={() => {
-              setExpanded(false);
-              if (id === 'settings') onSettings();
-              else onNavigate?.(id);
-            }}>
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={ICONS[id]} /></svg>
-            <span className={SHORT[id] ? "navbar__long" : undefined}>{t(`nav.${id}` as StringKey)}</span>{SHORT[id] && <span className="navbar__short" aria-hidden>{SHORT[id]}</span>}
-          </button>
-        ))}
-      </nav>
-    </>
+      ))}
+    </nav>
   );
 }
