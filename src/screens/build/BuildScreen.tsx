@@ -1,7 +1,7 @@
 import { PART_CATEGORIES } from '../../content/partCatalog';
 import { anyCurrent } from '../../circuit/evaluate';
 import { storage } from '../../lib/storage';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { BB_HOLES, UNO_PINS } from '../../circuit/board';
 import { pinLabel } from '../../circuit/pointLabel';
 import { componentThumb } from '../../content/projects/thumbs';
@@ -11,7 +11,7 @@ import { t, type StringKey } from '../../i18n/en';
 import { BuzzerSound } from '../../sim/buzzerSound';
 import { SimClock } from '../../sim/SimClock';
 import { BuildStoreContext, useBuild, useBuildApi } from '../../state/buildContext';
-import { useBuildStore, type BuildStore } from '../../state/buildStore';
+import { exportExperiment, readExperiment, useBuildStore, type BuildStore } from '../../state/buildStore';
 import { useWorkbenchStore } from '../../state/workbenchStore';
 import { isTestMode } from '../../three/shared/motion';
 import { BuildScene } from '../../three/build/BuildScene';
@@ -81,16 +81,57 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
   useEffect(() => storage.set(tabKey, tab), [tabKey, tab]);
   const [panel, setPanel] = useState<Panel>(null);
   const [simulationKey, setSimulationKey] = useState(0);
-  const clearWorkbench = () => {
-    if (!window.confirm('全部清空当前工作台？代码、元件和接线都将删除。')) return;
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [fileMessage, setFileMessage] = useState('');
+  const resetSimulation = () => {
     const workbench = useWorkbenchStore.getState();
-    workbench.setRunning(false);
+    const { code, parts } = api.getState();
+    useWorkbenchStore.setState({ code, diagnostics: [], circuitState: null, booting: false, bootLed: false, serialInput: '' });
+    workbench.setView(parts.some((p) => 'x' in p.at) ? 'bench' : 'circuit');
     workbench.clearSerial();
-    api.getState().reset();
-    useWorkbenchStore.setState({ code: '', diagnostics: [], circuitState: null, booting: false, bootLed: false, serialInput: '' });
     setPanel(null);
     setTab('parts');
     setSimulationKey(key => key + 1);
+  };
+  const clearWorkbench = () => {
+    if (!window.confirm('全部清空当前工作台？代码、元件和接线都将删除。')) return;
+    useWorkbenchStore.getState().setRunning(false);
+    api.getState().reset();
+    resetSimulation();
+    setFileMessage('');
+  };
+  const downloadExperiment = () => {
+    const url = URL.createObjectURL(new Blob([exportExperiment(api.getState())], { type: 'application/json' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${project?.id ?? 'arduino'}-实验-${new Date().toISOString().slice(0, 10)}.json`;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setFileMessage('');
+  };
+  const importExperiment = async (event: ChangeEvent<HTMLInputElement>) => {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
+    if (!file) return;
+    input.disabled = true;
+    try {
+      const saved = readExperiment(await file.text());
+      if (!input.isConnected) return;
+      if (!saved) {
+        setFileMessage('无法导入。请选择从本平台导出的有效实验文件。');
+        return;
+      }
+      if (!window.confirm('导入实验将替换当前工作台的代码、元件和接线。继续导入？')) return;
+      useWorkbenchStore.getState().setRunning(false);
+      api.getState().restoreExperiment(saved);
+      resetSimulation();
+      setFileMessage('实验已导入，并已更新本机草稿。');
+    } catch {
+      if (input.isConnected) setFileMessage('读取实验文件失败，请重新选择文件。');
+    } finally {
+      input.value = '';
+      input.disabled = false;
+    }
   };
   const guard = useContextGuard(true);
   const circuit = useMemo(() => ({ parts, wires }), [parts, wires]); // sent to the simulator only when it changes
@@ -167,8 +208,12 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m15 14 5-5-5-5" /><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" /></svg>
           </button>
           <RunButton />
-          <button className="clear-workbench-btn" type="button" onClick={clearWorkbench}>全部清空</button>
+          <button className="build-file-btn" type="button" onClick={downloadExperiment}>导出实验</button>
+          <button className="build-file-btn" type="button" onClick={() => fileInput.current?.click()}>导入实验</button>
+          <input ref={fileInput} type="file" accept=".json,application/json" onChange={importExperiment} hidden />
+          <button className="build-file-btn" type="button" onClick={clearWorkbench}>全部清空</button>
         </div>
+        {fileMessage && <p className="build-message" role="status">{fileMessage}</p>}
         <BurnCard />
         {message && <p className="build-message" role="status">{message}</p>}
         <PartWindow />

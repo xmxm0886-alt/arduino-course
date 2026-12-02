@@ -62,6 +62,7 @@ export type BuildState = {
   select(id: string | null): void;
   setCode(code: string): void;
   reset(): void;
+  restoreExperiment(saved: Saved): void;
   spec(): CircuitSpec;
   usedPins(): Set<PinRef>;
   setBurns(burns: Burn[]): void;
@@ -89,7 +90,7 @@ const isPoint = (ref: string, parts: PartInstance[]) => {
 const isObject = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
 const validPart = (p: unknown): p is PartInstance => {
   if (isObject(p) && 'rot' in p && !(typeof p.rot === 'number' && Number.isFinite(p.rot))) delete p.rot; // a bad turn: the part stays, unturned
-  if (!isObject(p) || typeof p.id !== 'string' || typeof p.type !== 'string' || !(p.type in PART_DEFS) || !isObject(p.params) || !isObject(p.at)) return false;
+  if (!isObject(p) || typeof p.id !== 'string' || typeof p.type !== 'string' || !Object.prototype.hasOwnProperty.call(PART_DEFS, p.type) || !isObject(p.params) || !isObject(p.at)) return false;
   const def = PART_DEFS[p.type as PartType], at = p.at as Record<string, unknown>;
   if (def.bench || 'x' in at) return typeof at.x === 'number' && typeof at.z === 'number' && Number.isFinite(at.x) && Number.isFinite(at.z); // a module, or a part standing on the table
   return typeof at.col === 'number' && typeof at.row === 'string' && footprintOf({ type: p.type as PartType, params: p.params as Record<string, string | number>, rot: typeof p.rot === 'number' ? p.rot : 0, at: p.at as Placement }) !== null;
@@ -109,7 +110,7 @@ function validSchem(x: unknown, ids: Set<string>, wireIds: Set<string>): Schem {
 }
 const validBurn = (b: unknown): b is Burn => isObject(b) && typeof b.id === 'string' && BURN_REASONS.includes(b.reason as string);
 const validWire = (parts: PartInstance[]) => (w: unknown): w is Wire =>
-  isObject(w) && typeof w.id === 'string' && typeof w.color === 'string' && isPoint(w.from as string, parts) && isPoint(w.to as string, parts);
+  isObject(w) && typeof w.id === 'string' && typeof w.color === 'string' && typeof w.from === 'string' && typeof w.to === 'string' && isPoint(w.from, parts) && isPoint(w.to, parts);
 
 // A saved build, checked entry by entry: whatever is damaged or unknown (e.g. saved by a newer version) is dropped
 // rather than breaking the Build screen; unreadable JSON or another version gives a fresh build.
@@ -118,18 +119,44 @@ function load(storage: Storage | undefined, key: string): Saved | null {
     const raw = storage?.getItem(key);
     if (!raw) return null;
     const s = JSON.parse(raw) as Record<string, unknown>;
-    if (!isObject(s) || s.v !== 1 || !Array.isArray(s.parts) || !Array.isArray(s.wires) || typeof s.code !== 'string') return null;
-    const rawWires = s.wires.filter(isObject);
-    const parts = withBoard(s.parts.filter(validPart), rawWires);
-    const ids = new Set(parts.map((p) => p.id));
-    const inputs: InputValues = {};
-    if (isObject(s.inputs)) for (const [id, v] of Object.entries(s.inputs)) {
-      if (ids.has(id) && isObject(v)) inputs[id] = Object.fromEntries(Object.entries(v).filter(([, n]) => typeof n === 'number' && Number.isFinite(n))) as Record<string, number>;
-    }
-    const counters = isObject(s.counters) ? Object.fromEntries(Object.entries(s.counters).filter(([, n]) => typeof n === 'number')) as Record<string, number> : {};
-    const burns = Array.isArray(s.burns) ? s.burns.filter(validBurn).filter((b) => b.id.startsWith('uno') || ids.has(b.id)) : [];
-    const wires = s.wires.filter(validWire(parts));
-    return { v: 1, parts, wires, inputs, code: s.code, counters, burns, schem: validSchem(s.schem, ids, new Set(wires.map((w) => w.id))) };
+    return parseSaved(s);
+  } catch { return null; }
+}
+
+function parseSaved(s: unknown): Saved | null {
+  if (!isObject(s) || s.v !== 1 || !Array.isArray(s.parts) || !Array.isArray(s.wires) || typeof s.code !== 'string') return null;
+  const rawWires = s.wires.filter(isObject);
+  const parts = withBoard(s.parts.filter(validPart), rawWires);
+  const ids = new Set(parts.map((p) => p.id));
+  const inputs: InputValues = {};
+  if (isObject(s.inputs)) for (const [id, v] of Object.entries(s.inputs)) {
+    if (ids.has(id) && isObject(v)) inputs[id] = Object.fromEntries(Object.entries(v).filter(([, n]) => typeof n === 'number' && Number.isFinite(n))) as Record<string, number>;
+  }
+  const counters = isObject(s.counters) ? Object.fromEntries(Object.entries(s.counters).filter(([, n]) => typeof n === 'number')) as Record<string, number> : {};
+  const burns = Array.isArray(s.burns) ? s.burns.filter(validBurn).filter((b) => b.id.startsWith('uno') || ids.has(b.id)) : [];
+  const wires = s.wires.filter(validWire(parts));
+  return { v: 1, parts, wires, inputs, code: s.code, counters, burns, schem: validSchem(s.schem, ids, new Set(wires.map((w) => w.id))) };
+}
+
+function savedBuild(s: BuildState): Saved {
+  return { v: 1, parts: s.parts, wires: s.wires, inputs: s.inputs, code: s.code, counters: s.counters, burns: s.burns, schem: s.schem };
+}
+
+const EXPERIMENT_FORMAT = 'arduino-course-experiment';
+
+export function exportExperiment(state: BuildState): string {
+  return JSON.stringify({ format: EXPERIMENT_FORMAT, build: savedBuild(state) }, null, 2);
+}
+
+export function readExperiment(raw: string): Saved | null {
+  try {
+    const file: unknown = JSON.parse(raw);
+    if (!isObject(file) || file.format !== EXPERIMENT_FORMAT || !isObject(file.build)) return null;
+    const saved = parseSaved(file.build);
+    if (!saved || !Array.isArray(file.build.parts) || !Array.isArray(file.build.wires)) return null;
+    if (saved.parts.length !== file.build.parts.length || saved.wires.length !== file.build.wires.length) return null;
+    const ids = [...saved.parts, ...saved.wires].map((item) => item.id);
+    return new Set(ids).size === ids.length ? saved : null;
   } catch { return null; }
 }
 
@@ -352,6 +379,10 @@ export function createBuildStore(storage?: Storage, key = KEY, start?: BuildStar
         set({ schem: EMPTY_SCHEM, parts: [], wires: [], inputs: {}, code: '', selected: null,
           message: null, burns: [], past: [], future: [] });
       },
+      restoreExperiment({ parts, wires, inputs, code, counters = {}, burns = [], schem = EMPTY_SCHEM }) {
+        lastTag = '';
+        set({ parts, wires, inputs, code, counters, burns, schem, selected: null, message: null, past: [], future: [] });
+      },
       spec() { return { parts: get().parts, wires: get().wires }; },
       usedPins() {
         const used = taken();
@@ -367,7 +398,7 @@ export function createBuildStore(storage?: Storage, key = KEY, start?: BuildStar
     };
   });
   store.subscribe((s) => {
-    try { storage?.setItem(key, JSON.stringify({ v: 1, parts: s.parts, wires: s.wires, inputs: s.inputs, code: s.code, counters: s.counters, burns: s.burns, schem: s.schem } satisfies Saved)); } catch { /* storage full or blocked */ }
+    try { storage?.setItem(key, JSON.stringify(savedBuild(s))); } catch { /* storage full or blocked */ }
   });
   return store;
 }

@@ -73,16 +73,14 @@ function OnBoard({ parts }: { parts: PartInstance[] }) {
 // The wiring tab: the schematic (a drawing with symbols and net labels, the way a PCB tool shows it) or the list of connections.
 export function WiringTable() {
   const [view, setView] = useState<'schematic' | 'list'>('schematic');
-  return (
-    <div>
-      <div className="part-window__param" role="radiogroup" aria-label={t('build.wiring.view')}>
-        {(['schematic', 'list'] as const).map((v) => (
-          <button key={v} type="button" role="radio" aria-checked={view === v} className={view === v ? 'is-on' : ''} onClick={() => setView(v)}>{t(`build.wiring.view.${v}` as StringKey)}</button>
-        ))}
-      </div>
-      {view === 'schematic' ? <Schematic /> : <WiringList />}
+  const viewToggle = (
+    <div className="part-window__param" role="radiogroup" aria-label={t('build.wiring.view')}>
+      {(['schematic', 'list'] as const).map((v) => (
+        <button key={v} type="button" role="radio" aria-checked={view === v} className={view === v ? 'is-on' : ''} onClick={() => setView(v)}>{t(`build.wiring.view.${v}` as StringKey)}</button>
+      ))}
     </div>
   );
+  return view === 'schematic' ? <Schematic viewToggle={viewToggle} /> : <div>{viewToggle}<WiringList /></div>;
 }
 
 function WiringList() {

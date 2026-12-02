@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { UNO_PINS } from '../../circuit/board';
 import { PART_DEFS } from '../../circuit/parts';
 import { jumperPoint, schematicNets } from '../../circuit/schematic';
@@ -43,7 +43,7 @@ function PowerFlag({ x, y, dx, dy, kind, label }: { x: number; y: number; dx: nu
   );
 }
 
-export function Schematic() {
+export function Schematic({ viewToggle }: { viewToggle: ReactNode }) {
   const parts = useBuild((s) => s.parts);
   const wires = useBuild((s) => s.wires);
   const schem = useBuild((s) => s.schem);
@@ -274,20 +274,23 @@ export function Schematic() {
   return (
     <div className={`schem${full ? ' schem--full' : ''}`} data-testid="schematic">
       <div className="schem__bar">
-        <p className="build-note" aria-live="polite">{wiring ? t('build.schem.second').replace('{pin}', wiring.from.label) + ' ' : ''}{hint}</p>
-        <div className="schem__tools" role="toolbar" aria-label={t('build.schem.tools')}>
-          {tool('build.undo.key', () => api.getState().undo(), 'M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11', !canUndo)}
-          {tool('build.redo.key', () => api.getState().redo(), 'm15 14 5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13', !canRedo)}
-          {tool('build.schem.rotate', rotate, 'M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7', !selId)}
-          {tool('build.schem.delete', remove, 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13', !(selId && selId !== 'uno') && !selWire)}
-          {tool('viewer.zoomOut', () => zoomAt(1 / 1.25), 'M5 12h14')}
-          {tool('viewer.zoomIn', () => zoomAt(1.25), 'M12 5v14M5 12h14')}
-          {tool('build.schem.fit', () => setView(null), 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')}
-          {tool(full ? 'build.schem.exitFull' : 'build.schem.full', () => setFull(!full), full ? 'M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7' : 'M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7')}
-          {tool('build.schem.download', download, 'M12 4v11M7 10l5 5 5-5M5 20h14')}
+        <div className="schem__controls">
+          {viewToggle}
+          <div className="schem__tools" role="toolbar" aria-label={t('build.schem.tools')}>
+            {tool('build.undo.key', () => api.getState().undo(), 'M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11', !canUndo)}
+            {tool('build.redo.key', () => api.getState().redo(), 'm15 14 5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13', !canRedo)}
+            {tool('build.schem.rotate', rotate, 'M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7', !selId)}
+            {tool('build.schem.delete', remove, 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13', !(selId && selId !== 'uno') && !selWire)}
+            {tool('viewer.zoomOut', () => zoomAt(1 / 1.25), 'M5 12h14')}
+            {tool('viewer.zoomIn', () => zoomAt(1.25), 'M12 5v14M5 12h14')}
+            {tool('build.schem.fit', () => setView(null), 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')}
+            {tool(full ? 'build.schem.exitFull' : 'build.schem.full', () => setFull(!full), full ? 'M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7' : 'M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7')}
+            {tool('build.schem.download', download, 'M12 4v11M7 10l5 5 5-5M5 20h14')}
+          </div>
         </div>
+        <p className="build-note" aria-live="polite">{wiring ? t('build.schem.second').replace('{pin}', wiring.from.label) + ' ' : ''}{hint}</p>
+        {shown.length === 0 && <p className="build-note">{t('build.schem.empty')}</p>}
       </div>
-      {shown.length === 0 && <p className="build-note">{t('build.schem.empty')}</p>}
       <div className="schem__sheet" ref={boxRef} tabIndex={0} onKeyDown={onKey} aria-label={t('build.schem.title')}>
         <svg ref={svgRef} viewBox={`${v.x} ${v.y} ${v.w} ${vh}`} width={size.w} height={size.h} role="group" aria-label={t('build.schem.title')}
           onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={(e) => { pointers.current.delete(e.pointerId); act.current = null; }} onContextMenu={(e) => { e.preventDefault(); setWiring(null); }}
