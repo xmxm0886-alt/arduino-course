@@ -1,5 +1,6 @@
 import { PART_CATEGORIES } from '../../content/partCatalog';
 import { anyCurrent } from '../../circuit/evaluate';
+import { storage } from '../../lib/storage';
 import { useEffect, useMemo, useState } from 'react';
 import { BB_HOLES, UNO_PINS } from '../../circuit/board';
 import { pinLabel } from '../../circuit/pointLabel';
@@ -18,7 +19,7 @@ import { WireDragger } from '../../three/build/WireDragger';
 import { GlErrorBoundary } from '../../three/workbench/GlErrorBoundary';
 import { GlGuardCard, useContextGuard } from '../../three/workbench/ContextGuard';
 import { Workbench } from '../../three/workbench/Workbench';
-import { CodeCard, RunButton } from '../explorer/CodeCard';
+import { ClearCodeButton, CodeCard, RunButton } from '../explorer/CodeCard';
 import { StatusPill, ViewerToolbar } from '../explorer/Dock';
 import type { Panel } from '../explorer/ExpandButton';
 import { NavBar, type Screen } from '../explorer/NavBar';
@@ -71,8 +72,13 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
   const running = useWorkbenchStore((s) => s.running);
   const rxLed = useWorkbenchStore((s) => s.rxLed);
   const txLed = useWorkbenchStore((s) => s.txLed);
-  const [tab, setTab] = useState<Tab>(project ? 'about' : 'parts');
   const tabs: Tab[] = project ? ['about', 'parts', 'wiring', 'code'] : ['parts', 'wiring', 'code'];
+  const tabKey = `rq-build-tab-${project?.id ?? 'free'}-v1`;
+  const [tab, setTab] = useState<Tab>(() => {
+    const saved = storage.get(tabKey);
+    return tabs.find(item => item === saved) ?? tabs[0];
+  });
+  useEffect(() => storage.set(tabKey, tab), [tabKey, tab]);
   const [panel, setPanel] = useState<Panel>(null);
   const guard = useContextGuard(true);
   const circuit = useMemo(() => ({ parts, wires }), [parts, wires]); // sent to the simulator only when it changes
@@ -149,6 +155,7 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m15 14 5-5-5-5" /><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" /></svg>
           </button>
           <RunButton />
+          <ClearCodeButton />
         </div>
         <BurnCard />
         {message && <p className="build-message" role="status">{message}</p>}

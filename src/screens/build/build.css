@@ -213,3 +213,4 @@
 .build-side .part-window__rotation { grid-template-columns: auto minmax(0, 1fr); }
 .build-side .part-window .part-window__param { gap: 4px; }
 .build-side .part-window .part-window__param button { padding: 0 8px; font-size: 13px; }
+.build-history > .clear-code-btn { display: inline-flex; align-items: center; width: auto; }

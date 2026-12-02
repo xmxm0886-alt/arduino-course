@@ -1,8 +1,10 @@
 import { create } from 'zustand';
+import { isEmbed } from '../app/embed';
 import { getCompiler } from '../build/compiler/compiler';
 import type { Diagnostic, Program } from '../build/compiler/types';
 import type { CircuitSnapshot } from '../sim/simEngine';
 import { BLINK } from '../content/sketches/blink';
+import { storage } from '../lib/storage';
 import type { View } from '../three/workbench/cameraViews';
 import { isTestMode } from '../three/shared/motion';
 
@@ -74,6 +76,8 @@ function startUpload(set: (p: Partial<WorkbenchState>) => void) {
   set({ running: true, uploading: true, uploadProgress: 0, pinHigh: false, serial: [], serialOpen: false, serialInput: '', line: null, booting: false });
 }
 
+export const HOME_CODE_KEY = 'rq-home-code-v1';
+
 export const useWorkbenchStore = create<WorkbenchState>((set, get) => ({
   view: 'board',
   labels: true,
@@ -95,7 +99,7 @@ export const useWorkbenchStore = create<WorkbenchState>((set, get) => ({
   serialOpen: false,
   serialInput: '',
   program: BLINK.program,
-  code: BLINK.code,
+  code: isEmbed() ? BLINK.code : storage.get(HOME_CODE_KEY) ?? BLINK.code,
   compiling: false,
   diagnostics: [],
   compileSeq: 0,

@@ -9,7 +9,7 @@ import { SimClock } from '../../sim/SimClock';
 import { BuildStoreContext } from '../../state/buildContext';
 import { projectStore, useBuildStore } from '../../state/buildStore';
 import { useInspectStore } from '../../state/inspectStore';
-import { useWorkbenchStore } from '../../state/workbenchStore';
+import { HOME_CODE_KEY, useWorkbenchStore } from '../../state/workbenchStore';
 import { isTestMode } from '../../three/shared/motion';
 import { Inspectable } from '../../three/inspect/Inspectable';
 import { kindOf } from '../../three/inspect/partCatalog';
@@ -29,6 +29,7 @@ import type { Panel } from './ExpandButton';
 import { StatusPill, ViewerToolbar } from './Dock';
 import { EmbedBar } from './EmbedBar';
 import { isEmbed } from '../../app/embed';
+import { storage } from '../../lib/storage';
 import { InfoCard } from './InfoSheet';
 import { NavBar, type Screen } from './NavBar';
 import { ProjectsRow } from './ProjectsRow';
@@ -87,6 +88,13 @@ export function ExplorerScreen({ onNavigate, projectId, onOpenProject, onAllProj
     if (homeView) setView(homeView);
     else if (generic) setView(projectView);
   }, [project?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (generic || isEmbed()) return;
+    return useWorkbenchStore.subscribe((state, previous) => {
+      if (state.code !== previous.code) storage.set(HOME_CODE_KEY, state.code);
+    });
+  }, [generic]);
+
   // while a project's own circuit is open, the editor holds its sketch (and the Run button runs it on this circuit)
   useEffect(() => {
     if (!generic) return;
