@@ -211,3 +211,5 @@
 .build-side .part-window__param button,
 .build-side .part-window__input input { min-height: 34px; }
 .build-side .part-window__rotation { grid-template-columns: auto minmax(0, 1fr); }
+.build-side .part-window .part-window__param { gap: 4px; }
+.build-side .part-window .part-window__param button { padding: 0 8px; font-size: 13px; }
