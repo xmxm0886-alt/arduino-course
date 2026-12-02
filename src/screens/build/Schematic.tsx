@@ -202,6 +202,7 @@ export function Schematic() {
     if (!a) return;
     const dist = Math.hypot(e.clientX - a.c0[0], e.clientY - a.c0[1]);
     if (dist > 4) a.moved = true;
+    if (!full && e.pointerType === 'touch' && Math.abs(e.clientY - a.c0[1]) > Math.abs(e.clientX - a.c0[0])) return;
     if (a.kind === 'pinch' && pointers.current.size === 2) {
       const [p, q] = [...pointers.current.values()];
       const d = Math.hypot(p[0] - q[0], p[1] - q[1]);
