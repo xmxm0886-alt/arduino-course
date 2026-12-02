@@ -3,6 +3,7 @@
 export const TUTORIALS: Record<string, string> = {
   'board': 'meet-the-arduino-uno-board',
   'blink': 'blink-an-led',
+  'lesson-led-flow': 'three-led-chaser',
   'button': 'push-button-arduino',
   'knob': 'potentiometer-arduino',
   'rgb': 'rgb-led-arduino',

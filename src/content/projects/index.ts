@@ -23,7 +23,7 @@ const zh: Record<string,[string,string,string]> = {
  parking:['超声波停车提醒','将距离检测与交通灯组合。','根据测得的距离区间切换提示灯。']};
 // 从基础输入输出逐步进入传感器和综合项目。
 const order = [
- 'board','course-heartbeat','blink','lesson-led-blink','lesson-led-button','course-sos','course-breathe',
+ 'board','course-heartbeat','blink','lesson-led-flow','lesson-led-blink','lesson-led-button','course-sos','course-breathe',
  'button','course-button-toggle','course-counter','knob','course-knob-speed','course-five-bright',
  'rgb','course-rgb-moods','tune','course-music','piano','night-light','course-light-alarm',
  'distance','course-distance-zones','servo','course-servo-positions','motor','course-fan-levels',

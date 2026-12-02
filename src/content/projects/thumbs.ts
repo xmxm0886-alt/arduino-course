@@ -10,7 +10,7 @@ export const MAIN_COMPONENT: Record<string, ComponentId> = {
   'course-heartbeat': 'uno', 'course-sos': 'led', 'course-breathe': 'led', 'course-button-toggle': 'button', 'course-counter': 'button',
   'course-knob-speed': 'pot', 'course-five-bright': 'pot', 'course-rgb-moods': 'rgb', 'course-light-alarm': 'ldr', 'course-music': 'buzzer',
   'course-distance-zones': 'hcsr04', 'course-servo-positions': 'servo', 'course-fan-levels': 'motor', 'course-temp-alarm': 'tmp36', 'course-parking': 'traffic',
-  'lesson-led-blink': 'led', 'lesson-led-button': 'button',
+  'lesson-led-flow': 'led', 'lesson-led-blink': 'led', 'lesson-led-button': 'button',
   board: 'uno', blink: 'led', button: 'button', knob: 'pot', rgb: 'rgb', 'night-light': 'ldr', distance: 'hcsr04', tune: 'buzzer',
   piano: 'button', motor: 'motor', thermostat: 'tmp36', servo: 'servo', wheel: 'stepper', plant: 'soil', strength: 'fsr', parking: 'traffic',
 };

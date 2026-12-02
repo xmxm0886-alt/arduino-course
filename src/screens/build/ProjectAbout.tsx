@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Project } from '../../content/projects';
+import { tutorialUrl } from '../../content/tutorials';
 import { t } from '../../i18n/en';
 import { useBuildApi } from '../../state/buildContext';
 import { useWorkbenchStore } from '../../state/workbenchStore';
@@ -9,6 +10,7 @@ import { pinLabel } from './WiringTable';
 // A project's About tab: what it is, what you learn, what to try, how it is wired, and a way back to the original.
 export function ProjectAbout({ project, onRun }: { project: Project; onRun(): void }) {
   const api = useBuildApi();
+  const tutorial = tutorialUrl(project.id);
   const [confirm, setConfirm] = useState(false);
   const reset = () => {
     const wb = useWorkbenchStore.getState();
@@ -44,6 +46,7 @@ export function ProjectAbout({ project, onRun }: { project: Project; onRun(): vo
       )}
       <div className="project-about__actions">
         <button type="button" className="project-about__run" onClick={onRun}>{t('project.toCode')}</button>
+        {tutorial && <a className="info-card__link" href={tutorial}>{t('project.tutorial')}</a>}
         {confirm ? (
           <span className="project-about__confirm" role="group" aria-label={t('project.reset')}>
             <button type="button" onClick={reset}>{t('project.resetYes')}</button>

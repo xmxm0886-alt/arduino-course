@@ -16,7 +16,7 @@ const KINDS = { project: '实验项目', component: '电子元件', guide: '基�
 
 // Every card and share card shows ONE component on its own (its clean 3D render from src/assets/components), never the whole
 // bench: a project shows its main part, a component itself, a guide the part it is about.
-export const MAIN = { board: 'uno', blink: 'led', button: 'button', knob: 'pot', rgb: 'rgb', 'night-light': 'ldr', distance: 'hcsr04', tune: 'buzzer', piano: 'button', motor: 'motor', thermostat: 'tmp36', servo: 'servo', wheel: 'stepper', plant: 'soil', strength: 'fsr', parking: 'traffic' };
+export const MAIN = { board: 'uno', blink: 'led', 'lesson-led-flow': 'led', button: 'button', knob: 'pot', rgb: 'rgb', 'night-light': 'ldr', distance: 'hcsr04', tune: 'buzzer', piano: 'button', motor: 'motor', thermostat: 'tmp36', servo: 'servo', wheel: 'stepper', plant: 'soil', strength: 'fsr', parking: 'traffic' };
 const GUIDE_PART = {
   'what-is-arduino': 'uno', 'what-is-a-breadboard': 'breadboard', 'arduino-code-basics-setup-loop': 'uno', 'voltage-current-resistance-ohms-law': 'resistor',
   'digital-vs-analog-arduino': 'pot', 'pwm-explained-analogwrite': 'led', 'arduino-serial-monitor-explained': 'uno', 'pull-up-pull-down-resistors': 'button',
