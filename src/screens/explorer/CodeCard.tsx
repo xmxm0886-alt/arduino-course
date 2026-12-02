@@ -23,16 +23,6 @@ export function RunButton() {
   );
 }
 
-export function ClearCodeButton() {
-  const hasCode = useWorkbenchStore(s => s.code.length > 0);
-  const clear = () => {
-    if (!window.confirm('清空当前代码？元件和接线会保留。')) return;
-    useWorkbenchStore.getState().setRunning(false);
-    useWorkbenchStore.setState({ code: '', diagnostics: [] });
-  };
-  return <button className="clear-code-btn" type="button" disabled={!hasCode} onClick={clear}>清空代码</button>;
-}
-
 export function CodeCard({ panel, onPanel, showRun = true }: { panel: Panel; onPanel(p: Panel): void; showRun?: boolean }) {
   const running = useWorkbenchStore((s) => s.running);
   const uploading = useWorkbenchStore((s) => s.uploading);
@@ -64,7 +54,7 @@ export function CodeCard({ panel, onPanel, showRun = true }: { panel: Panel; onP
         <button type="button" className="icon-btn" aria-label={copied ? t('code.copied') : t('code.copy')} onClick={copy}>
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h8" /></svg>
         </button>
-        {showRun && <div className="code-card__actions"><RunButton /><ClearCodeButton /></div>}
+        {showRun && <RunButton />}
       </div>
       {uploading && (
         <div className="upload">

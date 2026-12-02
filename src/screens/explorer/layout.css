@@ -289,13 +289,4 @@ html.embed .mobile-lab-jumps { display: none; }
 
 .sketch-paste-tip { flex: none; margin: 0 0 8px; color: var(--ink-2); font-size: 14px; }
 
-.code-card__actions { display: inline-flex; flex: none; gap: 4px; align-items: center; }
-.clear-code-btn {
-  min-height: 36px; padding: 0 8px; border: 1px solid var(--line); border-radius: 9px;
-  background: var(--card); color: var(--ink); font: inherit; font-size: 13px; font-weight: 800;
-  white-space: nowrap; cursor: pointer;
-}
-.clear-code-btn:disabled, .run-btn:disabled { opacity: .45; cursor: default; }
-@container (max-width: 340px) {
-  .code-card__head > .icon-btn { min-width: 36px; width: 36px; height: 36px; }
-}
+.run-btn:disabled { opacity: .45; cursor: default; }

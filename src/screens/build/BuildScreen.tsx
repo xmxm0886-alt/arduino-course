@@ -19,7 +19,7 @@ import { WireDragger } from '../../three/build/WireDragger';
 import { GlErrorBoundary } from '../../three/workbench/GlErrorBoundary';
 import { GlGuardCard, useContextGuard } from '../../three/workbench/ContextGuard';
 import { Workbench } from '../../three/workbench/Workbench';
-import { ClearCodeButton, CodeCard, RunButton } from '../explorer/CodeCard';
+import { CodeCard, RunButton } from '../explorer/CodeCard';
 import { StatusPill, ViewerToolbar } from '../explorer/Dock';
 import type { Panel } from '../explorer/ExpandButton';
 import { NavBar, type Screen } from '../explorer/NavBar';
@@ -80,6 +80,18 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
   });
   useEffect(() => storage.set(tabKey, tab), [tabKey, tab]);
   const [panel, setPanel] = useState<Panel>(null);
+  const [simulationKey, setSimulationKey] = useState(0);
+  const clearWorkbench = () => {
+    if (!window.confirm('全部清空当前工作台？代码、元件和接线都将删除。')) return;
+    const workbench = useWorkbenchStore.getState();
+    workbench.setRunning(false);
+    workbench.clearSerial();
+    api.getState().reset();
+    useWorkbenchStore.setState({ code: '', diagnostics: [], circuitState: null, booting: false, bootLed: false, serialInput: '' });
+    setPanel(null);
+    setTab('parts');
+    setSimulationKey(key => key + 1);
+  };
   const guard = useContextGuard(true);
   const circuit = useMemo(() => ({ parts, wires }), [parts, wires]); // sent to the simulator only when it changes
   // points a wire can be dragged from/to: every UNO pin, and the holes nothing sits in yet
@@ -135,7 +147,7 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
       <section className="viewer" data-testid="viewer" aria-label={t('viewer.toolbar')}>
         <GlErrorBoundary onReload={guard.reload}>
           <Workbench key={guard.canvasKey} recoveryMode={guard.canvasKey > 0} onCanvas={guard.onCanvas} onBackgroundTap={() => select(null)}>
-            <SimClock circuit={circuit} inputs={inputs} burns={burns} onBurns={setBurns} />
+            <SimClock key={simulationKey} circuit={circuit} inputs={inputs} burns={burns} onBurns={setBurns} />
             <WireDragger targets={targets} parts={parts} wires={wires} selected={selected} onSelect={select} onReconnect={reconnectWire} color="#F28C16" onWire={(a, b) => { if (addWire(a, b)) setTab('wiring'); }} />
             <BuildScene burns={burns} parts={parts} wires={wires} inputs={inputs} partStates={circuitState?.parts ?? {}} wireVolts={labels && running ? circuitState?.wireVolts : undefined} flow={{ active: showCurrent && !!circuitState && anyCurrent(circuitState.parts), volts: circuitState?.wireVolts ?? {} }} pin13={pinHigh} rx={rxLed} tx={txLed} onPick={select} onMove={dragPart} selected={selected} onInput={setInput} />
           </Workbench>
@@ -155,7 +167,7 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m15 14 5-5-5-5" /><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" /></svg>
           </button>
           <RunButton />
-          <ClearCodeButton />
+          <button className="clear-workbench-btn" type="button" onClick={clearWorkbench}>全部清空</button>
         </div>
         <BurnCard />
         {message && <p className="build-message" role="status">{message}</p>}

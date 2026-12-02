@@ -347,7 +347,11 @@ export function createBuildStore(storage?: Storage, key = KEY, start?: BuildStar
       setWireColor(id, color) { record(`color:${id}`); set({ wires: get().wires.map((w) => (w.id === id ? { ...w, color } : w)) }); },
       select(selected) { set({ selected }); },
       setCode(code) { set({ code }); },
-      reset() { record(); set({ schem: EMPTY_SCHEM, parts: [], wires: [], inputs: {}, code: FRESH_CODE, selected: null, message: null, burns: get().burns.filter((b) => b.id.startsWith('uno')) }); }, // counters stay: ids are never reused
+      reset() {
+        lastTag = '';
+        set({ schem: EMPTY_SCHEM, parts: [], wires: [], inputs: {}, code: '', selected: null,
+          message: null, burns: [], past: [], future: [] });
+      },
       spec() { return { parts: get().parts, wires: get().wires }; },
       usedPins() {
         const used = taken();
