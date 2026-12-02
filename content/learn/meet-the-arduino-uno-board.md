@@ -1,71 +1,71 @@
 ---
-title: Arduino UNO board explained — the pins, the LEDs and your first sketch
-description: A beginner's tour of the Arduino UNO: what each pin and LED does, setup() and loop(), and a first sketch that blinks the L LED. Try it live in 3D.
-lead: Before you wire a single part, the Arduino UNO can already do something. Meet the board, find every pin and light on it, and run your first sketch — the board's own LED blinks and it says hello to your computer.
+title: Arduino UNO 板说明 - 引脚、LED 和您的第一个程序
+description: Arduino UNO 初学者之旅：每个引脚和 LED 的作用、setup() 和循环()，以及闪烁 L LED 的第一个程序。尝试一下现场的 3D 效果。
+lead: 在连接单个部件之前，Arduino UNO 已经可以做一些事情了。认识一下开发板，找到其上的每个引脚和指示灯，然后运行您的第一个程序 - 开发板自己的 LED 闪烁，它向您的计算机打招呼。
 kind: project
 project: board
 number: 1
 level: Beginner
-build: 5 minutes
+build: 5 分钟
 order: 1
 image: board-hero.jpg
-imageAlt: An Arduino UNO board on its own, plugged in with a USB cable, with labels on its pins
+imageAlt: 一块 Arduino UNO 板，使用 USB 电缆插入，其引脚上带有标签
 og: board-og.jpg
 date: 2026-10-29
 parts: [uno, usb]
 related: [what-is-arduino, arduino-code-basics-setup-loop, arduino-serial-monitor-explained, blink-an-led]
 ---
-# Meet the Arduino UNO board
+# 认识 Arduino UNO 板
 
-## What you will build
+## 你将构建什么
 
-Nothing to build yet — and that is the point. You plug in the board, upload a short sketch (an Arduino program), and the tiny LED marked **L** blinks twice a second. Every time it blinks, the board counts and sends a line like `Blinks: 7` to your computer, so you can *see* the program running.
+还没有什么可以构建的——这就是重点。您插入开发板，上传一个简短的程序（一个 Arduino 程序），然后将微型 LED 标记为 **L** 每秒闪烁两次。每次闪烁时，主板都会进行计数并发送一行，例如 `Blinks: 7` 到您的计算机，这样您就可以 *看* 程序运行。
 
-The UNO is the board most people start with. The same chip family runs 3D printers, school robots, weather stations and home-made game controllers. Learn this board well and every later project is "the same thing, plus a part".
+UNO 是大多数人开始使用的主板。该芯片系列可运行 3D 打印机、学校机器人、气象站和自制游戏控制器。学好这块板子，以后的每一个项目都是“同样的东西，加上一部分”。
 
-## How it works
+## 它是如何运作的
 
-The UNO is a small computer on a board. In the middle sits the **ATmega328P microcontroller** — a chip with its own processor, memory and pins. You write the sketch on your computer, the USB cable carries it into the chip's memory, and from then on the board runs it by itself, even without the computer (as long as it has power).
+UNO 是一个板上的小型计算机。中间坐着的是 **ATmega328P微控制器** — 具有自己的处理器、内存和引脚的芯片。您在计算机上编写程序，USB 电缆将其传送到芯片的存储器中，从那时起，即使没有计算机（只要有电），开发板也会自行运行它。
 
-| Inside the UNO | Value |
+| 联合国组织内部 | 数值 |
 |---|---|
-| Microcontroller | ATmega328P |
-| Speed | 16 MHz (16 million steps a second) |
-| Flash (where your sketch lives) | 32 KB |
-| RAM (where variables live) | 2 KB |
-| Working voltage | 5 V |
-| Safe current per pin | 20 mA (40 mA absolute maximum) |
+| 微控制器 | ATmega328P |
+| 速度 | 16 MHz（每秒 1600 万步） |
+| Flash（程序所在的地方） | 32 KB |
+| RAM（变量所在的地方） | 2 KB |
+| 工作电压 | 5 V |
+| 每个引脚的安全电流 | 20 mA（40 mA 绝对最大值） |
 
-Pin 13 is joined on the board to a little LED marked **L**. That is why this first sketch needs no wires: when the program puts **5 V** on pin 13 (HIGH), current flows through the L LED and it lights; at **0 V** (LOW) it goes dark. In code, this LED has its own name: **`LED_BUILTIN`**.
+引脚 13 连接到板上的一个小 LED 标记 **L**。这就是为什么第一个程序不需要电线：当程序放置 **5 V** 在引脚 13（高电平）上，电流流过 L LED 并点亮；在 **0 V** （低）天黑了。在代码中，这个 LED 有自己的名称： **`LED_BUILTIN`**.
 
-![Close-up of the Arduino UNO with the L LED next to pin 13 lit](img/board-close.jpg "The L LED sits right next to pin 13 — the same pin your Blink circuit will use next.")
+![Arduino UNO 的特写，引脚 13 旁边的 L LED 亮起](img/board-close.jpg "L LED 位于引脚 13 旁边 — 您的 Blink 电路接下来将使用同一引脚。")
 
-## A tour of the board: pins and parts
+## 电路板概览：引脚和零件
 
-Hold the board with the USB socket on the left. Here is what you see:
+握住主板的 USB 插座在左侧。这是您所看到的：
 
-| Part of the board | What it does |
+| 开发板的一部分 | 它的作用 |
 |---|---|
-| USB socket | Power (5 V from your computer), uploading sketches, and the serial monitor |
-| Power jack | Run the board from a 7–12 V adapter or battery instead of USB |
-| Reset button | Starts your sketch again from the top, like turning it off and on |
-| Digital pins D0–D13 | Outputs (switch 5 V or 0 V) or inputs (read HIGH or LOW) |
-| Pins marked ~ (3, 5, 6, 9, 10, 11) | Can also "dim" with PWM: `analogWrite()` from 0 to 255 |
-| Analog pins A0–A5 | Read any voltage from 0 to 5 V as a number from 0 to 1023 |
-| 5V and 3.3V pins | Power for the parts you add |
-| GND pins | Ground — the 0 V return path every circuit needs |
-| ON LED | Lit whenever the board has power |
-| L LED | Joined to pin 13 — you control it |
-| TX and RX LEDs | Flicker when data goes to (TX) or comes from (RX) your computer |
+| USB插座 | 电源（来自计算机的 5 V）、上传程序和串口监视器 |
+| 电源插孔 | 使用 7–12 V 适配器或电池（而不是 USB）运行该板 |
+| 重置按钮 | 从顶部重新开始程序，就像将其关闭然后打开一样 |
+| 数字引脚 D0–D13 | 输出（切换 5 V 或 0 V）或输入（读取高电平或低电平） |
+| 引脚标记为 ~ (3, 5, 6, 9, 10, 11) | 还可以通过 PWM“调暗”： `analogWrite()` 从 0 到 255 |
+| 模拟引脚 A0–A5 | 将 0 到 5 V 的任何电压读取为 0 到 1023 之间的数字 |
+| 5V 和 3.3V 引脚 | 为您添加的部件提供动力 |
+| 接地引脚 | 接地 — 每个电路都需要的 0 V 返回路径 |
+| ON LED | 只要电路板通电就会亮起 |
+| L LED | 连接到引脚 13 — 您可以控制它 |
+| TX 和 RX LED | 当数据发送到（TX）或来自（RX）计算机时闪烁 |
 
-> **Warning:** Pins D0 and D1 carry the serial connection to your computer. Keep them free in your projects, or uploads and the serial monitor can stop working.
+> **警告：** 引脚 D0 和 D1 用于与计算机进行串口连接。让它们在您的项目中保持空闲，否则上传和串口监视器可能会停止工作。
 
-> **Did you know?** "Analog" pins can also work as normal digital pins. Want more outputs? A0–A5 are pins 14–19.
+> **你知道吗？** “模拟”引脚也可以像普通数字引脚一样工作。想要更多输出吗？ A0–A5 是引脚 14–19。
 
-## The code, line by line
+## 代码，一行一行
 
 ```cpp
-// The board's own LED (marked L) is on pin 13.
+// 板载 L 指示灯连接到 13 号引脚。
 int blinks = 0;
 
 void setup() {
@@ -85,66 +85,66 @@ void loop() {
 }
 ```
 
-- **`// …`** is a comment: a note for people. The chip ignores it.
-- **`int blinks = 0;`** makes a *variable* — a named box that holds a whole number. It starts at 0. Because it is outside any function, it keeps its value between loops.
-- **`setup()`** runs **once**, when the board powers up or you press reset.
-- **`pinMode(LED_BUILTIN, OUTPUT)`** makes pin 13 an output, so the program drives it.
-- **`Serial.begin(9600)`** opens the serial connection to your computer at 9600 bits per second. The serial monitor must use the same speed.
-- **`Serial.println("Hello from the UNO!")`** sends that text once, followed by a new line.
-- **`loop()`** runs **again and again**, forever, as fast as it can.
-- **`digitalWrite(LED_BUILTIN, HIGH)`** puts 5 V on pin 13: the L LED lights. **`delay(500)`** waits 500 ms, half a second.
-- **`blinks = blinks + 1;`** adds one to the counter after each full blink (on + off = 1 second).
-- **`Serial.print("Blinks: ")`** sends text *without* a new line; **`Serial.println(blinks)`** sends the number and ends the line. Together: `Blinks: 1`, `Blinks: 2`…
+- **`// …`** 是一条评论：给人们的注释。芯片会忽略它。
+- **`int blinks = 0;`** 使一个 *多变的* — 一个包含整数的命名框。它从 0 开始。因为它位于任何函数之外，所以它在循环之间保持其值。
+- **`setup()`** 运行 **一次**，当开发板通电或按复位键时。
+- **`pinMode(LED_BUILTIN, OUTPUT)`** 将引脚 13 设置为输出，因此程序驱动它。
+- **`Serial.begin(9600)`** 以每秒 9600 位的速度打开与计算机的串口连接。串口监视器必须使用相同的速度。
+- **`Serial.println("Hello from the UNO!")`** 发送该文本一次，然后发送一个新行。
+- **`loop()`** 运行 **一次又一次**，永远，尽可能快。
+- **`digitalWrite(LED_BUILTIN, HIGH)`** 在引脚 13 上施加 5 V 电压：L LED 亮起。 **`delay(500)`** 等待 500 毫秒，半秒。
+- **`blinks = blinks + 1;`** 每次完全闪烁后计数器加一（开 + 关 = 1 秒）。
+- **`Serial.print("Blinks: ")`** 发送文本 *没有* 一条新线； **`Serial.println(blinks)`** 发送号码并结束线路。一起： `Blinks: 1`, `Blinks: 2`…
 
-## Common mistakes
+## 常见错误
 
-- **Nothing in the serial monitor.** The monitor's speed is not 9600. Set it to match `Serial.begin(9600)`. See [the serial monitor explained](/learn/arduino-serial-monitor-explained/).
-- **Garbled characters like `⸮⸮⸮`.** Same cause: the baud rate (speed) does not match.
-- **"Expected ';' before…".** A line is missing its semicolon. Every statement ends with `;` — but `void loop() {` does not.
-- **`led_builtin` was not declared.** C++ cares about capitals. It must be `LED_BUILTIN`, and `pinMode`, not `pinmode`.
-- **The L LED blinks, but not your way.** A brand-new UNO already runs a blink sketch from the factory. Make sure your upload really finished.
+- **串口监视器中没有任何内容。** 显示器的速度不是9600。将其设置为匹配 `Serial.begin(9600)`。看 [串口监视器解释](/learn/arduino-serial-monitor-explained/).
+- **乱码之类的 `⸮⸮⸮`.** 原因相同：波特率（速度）不匹配。
+- **“预期的 ';'前…”。** 有一行缺少分号。每个语句都以 `;` - 但 `void loop() {` 没有。
+- **`led_builtin` 没有宣布。** C++ 关心大写字母。一定是 `LED_BUILTIN`， 和 `pinMode`， 不是 `pinmode`.
+- **L LED 闪烁，但不是按您的方式闪烁。** 全新的 UNO 已经在工厂运行了闪烁程序。确保您的上传确实完成。
 
-## Try these challenges
+## 进阶练习
 
-1. Change both delays to `200` and run again. How many blinks per second now?
-2. Make the "on" time short and the "off" time long: a quick flash every two seconds.
-3. Print a message only every tenth blink. Hint: `if (blinks % 10 == 0)`.
-4. In the 3D lab, press Run and watch the L LED next to pin 13, then open the serial monitor and watch the count go up.
+1. 将两个延迟更改为 `200` 并再次运行。现在每秒闪烁多少次？
+2. 缩短“开启”时间，延长“关闭”时间：每两秒快速闪烁一次。
+3. 每十次闪烁仅打印一条消息。暗示： `if (blinks % 10 == 0)`.
+4. 在 3D 实验台中，按“运行”并观察引脚 13 旁边的 L LED，然后打开串口监视器并观察计数上升。
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? How often does the code inside loop() run?
-- Once, when the board starts
-- Again and again, forever *
-- Only when you press the reset button
-= setup() runs once; loop() repeats for as long as the board has power.
-? Which pin is the L LED on the UNO joined to?
-- Pin 0
-- Pin A0
-- Pin 13 *
-= LED_BUILTIN is pin 13 on the UNO. Your first external LED circuit uses the same pin.
-? What value does analogRead() give for 5 V on an analog pin?
+? Loop() 内的代码多久运行一次？
+- 有一次，当开发板启动时
+- 一次又一次，永远 *
+- 仅当您按下重置按钮时
+= setup() 运行一次；只要电路板有电，loop()就会重复。
+? UNO 上的 L LED 连接到哪个引脚？
+- 引脚 0
+- 引脚A0
+- 引脚 13 *
+= LED_BUILTIN 是 UNO 上的引脚 13。您的第一个外部 LED 电路使用相同的引脚。
+? 对于模拟引脚上的 5 V 电压，analogRead() 给出的值是多少？
 - 255
 - 1023 *
 - 5000
-= The analog pins turn 0–5 V into a number from 0 to 1023. (255 is the top of analogWrite.)
+= 模拟引脚将 0–5 V 转换为 0 到 1023 之间的数字。（255 是 AnalogWrite 的顶部。）
 :::
 
-## Questions people ask
+## 常见问题
 
-### What is the difference between the Arduino UNO and other Arduino boards?
-The UNO is the standard beginner board: 5 V, 14 digital pins and 6 analog inputs, with sockets for jumper wires. The Nano has the same chip in a smaller body; the Mega has many more pins. Code for the UNO runs on them almost unchanged.
+### Arduino UNO 和其他 Arduino 板有什么区别？
+UNO 是标准的初学者板：5 V、14 个数字引脚和 6 个模拟输入，带有跳线插座。 Nano在更小的机身中拥有相同的芯片； Mega 有更多的引脚。 UNO 的代码在其上运行几乎没有变化。
 
-### Can the Arduino UNO run without a computer?
-Yes. Once uploaded, the sketch stays in the flash memory even when power is off. Give the board power from a USB charger or a 7–12 V adapter on the jack, and it starts running the sketch straight away.
+### Arduino UNO 可以在没有电脑的情况下运行吗？
+是的。上传后，即使电源关闭，程序也会保留在闪存中。通过 USB 充电器或插孔上的 7-12 V 适配器为开发板供电，它会立即开始运行程序。
 
-### What does LED_BUILTIN mean?
-It is a name that the Arduino software gives to the pin with the board's own LED. On the UNO it is pin 13. Using the name makes the same sketch work on boards where the LED sits on a different pin.
+### LED_BUILTIN 是什么意思？
+这是 Arduino 软件为带有电路板自带 LED 的引脚起的名称。在 UNO 上，它是引脚 13。使用该名称可以在 LED 位于不同引脚上的电路板上进行相同的程序工作。
 
-### Do I need to buy an Arduino to learn?
-No. Our free [3D lab](/) runs the real compiled code on a simulated ATmega328P — the same chip as on the UNO — right in your browser. Buy the board when you are ready to hold it. To understand what Arduino is in the first place, read [what is Arduino](/learn/what-is-arduino/).
+### 我需要购买 Arduino 来学习吗？
+不，我们免费 [3D 实验台](/) 在浏览器中的模拟 ATmega328P（与 UNO 上的芯片相同）上运行真实编译的代码。当您准备好持有该板时，请购买该板。要首先了解 Arduino 是什么，请阅读 [什么是Arduino](/learn/what-is-arduino/).
 
-## What's next
+## 下一步
 
-You can make the board's own LED blink. Now wire your first real circuit: [blink an LED on a breadboard](/learn/blink-an-led/) with a resistor, and learn why the resistor matters.
+您可以让开发板自己的 LED 闪烁。现在连接您的第一个实际电路： [面包板上的 LED 闪烁](/learn/blink-an-led/) 与电阻器，并了解为什么电阻器很重要。

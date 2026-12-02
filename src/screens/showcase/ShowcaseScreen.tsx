@@ -1,7 +1,5 @@
-import { useState } from 'react';
 import { NavBar, type Screen } from '../explorer/NavBar';
-import { Header, SettingsPanel } from '../explorer/TopBar';
-import { AboutSheet } from '../explorer/InfoSheet';
+import { Header } from '../explorer/TopBar';
 import '../pages.css';
 import './showcase.css';
 
@@ -13,10 +11,8 @@ const works = [
 ];
 
 export function ShowcaseScreen({ onNavigate }: { onNavigate(screen: Screen): void }) {
-  const [settings, setSettings] = useState(false);
-  const [about, setAbout] = useState(false);
   return <main className="app page">
-    <NavBar current="showcase" onNavigate={onNavigate} onSettings={() => setSettings(true)} />
+    <NavBar current="showcase" onNavigate={onNavigate} />
     <Header />
     <section className="page__body showcase-page">
       <div className="page__intro"><h2>课程成果</h2><p>体验把距离、敲击和心率信号转成屏幕反馈的课程作品。</p></div>
@@ -28,7 +24,5 @@ export function ShowcaseScreen({ onNavigate }: { onNavigate(screen: Screen): voi
         </li>)}
       </ul>
     </section>
-    <AboutSheet open={about} onClose={() => setAbout(false)} />
-    <SettingsPanel open={settings} onClose={() => setSettings(false)} onAbout={() => { setSettings(false); setAbout(true); }} />
   </main>;
 }

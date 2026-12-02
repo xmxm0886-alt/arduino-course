@@ -1,78 +1,78 @@
 ---
-title: How an LED works — anode, cathode and why it needs a resistor
-description: What an LED is, which leg is + and which is −, why every LED needs a resistor, and how to work out the right value. With an Arduino example — try it live in 3D.
-lead: An LED is the first part almost everyone plugs into an Arduino — and the first part almost everyone burns. Two minutes with this page and you will know which way round it goes, how much current it wants, and why the little resistor next to it is not optional.
+title: LED 的工作原理 — 阳极、阴极以及为什么需要电阻器
+description: LED 是什么，哪条腿是 +，哪条腿是 −，为什么每个 LED 都需要一个电阻器，以及如何计算出正确的值。以 Arduino 为例 - 在 3D 环境中尝试一下。
+lead: LED 是几乎每个人插入 Arduino 的第一个部件，也是几乎每个人都会烧毁的第一个部件。阅读此页两分钟，您就会知道它走哪条路，它需要多少电流，以及为什么它旁边的小电阻不是可选的。
 kind: component
 level: Beginner
 order: 101
 image: led-3d.jpg
-imageAlt: A red 5 mm LED in 3D, showing its long leg (anode) and short leg (cathode)
+imageAlt: 3D 形式的红色 5 毫米 LED，显示其长脚（阳极）和短脚（阴极）
 og: led-part-og.jpg
 date: 2026-10-29
 parts: [led, resistor-220, uno, breadboard, jumpers]
 related: [blink-an-led, what-is-a-resistor, voltage-current-resistance-ohms-law, resistor-color-code]
 ---
-# How an LED works
+# LED 的工作原理
 
-## What it is
+## 它是什么
 
-An **LED** (light-emitting diode) is a tiny lamp that lights when current flows through it — but only in **one direction**. It has two legs:
+一个 **LED** （发光二极管）是一种微型灯，当电流流过它时就会发光 - 但仅在 **一个方向**。它有两条腿：
 
-- the **anode (+)**, the **long leg**, where current goes in;
-- the **cathode (−)**, the **short leg**, next to the **flat side** of the plastic rim, where current comes out.
+- 这 **阳极 (+)**， 这 **长脚**，电流进入的地方；
+- 这 **阴极 (−)**， 这 **短脚**，旁边 **平边** 塑料边缘，电流从此处流出。
 
-Put it in backwards and nothing happens: no light, no damage, no current. [See it in 3D](/#/components/led).
+把它倒过来，什么也不会发生：没有光，没有损坏，没有电流。 [以 3D 方式观看](/#/components/led).
 
-## How it works inside
+## 内部如何运作
 
-Inside the clear plastic is a very small piece of semiconductor (a crystal that conducts only under the right conditions). When current pushes through it from + to −, it gives off light. The material sets the colour — and also how much voltage the LED "uses up" before it starts to glow. That voltage is called the **forward voltage**.
+透明塑料内部是一块非常小的半导体（一种仅在正确条件下才导电的晶体）。当电流从+流过它到-时，它就会发光。该材料决定了颜色，以及 LED 在开始发光之前“消耗”多少电压。该电压称为 **正向电压**.
 
-These are the values our 3D lab uses for a 5 mm LED:
+这些是我们的 3D 实验台对 5 毫米 LED 使用的值：
 
-| Colour | Forward voltage |
+| 颜色 | 正向电压 |
 |---|---|
-| Red | 1.9 V |
-| Yellow | 2.0 V |
-| Green | 2.1 V |
-| Blue | 3.0 V |
-| White | 3.0 V |
+| 红色的 | 1.9 V |
+| 黄色的 | 2.0 V |
+| 绿色的 | 2.1 V |
+| 蓝色的 | 3.0 V |
+| 白色的 | 3.0 V |
 
-Here is the catch: once the voltage is above that level, an LED has almost **no resistance** left. A little more voltage means a lot more current. Nothing inside the LED stops it — so something outside must.
+问题是：一旦电压高于该水平，LED 几乎就会失效 **没有抵抗力** 左边。电压多一点就意味着电流多得多。 LED 内部没有任何东西可以阻止它——所以外部的东西一定会阻止它。
 
-## Why it needs a resistor
+## 为什么需要电阻
 
-The resistor sits in the same loop as the LED and limits the current. Work it out with Ohm's law (I = V ÷ R; read [Ohm's law explained](/learn/voltage-current-resistance-ohms-law/) if that is new):
+该电阻器与 LED 位于同一环路中并限制电流。用欧姆定律计算出来（I = V ÷ R；读 [欧姆定律的解释](/learn/voltage-current-resistance-ohms-law/) 如果这是新的）：
 
-| | Red LED | Blue LED |
+| | 红色LED | 蓝色LED |
 |---|---|---|
-| Pin voltage | 5 V | 5 V |
-| LED takes | 1.9 V | 3.0 V |
-| Left for a 220 Ω resistor | 3.1 V | 2.0 V |
-| Current = V ÷ 220 Ω | ≈ 14 mA | ≈ 9 mA |
+| 引脚电压 | 5 V | 5 V |
+| LED 灯 | 1.9 V | 3.0 V |
+| 左边为 220 Ω 电阻 | 3.1 V | 2.0 V |
+| 电流 = V ÷ 220 Ω | 约 14 毫安 | 约 9 毫安 |
 
-An LED is happy at about **10–20 mA**. In our 3D lab, an LED that gets **more than 50 mA burns out** with a puff of smoke — and a pin that has to give more than 40 mA is damaged too. Wire a red LED straight from a pin to GND with no resistor and the current shoots far past both limits.
+LED 的快乐约为 **10–20毫安**。在我们的 3D 实验台中，LED **超过50mA烧坏** 冒出一股烟雾，并且必须提供超过 40 mA 电流的引脚也被损坏。将红色 LED 直接从引脚连接至 GND（无需电阻），电流会远远超过这两个限制。
 
-> **Tip:** To pick a resistor yourself: R = (5 V − forward voltage) ÷ the current you want. For a red LED at 15 mA: 3.1 ÷ 0.015 ≈ 207 Ω, so the next common value, 220 Ω, is just right.
+> **提示：** 自行选择电阻器：R = (5 V − 正向电压) ÷ 您想要的电流。对于 15 mA 的红色 LED：3.1 ÷ 0.015 ≈ 207 Ω，因此下一个常用值 220 Ω 正好合适。
 
-## The pins
+## 引脚
 
-| Pin | What it does |
+| 别针 | 它的作用 |
 |---|---|
-| Anode (+) | The long leg: current goes in here — toward the Arduino pin |
-| Cathode (−) | The short leg, flat side: current comes out — toward GND |
+| 阳极 (+) | 长脚：电流从这里流入——流向 Arduino 引脚 |
+| 阴极 (−) | 短脚、平边：电流流出 — 流向 GND |
 
-## How to wire it to an Arduino
+## 如何将其连接到 Arduino
 
-1. Push the LED into the breadboard with its two legs in **different** rows.
-2. Put a **220 Ω resistor** so one leg shares a row with the LED's short leg.
-3. A jumper from **pin 13** to the LED's long leg.
-4. A jumper from the resistor's free leg to **GND**.
+1. 将 LED 推入面包板，使其两条腿朝内 **不同的** 行。
+2. 放一个 **220Ω电阻** 因此，一条腿与 LED 的短脚共用一行。
+3. 一件毛衣来自 **引脚 13** 到 LED 的长脚。
+4. 从电阻器的自由腿到 **GND**.
 
-The resistor can go on either side of the LED — before or after — because the same current flows through the whole loop.
+电阻器可以连接在 LED 的任一侧（之前或之后），因为相同的电流流过整个环路。
 
-## Example code
+## 示例代码
 
-This is the code of the [Blink project](/learn/blink-an-led/):
+这是代码 [闪烁项目](/learn/blink-an-led/):
 
 ```cpp
 const int LED = 13;
@@ -83,64 +83,64 @@ void setup() {
 }
 
 void loop() {
-  digitalWrite(LED, HIGH);   // 5 V on the pin: current flows, the LED lights
+  digitalWrite(LED, HIGH);   // 引脚输出 5 V，电流通过，LED 点亮
   Serial.println("on");
   delay(1000);
-  digitalWrite(LED, LOW);    // 0 V: no current, the LED goes dark
+  digitalWrite(LED, LOW);    // 引脚输出 0 V，没有电流，LED 熄灭
   Serial.println("off");
   delay(1000);
 }
 ```
 
-- **`pinMode(LED, OUTPUT)`** lets the program drive the pin.
-- **`digitalWrite(LED, HIGH)`** puts 5 V on the pin; current flows and the LED lights.
-- **`digitalWrite(LED, LOW)`** puts 0 V on it; the LED goes dark.
+- **`pinMode(LED, OUTPUT)`** 让程序驱动引脚。
+- **`digitalWrite(LED, HIGH)`** 在引脚上施加 5V 电压；电流流动，LED 灯亮。
+- **`digitalWrite(LED, LOW)`** 将 0 V 置于其上； LED 熄灭。
 
-To make an LED **dim** instead of just on and off, use `analogWrite()` on a ~ pin — see [PWM explained](/learn/pwm-explained-analogwrite/).
+制作LED **暗淡** 而不是仅仅打开和关闭，使用 `analogWrite()` 在 ~ pin 上 —​​ 参见 [脉宽调制解释](/learn/pwm-explained-analogwrite/).
 
-::: 3d blink "A red LED and a 220 Ω resistor on pin 13 — press Run, then try removing the resistor"
+::: 3d blink "引脚 13 上有红色 LED 和 220 Ω 电阻器 — 按“运行”，然后尝试移除电阻器"
 
-## Common mistakes
+## 常见错误
 
-- **The LED is in backwards.** No light at all. Turn it round: long leg toward the pin.
-- **No resistor.** Bright for a moment, then dead — and maybe a damaged pin. Always add one.
-- **Both legs in the same breadboard row.** The row joins them, so no current goes through the LED. See [how a breadboard works](/learn/what-is-a-breadboard/).
-- **A huge resistor.** With 10 kΩ a red LED gets only 0.3 mA and looks off. Use 150 Ω to 1 kΩ.
+- **LED 朝后。** 根本没有光。转动它：长脚朝向销钉。
+- **没有电阻。** 亮了一会儿，然后就死了——也许是一根针损坏了。总是添加一个。
+- **两条腿位于同一行面包板中。** 该行将它们连接起来，因此没有电流通过 LED。看 [面包板的工作原理](/learn/what-is-a-breadboard/).
+- **一个巨大的电阻。** 当电阻为 10 kΩ 时，红色 LED 仅获得 0.3 mA 电流并且看起来不亮。使用 150 Ω 至 1 kΩ。
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? Which leg of an LED goes toward the Arduino pin?
-- The short leg
-- The long leg (anode) *
-- Either one
-= Current flows in at the anode, the long leg, and out at the cathode toward GND.
-? About how much current does a red LED get with a 220 Ω resistor on 5 V?
-- 14 mA *
-- 140 mA
-- 1.4 mA
-= (5 V − 1.9 V) ÷ 220 Ω ≈ 0.014 A = 14 mA.
-? Why does a blue LED with the same resistor glow with less current than a red one?
-- Blue light is weaker
-- Its forward voltage is higher, so less voltage is left for the resistor *
-- The resistor gets hot
-= A blue LED takes about 3.0 V, leaving 2.0 V for the resistor: 2.0 ÷ 220 ≈ 9 mA.
+? LED 的哪条脚朝向 Arduino 引脚？
+- 腿短
+- 长脚（阳极） *
+- 任一
+= 电流从阳极（长脚）流入，从阴极流出，流向 GND。
+? 在 5 V 电压下，使用 220 Ω 电阻器时，红色 LED 大约可获得多少电流？
+- 14毫安 *
+- 140毫安
+- 1.4毫安
+= (5V − 1.9V) ÷ 220Ω ≈ 0.014A = 14mA。
+? 为什么具有相同电阻的蓝色 LED 发出的电流比红色 LED 的电流小？
+- 蓝光较弱
+- 它的正向电压较高，因此留给电阻的电压较小 *
+- 电阻变热
+= 蓝色 LED 大约需要 3.0 V，为电阻器留下 2.0 V：2.0 ÷ 220 ≈ 9 mA。
 :::
 
-## Questions people ask
+## 常见问题
 
-### How do I tell which leg of an LED is positive?
-The long leg is positive (anode). If the legs have been cut, look at the rim of the plastic: the flat side marks the negative leg (cathode).
+### 如何判断 LED 的哪条腿是正极？
+长脚是正极（阳极）。如果腿已被切割，请查看塑料的边缘：平坦的一侧标记负腿（阴极）。
 
-### What happens if I connect an LED without a resistor?
-Too much current flows. The LED flashes brightly and burns out, and the Arduino pin can be damaged too. In our 3D lab you can try it safely and watch it burn.
+### 如果连接 LED 时不加电阻器会怎样？
+电流过大。 LED 灯闪烁并烧坏，Arduino 引脚也可能损坏。在我们的 3D 实验台中，您可以安全地尝试并观看它的燃烧过程。
 
-### What resistor should I use for an LED with Arduino?
-220 Ω or 330 Ω is the usual choice on 5 V. Anything from about 150 Ω to 1 kΩ works — bigger is dimmer.
+### 我应该为 Arduino 的 LED 使用什么电阻？
+5 V 电压下通常选择 220 Ω 或 330 Ω。大约 150 Ω 到 1 kΩ 之间的任何电阻都可以 — 越大越暗。
 
-### Can an LED be connected backwards and still work?
-No. It blocks current the wrong way, so it stays dark. A small LED is not damaged by being backwards on 5 V; just turn it round.
+### LED 可以反向连接并且仍然工作吗？
+不会。它以错误的方式阻挡电流，所以它会保持黑暗。小LED不会因反向5V电压而损坏；只要把它转过来。
 
-## Where it is used
+## 使用地点
 
-Start with [Blink an LED](/learn/blink-an-led/), then dim one with a knob in [the potentiometer project](/learn/potentiometer-arduino/), or switch one on in the dark with [the night light](/learn/night-light-ldr-arduino/).
+开始于 [闪烁 LED](/learn/blink-an-led/)，然后用旋钮调暗一个 [电位器项目](/learn/potentiometer-arduino/)，或在黑暗中打开一个 [夜灯](/learn/night-light-ldr-arduino/).

@@ -1,78 +1,78 @@
 ---
-title: RGB LED with Arduino — mix any colour with three PWM pins
-description: Wire a common-cathode RGB LED to an Arduino UNO, mix colours with analogWrite() on pins 9, 10 and 11, and write a setColor() function. Try it live in 3D.
-lead: One little LED, every colour of the rainbow. Inside an RGB LED hide three tiny lights — red, green and blue — and your Arduino mixes them like paint, except with light. Red, orange, yellow, green, sky, purple, and round again.
+title: RGB LED 与 Arduino — 通过三个 PWM 引脚混合任何颜色
+description: 将共阴极 RGB LED 连接到 Arduino UNO，使用引脚 9、10 和 11 上的 AnalogWrite() 混合颜色，并编写 setColor() 函数。尝试一下现场的 3D 效果。
+lead: 一个小 LED，彩虹的每一种颜色。 RGB LED 内部隐藏着三个小灯——红、绿、蓝——而你的 Arduino 像油漆一样将它们混合在一起，只不过是用了光。红、橙、黄、绿、天、紫、又圆。
 kind: project
 project: rgb
 number: 5
 level: Beginner
-build: 15 minutes
+build: 15 分钟
 order: 5
 image: rgb-hero.jpg
-imageAlt: An Arduino UNO wired to an RGB LED with three 220 ohm resistors on a breadboard, glowing purple
+imageAlt: Arduino UNO 连接到 RGB LED，面包板上有三个 220 欧姆电阻，发出紫色光
 og: rgb-og.jpg
 date: 2026-10-29
 parts: [uno, usb, breadboard, rgb, resistor-220, jumpers]
 related: [how-an-rgb-led-works, pwm-explained-analogwrite, potentiometer-arduino, how-an-led-works]
 ---
-# Mix colours
+# 混合颜色
 
-## What you will build
+## 你将构建什么
 
-An RGB LED that steps through six colours — **red, orange, yellow, green, sky blue and purple** — each for 0.8 seconds, forever. The serial monitor names each colour as it appears.
+一个可呈现六种颜色的 RGB LED — **红、橙、黄、绿、天蓝、紫** — 每次 0.8 秒，永远。串口监视器按其显示的方式命名每种颜色。
 
-The same trick lights the "breathing" LED on a game controller, smart bulbs that change colour from your phone, and — with millions of tiny dots — every phone, TV and computer screen. Each pixel on your screen is a red, a green and a blue light mixed in different amounts.
+同样的技巧可以点亮游戏控制器上的“呼吸”LED、可以改变手机颜色的智能灯泡，以及每部手机、电视和电脑屏幕上的数百万个小点。屏幕上的每个像素都是以不同量混合的红光、绿光和蓝光。
 
-## How it works
+## 它是如何运作的
 
-An RGB LED holds **three LEDs under one milky lens**: red, green and blue. This one is **common cathode**: the three share one minus leg (the longest), which goes to GND. Each colour has its own plus leg, its own 220 Ω resistor and its own PWM pin. More in [how an RGB LED works](/learn/how-an-rgb-led-works/).
+RGB LED 灯可容纳 **一个乳白色透镜下有三个 LED**：红、绿、蓝。这个是 **共阴极**：三个共用一个负腿（最长的），连接至 GND。每种颜色都有自己的加脚、自己的 220 Ω 电阻器和自己的 PWM 引脚。更多内容请参见 [RGB LED 的工作原理](/learn/how-an-rgb-led-works/).
 
-Light **adds up**. Mixing light is not like mixing paint:
+光 **加起来**。混合光线不像混合油漆：
 
-| Red | Green | Blue | You see |
+| 红色的 | 绿色的 | 蓝色的 | 你看 |
 |---|---|---|---|
-| 255 | 0 | 0 | Red |
-| 255 | 255 | 0 | Yellow |
-| 0 | 255 | 255 | Cyan |
-| 255 | 0 | 255 | Magenta |
-| 255 | 255 | 255 | White |
+| 255 | 0 | 0 | 红色的 |
+| 255 | 255 | 0 | 黄色的 |
+| 0 | 255 | 255 | 青色 |
+| 255 | 0 | 255 | 品红 |
+| 255 | 255 | 255 | 白色的 |
 
-Each number is a PWM level from **0** (off) to **255** (fully on). With 256 levels for each of three colours, that is 256 × 256 × 256 ≈ **16.7 million** combinations.
+每个数字都是一个 PWM 电平 **0** （关）到 **255** （完全开启）。三种颜色各有 256 个级别，即 256 × 256 × 256 ≈ **1670万** 组合。
 
-The three colours need different voltages, so with the same 220 Ω resistor they get different currents:
+三种颜色需要不同的电压，因此使用相同的 220 Ω 电阻，它们会得到不同的电流：
 
-| Colour | LED voltage | Current at 255 |
+| 颜色 | LED电压 | 目前为 255 |
 |---|---|---|
-| Red | ≈ 2.0 V | (5 − 2.0) ÷ 220 ≈ **14 mA** |
-| Green | ≈ 3.0 V | (5 − 3.0) ÷ 220 ≈ **9 mA** |
-| Blue | ≈ 3.0 V | (5 − 3.0) ÷ 220 ≈ **9 mA** |
+| 红色的 | ≈ 2.0 V | (5 − 2.0) ÷ 220 ≈ **14毫安** |
+| 绿色的 | ≈ 3.0 V | (5 − 3.0) ÷ 220 ≈ **9毫安** |
+| 蓝色的 | ≈ 3.0 V | (5 − 3.0) ÷ 220 ≈ **9毫安** |
 
-All three together: about 32 mA — fine, because each pin carries only its own colour.
+三者加起来：大约 32 mA——很好，因为每个引脚只携带自己的颜色。
 
-![Close-up of the RGB LED's four legs and its three resistors](img/rgb-close.jpg "Three colours, three resistors, one shared minus leg to GND.")
+![RGB LED 的四个引脚及其三个电阻的特写](img/rgb-close.jpg "三种颜色，三个电阻，一个共用负脚接地。")
 
-## The wiring
+## 接线方式
 
-The RGB LED's legs, from left to right: **R, K (the longest), G, B**.
+RGB LED 的腿，从左到右： **R、K（最长）、G、B**.
 
-1. Push the RGB LED in with its legs in **10e (R), 11e (K), 12e (G), 13e (B)**.
-2. Red resistor (220 Ω) from **10d** to **14d**.
-3. Green resistor (220 Ω) from **12c** to **16c**.
-4. Blue resistor (220 Ω) from **13b** to **17b**.
-5. Jumper wires: **pin 9 → 14a**, **pin 10 → 16a**, **pin 11 → 17a**, and **11a → GND**.
+1. 将 RGB LED 的支腿推入 **10e (R), 11e (K), 12e (G), 13e (B)**.
+2. 红色电阻 (220 Ω) 来自 **10d** 到 **14d**.
+3. 绿色电阻 (220 Ω) 来自 **12c** 到 **16c**.
+4. 蓝色电阻 (220 Ω) 来自 **13b** 到 **17b**.
+5. 跳线： **引脚 9 → 14a**, **引脚 10 → 16a**, **引脚 11 → 17a**， 和 **11a→接地**.
 
-| Part pin | Goes to | What it does |
+| 零件销 | 前往 | 它的作用 |
 |---|---|---|
-| R (red +) | 220 Ω → pin 9 (~) | Red brightness |
-| K (longest leg) | GND | The shared minus for all three colours |
-| G (green +) | 220 Ω → pin 10 (~) | Green brightness |
-| B (blue +) | 220 Ω → pin 11 (~) | Blue brightness |
+| R（红+） | 220 Ω → 引脚 9 (~) | 红色亮度 |
+| K（最长的腿） | GND | 所有三种颜色的共同减值 |
+| G（绿+） | 220 Ω → 引脚 10 (~) | 绿色亮度 |
+| B（蓝+） | 220 Ω → 引脚 11 (~) | 蓝色亮度 |
 
-![Schematic of the RGB LED: D9, D10 and D11 through 220 Ω resistors to the red, green and blue anodes, the common cathode to GND](img/rgb-schematic.png "The schematic from the 3D lab's Wiring tab.")
+![RGB LED 原理图：D9、D10 和 D11 通过 220 Ω 电阻接红、绿、蓝阳极，共阴极接 GND](img/rgb-schematic.png "3D 实验台接线选项卡中的原理图。")
 
-> **Warning:** Use one resistor **per colour**. A single resistor on the shared leg lets the colours steal current from each other, and the mix comes out wrong.
+> **警告：** 使用一个电阻 **每种颜色**。共享腿上的单个电阻器会让颜色互相窃取电流，并且混合结果会出错。
 
-## The code, line by line
+## 代码，一行一行
 
 ```cpp
 const int RED = 9, GREEN = 10, BLUE = 11;
@@ -97,61 +97,61 @@ void loop() {
 }
 ```
 
-- **`const int RED = 9, GREEN = 10, BLUE = 11;`** names three pins in one line. All three are ~ pins.
-- **`void setColor(int r, int g, int b)`** is *your own function*. It takes three numbers and does three `analogWrite`s. Now one line sets a whole colour, and `loop()` stays short and readable.
-- **`analogWrite(RED, r)`** sets the red brightness, 0–255. `analogWrite` makes the pin an output by itself, so `setup()` needs no `pinMode`.
-- **`setColor(255, 160, 0)`** — full red plus some green makes **orange**. More green and it becomes yellow.
-- **`setColor(140, 0, 255)`** — blue with some red is **purple**.
-- Each line of `loop()` holds three statements: set the colour, print its name, wait 800 ms.
+- **`const int RED = 9, GREEN = 10, BLUE = 11;`** 将三个引脚命名为一行。这三个都是〜别针。
+- **`void setColor(int r, int g, int b)`** 是 *你自己的函数*。它需要三个数字并执行三个 `analogWrite`s。现在一条线设置了整个颜色，并且 `loop()` 保持简短且可读。
+- **`analogWrite(RED, r)`** 设置红色亮度，0–255。 `analogWrite` 使引脚本身成为输出，所以 `setup()` 不需要 `pinMode`.
+- **`setColor(255, 160, 0)`** — 全红色加一些绿色品牌 **橙子**。更多绿色，它变成黄色。
+- **`setColor(140, 0, 255)`** — 蓝色加一些红色是 **紫色的**.
+- 每一行 `loop()` 包含三个语句：设置颜色、打印其名称、等待 800 毫秒。
 
-## Common mistakes
+## 常见错误
 
-- **Nothing lights at all.** The longest leg is not on GND, or the LED is a *common anode* type (its shared leg must go to 5V and the numbers work backwards: 0 = full on).
-- **The colours are swapped.** The legs are in a different order on your LED. Swap the wires, or swap the pin numbers in the first line.
-- **Only red works well; the mix looks too red.** Normal: red gets more current (14 mA vs 9 mA). Lower the red number, e.g. `setColor(200, 255, 0)` for a truer yellow.
-- **A colour only turns fully on or off.** That colour is on a pin without ~. Use 9, 10, 11 (or 3, 5, 6).
+- **根本没有任何亮光。** 最长的引脚不在 GND 上，或者 LED 是 *共阳极* 类型（其共享支路必须达到 5V，并且数字反向工作：0 = 全开）。
+- **颜色被交换了。** LED 上的腿的顺序不同。交换电线，或交换第一行中的引脚号。
+- **只有红色效果很好；混合物看起来太红了。** 正常：红色获得更多电流（14 mA 与 9 mA）。降低红色数字，例如 `setColor(200, 255, 0)` 以获得更真实的黄色。
+- **颜色只能完全打开或完全关闭。** 那个颜色是在没有〜的图钉上。使用 9、10、11（或 3、5、6）。
 
-## Try these challenges
+## 进阶练习
 
-1. Add your favourite colour with `setColor()` and give it a name in the serial monitor.
-2. Make white: all three at 255. Is it really white, or a bit pink?
-3. Fade smoothly from red to blue with a `for` loop that counts from 0 to 255.
-4. In the 3D lab, open the Code tab, change the purple line to `setColor(255, 0, 255)` and press Run.
+1. 添加您最喜欢的颜色 `setColor()` 并在串口监视器中为其命名。
+2. 变白：三个都设为 255。它是真的白色，还是有点粉红色？
+3. 平滑地从红色渐变为蓝色 `for` 循环从 0 计数到 255。
+4. 在 3D 实验台中，打开“代码”选项卡，将紫色线更改为 `setColor(255, 0, 255)` 然后按运行。
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? What colour does setColor(255, 255, 0) make?
-- Orange
-- Yellow *
-- White
-= Red light plus green light looks yellow to our eyes.
-? Where does the longest leg of a common-cathode RGB LED go?
-- Pin 9
+? setColor(255, 255, 0) 会产生什么颜色？
+- 橙子
+- 黄色的 *
+- 白色的
+= 红光加绿光对我们来说看起来是黄色的。
+? 共阴极 RGB LED 的最长脚在哪里？
+- 引脚 9
 - 5V
 - GND *
-= It is the shared minus (cathode) of all three colours.
-? Why does each colour need its own resistor?
-- So each colour's current is limited on its own *
-- To make the LED change colour
-- Because PWM needs a resistor to work
-= With one shared resistor, the colours would share and fight over the same current.
+= 它是所有三种颜色的共享负极（阴极）。
+? 为什么每种颜色都需要自己的电阻？
+- 因此每种颜色的电流都受到其自身的限制 *
+- 使LED改变颜色
+- 因为PWM需要一个电阻才能工作
+= 使用一个共享电阻器，颜色将共享并争夺相同的电流。
 :::
 
-## Questions people ask
+## 常见问题
 
-### What is the difference between common anode and common cathode RGB LEDs?
-Common cathode shares the minus leg (to GND) and a HIGH pin lights a colour. Common anode shares the plus leg (to 5V) and a LOW pin lights a colour, so `analogWrite(pin, 255 - value)` fixes the code.
+### 共阳极和共阴极RGB LED有什么区别？
+共阴极共享负引脚（接地），高引脚点亮一种颜色。共阳极共享正脚（至 5V），低引脚点亮一种颜色，因此 `analogWrite(pin, 255 - value)` 修复代码。
 
-### Which Arduino pins can I use for an RGB LED?
-Any three of the PWM pins marked ~: 3, 5, 6, 9, 10 and 11. This project uses 9, 10 and 11.
+### 我可以将哪些 Arduino 引脚用于 RGB LED？
+任意三个标记为 ~ 的 PWM 引脚：3、5、6、9、10 和 11。本项目使用 9、10 和 11。
 
-### Why does my RGB LED not make a pure white?
-The three colours have different brightness for the same number, and the red die gets more current here. Turn red and green down a little until it looks white.
+### 为什么我的 RGB LED 不能发出纯白色？
+对于相同的数字，三种颜色具有不同的亮度，红色芯片在这里获得更多的电流。将红色和绿色调暗一点，直到看起来白色。
 
-### How many colours can an Arduino RGB LED show?
-256 levels for each of red, green and blue: about 16.7 million combinations — more than your eye can tell apart.
+### Arduino RGB LED 可以显示多少种颜色？
+红、绿、蓝各有 256 个级别：大约 1670 万种组合 — 超出您的肉眼所能分辨的范围。
 
-## What's next
+## 下一步
 
-So far the Arduino decides everything. Next, let the world decide: a light sensor turns on an LED when it gets dark in the [night light project](/learn/night-light-ldr-arduino/).
+到目前为止，Arduino 决定了一切。接下来，让世界来决定：当光线变暗时，光传感器会打开 LED [夜灯工程](/learn/night-light-ldr-arduino/).

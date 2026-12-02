@@ -18,7 +18,7 @@ async function fetchCached(url: string): Promise<Response> {
   const hit = await cache?.match(url);
   if (hit) return hit;
   const res = await fetch(url);
-  if (!usableResponse(res)) throw new Error(`Could not load the compiler (${res.status} ${url})`);
+  if (!usableResponse(res)) throw new Error(`无法加载编译器 (${res.status} ${url})`);
   await cache?.put(url, res.clone()).catch(() => undefined);
   return res;
 }

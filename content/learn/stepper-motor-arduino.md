@@ -1,92 +1,92 @@
 ---
-title: Stepper motor with Arduino — a 28BYJ-48 prize wheel that stops exactly
-description: Drive a 28BYJ-48 stepper motor with a ULN2003 board and an Arduino UNO: exact steps, random() prizes and a push button, explained. Try it live in 3D.
-lead: Press the button, the wheel spins a full turn and then some, and lands right in the middle of a prize — every single time. That is the magic of a stepper motor: it moves in exact steps, so the Arduino always knows where it is.
+title: 带 Arduino 的步进电机 — 一个可精确停止的 28BYJ-48 奖轮
+description: 使用 ULN2003 板和 Arduino UNO 驱动 28BYJ-48 步进电机：解释了精确的步骤、随机 () 奖品和按钮。尝试一下现场的 3D 效果。
+lead: 按下按钮，轮盘会旋转一整圈，然后旋转一圈，然后每次都会落在奖品的中间。这就是步进电机的魔力：它以精确的步数移动，因此 Arduino 始终知道它在哪里。
 kind: project
 project: wheel
 number: 13
 level: Intermediate
-build: 20 minutes
+build: 20 分钟
 order: 13
 image: wheel-hero.jpg
-imageAlt: An Arduino UNO driving a 28BYJ-48 stepper motor through a ULN2003 driver board, with a prize wheel and a push button on a breadboard
+imageAlt: Arduino UNO 通过 ULN2003 驱动板驱动 28BYJ-48 步进电机，面包板上有奖轮和按钮
 og: wheel-og.jpg
 date: 2026-10-29
 parts: [uno, usb, breadboard, stepper, button, resistor-10k, jumpers]
 related: [28byj-48-stepper-motor-uln2003, push-button-arduino, pull-up-pull-down-resistors, servo-motor-arduino]
 ---
-# Spin the wheel
+# 转动轮子
 
-## What you will build
+## 你将构建什么
 
-A prize wheel with eight segments — **50, 100, 200, AGAIN, 500, x2, 1000, JACKPOT** — on a stepper motor. Press the button and the Arduino picks a prize at random, spins one whole turn for drama, then carries on to the chosen segment and stops in its middle. The Serial Monitor tells you what you won.
+有八个部分的奖品轮盘 — **50、100、200、再次、500、x2、1000、累积奖金** — 在步进电机上。按下按钮，Arduino 会随机选择一个奖品，旋转一整圈以呈现戏剧效果，然后继续进行到所选的部分并在中间停止。串口监视器会告诉您您赢得了什么。
 
-Stepper motors are the reason 3D printers, CNC machines, camera sliders and telescope mounts can move to an exact place without any sensor: they simply count steps.
+步进电机是 3D 打印机、数控机床、相机滑块和望远镜支架无需任何传感器即可移动到精确位置的原因：它们只是计算步数。
 
-## How it works
+## 它是如何运作的
 
-### Steps, not spins
+### 步进，而不是旋转
 
-A DC motor spins as long as it has power. A **stepper motor** has several coils around the shaft, and switching them on in order pulls the shaft round **one small step at a time**. Stop switching and it stops — and holds.
+只要有电，直流电机就会旋转。一个 **步进电机** 轴周围有多个线圈，打开它们即可拉动轴 **一次一小步**。停止切换，它就会停止并保持。
 
-This project's **28BYJ-48** makes 32 steps per turn inside, and a 64 : 1 gearbox makes that about **2048 steps for one turn** of the output shaft. So:
+这个项目的 **28BYJ-48** 内部每转可走 32 步，64:1 变速箱可实现这一点 **一回合 2048 步** 输出轴。所以：
 
-| | Steps | Angle |
+| | 步骤 | 角度 |
 |---|---|---|
-| One step | 1 | ≈ 0.18° |
-| One segment of the wheel (2048 ÷ 8) | 256 | 45° |
-| A full turn | 2048 | 360° |
-| The longest spin (a turn + 7 segments) | 3840 | 675° |
+| 一步 | 1 | ≈ 0.18° |
+| 车轮的一段 (2048 ÷ 8) | 256 | 45° |
+| 一个完整的转弯 | 2048 | 360° |
+| 最长旋转（一圈+7段） | 3840 | 675° |
 
-At **12 turns a minute**, the motor makes 2048 × 12 ÷ 60 ≈ 410 steps a second, so a spin lasts between about **5 and 9.4 seconds**.
+在 **每分钟 12 转**，电机每秒转动 2048 × 12 ÷ 60 ≈ 410 步，因此旋转持续时间约为 **5秒和9.4秒**.
 
-### Why it needs a driver board
+### 为什么需要驱动板
 
-Each coil needs far more current than an Arduino pin can give (a pin is safe to about 20 mA). The little **ULN2003** board is seven transistor switches in one chip — the same idea as the TIP120 in [the DC motor project](/learn/dc-motor-transistor-arduino/), just four times over. The Arduino's pins IN1–IN4 only tell it **which** coil to switch; the four **LEDs A–D** on the board show which coils are on.
+每个线圈需要的电流远远超过 Arduino 引脚所能提供的电流（引脚的安全电流约为 20 mA）。小的 **ULN2003** 板在一个芯片中包含七个晶体管开关——与 TIP120 的想法相同 [直流电机项目](/learn/dc-motor-transistor-arduino/)，仅仅四倍。 Arduino 的引脚 IN1–IN4 仅告诉它 **哪个** 线圈开关；四个 **LED A-D** 板上显示哪些线圈已打开。
 
-![Close-up of the 28BYJ-48 stepper motor and its ULN2003 driver board with the LEDs A to D](img/wheel-close.jpg "The LEDs A–D on the driver light in turn as the coils switch.")
+![28BYJ-48 步进电机及其带有 LED A 至 D 的 ULN2003 驱动板的特写](img/wheel-close.jpg "当线圈切换时，驱动器上的 LED A-D 依次亮起。")
 
-### The button: a pull-down resistor
+### 按钮：下拉电阻
 
-The button joins **5 V** to **pin 2** when pressed. When it is not pressed, a **10 kΩ resistor** to GND holds pin 2 firmly at 0 V (LOW) — that is a **pull-down** resistor. Without it, the pin would "float" and read random values. When pressed, only 5 V ÷ 10 kΩ = **0.5 mA** flows through it. See [pull-up and pull-down resistors](/learn/pull-up-pull-down-resistors/).
+按钮加入 **5 V** 到 **引脚 2** 当按下时。未按下时，会出现一个 **10kΩ电阻** 到 GND 将引脚 2 牢固地保持在 0 V（低）——即 **下拉** 电阻器。如果没有它，引脚将“浮动”并读取随机值。按下时，仅 5 V ÷ 10 kΩ = **0.5毫安** 流过它。看 [上拉和下拉电阻](/learn/pull-up-pull-down-resistors/).
 
-## The wiring
+## 接线方式
 
-**The stepper** (on its driver board, no breadboard):
+**踏步机** （在其驱动板上，没有面包板）：
 
-1. **Pin 8 → IN1**, **pin 9 → IN2**, **pin 10 → IN3**, **pin 11 → IN4**.
-2. The board's **+** to **5V**, and **−** to **GND**.
+1. **引脚 8 → IN1**, **引脚 9 → IN2**, **引脚 10 → IN3**, **引脚 11 → IN4**.
+2. 开发板的 **+** 到 **5V**， 和 **−** 到 **GND**.
 
-**The button** (on the breadboard):
+**按钮** （在面包板上）：
 
-3. Push the **button** across the middle gap with its legs in **10e, 12e, 10f and 12f**.
-4. Put the **10 kΩ resistor** from **12c** to **16c**.
-5. A wire from **5V** to **10a**, a wire from **pin 2** to **12a**, and a wire from **16a** to **GND**.
+3. 推 **按钮** 腿伸进中间的缝隙 **10e、12e、10f 和 12f**.
+4. 把 **10kΩ电阻** 从 **12c** 到 **16c**.
+5. 一根电线来自 **5V** 到 **10a**，一根电线来自 **引脚 2** 到 **12a**，和一根电线 **16a** 到 **GND**.
 
-| Part pin | Goes to | What it does |
+| 零件销 | 前往 | 它的作用 |
 |---|---|---|
-| Driver IN1 · IN2 · IN3 · IN4 | Pins 8 · 9 · 10 · 11 | Choose which coil is on |
-| Driver + / − | 5V / GND | Power for the motor coils |
-| Button, column 10 | 5V | One side of the switch |
-| Button, column 12 | Pin 2 | Reads HIGH while pressed |
-| 10 kΩ resistor | Column 12 → GND (16) | Pull-down: LOW when not pressed |
+| 驱动器 IN1·IN2·IN3·IN4 | 引脚 8 · 9 · 10 · 11 | 选择哪个线圈处于打开状态 |
+| 驱动器 + / − | 5V / GND | 电机线圈电源 |
+| 按钮，第 10 列 | 5V | 开关的一侧 |
+| 按钮，第 12 列 | 引脚 2 | 按下时读取高电平 |
+| 10kΩ电阻 | 第 12 列 → 接地 (16) | 下拉：未按下时为低电平 |
 
-![Schematic of the prize wheel: pins 8 to 11 to the ULN2003 inputs, the button from 5 V to pin 2 with a 10 kΩ pull-down](img/wheel-schematic.png "The schematic from the 3D lab's Wiring tab.")
+![奖轮示意图：引脚 8 至 11 连接至 ULN2003 输入，按钮从 5 V 连接至引脚 2，并具有 10 kΩ 下拉电阻](img/wheel-schematic.png "3D 实验台接线选项卡中的原理图。")
 
-## The code, line by line
+## 代码，一行一行
 
 ```cpp
 #include <Stepper.h>
-const int TURN = 2048;          // steps in one full turn
+const int TURN = 2048;          // 每转一圈的步数
 const int SEGMENTS = 8;
 const int BUTTON = 2;
 const char* PRIZES[] = { "50", "100", "200", "AGAIN", "500", "x2", "1000", "JACKPOT" };
 Stepper wheel(TURN, 8, 10, 9, 11); // IN1, IN3, IN2, IN4
-int at = 0;                     // the segment under the pointer
+int at = 0;                     // 指针当前指向的区段
 
 void setup() {
   pinMode(BUTTON, INPUT);
-  wheel.setSpeed(12);           // turns a minute
+  wheel.setSpeed(12);           // 每分钟转数
   randomSeed(analogRead(A0));
   Serial.begin(9600);
   Serial.println("Press the button!");
@@ -104,64 +104,64 @@ void loop() {
 }
 ```
 
-- **`#include <Stepper.h>`** adds the Stepper library that comes with the Arduino IDE.
-- **`const char* PRIZES[]`** is a list of eight pieces of text. `PRIZES[0]` is `"50"`, `PRIZES[7]` is `"JACKPOT"`.
-- **`Stepper wheel(TURN, 8, 10, 9, 11);`** — note the order: **8, 10, 9, 11** is IN1, IN3, IN2, IN4. The library switches its pins in a fixed pattern, and the 28BYJ-48's coils only follow it in this order. With 8, 9, 10, 11 the motor just shakes.
-- **`int at = 0;`** remembers which segment is under the pointer.
-- **`wheel.setSpeed(12)`** — 12 turns a minute. About 15 is the most this motor can do on 5 V.
-- **`randomSeed(analogRead(A0))`** — nothing is wired to A0, so it reads electrical noise. That seeds the random numbers, so you do not get the same prizes every time you reset.
-- **`random(SEGMENTS)`** picks a whole number from 0 to 7.
-- **`(prize - at + SEGMENTS) % SEGMENTS`** — how many segments forward to the prize. `%` (modulo) is the remainder after dividing, so the count wraps round: from segment 6 to segment 1 is (1 − 6 + 8) % 8 = **3** segments ahead.
-- **`wheel.step(TURN + ahead * (TURN / SEGMENTS))`** — one full turn, plus 256 steps per segment. `step()` waits until the move is done.
+- **`#include <Stepper.h>`** 添加了 Arduino IDE 附带的 Stepper 库。
+- **`const char* PRIZES[]`** 是八段文本的列表。 `PRIZES[0]` 是 `"50"`, `PRIZES[7]` 是 `"JACKPOT"`.
+- **`Stepper wheel(TURN, 8, 10, 9, 11);`** — 注意顺序： **8, 10, 9, 11** 是IN1、IN3、IN2、IN4。该库以固定模式切换其引脚，并且 28BYJ-48 的线圈仅按照此顺序执行。 8、9、10、11 时电机只会晃动。
+- **`int at = 0;`** 记住哪个段在指针下。
+- **`wheel.setSpeed(12)`** — 每分钟 12 转。该电机在 5 V 电压下的最大输出功率约为 15。
+- **`randomSeed(analogRead(A0))`** — A0 上没有任何接线，因此它读取电噪声。这会产生随机数，因此每次重置时您不会获得相同的奖品。
+- **`random(SEGMENTS)`** 选择 0 到 7 之间的整数。
+- **`(prize - at + SEGMENTS) % SEGMENTS`** — 有多少部分转发到奖品。 `%` （模）是除法后的余数，因此计数会循环：从段 6 到段 1 为 (1 − 6 + 8) % 8 = **3** 前方的路段。
+- **`wheel.step(TURN + ahead * (TURN / SEGMENTS))`** — 一整圈，加上每段 256 步。 `step()` 等待移动完成。
 
-## Common mistakes
+## 常见错误
 
-- **The motor hums or shakes but does not turn.** The pin order is wrong. The library needs **8, 10, 9, 11** — and the wires must go 8 → IN1, 9 → IN2, 10 → IN3, 11 → IN4.
-- **It spins by itself without a press.** The 10 kΩ pull-down is missing, so pin 2 floats and sometimes reads HIGH.
-- **It spins again and again.** You are still holding the button: as soon as a spin ends, the loop sees HIGH again. Let go during the spin.
-- **The motor is weak or misses steps.** `setSpeed()` is too high. Keep it at 15 or below for the 28BYJ-48.
+- **电机发出嗡嗡声或摇晃，但不转动。** 引脚顺序错误。图书馆需要 **8, 10, 9, 11** — 并且电线必须走向 8 → IN1、9 → IN2、10 → IN3、11 → IN4。
+- **它无需按压即可自行旋转。** 缺少 10 kΩ 下拉电阻，因此引脚 2 悬空，有时读数为高电平。
+- **它一次又一次地旋转。** 您仍然按住按钮：一旦旋转结束，循环就会再次变为高电平。在旋转过程中松开。
+- **电机无力或失步。** `setSpeed()` 太高了。对于 28BYJ-48，请将其保持在 15 或以下。
 
-## Try these challenges
+## 进阶练习
 
-1. Make it spin **two** full turns before it stops (`2 * TURN`).
-2. Print how many segments it travelled, as well as the prize.
-3. Ring a buzzer when it lands on **JACKPOT** (compare `at == 7`).
-4. In the 3D lab, press the button and watch the **LEDs A–D** on the driver board light in turn. Then change `setSpeed(12)` to `setSpeed(4)` and watch them slowly.
+1. 让它旋转 **二** 停止前转满一圈（`2 * TURN`).
+2. 打印它行驶了多少路段以及奖励。
+3. 落地时蜂鸣器响 **JACKPOT** （比较 `at == 7`).
+4. 在 3D 实验台中，按下按钮并观看 **LED A-D** 驱动板上的灯依次亮起。然后改变 `setSpeed(12)` 到 `setSpeed(4)` 并慢慢地观察他们。
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? How many steps does this stepper need to move one segment of the 8-segment wheel?
+? 这个步进器需要多少步才能移动 8 段轮的一段？
 - 8
 - 256 *
 - 2048
-= One turn is 2048 steps; 2048 ÷ 8 segments = 256 steps.
-? What does the 10 kΩ resistor from pin 2 to GND do?
-- It limits the current to the motor
-- It holds pin 2 LOW when the button is not pressed *
-- It makes the button press harder
-= It is a pull-down resistor. Without it pin 2 would float and read random values.
-? The pointer is on segment 5 and the prize is segment 2. What is (2 − 5 + 8) % 8?
+= 一圈是2048步； 2048 ÷ 8 段 = 256 步。
+? 引脚 2 到 GND 之间的 10 kΩ 电阻起什么作用？
+- 它限制了电机的电流
+- 当按钮未被按下时，它将引脚 2 保持为低电平 *
+- 它使按钮按下更加困难
+= 它是一个下拉电阻。如果没有它，引脚 2 将浮动并读取随机值。
+? 指针位于第 5 段，奖品位于第 2 段。 (2 − 5 + 8) % 8 是多少？
 - 3
 - 5 *
 - −3
-= 2 − 5 + 8 = 5, and 5 % 8 = 5. The wheel moves 5 segments forward (after its full turn).
+= 2 − 5 + 8 = 5，且 5 % 8 = 5。车轮向前移动 5 段（转一整圈后）。
 :::
 
-## Questions people ask
+## 常见问题
 
-### Why is the pin order 8, 10, 9, 11 for the 28BYJ-48?
-The Arduino Stepper library switches its four pins in a pattern made for motors wired in pairs. The 28BYJ-48's coils sit in a different order on the ULN2003 board, so swapping the middle two pins (IN1, IN3, IN2, IN4) lines them up. More in [the 28BYJ-48 and ULN2003 explained](/learn/28byj-48-stepper-motor-uln2003/).
+### 为什么 28BYJ-48 的引脚顺序为 8、10、9、11？
+Arduino Stepper 库以适合成对接线的电机的模式切换其四个引脚。 28BYJ-48 的线圈在 ULN2003 板上的排列顺序不同，因此交换中间的两个引脚（IN1、IN3、IN2、IN4）即可将它们对齐。更多内容请参见 [28BYJ-48 和 ULN2003 解释](/learn/28byj-48-stepper-motor-uln2003/).
 
-### Is it really 2048 steps per revolution?
-Almost. The gearbox is really about 63.7 : 1, not 64 : 1, so a true turn is about 2038 steps. For a wheel the difference is tiny; for a clock you would notice.
+### 每转真的是 2048 步吗？
+几乎。变速箱实际上约为 63.7 : 1，而不是 64 : 1，因此真正的转动约为 2038 步。对于车轮来说，差异很小；对于一个时钟你会注意到。
 
-### How fast can a 28BYJ-48 turn?
-About 15 turns a minute on 5 V. Faster, and it misses steps. It is slow but strong for its size — perfect for wheels, blinds and pointers.
+### 28BYJ-48 的转弯速度有多快？
+5 V 时每分钟大约转 15 圈。速度更快，而且会丢失步数。它速度缓慢，但就其尺寸而言却很坚固——非常适合轮子、百叶窗和指针。
 
-### Can I do other things while the stepper turns?
-Not with `step()`: it blocks until the move ends. Libraries like AccelStepper let you move a step at a time inside `loop()`, so the Arduino can read buttons meanwhile.
+### 当步进器转动时我可以做其他事情吗？
+不与 `step()`：它会阻塞直到移动结束。像 AccelStepper 这样的库可以让您在内部一次移动一步 `loop()`，这样Arduino就可以同时读取按钮了。
 
-## What's next
+## 下一步
 
-Motors done — now let the Arduino look after something alive. Build [a smart plant monitor with a soil sensor and an OLED screen](/learn/plant-watering-monitor-soil-sensor-oled/).
+电机完成了——现在让 Arduino 来照顾一些有生命的东西。建造 [带有土壤传感器和 OLED 屏幕的智能植物监测器](/learn/plant-watering-monitor-soil-sensor-oled/).

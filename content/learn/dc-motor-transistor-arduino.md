@@ -1,103 +1,103 @@
 ---
-title: Control a DC motor with Arduino — TIP120 transistor and PWM speed
-description: Drive a DC motor from an Arduino UNO with a TIP120 transistor and a flyback diode, and set its speed with PWM. The real numbers, explained. Try it live in 3D.
-lead: An Arduino pin can light an LED, but it cannot spin a motor on its own. Add one transistor and one diode and the same pin controls half an amp — and analogWrite() sets the speed from a whisper to full blast.
+title: 使用 Arduino — TIP120 晶体管和 PWM 速度控制直流电机
+description: 使用 TIP120 晶体管和反激二极管从 Arduino UNO 驱动直流电机，并通过 PWM 设置其速度。实际数字，解释一下。尝试一下现场的 3D 效果。
+lead: Arduino 引脚可以点亮 LED，但它不能自行旋转电机。添加一个晶体管和一个二极管，同一个引脚可以控制半个放大器，而analogWrite() 将速度从耳语设置为全力输出。
 kind: project
 project: motor
 number: 10
 level: Intermediate
-build: 20 minutes
+build: 20 分钟
 order: 10
 image: motor-hero.jpg
-imageAlt: An Arduino UNO driving a small DC motor with a fan blade through a TIP120 transistor and a 1N4001 diode on a breadboard
+imageAlt: Arduino UNO 通过面包板上的 TIP120 晶体管和 1N4001 二极管驱动带有风扇叶片的小型直流电机
 og: motor-og.jpg
 date: 2026-10-29
 parts: [uno, usb, breadboard, motor, npn, resistor-1k, diode, jumpers]
 related: [tip120-transistor-explained, what-is-a-diode, pwm-explained-analogwrite, dc-motor-explained]
 ---
-# Control a DC motor
+# 控制直流电机
 
-## What you will build
+## 你将构建什么
 
-A small fan that speeds up step by step from stopped to full speed, runs for a moment, then stops — and does it again. The Serial Monitor prints every speed as it goes. The Arduino does not power the motor itself: it gives a tiny signal to a **transistor**, and the transistor switches the big current.
+一个小风扇从停止逐步加速到全速，运行一会儿，然后停止 - 并再次运行。串口监视器会打印每个速度。 Arduino 本身并不为电机供电：它向电机发出微小信号 **晶体管**，晶体管开关大电流。
 
-This is how almost every Arduino robot, drone and fan works. A pin decides, a transistor (or a motor driver chip full of transistors) does the heavy lifting.
+几乎所有 Arduino 机器人、无人机和风扇都是这样工作的。引脚决定，晶体管（或充满晶体管的电机驱动芯片）完成繁重的工作。
 
-## How it works
+## 它是如何运作的
 
-### Why a pin cannot drive a motor
+### 为什么引脚不能驱动电机
 
-A small hobby motor's coil has a resistance of only about **8 Ω**. An Arduino pin is safe up to about **20 mA**, and it is damaged above **40 mA**. Let us do the math:
+小型爱好电机的线圈电阻仅为约 **8 Ω**。 Arduino 引脚的安全性可达约 **20毫安**，并且上面已损坏 **40毫安**。让我们算一下：
 
-| | Value |
+| | 数值 |
 |---|---|
-| Motor on 5 V, straight from a supply | 5 V ÷ 8 Ω ≈ **625 mA** |
-| What a pin is safe to give | about **20 mA** |
-| What damages a pin | **40 mA** |
-| What the motor needs at full speed in our lab | about **500 mA** |
+| 电机电压为 5 V，直接由电源供电 | 5 V ÷ 8 Ω ≈ **625毫安** |
+| 提供什么安全针 | 关于 **20毫安** |
+| 什么会损坏销钉 | **40毫安** |
+| 在我们的实验室中，电机全速运行需要什么 | 关于 **500毫安** |
 
-The motor wants **25 times** more current than the pin can safely give. Wire it straight to pin 6 and the pin is asked for around 150 mA (its own resistance holds it back a little) — nearly four times the limit. In our 3D lab the pin burns. 🔥
+电机想要 **25次** 超过引脚可以安全提供的电流。将其直接连接到引脚 6，该引脚需要大约 150 mA 的电流（其自身的电阻会稍微阻碍它）——几乎是极限值的四倍。在我们的 3D 实验台中，引脚会烧毁。 🔥
 
-### The transistor: a small current switches a big one
+### 晶体管：小电流切换大电流
 
-The **TIP120** is an NPN *Darlington* transistor — two transistors in one package, so it has a huge gain (it multiplies the base current by 1000 or more). It has three legs:
+这 **TIP120** 是一个 NPN *达林顿* 晶体管——两个晶体管在一个封装中，因此它具有巨大的增益（它使基极电流乘以 1000 或更多）。它有三条腿：
 
-- **B (base)** — the control input. A few milliamps in here…
-- **C (collector)** — …let a big current flow in here, from the motor…
-- **E (emitter)** — …and out here, to GND.
+- **B（底座）** — 控制输入。这里有几毫安……
+- **C（收集器）** — …让大电流从电机流过这里…
+- **E（发射极）** — …然后到这里，到 GND。
 
-The base needs about **1.4 V** to turn on, so pin 6 feeds it through a **1 kΩ resistor**:
+基地需要约 **1.4 V** 要打开，因此引脚 6 通过一个 **1kΩ电阻**:
 
-| | Value |
+| | 数值 |
 |---|---|
-| Pin voltage when HIGH | 5 V |
-| Base–emitter voltage (TIP120) | ≈ 1.4 V |
-| Left for the resistor | 5 − 1.4 = 3.6 V |
-| Base current (I = V ÷ R) | 3.6 V ÷ 1000 Ω ≈ **3.6 mA** |
-| Motor current it switches | 5 V ÷ (8 Ω motor + about 2 Ω in the transistor) ≈ **0.5 A** |
+| 高电平时的引脚电压 | 5 V |
+| 基极-发射极电压 (TIP120) | ≈ 1.4 V |
+| 左边为电阻 | 5 − 1.4 = 3.6 V |
+| 基极电流 (I = V ÷ R) | 3.6 V ÷ 1000 Ω ≈ **3.6毫安** |
+| 它切换的电机电流 | 5 V ÷ (8 Ω 电机 + 晶体管中约 2 Ω) ≈ **0.5 A** |
 
-3.6 mA in, 500 mA out — and the pin stays cool.
+3.6 mA 输入，500 mA 输出 — 并且引脚保持凉爽。
 
-### The diode: catching the spike
+### 二极管：捕捉尖峰
 
-A motor is a coil of wire, and a coil hates sudden changes in current. When the transistor switches off, the coil tries to keep the current flowing and pushes the voltage at its minus end far up — easily **dozens of volts** for an instant. That spike can damage the transistor.
+电机是一个线圈，而线圈讨厌电流的突然变化。当晶体管关闭时，线圈会尝试保持电流流动，并将负端的电压轻松推高 **几十伏** 一瞬间。该尖峰可能会损坏晶体管。
 
-The **1N4001 diode** sits across the motor, pointing "backwards" (its band toward 5 V). In normal running it carries nothing. The moment the transistor turns off, the spike makes the diode conduct, and the current just goes round and round through the motor and diode until it fades. The voltage can rise only about **0.7 V** above 5 V. That is why it is called a **flyback diode**.
+这 **1N4001二极管** 位于电机对面，指向“向后”（其带朝向 5 V）。在正常运行时它不携带任何东西。晶体管关闭的那一刻，尖峰使二极管导通，电流就不断地流过电机和二极管，直到消失。电压只能上升约 **0.7 V** 高于 5 V。这就是为什么它被称为 **反激二极管**.
 
-![Close-up of the TIP120 transistor, the 1 kΩ resistor and the 1N4001 diode on the breadboard](img/motor-close.jpg "The resistor feeds the base, the motor's minus wire goes to the collector, and the diode's band faces 5 V.")
+![面包板上 TIP120 晶体管、1 kΩ 电阻和 1N4001 二极管的特写](img/motor-close.jpg "电阻器为基极供电，电机的负线连接到集电极，二极管的带面向 5 V。")
 
-### PWM: setting the speed
+### PWM：设定速度
 
-`analogWrite(6, speed)` does not give a lower voltage. It switches the pin fully on and off about **980 times a second** (pin 6's PWM rate), and `speed` (0–255) sets how much of each cycle is ON. At 128 the motor gets power half the time, so it spins at about half speed. Read more in [PWM explained](/learn/pwm-explained-analogwrite/).
+`analogWrite(6, speed)` 不会给出较低的电压。它将引脚完全打开和关闭大约 **每秒980次** （引脚 6 的 PWM 速率），以及 `speed` (0–255) 设置每个周期的开启时间。在 128 时，电机获得一半的功率，因此它以大约一半的速度旋转。阅读更多内容 [脉宽调制解释](/learn/pwm-explained-analogwrite/).
 
-## The wiring
+## 接线方式
 
-1. Push the **TIP120** into row c with its label facing you: **base in 20c, collector in 21c, emitter in 22c**.
-2. Put the **1 kΩ resistor** from **16d** to **20d** — its right leg shares a row with the base.
-3. Put the **1N4001 diode** from **21e** (anode, plain end) to **25e** (cathode, the end with the band).
-4. A wire from **pin 6** to **16a** (the resistor).
-5. The motor's **+** to **5V**, and the motor's **−** to **21a** (the collector).
-6. A wire from **22a** (the emitter) to **GND**.
-7. A wire from **5V** to **25a** (the diode's band end).
+1. 推 **TIP120** 进入 c 行，其标签面向您： **基极20c，集电极21c，发射极22c**.
+2. 把 **1kΩ电阻** 从 **16d** 到 **20d** — 它的右腿与底座共排。
+3. 把 **1N4001二极管** 从 **21e** （阳极，平端）至 **25e** （阴极，带带末端）。
+4. 一根电线来自 **引脚 6** 到 **16a** （电阻器）。
+5. 电机的 **+** 到 **5V**，和电机的 **−** 到 **21a** （收藏家）。
+6. 一根电线来自 **22a** （发射器）到 **GND**.
+7. 一根电线来自 **5V** 到 **25a** （二极管的带端）。
 
-| Part pin | Goes to | What it does |
+| 零件销 | 前往 | 它的作用 |
 |---|---|---|
-| 1 kΩ resistor | Pin 6 → base (20) | Limits the base current to ≈ 3.6 mA |
-| TIP120 base (B) | Resistor | Turns the transistor on |
-| TIP120 collector (C) | Motor − (21) | The motor's current flows in here |
-| TIP120 emitter (E) | GND (22) | …and out to ground |
-| Motor + | 5V | Power for the motor |
-| Diode anode (A) | Collector / motor − (21) | Catches the spike… |
-| Diode cathode (K, band) | 5V (25) | …and sends it back round the motor |
+| 1kΩ电阻 | 引脚 6 → 底座 (20) | 将基极电流限制为 ≈ 3.6 mA |
+| TIP120底座(B) | 电阻器 | 打开晶体管 |
+| TIP120收集器(C) | 电机 - (21) | 电机电流从这里流过 |
+| TIP120 发射器 (E) | 接地 (22) | ......然后到地面 |
+| 电机+ | 5V | 电机电源 |
+| 二极管阳极 (A) | 集电器/电机 - (21) | 抓住尖峰… |
+| 二极管阴极（K，带） | 5V (25) | ...并将其发送回电机 |
 
-![Schematic of the motor circuit: pin 6 through 1 kΩ to the TIP120 base, the motor between 5 V and the collector, the diode across the motor, the emitter to GND](img/motor-schematic.png "The schematic from the 3D lab's Wiring tab.")
+![电机电路原理图：引脚 6 通过 1 kΩ 连接到 TIP120 基极，电机位于 5 V 和集电极之间，二极管跨接在电机上，发射极连接到 GND](img/motor-schematic.png "3D 实验台接线选项卡中的原理图。")
 
-> **Warning:** The motor runs from the UNO's 5V pin, which comes from your USB port. Half an amp is about the most USB gives. For bigger motors use a separate battery or supply for the motor, and join its minus to the Arduino's GND.
+> **警告：** 电机通过 UNO 的 5V 引脚运行，该引脚来自 USB 端口。 USB 所能提供的最大容量大约是半个放大器。对于较大的电机，请使用单独的电池或电机电源，并将其负极连接到 Arduino 的 GND。
 
-## The code, line by line
+## 代码，一行一行
 
 ```cpp
-const int MOTOR = 6;   // a ~ pin, through the transistor
+const int MOTOR = 6;   // 带 ~ 的 PWM 引脚，通过三极管驱动
 
 void setup() {
   pinMode(MOTOR, OUTPUT);
@@ -118,58 +118,58 @@ void loop() {
 }
 ```
 
-- **`const int MOTOR = 6;`** — pin 6 has a **~** next to it on the board, which means it can do PWM. Only pins 3, 5, 6, 9, 10 and 11 can.
-- **`pinMode(MOTOR, OUTPUT)`** — the pin drives the transistor's base.
-- **`for (int speed = 0; speed <= 255; speed += 15)`** counts 0, 15, 30 … 255 — eighteen steps.
-- **`analogWrite(MOTOR, speed)`** sets the PWM duty: 0 is off, 255 is always on.
-- **`delay(150)`** holds each speed for 150 ms, so the whole ramp takes about 2.7 seconds.
-- **`delay(1500)`** then runs at full speed for 1.5 s, **`analogWrite(MOTOR, 0)`** stops it, and it rests 1.5 s.
+- **`const int MOTOR = 6;`** — 引脚 6 有一个 **~** 板子旁边就是它，这意味着它可以做PWM。只有引脚 3、5、6、9、10 和 11 可以。
+- **`pinMode(MOTOR, OUTPUT)`** — 该引脚驱动晶体管的基极。
+- **`for (int speed = 0; speed <= 255; speed += 15)`** 数 0、15、30 … 255 — 十八步。
+- **`analogWrite(MOTOR, speed)`** 设置 PWM 占空比：0 表示关闭，255 表示始终打开。
+- **`delay(150)`** 每个速度保持 150 毫秒，因此整个斜坡大约需要 2.7 秒。
+- **`delay(1500)`** 然后全速运行1.5秒， **`analogWrite(MOTOR, 0)`** 停止它，并休息 1.5 秒。
 
-## Common mistakes
+## 常见错误
 
-- **The motor does not spin.** The TIP120's legs are in the wrong holes. With the label facing you they are B, C, E from left to right.
-- **Nothing happens at all.** The emitter is not on GND, or the motor's − goes to the wrong leg. Current must flow 5V → motor → collector → emitter → GND.
-- **The motor wired straight to pin 6.** The pin is asked for far more than 40 mA and dies. Always go through the transistor.
-- **The diode is the wrong way round.** With the band toward the collector, the moment the transistor turns on it makes a short from 5 V through the diode and transistor to GND. The band goes to **5V**.
-- **It hums at low speeds but does not turn.** Normal: a motor needs a push to start. Begin from about 60 instead of 0.
+- **电机不旋转。** TIP120 的支腿安装在错误的孔中。标签面向您，从左到右分别是 B、C、E。
+- **什么也没发生。** 发射器不在 GND 上，或者电机的 − 走错了腿。电流必须流过 5V → 电机 → 集电极 → 发射极 → GND。
+- **电机直接连接至引脚 6。** 引脚要求的电流远远超过 40 mA，然后就死掉了。始终通过晶体管。
+- **二极管接反了。** 当带通向集电极时，晶体管导通时，它会通过二极管和晶体管与 GND 形成 5V 短路。乐队前往 **5V**.
+- **它低速发出嗡嗡声，但不转动。** 正常：电机需要推动才能启动。从 60 左右开始，而不是从 0 开始。
 
-## Try these challenges
+## 进阶练习
 
-1. Make it hold **half speed** forever: `analogWrite(MOTOR, 128);` in `setup()`, and an empty `loop()`.
-2. Make it slow down again, step by step, instead of stopping at once.
-3. Add a potentiometer on A0 and set the speed with `analogRead(A0) / 4` — see [the potentiometer project](/learn/potentiometer-arduino/).
-4. In the 3D lab, move the motor's − wire from the collector straight to **pin 6** and press Run. Read what the board says, then put it back.
+1. 让它保持住 **半速** 永远： `analogWrite(MOTOR, 128);` 在 `setup()`，和一个空的 `loop()`.
+2. 让它再次慢下来，一步一步，而不是立刻停下来。
+3. 在A0上添加一个电位器并设置速度 `analogRead(A0) / 4` - 看 [电位器项目](/learn/potentiometer-arduino/).
+4. 在 3D 实验台中，将电机的 − 线从集电器直接移至 **引脚 6** 然后按运行。阅读板上的内容，然后将其放回去。
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? Why can't you connect a motor straight to an Arduino pin?
-- The motor needs hundreds of milliamps; a pin is safe only to about 20 mA *
-- The motor needs more than 5 V
-- Pins can only drive LEDs
-= A small motor wants about 500 mA. A pin is safe to about 20 mA and is damaged above 40 mA, so a transistor switches the big current.
-? What does the 1N4001 diode across the motor do?
-- It makes the motor spin faster
-- It catches the voltage spike when the motor is switched off *
-- It turns the motor the other way
-= When the current stops, the motor's coil makes a spike. The diode gives it a safe path, so the voltage can rise only about 0.7 V above 5 V.
-? What does analogWrite(6, 128) do?
-- Puts 2.5 V on pin 6 all the time
-- Switches pin 6 on and off very fast, on about half the time *
-- Sets the motor to 128 turns a minute
-= analogWrite() is PWM: the pin is fully on or fully off, and 128 out of 255 means on about half the time.
+? 为什么不能将电机直接连接到 Arduino 引脚？
+- 电机需要数百毫安；引脚仅安全至约 20 mA *
+- 电机需要5V以上
+- 引脚只能驱动 LED
+= 小型电机需要大约 500 mA 的电流。引脚在 20 mA 左右是安全的，超过 40 mA 就会损坏，因此晶体管会切换大电流。
+? 电机上的1N4001二极管起什么作用？
+- 它使电机旋转得更快
+- 当电机关闭时，它捕获电压尖峰 *
+- 它将电机转向另一个方向
+= 当电流停止时，电机线圈会产生尖峰。二极管为其提供了一条安全路径，因此电压只能比 5V 上升约 0.7V。
+? AnalogWrite(6, 128) 的作用是什么？
+- 始终在引脚 6 上施加 2.5 V 电压
+- 非常快地打开和关闭引脚 6，大约一半时间打开 *
+- 将电机设置为每分钟 128 转
+= AnalogWrite() 是 PWM：引脚完全打开或完全关闭，255 中的 128 表示大约一半时间打开。
 :::
 
-## Questions people ask
+## 常见问题
 
-### Can I use a different transistor instead of the TIP120?
-Yes. A logic-level MOSFET (like the IRLZ44N) works even better, because it wastes less power. A small transistor like the 2N2222 is fine for motors of a few hundred milliamps. For motors that must turn both ways, use a motor driver chip such as the L298N or TB6612.
+### 我可以使用不同的晶体管来代替 TIP120 吗？
+是的。逻辑电平 MOSFET（如 IRLZ44N）的工作效果甚至更好，因为它浪费的功率更少。像 2N2222 这样的小型晶体管适用于几百毫安的电机。对于必须双向转动的电机，请使用 L298N 或 TB6612 等电机驱动芯片。
 
-### Why does a motor need a flyback diode?
-A motor is a coil. When its current is switched off suddenly, the coil makes a voltage spike that can reach dozens of volts and damage the transistor. The diode across the motor gives that current a safe loop to fade away. See [what a diode is](/learn/what-is-a-diode/).
+### 为什么电机需要反激二极管？
+电机是一个线圈。当电流突然关断时，线圈会产生高达数十伏的电压尖峰，从而损坏晶体管。电机两端的二极管为电流提供了一个可以逐渐消失的安全回路。看 [什么是二极管](/learn/what-is-a-diode/).
 
-### How do I make the motor spin the other way?
-Swap its two wires. To change direction from code you need an **H-bridge** — four switches that can turn the motor's wires around — which is what an L298N or L293D chip contains.
-## What's next
+### 如何使电机反向旋转？
+交换其两根线。要从代码更改方向，您需要 **H桥** — 四个可以转动电机电线的开关 — 这是 L298N 或 L293D 芯片所包含的。
+## 下一步
 
-Now let the Arduino decide **when** to switch the fan on: build [a thermostat with a TMP36 temperature sensor](/learn/arduino-thermostat-tmp36-fan/) that uses this exact motor driver.
+现在让 Arduino 来决定 **什么时候** 打开风扇：构建 [带有 TMP36 温度传感器的恒温器](/learn/arduino-thermostat-tmp36-fan/) 使用这个精确的电机驱动器。

@@ -1,11 +1,9 @@
-import { useCallback, useState } from 'react';
 import { PROJECTS } from '../../content/projects';
 import { projectThumb } from '../../content/projects/thumbs';
 import type { PartType } from '../../circuit/types';
 import { t, type StringKey } from '../../i18n/en';
-import { AboutSheet } from '../explorer/InfoSheet';
 import { NavBar, type Screen } from '../explorer/NavBar';
-import { Header, SettingsPanel } from '../explorer/TopBar';
+import { Header } from '../explorer/TopBar';
 import '../explorer/explorer.css';
 import '../explorer/layout.css';
 import '../pages.css';
@@ -19,12 +17,9 @@ export function partsInWords(types: PartType[]): string[] {
 
 // Projects: every ready-made project as a card; opening one shows it on the bench, ready to run.
 export function ProjectsScreen({ onNavigate, onOpen }: { onNavigate(s: Screen): void; onOpen(id: string): void }) {
-  const [settings, setSettings] = useState(false);
-  const [about, setAbout] = useState(false);
-  const closeSettings = useCallback(() => setSettings(false), []);
   return (
     <main className="app page" data-testid="projects-screen">
-      <NavBar current="projects" onNavigate={onNavigate} onSettings={() => setSettings(true)} />
+      <NavBar current="projects" onNavigate={onNavigate} />
       <Header />
       <div className="page__body">
         <div className="page__intro">
@@ -48,8 +43,6 @@ export function ProjectsScreen({ onNavigate, onOpen }: { onNavigate(s: Screen): 
           ))}
         </ul>
       </div>
-      <AboutSheet open={about} onClose={() => setAbout(false)} />
-      <SettingsPanel open={settings} onClose={closeSettings} onAbout={() => setAbout(true)} />
     </main>
   );
 }

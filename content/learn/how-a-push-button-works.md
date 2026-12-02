@@ -1,71 +1,71 @@
 ---
-title: How a push button works with Arduino — legs, pull-down and code
-description: How a 4-leg push button works, which legs are joined inside, why it needs a pull-down resistor or INPUT_PULLUP, and the Arduino code. Try it in 3D.$
-lead: A push button is the simplest way to tell your Arduino something. But it has four legs, not two, and a pin wired to it can read nonsense until you add one small resistor. Here is what is going on inside, and how to wire it right the first time.
+title: 按钮如何与 Arduino 配合使用 — 支脚、下拉和代码
+description: 4 脚按钮的工作原理、哪些脚在内部连接、为什么需要下拉电阻或 INPUT_PULLUP，以及 Arduino 代码。尝试一下 3D 模式。$
+lead: 按钮是告诉 Arduino 一些信息的最简单方法。但它有四个腿，而不是两个，并且连接到它的引脚可以读取无意义的内容，除非您添加一个小电阻。以下是内部发生的情况，以及如何第一次正确接线。
 kind: component
 level: Beginner
 order: 103
 image: button-3d.jpg
-imageAlt: A 6 mm tactile push button in 3D with its four legs, straddling the middle gap of a breadboard
+imageAlt: 6 毫米 3D 触觉按钮，有四个腿，横跨面包板的中间间隙
 og: button-part-og.jpg
 date: 2026-10-29
 parts: [button, resistor-10k, uno, breadboard, jumpers]
 related: [push-button-arduino, pull-up-pull-down-resistors, digital-vs-analog-arduino, what-is-a-breadboard]
 ---
-# How a push button works
+# 按钮的工作原理
 
-## What it is
+## 它是什么
 
-The small square **tactile push button** (6 × 6 mm) is a switch that joins two wires **only while you hold it down**. Let go and a spring pops it back up, and the wires are apart again. Your Arduino reads it with `digitalRead()`: HIGH or LOW, pressed or not. [See it in 3D](/#/components/button).
+小广场 **触觉按钮** (6 × 6 mm) 是连接两根电线的开关 **只有当你按住它时**。松开手，弹簧将其弹出，电线再次分开。你的 Arduino 读取它 `digitalRead()`：高或低，按下或未按下。 [以 3D 方式观看](/#/components/button).
 
-## How it works inside
+## 内部如何运作
 
-Under the black plunger are two metal strips and a small springy metal dome. Each strip joins **two legs**, so the button really has only **two sides**:
+黑色柱塞下方有两条金属条和一个小弹性金属圆顶。每个条带连接 **两条腿**，所以按钮实际上只有 **两侧**:
 
-- legs **1 and 3** are always joined;
-- legs **2 and 4** are always joined;
-- pressing the dome connects side **1–3** to side **2–4**.
+- 腿 **1 和 3** 总是加入；
+- 腿 **2 和 4** 总是加入；
+- 按下圆顶连接侧面 **1–3** 到一边 **2–4**.
 
-On a breadboard the button sits **across the middle gap**. The legs that face each other across the gap (1 and 3, 2 and 4) are the ones joined all the time. So to use the button as a switch, take your two wires from legs on the **same side of the gap** but different columns — for example legs 1 and 2.
+按钮位于面包板上 **穿过中间的缝隙**。隔着间隙彼此相对的腿（1 和 3、2 和 4）始终是相连的。因此，要将按钮用作开关，请从腿上取下两根电线 **间隙的同一侧** 但不同的列——例如腿 1 和腿 2。
 
-| Pins | What they do |
+| 引脚 | 他们做什么 |
 |---|---|
-| Legs 1 · 3 | Always joined (across the gap) |
-| Legs 2 · 4 | Always joined |
-| 1 ↔ 2 | Joined while pressed |
+| 腿 1 · 3 | 总是加入（跨越差距） |
+| 腿 2 · 4 | 一直加入 |
+| 1 ↔ 2 | 按下时加入 |
 
-> **Did you know?** A metal contact never closes cleanly: for a few milliseconds it "bounces", touching and letting go many times. A fast program can see one press as several. A short `delay()` or checking twice fixes it.
+> **你知道吗？** 金属触点永远不会完全关闭：在几毫秒内，它会“弹跳”，多次接触和松开。一个快速的程序可以将一次按下视为多次按下。一个短 `delay()` 或检查两次即可修复。
 
-## Why the pin needs a pull-down (or pull-up) resistor
+## 为什么引脚需要下拉（或上拉）电阻
 
-When the button is up, the input pin is connected to **nothing**. A pin connected to nothing "floats": it picks up tiny charges from the air and reads random HIGHs and LOWs. The fix is a resistor that gently holds it at one level:
+当按钮弹起时，输入引脚连接到 **没有什么**。没有连接任何东西的引脚“浮动”：它从空气中拾取微小电荷并读取随机的高电平和低电平。解决方法是使用一个电阻器将其轻轻地保持在一个水平：
 
-| Method | Wiring | Not pressed | Pressed |
+| 方法 | 接线 | 未按下 | 按下 |
 |---|---|---|---|
-| Pull-down (our project) | Button between 5V and the pin, 10 kΩ from the pin to GND | LOW | HIGH |
-| Built-in pull-up | Button between the pin and GND, `pinMode(pin, INPUT_PULLUP)` | HIGH | LOW |
+| 下拉（我们的项目） | 按钮在 5V 和引脚之间，10 kΩ 从引脚到 GND | LOW | HIGH |
+| 内置上拉 | 引脚和GND之间的按钮， `pinMode(pin, INPUT_PULLUP)` | HIGH | LOW |
 
-Why 10 kΩ? When you press, 5 V goes through it to GND: 5 V ÷ 10,000 Ω = **0.5 mA** — tiny, so nothing gets hot, but strong enough to hold the pin LOW when you let go. Full story in [pull-up and pull-down resistors](/learn/pull-up-pull-down-resistors/).
+为什么是10kΩ？当您按下时，5 V 通过它到达 GND：5 V ÷ 10,000 Ω = **0.5毫安** — 很小，所以不会变热，但强度足以在松开时将引脚保持在低位。完整故事在 [上拉和下拉电阻](/learn/pull-up-pull-down-resistors/).
 
-## How to wire it to an Arduino
+## 如何将其连接到 Arduino
 
-The pull-down wiring from the [push button project](/learn/push-button-arduino/):
+下拉接线从 [按钮项目](/learn/push-button-arduino/):
 
-1. Push the button across the middle gap of the breadboard.
-2. A jumper from **5V** to the column of leg 1.
-3. A jumper from **pin 2** to the column of leg 2.
-4. A **10 kΩ resistor** from leg 2's column to another column, and a jumper from there to **GND**.
-5. For something to see: an LED and a 220 Ω resistor on **pin 13**, to GND.
+1. 将按钮推过面包板的中间间隙。
+2. 一件毛衣来自 **5V** 到腿 1 的柱。
+3. 一件毛衣来自 **引脚 2** 到腿 2 的柱。
+4. A **10kΩ电阻** 从腿 2 的柱子到另一柱子，然后从那里跳到 **GND**.
+5. 要看的东西：LED 和 220 Ω 电阻 **引脚 13**，接地。
 
-| Part pin | Goes to | What it does |
+| 零件销 | 前往 | 它的作用 |
 |---|---|---|
-| Leg 1 | 5V | Gives the pin 5 V when pressed |
-| Leg 2 | Pin 2 | The input the code reads |
-| Leg 2 (through 10 kΩ) | GND | Holds pin 2 LOW when not pressed |
+| 第 1 条腿 | 5V | 按下时为引脚提供 5 V 电压 |
+| 腿 2 | 引脚 2 | 代码读取的输入 |
+| 支路 2（通过 10 kΩ） | GND | 未按下时将引脚 2 保持为低电平 |
 
-## Example code
+## 示例代码
 
-The exact code of the push button project:
+按钮项目的具体代码：
 
 ```cpp
 const int BUTTON = 2;
@@ -73,7 +73,7 @@ const int LED = 13;
 int was = LOW;
 
 void setup() {
-  pinMode(BUTTON, INPUT);   // the 10 kΩ resistor pulls it down to LOW
+  pinMode(BUTTON, INPUT);   // 10 kΩ 下拉电阻将引脚保持为低电平
   pinMode(LED, OUTPUT);
   Serial.begin(9600);
 }
@@ -81,19 +81,19 @@ void setup() {
 void loop() {
   int now = digitalRead(BUTTON);
   digitalWrite(LED, now);
-  if (now != was) {         // only report a change
+  if (now != was) {         // 仅在状态变化时输出
     Serial.println(now == HIGH ? "pressed" : "released");
     was = now;
   }
 }
 ```
 
-- **`pinMode(BUTTON, INPUT)`** makes pin 2 an input; the resistor does the pulling.
-- **`digitalRead(BUTTON)`** gives HIGH while pressed, LOW otherwise.
-- **`digitalWrite(LED, now)`** copies the button to the LED.
-- **`if (now != was)`** prints only when something *changes*, not thousands of times a second.
+- **`pinMode(BUTTON, INPUT)`** 将引脚 2 设为输入；电阻器进行拉动。
+- **`digitalRead(BUTTON)`** 按下时给出高电平，否则给出低电平。
+- **`digitalWrite(LED, now)`** 将按钮复制到 LED。
+- **`if (now != was)`** 仅当某事时才打印 *变化*，不是每秒数千次。
 
-Prefer no resistor at all? Use the built-in pull-up — and remember that pressed now reads **LOW**:
+不想选择任何电阻器？使用内置上拉电阻 - 并记住按下现在读取 **LOW**:
 
 ```cpp
 void setup() {
@@ -106,49 +106,49 @@ void loop() {
 }
 ```
 
-::: 3d button "Hold the button in 3D and watch pin 2 go HIGH and the green LED light"
+::: 3d button "按住 3D 按钮，观察引脚 2 变为高电平，绿色 LED 灯亮起"
 
-## Common mistakes
+## 常见错误
 
-- **Using two legs that are always joined.** The pin reads "pressed" all the time. Take your wires from legs 1 and 2, not 1 and 3.
-- **No pull-down resistor.** The LED flickers by itself, or reacts when your hand comes near. Add 10 kΩ to GND, or use `INPUT_PULLUP`.
-- **Button not across the gap.** All four legs end up in two joined rows, and it is always "pressed".
-- **Wrong logic with INPUT_PULLUP.** Pressed is LOW, not HIGH. Test for `== LOW`.
+- **使用始终相连的两条腿。** 该引脚始终显示“已按下”。从支腿 1 和 2 上取下电线，而不是从支腿 1 和 3 上取下。
+- **无下拉电阻。** LED 会自行闪烁，或在您的手靠近时做出反应。添加 10 kΩ 至 GND，或使用 `INPUT_PULLUP`.
+- **按钮未跨过间隙。** 所有四条腿最终形成两排相连的行，并且始终被“按压”。
+- **INPUT_PULLUP 逻辑错误。** 按下时为低电平，而不是高电平。测试 `== LOW`.
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? Which legs of a 4-leg push button are joined all the time?
-- 1 and 2
-- 1 and 3 *
-- None of them
-= 1–3 and 2–4 are always joined; pressing joins 1 to 2.
-? With INPUT_PULLUP, what does digitalRead() give while the button is pressed?
+? 四脚按钮的哪些脚始终相连？
+- 1 和 2
+- 1 和 3 *
+- 他们都没有
+= 1–3 和 2–4 始终连接；按连接 1 到 2。
+? 使用 INPUT_PULLUP，按下按钮时 digitalRead() 会给出什么？
 - HIGH
 - LOW *
 - 1023
-= The pull-up holds the pin HIGH; pressing joins it to GND, so it reads LOW.
-? What happens to an input pin with no pull-down when the button is up?
-- It reads LOW reliably
-- It floats and reads random values *
-- It burns
-= With nothing connected, it picks up noise. A resistor gives it a clear level.
+= 上拉使引脚保持高电平；按下将其连接至 GND，因此读数为低电平。
+? 当按钮弹起时，没有下拉的输入引脚会发生什么情况？
+- 它可靠地读取低电平
+- 它浮动并读取随机值 *
+- 它燃烧
+= 在没有任何连接的情况下，它会产生噪音。电阻器给出了一个清晰的电平。
 :::
 
-## Questions people ask
+## 常见问题
 
-### Why does my Arduino button read random values?
-The input is floating. Add a 10 kΩ pull-down resistor from the pin to GND, or switch to `pinMode(pin, INPUT_PULLUP)` and wire the button to GND instead of 5V.
+### 为什么我的 Arduino 按钮会读取随机值？
+输入是浮动的。从引脚到 GND 添加 10 kΩ 下拉电阻，或切换到 `pinMode(pin, INPUT_PULLUP)` 并将按钮连接到 GND 而不是 5V。
 
-### Do I need a resistor for a push button on Arduino?
-You need a pull-up or pull-down. Either add a 10 kΩ resistor yourself or use `INPUT_PULLUP`, which turns on a resistor built into the chip — then no extra part is needed.
+### Arduino 上的按钮需要电阻吗？
+你需要上拉或下拉。自己添加一个 10 kΩ 电阻或使用 `INPUT_PULLUP`，它会打开芯片内置的电阻器，然后就不需要额外的部件了。
 
-### Why does one press count as several?
-Contact bounce: the metal touches and lets go several times in a few milliseconds. Wait about 20–50 ms after a change before reading again.
+### 为什么按一次算数次？
+接触弹跳：金属在几毫秒内接触并释放多次。更改后等待大约 20–50 毫秒，然后再次读取。
 
-### Which pins can I use for a button?
-Any digital pin, D2–D13, and even A0–A5. Avoid D0 and D1; they carry the serial monitor.
+### 哪些引脚可以用作按钮？
+任何数字引脚，D2–D13，甚至 A0–A5。避免D0和D1；他们携带串口监视器。
 
-## Where it is used
+## 使用地点
 
-The [push button project](/learn/push-button-arduino/) lights an LED with it. Eight buttons become the keys of the mini piano in the 3D lab, and one starts the prize wheel spinning.
+这 [按钮项目](/learn/push-button-arduino/) 用它点亮 LED。八个按钮成为 3D 实验台中迷你钢琴的按键，其中一个按钮启动奖轮旋转。

@@ -1,77 +1,77 @@
 ---
-title: DC motor explained: how it spins and how to drive it with Arduino
-description: How a small DC hobby motor works inside, why it needs 0.5 A and a transistor, how PWM sets its speed and how to reverse it. Try it live in 3D with a fan.
-lead: Magnets, a coil and two tiny brushes — that's all it takes to turn electricity into spin. Learn what's inside a hobby motor and how an Arduino controls its speed without frying a pin.
+title: 直流电机解释：它如何旋转以及如何使用 Arduino 驱动它
+description: 小型直流爱好电机的内部工作原理、为什么需要 0.5 A 电流和晶体管、​​PWM 如何设置其速度以及如何反转它。使用风扇以 3D 方式现场尝试。
+lead: 磁铁、一个线圈和两个小刷子——这就是将电力转化为旋转所需的一切。了解爱好电机的内部结构以及 Arduino 如何控制其速度而无需烧毁引脚。
 kind: component
 level: Beginner
 order: 113
 image: motor-3d.jpg
-imageAlt: A small 130-size DC hobby motor with its two connections, shown alone in the 3D lab
+imageAlt: 带有两个连接的小型 130 尺寸直流爱好电机，在 3D 实验台中单独显示
 og: motor-part-og.jpg
 date: 2026-10-29
 parts: [uno, usb, breadboard, jumpers, motor, npn, resistor-1k, diode]
 related: [dc-motor-transistor-arduino, tip120-transistor-explained, pwm-explained-analogwrite, what-is-a-diode]
 ---
-# The DC motor
+# 直流电机
 
-## What it is
+## 它是什么
 
-A DC motor spins when current flows through it. The one in our lab is a **130-size hobby motor**, the kind inside toy cars and handheld fans. It runs on **3–6 V** and draws about **0.5 A** at full speed on 5 V. It has just two connections, **+** and **−**. Swap them and it spins the other way.
+当电流流过直流电机时，它就会旋转。我们实验室的那个是 **130 尺寸爱好电机**，玩具车里面的那种和手持风扇的。它运行于 **3–6 V** 并画出关于 **0.5 A** 在 5 V 电压下全速运行。它只有两个连接， **+** 和 **−**。交换它们，它就会向另一个方向旋转。
 
-That half an amp is the catch: an Arduino pin can give only about 20 mA. So a motor is **never wired straight to a pin** — a transistor switches it, and the pin only tells the transistor what to do. [See it in 3D](/#/components/motor).
+半安培是一个问题：Arduino 引脚只能提供大约 20 mA 的电流。所以电动机是 **从未直接连接到引脚** — 晶体管对其进行切换，引脚仅告诉晶体管要做什么。 [以 3D 方式观看](/#/components/motor).
 
-## How it works
+## 它是如何运作的
 
-Inside the metal can are two curved **magnets**. In the middle sits a spinning part (the *armature*) wound with coils of thin copper wire. When current flows through a coil, it becomes an electromagnet: it is pushed away by one magnet and pulled towards the other, so it turns.
+金属罐内部有两个弧形 **磁铁**。中间有一个旋转部件（ *衔铁*）用细铜线线圈缠绕。当电流流过线圈时，它就变成了电磁体：它被一个磁铁推开并被拉向另一个，因此它转动。
 
-Just as it would stop, two springy **brushes** rubbing on a split ring (the *commutator*) swap the current to the next coil. The push starts again, and again — thousands of times a minute. That is the whole trick.
+正当它要停下来的时候，两个有弹性的 **刷子** 在开口环上摩擦（ *换向器*）将电流交换到下一个线圈。推动一次又一次地开始——每分钟数千次。这就是整个技巧。
 
-### The numbers our lab uses
+### 我们实验室使用的数字
 
-| | Value |
+| | 数值 |
 |---|---|
-| Winding resistance | 8 Ω |
-| Transistor when on | about 2 Ω |
-| Full-speed current | 5 V ÷ (8 Ω + 2 Ω) = **0.5 A** |
-| Pin limit | 20 mA (40 mA absolute) |
+| 绕线电阻 | 8 Ω |
+| 晶体管导通时 | 约2Ω |
+| 全速电流 | 5 V ÷ (8 Ω + 2 Ω) = **0.5 A** |
+| 引脚限制 | 20 mA（40 mA 绝对值） |
 
-In the 3D lab the motor's speed follows its current: 0.5 A is full speed, 0.25 A is half speed. Watch the current dots flow through it.
+在 3D 实验台中，电机的速度取决于其电流：0.5 A 为全速，0.25 A 为半速。观察当前的点流过它。
 
-## Speed: PWM
+## 速度：脉宽调制
 
-A pin is either 5 V or 0 V — there is no "half". So `analogWrite()` cheats: it switches the pin on and off about a thousand times a second, and the number (0–255) sets how much of each moment it is on. The motor is too heavy to follow each flick; it feels the **average**.
+引脚要么是 5 V，要么是 0 V——没有“一半”。所以 `analogWrite()` 作弊：它每秒打开和关闭 pin 大约一千次，数字（0-255）设置每个时刻打开和关闭的时间。电机太重，无法跟随每次轻弹；感觉 **平均的**.
 
-| analogWrite value | On for | Average | The motor |
+| 模拟写入值 | 开启用于 | 平均的 | 电机 |
 |---|---|---|---|
-| 0 | 0 % | 0 V | Stopped |
-| 64 | 25 % | ≈ 1.25 V | Slow (a real motor may not start) |
-| 128 | 50 % | ≈ 2.5 V | About half speed |
-| 255 | 100 % | 5 V | Full speed |
+| 0 | 0 % | 0 V | 已停止 |
+| 64 | 25 % | ≈ 1.25 V | 慢（真正的电机可能无法启动） |
+| 128 | 50 % | ≈ 2.5 V | 大约半速 |
+| 255 | 100 % | 5 V | 全速 |
 
-More in [PWM explained](/learn/pwm-explained-analogwrite/).
+更多内容请参见 [脉宽调制解释](/learn/pwm-explained-analogwrite/).
 
-## Pins
+## 引脚
 
-| Pin | Goes to | What it does |
+| 别针 | 前往 | 它的作用 |
 |---|---|---|
-| + | 5V | Power in |
-| − | The TIP120's collector | The transistor completes the path to GND |
+| + | 5V | 电源输入 |
+| − | TIP120的收集器 | 晶体管完成了到 GND 的路径 |
 
-## How to wire it to an Arduino
+## 如何将其连接到 Arduino
 
-1. Motor **+** → **5V**.
-2. Motor **−** → the **collector** of a [TIP120 transistor](/learn/tip120-transistor-explained/).
-3. TIP120 **emitter** → **GND**; its **base** → **1 kΩ** → **pin 6**.
-4. A **1N4001 diode** across the motor, band towards 5 V, to catch the spike when it stops — see [what a diode does](/learn/what-is-a-diode/).
+1. 发动机 **+** → **5V**.
+2. 发动机 **−** → 的 **集电极** 的一个 [TIP120晶体管](/learn/tip120-transistor-explained/).
+3. TIP120 **发射器** → **GND**;它是 **根据** → **1 kΩ** → **引脚 6**.
+4. A **1N4001二极管** 穿过电机，向 5 V 施加电压，以在停止时捕获尖峰 — 请参阅 [二极管的作用是什么](/learn/what-is-a-diode/).
 
-::: 3d motor "Press Play: the fan speeds up, holds full speed, then stops"
+::: 3d motor "按“播放”：风扇加速，保持全速，然后停止"
 
-## Example code
+## 示例代码
 
-From the [motor project](/learn/dc-motor-transistor-arduino/):
+从 [电机项目](/learn/dc-motor-transistor-arduino/):
 
 ```cpp
-const int MOTOR = 6;   // a ~ pin, through the transistor
+const int MOTOR = 6;   // 带 ~ 的 PWM 引脚，通过三极管驱动
 
 void setup() {
   pinMode(MOTOR, OUTPUT);
@@ -92,48 +92,48 @@ void loop() {
 }
 ```
 
-- **`for (int speed = 0; speed <= 255; speed += 15)`** climbs from stopped to full speed in 18 steps.
-- **`analogWrite(MOTOR, speed)`** sets the share of time the transistor is on.
-- **`delay(1500)`** holds full speed, then **`analogWrite(MOTOR, 0)`** stops it.
+- **`for (int speed = 0; speed <= 255; speed += 15)`** 从停止爬升到全速仅需 18 级。
+- **`analogWrite(MOTOR, speed)`** 设置晶体管开启的时间份额。
+- **`delay(1500)`** 保持全速，然后 **`analogWrite(MOTOR, 0)`** 阻止它。
 
-## Common mistakes
+## 常见错误
 
-- **Motor straight on a pin.** 5 V through the pin and 8 Ω is about 150 mA — the pin burns (it does in the 3D lab). Always use the transistor.
-- **It hums but doesn't turn at low values.** Small motors need a push to start. Start at 255 for a moment, then slow down, or find the lowest value your motor still turns at and stay above it.
-- **The board resets when the motor starts.** The motor's starting current makes the 5 V dip. Use a separate battery for the motor (sharing GND with the Arduino) for bigger motors.
-- **Spins the wrong way.** Swap the two motor wires.
+- **电机直接安装在销钉上。** 通过引脚施加 5 V 电压和 8 Ω 电流约为 150 mA — 引脚会被烧毁（在 3D 实验台中会发生这种情况）。始终使用晶体管。
+- **它会发出嗡嗡声，但不会在低值下转动。** 小型电机需要推动才能启动。从 255 开始一段时间，然后减速，或者找到电机仍能转动的最低值并保持在该值之上。
+- **当电机启动时，该板会重置。** 电机的启动电流下降 5V。对于更大的电机，请为电机使用单独的电池（与 Arduino 共享 GND）。
+- **旋转方向错误。** 交换两根电机线。
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? Why can't you connect a DC motor straight to an Arduino pin?
-- It needs about 0.5 A, far more than a pin's 20 mA *
-- The motor needs 12 V
-- Pins can only do analog
-= A transistor carries the motor's current; the pin only controls it.
-? What does analogWrite(6, 128) do to the motor?
-- Runs it at about half speed *
-- Spins it backwards
-- Stops it
-= 128 out of 255 means the pin is on about half the time.
-? How do you make a DC motor spin the other way?
-- Swap its two wires *
-- Use a bigger resistor
-- Write a negative number with analogWrite()
-= Reversing the current through the coils reverses the spin.
+? 为什么不能将直流电机直接连接到 Arduino 引脚？
+- 它需要大约 0.5 A，远远超过一个引脚的 20 mA *
+- 电机需要12V
+- 引脚只能做模拟
+= 晶体管承载电机电流；该引脚仅控制它。
+? AnalogWrite(6, 128) 对电机有何作用？
+- 以大约一半的速度运行 *
+- 将其向后旋转
+- 停止它
+= 255 中的 128 表示该引脚大约有一半时间处于打开状态。
+? 如何使直流电机反向旋转？
+- 交换其两根线 *
+- 使用更大的电阻
+- 使用 AnalogWrite() 写入负数
+= 反转通过线圈的电流会反转旋转。
 :::
 
-## Questions people ask
+## 常见问题
 
-### How do I reverse a DC motor with Arduino code?
-A single transistor can only switch it on and off. To choose the direction from code you need an **H-bridge** — four switches in one chip, such as the L298N or L9110 modules.
+### 如何使用 Arduino 代码反转直流电机？
+单个晶体管只能打开和关闭它。要从代码中选择方向，您需要 **H桥** — 一个芯片中有四个开关，例如 L298N 或 L9110 模块。
 
-### Can I power a DC motor from the Arduino's 5V pin?
-A small 130 motor at about 0.5 A works from USB in short tests, as in our project. For bigger motors or several motors, use a separate battery and join its minus to the Arduino's GND.
+### 我可以通过 Arduino 的 5V 引脚为直流电机供电吗？
+在短期测试中，约 0.5 A 的小型 130 电机可通过 USB 工作，如我们的项目所示。对于较大的电机或多个电机，请使用单独的电池并将其负极连接到 Arduino 的 GND。
 
-### Why does my motor need a diode?
-When the transistor switches off, the motor's coil makes a voltage spike that can kill the transistor. A diode across the motor gives that spike a safe loop.
+### 为什么我的电机需要二极管？
+当晶体管关闭时，电机线圈会产生电压尖峰，从而杀死晶体管。电机两端的二极管为该尖峰提供了一个安全环路。
 
-## Where it is used
+## 使用地点
 
-The motor turns the fan in the [motor project](/learn/dc-motor-transistor-arduino/) and cools things down in the [thermostat](/learn/arduino-thermostat-tmp36-fan/). For moving to an exact angle instead of spinning, meet [the servo](/learn/how-a-servo-works/).
+电机使风扇转动 [电机项目](/learn/dc-motor-transistor-arduino/) 并让事情冷却下来 [恒温器](/learn/arduino-thermostat-tmp36-fan/)。要移动到精确的角度而不是旋转，请满足 [伺服系统](/learn/how-a-servo-works/).

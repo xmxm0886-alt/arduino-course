@@ -25,7 +25,7 @@
     "check:live": "node tools/prod-check.mjs",
     "learn:build": "node tools/learn/build.mjs",
     "learn:shots": "node tools/learn/shoot.mjs",
-    "build:pages": "npm run build && node tools/pages/prepare.mjs"
+    "build:pages": "npm run build && npm run learn:build && node tools/pages/prepare.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.5.3",

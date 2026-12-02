@@ -1,9 +1,4 @@
-:root, [data-theme="lab"] {
-  --paper: #EDEAFB; --ink: #21183F; --ink-2: #685D84; --accent: #7955D9; --accent-soft: rgba(121,85,217,0.14);
-  --reward: #ED8F65; --card: rgba(255,255,255,0.92); --line: rgba(20,32,51,0.12);
-  --primary-bg: #21183F; --primary-fg: #FFFFFF; --vignette: rgba(140,160,185,0.35);
-}
-[data-theme="mint"] {
+:root {
   --paper: #E9F5EF; --ink: #12261E; --ink-2: #557066; --accent: #10B981; --accent-soft: rgba(16,185,129,0.15);
   --reward: #FF6B5B; --card: rgba(255,255,255,0.92); --line: rgba(18,38,30,0.12);
   --primary-bg: #12261E; --primary-fg: #FFFFFF; --vignette: rgba(120,170,145,0.35);

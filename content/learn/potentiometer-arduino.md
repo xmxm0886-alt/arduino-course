@@ -1,72 +1,72 @@
 ---
-title: Potentiometer with Arduino — analogRead(), map() and a dimming LED
-description: Read a potentiometer on A0 with analogRead(), scale it with map(), and dim an LED with analogWrite() PWM. Wiring, code and math explained. Try it live in 3D.
-lead: Turn a knob and an LED fades smoothly from dark to bright — the same idea as a volume knob or a light dimmer. You will read your first analog value, scale it with one line of code, and learn how a digital pin can fake "half on".
+title: 带 Arduino 的电位器 —analogRead()、map() 和调光 LED
+description: 使用analogRead()读取A0上的电位计，使用map()缩放它，并使用analogWrite() PWM调暗LED。解释了接线、代码和数学。尝试一下现场的 3D 效果。
+lead: 转动旋钮，LED 就会从暗到亮平稳地渐变——与音量旋钮或调光器的原理相同。您将读取第一个模拟值，用一行代码对其进行缩放，并了解数字引脚如何伪造“半开”。
 kind: project
 project: knob
 number: 4
 level: Beginner
-build: 15 minutes
+build: 15 分钟
 order: 4
 image: knob-hero.jpg
-imageAlt: An Arduino UNO wired to a potentiometer and a yellow LED with a 220 ohm resistor on a breadboard
+imageAlt: Arduino UNO 连接到电位计和黄色 LED，面包板上有 220 欧姆电阻
 og: knob-og.jpg
 date: 2026-10-29
 parts: [uno, usb, breadboard, pot, led, resistor-220, jumpers]
 related: [what-is-a-potentiometer, pwm-explained-analogwrite, digital-vs-analog-arduino, arduino-serial-monitor-explained]
 ---
-# Turn a knob
+# 转动旋钮
 
-## What you will build
+## 你将构建什么
 
-A knob (a **potentiometer**) and a yellow LED. Turn the knob one way and the LED glows brighter; turn it back and it fades out. The serial monitor shows both numbers live, like `knob 512  ->  LED 127`.
+一个旋钮（一个 **电位器**）和一个黄色 LED。向一侧转动旋钮，LED 灯会变亮；将其转回来，它就会消失。串口监视器实时显示这两个数字，例如 `knob 512  ->  LED 127`.
 
-Knobs like this are everywhere: volume controls, oven dials, joysticks (two knobs in one), and the speed control on a fan. Any time you want a person to choose *how much*, a potentiometer is the cheapest way.
+这样的旋钮随处可见：音量控制、烤箱旋钮、操纵杆（两个旋钮合一）和风扇上的速度控制。任何时候你想让一个人选择 *多少*，电位器是最便宜的方式。
 
-## How it works
+## 它是如何运作的
 
-A potentiometer is a **10 kΩ resistor with a sliding contact**, called the **wiper**. The two outer legs go to **5 V** and **GND**. As you turn the knob, the wiper slides along the resistor, and the middle leg gives any voltage between 0 and 5 V. This is a *voltage divider*. More in [what is a potentiometer](/learn/what-is-a-potentiometer/).
+电位器是一个 **带滑动触点的 10 kΩ 电阻器**，称为 **雨刮器**。两条外侧腿去 **5 V** 和 **GND**。当您转动旋钮时，游标沿着电阻器滑动，中间的腿给出 0 到 5 V 之间的任何电压。 *分压器*。更多内容请参见 [什么是电位器](/learn/what-is-a-potentiometer/).
 
-The UNO reads that voltage on **A0** with `analogRead()`. Its converter splits 0–5 V into **1024 steps**, so each step is about 4.9 mV:
+UNO 读取该电压 **A0** 和 `analogRead()`。其转换器将 0–5 V 分成 **1024步**，所以每一步约为 4.9 mV：
 
-| Knob position | Voltage on A0 | analogRead() | map() → LED |
+| 旋钮位置 | A0 上的电压 | 模拟读取() | 地图() → LED |
 |---|---|---|---|
-| All the way to GND | 0 V | 0 | 0 (off) |
-| A quarter | 1.25 V | ≈ 256 | ≈ 63 |
-| Middle | 2.5 V | ≈ 512 | ≈ 127 |
-| All the way to 5 V | 5 V | 1023 | 255 (full) |
+| 一路接地 | 0 V | 0 | 0（关闭） |
+| 四分之一 | 1.25 V | ≈ 256 | ≈ 63 |
+| 中间 | 2.5 V | ≈ 512 | ≈ 127 |
+| 一直到 5V | 5 V | 1023 | 255（已满） |
 
-To dim the LED, the program uses **PWM** (pulse-width modulation): pin 9 switches on and off hundreds of times a second. `analogWrite(9, 127)` keeps it on about half the time, so the LED looks half as bright. Only the pins marked **~** (3, 5, 6, 9, 10, 11) can do this. See [PWM explained](/learn/pwm-explained-analogwrite/).
+为了调暗 LED，程序使用 **PWM** （脉宽调制）：引脚 9 每秒打开和关闭数百次。 `analogWrite(9, 127)` 保持亮灯时间大约一半，因此 LED 看起来亮度减半。仅标记了引脚 **~** (3, 5, 6, 9, 10, 11) 可以做到这一点。看 [脉宽调制解释](/learn/pwm-explained-analogwrite/).
 
-At full brightness the yellow LED (about 2.0 V) takes (5 − 2.0) V ÷ 220 Ω ≈ **14 mA** — safe for the LED and the pin.
+在全亮度时，黄色 LED（约 2.0 V）需要 (5 − 2.0) V ÷ 220 Ω ≈ **14毫安** — 对 LED 和引脚安全。
 
-![Close-up of the potentiometer's three legs in the breadboard](img/knob-close.jpg "Outer legs to 5V and GND; the middle leg, the wiper, goes to A0.")
+![面包板上电位器三个支脚的特写](img/knob-close.jpg "外脚接 5V 和 GND；中间的腿，雨刮器，转到A0。")
 
-## The wiring
+## 接线方式
 
-1. Push the potentiometer into the breadboard with its three legs in **5c, 7c and 9c**.
-2. Jumper wires: **5V → 5a**, **7a → A0** (the middle leg), **9a → GND**.
-3. Push the **yellow LED** in with its long leg (+) in **15d** and its short leg in **16d**.
-4. Put the **220 Ω** resistor from **16b** to **20b**.
-5. Jumper wires: **pin 9 → 15a**, **20a → GND**.
+1. 将电位器推入面包板，使其三个脚朝内 **5c、7c 和 9c**.
+2. 跳线： **5V → 5a**, **7a → A0** （中腿）， **9a→接地**.
+3. 推 **黄色LED** 其长脚 (+) 位于 **15d** 和它的短脚 **16d**.
+4. 把 **220 Ω** 电阻器来自 **16b** 到 **20b**.
+5. 跳线： **引脚 9 → 15a**, **20a→接地**.
 
-| Part pin | Goes to | What it does |
+| 零件销 | 前往 | 它的作用 |
 |---|---|---|
-| Potentiometer outer leg (5c) | 5V | The top of the divider |
-| Potentiometer wiper (7c) | A0 | The voltage you set, read by the UNO |
-| Potentiometer outer leg (9c) | GND | The bottom of the divider |
-| LED long leg (+) | Pin 9 (~) | PWM dims the LED |
-| LED short leg (−) | 220 Ω → GND | Limits the current |
+| 电位计外脚 (5c) | 5V | 分隔线的顶部 |
+| 电位器游标 (7c) | A0 | 您设置的电压，由 UNO 读取 |
+| 电位计外脚 (9c) | GND | 分隔线的底部 |
+| LED长脚(+) | 引脚 9 (~) | PWM 调暗 LED |
+| LED 短脚 (−) | 220Ω→接地 | 限制电流 |
 
-![Schematic of the knob circuit: potentiometer between 5V and GND with its wiper on A0, and D9 to an LED and 220 Ω resistor](img/knob-schematic.png "The schematic from the 3D lab's Wiring tab.")
+![旋钮电路原理图：5V 和 GND 之间的电位器，其游标位于 A0 上，D9 连接到 LED 和 220 Ω 电阻](img/knob-schematic.png "3D 实验台接线选项卡中的原理图。")
 
-> **Tip:** If the LED gets brighter the "wrong" way, swap the 5V and GND wires on the outer legs. The middle wire stays on A0.
+> **提示：** 如果 LED 以“错误”的方式变亮，请交换外脚上的 5V 和 GND 线。中间的线留在 A0 上。
 
-## The code, line by line
+## 代码，一行一行
 
 ```cpp
 const int KNOB = A0;
-const int LED = 9;   // a ~ pin: it can dim
+const int LED = 9;   // 带 ~ 的引脚支持 PWM 调光
 
 void setup() {
   pinMode(LED, OUTPUT);
@@ -85,61 +85,61 @@ void loop() {
 }
 ```
 
-- **`const int KNOB = A0;`** names the analog pin. **`LED = 9`** — a ~ pin, so it can dim.
-- **`analogRead(KNOB)`** measures the voltage on A0 and returns **0 to 1023**.
-- **`map(reading, 0, 1023, 0, 255)`** rescales one range to another: 0 stays 0, 1023 becomes 255, and everything in between moves in proportion. It uses whole numbers, so 512 becomes 127, not 127.6.
-- **`analogWrite(LED, brightness)`** sets the PWM level, **0** (always off) to **255** (always on). You do not need `analogRead`'s 0–1023 here: `analogWrite` only goes to 255.
-- The four **`Serial.print`** lines build one line of text: `knob 512  ->  LED 127`. Only the last one is `println`, which ends the line.
-- **`delay(100)`** reads ten times a second — fast enough to feel instant, slow enough to read the monitor.
+- **`const int KNOB = A0;`** 命名模拟引脚。 **`LED = 9`** — 一个 ~ 引脚，因此它可以变暗。
+- **`analogRead(KNOB)`** 测量A0上的电压并返回 **0 至 1023**.
+- **`map(reading, 0, 1023, 0, 255)`** 将一个范围重新缩放到另一个范围：0 保持为 0，1023 变为 255，两者之间的所有内容都按比例移动。它使用整数，因此 512 变成 127，而不是 127.6。
+- **`analogWrite(LED, brightness)`** 设置 PWM 电平， **0** （始终关闭）至 **255** （始终开启）。你不需要 `analogRead`此处为 0–1023： `analogWrite` 只到255。
+- 四个 **`Serial.print`** lines 构建一行文本： `knob 512  ->  LED 127`。只有最后一个是 `println`，结束该行。
+- **`delay(100)`** 每秒读取十次——快到足以让人感觉即时，慢到足以读取显示器的内容。
 
-## Common mistakes
+## 常见错误
 
-- **The LED is either fully on or fully off.** It is on a pin without **~**. Move it to pin 9 (or 3, 5, 6, 10, 11) — wire *and* code.
-- **The reading jumps around randomly.** The wiper is not on A0, so the pin floats. Check that the *middle* leg goes to A0.
-- **The reading is stuck at 0 or 1023.** One outer leg is missing its wire, or the middle leg is wired to 5V or GND by mistake.
-- **`analogWrite(LED, reading)` without map().** Values above 255 wrap around, so the LED goes bright, dark, bright as you turn. Always scale with `map()` (or divide by 4).
+- **LED 要么完全打开，要么完全关闭。** 它位于一个引脚上，没有 **~**。将其移至引脚 9（或 3、5、6、10、11） — 电线 *和* 代码。
+- **读数随机跳跃。** 游标不在 A0 上，因此引脚浮动。检查是否 *中间* 腿转到A0。
+- **读数停留在 0 或 1023。** 一根外脚缺少电线，或者中间脚错误地连接到 5V 或 GND。
+- **`analogWrite(LED, reading)` 没有地图（）。** 高于 255 的值会环绕，因此 LED 会随着您转动而变亮、变暗、变亮。始终按比例缩放 `map()` （或除以 4）。
 
-## Try these challenges
+## 进阶练习
 
-1. Flip the direction in code: `map(reading, 0, 1023, 255, 0)`.
-2. Make the LED blink, with the knob setting the speed: `delay(reading);` between on and off.
-3. Light the LED only when the knob is past halfway (`if (reading > 512)`).
-4. In the 3D lab, drag around the knob, or type **512** in its number box, and compare the serial monitor with the table above.
+1. 代码中翻转方向： `map(reading, 0, 1023, 255, 0)`.
+2. 让 LED 闪烁，并用旋钮设置速度： `delay(reading);` 开与关之间。
+3. 仅当旋钮经过一半时才点亮 LED（`if (reading > 512)`).
+4. 在 3D 实验台中，拖动旋钮，或键入 **512** 在其编号框中，将串口监视器与上表进行比较。
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? What range of numbers does analogRead() return on the UNO?
-- 0 to 255
-- 0 to 1023 *
-- 0 to 5
-= The converter has 10 bits: 2¹⁰ = 1024 steps, numbered 0 to 1023.
-? Why is the LED on pin 9 and not on pin 8?
-- Pin 8 cannot be an output
-- Pin 9 is a ~ pin that can do PWM *
-- Pin 9 gives more current
-= Only the ~ pins (3, 5, 6, 9, 10, 11) can dim with analogWrite().
-? What does map(1023, 0, 1023, 0, 255) give?
+? AnalogRead() 在 UNO 上返回什么范围的数字？
+- 0 至 255
+- 0 至 1023 *
+- 0 到 5
+= 该转换器有 10 位：21⁰ = 1024 步，编号为 0 到 1023。
+? 为什么 LED 位于引脚 9 上而不是引脚 8 上？
+- 引脚 8 不能作为输出
+- 引脚9是~可以做PWM的引脚 *
+- 引脚 9 提供更多电流
+= 只有 ~ 引脚（3、5、6、9、10、11）可以使用 AnalogWrite() 调暗。
+? map(1023, 0, 1023, 0, 255) 给出了什么？
 - 1023
 - 4
 - 255 *
-= map() moves the value from the first range to the second: the top of one becomes the top of the other.
+= map() 将值从第一个范围移动到第二个范围：一个范围的顶部变成另一个范围的顶部。
 :::
 
-## Questions people ask
+## 常见问题
 
-### How do I connect a potentiometer to an Arduino?
-Outer legs to 5V and GND, the middle leg (the wiper) to an analog pin such as A0. Then `analogRead(A0)` gives 0–1023 as you turn the knob. It does not matter which outer leg gets 5V; swapping them only reverses the direction.
+### 如何将电位器连接到 Arduino？
+外侧引脚连接至 5V 和 GND，中间引脚（抽头）连接至模拟引脚，例如 A0。然后 `analogRead(A0)` 转动旋钮时给出 0–1023。哪条外腿获得 5V 并不重要；交换它们只会反转方向。
 
-### What value potentiometer should I use with Arduino?
-10 kΩ is the usual choice and what this project uses. Anything from about 1 kΩ to 100 kΩ works; smaller values waste more current, much bigger ones give noisier readings.
+### Arduino 应该使用什么值的电位器？
+10 kΩ 是通常的选择，也是本项目使用的。大约 1 kΩ 到 100 kΩ 之间的任何电阻都可以；较小的值会浪费更多的电流，较大的值会产生更大的读数噪音。
 
-### Why use map() instead of dividing by 4?
-For 0–1023 to 0–255, `reading / 4` gives the same result. `map()` is clearer and works for any ranges — for example 0–1023 to a servo angle of 0–180.
+### 为什么使用map()而不是除以4？
+对于 0–1023 至 0–255， `reading / 4` 给出相同的结果。 `map()` 更清晰，适用于任何范围 - 例如 0-1023 到 0-180 的伺服角度。
 
-### Can analogWrite() output a real analog voltage?
-No. On the UNO it makes PWM: fast on/off pulses at 5 V. An LED or motor averages them, so they behave as if the voltage were lower.
+### AnalogWrite()可以输出真实的模拟电压吗？
+不会。在 UNO 上，它产生 PWM：5 V 的快速开/关脉冲。LED 或电机对它们进行平均，因此它们的行为就像电压较低一样。
 
-## What's next
+## 下一步
 
-One LED, one brightness. Now control three at once and mix any colour you like: [the RGB LED project](/learn/rgb-led-arduino/).
+一颗 LED，一种亮度。现在一次控制三个并混合您喜欢的任何颜色： [RGB LED 项目](/learn/rgb-led-arduino/).

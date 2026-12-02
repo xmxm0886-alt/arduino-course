@@ -1,78 +1,78 @@
 ---
-title: SSD1306 OLED display with Arduino: I²C wiring and drawing code
-description: The 0.96" SSD1306 OLED explained: 128 × 64 pixels over two I²C wires, the A4/A5 wiring, how pixels are stored and code to draw text and bars. Try it live in 3D.
-lead: A whole screen on just two data wires. The little 0.96-inch OLED shows numbers, words, bars and pictures — perfect for giving your project a face. Here's how it works and how to draw on it.
+title: 带Arduino的SSD1306 OLED显示屏：I²C接线和绘图代码
+description: 0.96" SSD1306 OLED 解释：通过两条 I²C 线实现 128 × 64 像素、A4/A5 接线、像素存储方式以及绘制文本和条形的代码。在 3D 模式下实时尝试。
+lead: 只需两根数据线即可显示整个屏幕。 0.96 英寸的小型 OLED 显示屏可显示数字、文字、条形图和图片 - 非常适合为您的项目提供外观。以下是它的工作原理以及如何利用它进行绘制。
 kind: component
 level: Beginner
 order: 117
 image: oled-3d.jpg
-imageAlt: A small 0.96-inch OLED display module with four pins labelled GND, VCC, SCL and SDA, shown in the 3D lab
+imageAlt: 3D 实验台中显示的小型 0.96 英寸 OLED 显示模块，具有四个标记为 GND、VCC、SCL 和 SDA 的引脚
 og: oled-part-og.jpg
 date: 2026-10-29
 parts: [uno, usb, jumpers, oled]
 related: [plant-watering-monitor-soil-sensor-oled, capacitive-soil-moisture-sensor, digital-vs-analog-arduino, what-is-arduino]
 ---
-# The SSD1306 OLED display
+# SSD1306 OLED显示屏
 
-## What it is
+## 它是什么
 
-This is a tiny **0.96-inch screen** with **128 × 64 pixels**, driven by a chip called the **SSD1306**. Each pixel is its own little light (that is what OLED means: organic LED), so there is no backlight — black is truly black and the text is sharp and bright.
+这是一个小 **0.96英寸屏幕** 和 **128 × 64 像素**，由一个称为 **SSD1306**。每个像素都有自己的小光（这就是 OLED 的意思：有机 LED），因此没有背光 - 黑色才是真正的黑色，文本清晰明亮。
 
-It talks to the Arduino over **I²C**, a way to send data on just **two wires**. With power and ground that makes four pins in total. [See it in 3D](/#/components/oled).
+它与 Arduino 进行对话 **I²C**，一种发送数据的方法 **两根电线**。电源和接地总共有四个引脚。 [以 3D 方式观看](/#/components/oled).
 
-## How it works
+## 它是如何运作的
 
-### I²C: two wires, many devices
+### I²C：两根线，许多设备
 
-I²C (say "I-squared-C") uses one wire for the clock, **SCL**, and one for the data, **SDA**. Every device on the wires has an **address**; this screen answers to **0x3C**. The Arduino says "0x3C, listen", then sends bytes. On the UNO, I²C lives on fixed pins: **SDA is A4** and **SCL is A5**.
+I²C（即“I-squared-C”）使用一根线作为时钟， **SCL**，还有一个数据， **SDA**。电线上的每个设备都有一个 **地址**;该屏幕回答 **0x3C**。 Arduino 说“0x3C，听”，然后发送字节。在 UNO 上，I²C 位于固定引脚上： **SDA是A4** 和 **SCL是A5**.
 
-### The picture is in memory
+### 记忆中的画面
 
-The screen keeps the picture in **1 KB** of memory: 128 × 64 pixels ÷ 8 = 1024 bytes. Each byte holds a column of **8 pixels** stacked on top of each other, so the screen is split into **8 horizontal bands** (called *pages*) of 128 bytes.
+屏幕保留图像 **1 KB** 内存大小：128 × 64 像素 ÷ 8 = 1024 字节。每个字节包含一列 **8像素** 彼此堆叠在一起，因此屏幕被分成 **8 个水平带** （称为 *页面*) 128 字节。
 
-Your sketch never draws straight onto the glass. The library keeps a copy of that 1 KB in the Arduino's RAM, you draw into the copy, and **`display()` sends the whole picture** over I²C in one go. Our 3D lab simulates the real SSD1306 commands, byte by byte, so the 3D screen shows exactly what your code sent.
+你的程序永远不会直接画在玻璃上。该库在 Arduino 的 RAM 中保留了该 1 KB 的副本，您可以将其绘制到该副本中，然后 **`display()` 发送整张图片** 一次性通过 I²C。我们的 3D 实验台逐字节模拟真实的 SSD1306 命令，因此 3D 屏幕准确显示您的代码发送的内容。
 
-| | Value |
+| | 数值 |
 |---|---|
-| Pixels | 128 × 64 |
-| Memory | 1024 bytes (8 pages × 128) |
-| Text at size 1 | 6 × 8 pixels a letter: 21 letters × 8 lines |
-| Text at size 2 | 12 × 16 pixels: 10 letters × 4 lines |
-| I²C address | 0x3C |
+| 像素 | 128 × 64 |
+| 记忆 | 1024字节（8页×128） |
+| 文字大小为 1 | 6 × 8 像素一个字母：21 个字母 × 8 行 |
+| 文字大小为 2 | 12×16像素：10个字母×4行 |
+| I²C 地址 | 0x3C |
 
-> **Did you know?** That 1 KB copy uses **half** of the UNO's 2 KB of RAM. It's why big sketches with an OLED can suddenly run out of memory.
+> **你知道吗？** 该 1 KB 副本使用 **一半** UNO 的 2 KB RAM。这就是为什么使用 OLED 的大型程序可能会突然耗尽内存。
 
-## Pins
+## 引脚
 
-| Pin | Goes to | What it does |
+| 别针 | 前往 | 它的作用 |
 |---|---|---|
-| GND | GND | Ground |
-| VCC | 5V | Power (works from 3.3 V too) |
-| SCL | A5 | The I²C clock |
-| SDA | A4 | The I²C data |
+| GND | GND | 地面 |
+| VCC | 5V | 电源（也可在 3.3 V 电压下工作） |
+| SCL | A5 | I²C 时钟 |
+| SDA | A4 | I²C 数据 |
 
-## How to wire it to an Arduino
+## 如何将其连接到 Arduino
 
-Four jumper wires, no breadboard:
+四根跳线，无面包板：
 
-1. **GND → GND**
-2. **VCC → 5V**
+1. **接地 → 接地**
+2. **VCC→5V**
 3. **SCL → A5**
 4. **SDA → A4**
 
-> **Warning:** Check the order printed on your module — some boards put VCC first. Wired backwards, the screen burns (in our 3D lab, and often in real life).
+> **警告：** 检查模块上打印的顺序 — 有些板将 VCC 放在第一位。如果接反，屏幕就会烧坏（在我们的 3D 实验台中，在现实生活中也经常如此）。
 
-::: 3d plant "Water the plant and watch the percentage and the bar change on the OLED"
+::: 3d plant "给植物浇水并观察 OLED 上的百分比和条形变化"
 
-## Example code
+## 示例代码
 
-From the [plant monitor](/learn/plant-watering-monitor-soil-sensor-oled/), which shows soil moisture as a number, a bar and a mood:
+从 [工厂监控器](/learn/plant-watering-monitor-soil-sensor-oled/)，它将土壤湿度显示为数字、条形图和情绪：
 
 ```cpp
 #include <OLED.h>
 OLED screen;
 const int SENSOR = A0;
-const int DRY = 520, WET = 260;   // readings in dry air and in water
+const int DRY = 520, WET = 260;   // 干燥空气和水中的读数
 
 void setup() {
   screen.begin();
@@ -101,52 +101,52 @@ void loop() {
 }
 ```
 
-- **`#include <OLED.h>`** and **`OLED screen;`** — our 3D lab's small OLED library. **`screen.begin()`** sets the screen up at address 0x3C.
-- **`clearDisplay()`** wipes the copy in RAM (not the glass — yet).
-- **`setTextSize(3)`** makes letters 18 × 24 pixels; **`setCursor(0, 0)`** puts the next text in the top-left corner. x goes right, y goes **down**.
-- **`drawRect(0, 28, 128, 10, WHITE)`** draws an outline: x, y, width, height. **`fillRect(...)`** fills one — here a bar `percent * 124 / 100` pixels long.
-- **`display()`** sends the finished picture. Forget it and the screen never changes.
+- **`#include <OLED.h>`** 和 **`OLED screen;`** — 我们 3D 实验台的小型 OLED 库。 **`screen.begin()`** 将屏幕设置在地址 0x3C 处。
+- **`clearDisplay()`** 擦除 RAM 中的副本（尚未擦除玻璃）。
+- **`setTextSize(3)`** 将字母设为 18 × 24 像素； **`setCursor(0, 0)`** 将下一个文本放在左上角。 x 向右移动，y 向右移动 **向下**.
+- **`drawRect(0, 28, 128, 10, WHITE)`** 绘制轮廓：x、y、宽度、高度。 **`fillRect(...)`** 填满一个——这里是一个酒吧 `percent * 124 / 100` 像素长。
+- **`display()`** 发送完成的图片。忘记它，屏幕就永远不会改变。
 
-> **Tip:** On a real board, install the **Adafruit SSD1306** library. Its drawing functions have the same names (`clearDisplay`, `setTextSize`, `setCursor`, `print`, `drawRect`, `fillRect`, `display`); only the start differs: `Adafruit_SSD1306 screen(128, 64, &Wire, -1);`, then `screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);` and `screen.setTextColor(WHITE);`.
+> **提示：** 在真实的板上，安装 **阿达水果 SSD1306** 图书馆。它的绘图函数具有相同的名称（`clearDisplay`, `setTextSize`, `setCursor`, `print`, `drawRect`, `fillRect`, `display`）；只是开始不同： `Adafruit_SSD1306 screen(128, 64, &Wire, -1);`， 然后 `screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);` 和 `screen.setTextColor(WHITE);`.
 
-## Common mistakes
+## 常见错误
 
-- **The screen stays black.** No `display()` call, SDA and SCL swapped, or the wrong address. Most 0.96" modules use 0x3C; a few use 0x3D.
-- **Old text is still there.** Call `clearDisplay()` before drawing a new frame, or the new picture is drawn over the old one.
-- **Text runs off the edge.** At size 2 only 10 letters fit on a line; the rest wraps to the next line.
-- **SDA/SCL on other pins.** On the UNO, I²C is only on A4 and A5 (also copied to the two pins next to AREF).
+- **屏幕保持黑色。** 不 `display()` 调用、SDA 和SCL 交换、或者地址错误。大多数 0.96" 模块使用 0x3C；少数使用 0x3D。
+- **旧文本仍然存在。** 称呼 `clearDisplay()` 在绘制新的框架之前，或者在旧的框架上绘制新的框架。
+- **文字超出边缘。** 尺寸为 2 时，一行只能容纳 10 个字母；其余部分换行到下一行。
+- **其他引脚上的 SDA/SCL。** 在 UNO 上，I²C 仅位于 A4 和 A5 上（也复制到 AREF 旁边的两个引脚）。
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? Which UNO pins does the OLED's SDA wire go to?
+? OLED 的 SDA 线连接到哪个 UNO 引脚？
 - A4 *
 - A5
-- Pin 13
-= On the UNO, SDA is A4 and SCL is A5.
-? You drew text but the screen didn't change. What is missing?
-- display() *
-- clearDisplay()
-- setTextSize()
-= Drawing happens in RAM; display() sends the picture to the screen.
-? How many bytes does a 128 × 64 picture take?
+- 引脚 13
+= 在UNO上，SDA是A4，SCL是A5。
+? 您绘制了文本，但屏幕没有变化。缺什么？
+- 展示（） *
+- 清除显示()
+- 设置文本大小()
+= 绘图发生在 RAM 中； display() 将图片发送到屏幕。
+? 一张128×64的图片需要多少字节？
 - 1024 *
 - 8192
 - 128
-= 128 × 64 pixels ÷ 8 pixels per byte = 1024 bytes.
+= 128 × 64 像素 ÷ 每字节 8 像素 = 1024 字节。
 :::
 
-## Questions people ask
+## 常见问题
 
-### What is the I²C address of the SSD1306 OLED?
-Almost always **0x3C**. Some modules use 0x3D (often marked "0x7A/0x78" on the back, which are the same addresses written differently). An I²C scanner sketch will tell you for sure.
+### SSD1306 OLED 的 I²C 地址是多少？
+几乎总是 **0x3C**。有些模块使用0x3D（通常在背面标记“0x7A/0x78”，这是相同的地址，写法不同）。 I²C 扫描仪程序可以肯定地告诉您。
 
-### Can I use the OLED with other I²C sensors?
-Yes. I²C is a shared bus: several devices hang on the same SDA and SCL wires, each with its own address.
+### 我可以将 OLED 与其他 I²C 传感器一起使用吗？
+是的。 I²C 是共享总线：多个设备挂在相同的 SDA 和 SCL 线上，每个设备都有自己的地址。
 
-### Why is my OLED display upside down?
-The screen can be flipped by a command; libraries offer `setRotation(2)` (Adafruit) to turn it 180°.
+### 为什么我的 OLED 显示屏是上下颠倒的？
+可通过命令翻转屏幕；图书馆提供 `setRotation(2)` (Adafruit) 将其旋转 180°。
 
-## Where it is used
+## 使用地点
 
-The OLED is the face of the [plant monitor](/learn/plant-watering-monitor-soil-sensor-oled/), together with the [capacitive soil moisture sensor](/learn/capacitive-soil-moisture-sensor/).
+OLED是OLED的脸面 [工厂监控器](/learn/plant-watering-monitor-soil-sensor-oled/)，连同 [电容式土壤湿度传感器](/learn/capacitive-soil-moisture-sensor/).

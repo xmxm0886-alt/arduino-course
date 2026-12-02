@@ -1,14 +1,11 @@
 /* Learn Arduino — tutorials. Plain, fast, readable; the 3D lab's colours. */
-@font-face { font-family: 'Nunito'; src: url('/learn/fonts/nunito.woff2') format('woff2'); font-weight: 200 1000; font-display: swap; }
+@font-face { font-family: 'Nunito'; src: url('fonts/nunito.woff2') format('woff2'); font-weight: 200 1000; font-display: swap; }
 :root {
-  color-scheme: light dark;
-  --bg: #F4F6F9; --card: #FFFFFF; --ink: #14202E; --ink-2: #4A5A6E; --line: #DCE3EC;
-  --accent: #0E7C86; --accent-2: #0A6A73; --accent-soft: #DDF3F4; --warn: #B45309; --warn-soft: #FFF4E5;
+  color-scheme: light;
+  --bg: #E9F5EF; --card: #FFFFFF; --ink: #12261E; --ink-2: #425F54; --line: #CDDFD5;
+  --accent: #087957; --accent-2: #096448; --accent-soft: #DDF2E8; --warn: #B45309; --warn-soft: #FFF4E5;
   --code-bg: #0F1B2A; --code-ink: #E3ECF7;
   --radius: 16px; --shadow: 0 8px 24px rgba(20, 32, 46, 0.08);
-}
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #0D1520; --card: #141F2D; --ink: #E6EDF6; --ink-2: #A3B2C5; --line: #243246; --accent: #3CC4CE; --accent-2: #5BD6DE; --accent-soft: #123A40; --warn: #F5B355; --warn-soft: #3A2A12; --code-bg: #0A121C; }
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
@@ -42,7 +39,7 @@ h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.12; margin: .3rem 0 .6rem
 
 /* the project live in 3D: a picture with a Play button, then the 3D lab's own view in a frame */
 .lab3d { margin: 1.4rem 0; }
-.lab3d__frame { position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius); overflow: hidden; background: #E8EDF3; border: 1px solid var(--line); box-shadow: var(--shadow); cursor: pointer; }
+.lab3d__frame { position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius); overflow: hidden; background: #E9F5EF; border: 1px solid var(--line); box-shadow: var(--shadow); cursor: pointer; }
 .lab3d__frame img { width: 100%; height: 100%; object-fit: cover; display: block; border: 0 !important; border-radius: 0 !important; transition: transform .4s ease, filter .3s ease; }
 .lab3d__frame:hover img { transform: scale(1.02); filter: saturate(1.1); }
 .lab3d__play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 20px 10px 10px; border: 0; border-radius: 999px; background: var(--accent); color: #fff; font: inherit; text-align: left; cursor: pointer; box-shadow: 0 10px 30px rgba(14, 124, 134, .45); animation: pulse 2.4s ease-in-out infinite; }

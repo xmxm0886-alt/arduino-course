@@ -1,72 +1,72 @@
 ---
-title: Arduino UNO pinout explained — digital, analog, PWM and power pins
-description: Every pin on the Arduino UNO explained simply: D0–D13, the ~ PWM pins, A0–A5, 5V, 3.3V and GND, and how much current each can give. Try it live in 3D.
-lead: The UNO has 32 holes along its edges, and each group has one job. Learn the map once and every wiring diagram suddenly makes sense — and you will know which pins can dim an LED, read a knob, or must never touch each other.
+title: Arduino UNO 引脚排列说明 - 数字、模拟、PWM 和电源引脚
+description: Arduino UNO 上的每个引脚都解释得很简单：D0–D13、~ PWM 引脚、A0–A5、5V、3.3V 和 GND，以及每个引脚可以提供多少电流。尝试一下现场的 3D 效果。
+lead: UNO 的边缘有 32 个孔，每组都有一份工作。了解一次地图后，每个接线图都会突然变得有意义，您将知道哪些引脚可以调暗 LED、读取旋钮，或者绝对不能相互接触。
 kind: component
 level: Beginner
 order: 100
 image: uno-3d.jpg
-imageAlt: An Arduino UNO R3 board in 3D, seen from above, with its pin headers along both long edges
+imageAlt: Arduino UNO R3 板的 3D 俯视图，其排针位于两个长边
 og: uno-part-og.jpg
 date: 2026-10-29
 parts: [uno, usb]
 related: [meet-the-arduino-uno-board, digital-vs-analog-arduino, pwm-explained-analogwrite, short-circuits-how-not-to-burn-your-arduino]
 ---
-# The Arduino UNO pinout
+# Arduino UNO 引脚排列
 
-## What it is
+## 它是什么
 
-The Arduino UNO is a small board built around one chip, the **ATmega328P microcontroller** — a tiny computer that runs one program (a *sketch*) on its own. You write the sketch on your computer, upload it over USB, and the board runs it again and again for as long as it has power.
+Arduino UNO 是一块围绕一个芯片构建的小板， **ATmega328P微控制器** — 一台运行一个程序的微型计算机（ *程序*）自己。您在计算机上编写程序，通过 USB 上传，只要有电，开发板就会一次又一次地运行它。
 
-Everything the board does with the outside world goes through its **pins**: the black sockets (headers) along the two long edges. Wires plug straight into them. [See it in 3D](/#/components/uno) and turn it around while you read.
+开发板与外界所做的一切都经过其 **引脚**：沿着两个长边的黑色插座（接头）。电线直接插入其中。 [以 3D 方式观看](/#/components/uno) 并在阅读时将其翻过来。
 
-## How it works inside
+## 内部如何运作
 
-The chip runs at **16 MHz** (16 million steps a second). It keeps your program in **32 KB of flash** memory, which stays when the power is off, and its variables in **2 KB of RAM**, which does not. The board itself works at **5 V**.
+该芯片运行在 **16兆赫** （每秒 1600 万步）。它让你的程序保持在 **32 KB 闪存** 内存，断电时仍保留，其变量在 **2 KB 内存**，但事实并非如此。开发板本身工作于 **5 V**.
 
-Each pin is wired to the chip. The program decides, pin by pin, whether it is an **output** (the chip puts 5 V or 0 V on it) or an **input** (the chip only looks at the voltage that is there). That is all `pinMode()` does.
+每个引脚都连接到芯片。程序逐个引脚决定它是否是一个 **输出** （芯片施加 5 V 或 0 V 电压）或 **输入** （芯片只查看那里的电压）。这就是全部 `pinMode()` 做。
 
-## The pins
+## 引脚
 
-| Pins | What they do |
+| 引脚 | 他们做什么 |
 |---|---|
-| D0–D13 | Digital inputs and outputs: HIGH (5 V) or LOW (0 V). D0 and D1 also carry the serial monitor |
-| ~3 ~5 ~6 ~9 ~10 ~11 | PWM pins: `analogWrite()` 0–255 can dim an LED or set a motor's speed |
-| A0–A5 | Analog inputs: `analogRead()` turns 0–5 V into a number 0–1023. A4 = SDA and A5 = SCL for I²C |
-| 5V · 3.3V | Power for your parts |
-| GND | Ground — every circuit returns here |
+| D0–D13 | 数字输入和输出：高 (5 V) 或低 (0 V)。 D0和D1还带有串口监视器 |
+| ~3 ~5 ~6 ~9 ~10 ~11 | 脉宽调制引脚： `analogWrite()` 0–255 可以调暗 LED 或设置电机速度 |
+| A0–A5 | 模拟输入： `analogRead()` 将 0–5 V 转换为数字 0–1023。对于 I²C，A4 = SDA 和 A5 = SCL |
+| 5V · 3.3V | 为您的零件提供动力 |
+| GND | 接地——每个电路都返回这里 |
 
-The little **~** printed next to a pin number means it can do PWM (pulse-width modulation: switching on and off very fast to fake a level in between). Read [PWM explained](/learn/pwm-explained-analogwrite/) for the full story, and [digital vs analog](/learn/digital-vs-analog-arduino/) for why A0–A5 give numbers while D2–D13 give only HIGH or LOW.
+小的 **~** 印在引脚号旁边意味着它可以进行 PWM（脉冲宽度调制：非常快地打开和关闭以伪造中间的电平）。读 [脉宽调制解释](/learn/pwm-explained-analogwrite/) 完整的故事，以及 [数字与模拟](/learn/digital-vs-analog-arduino/) 为什么 A0–A5 给出数字，而 D2–D13 只给出 HIGH 或 LOW。
 
-> **Did you know?** The analog pins can also be used as ordinary digital pins. In code they are numbered 14 to 19 (A0 = 14).
+> **你知道吗？** 模拟引脚也可以用作普通数字引脚。在代码中，它们的编号为 14 到 19 (A0 = 14)。
 
-## How much current a pin can give
+## 一个引脚可以提供多少电流
 
-This is the number that keeps your board alive:
+这是让你的主板保持活力的数字：
 
-| | Current |
+| | 当前的 |
 |---|---|
-| Safe for one pin | 20 mA |
-| Absolute maximum for one pin | 40 mA |
-| An LED with a 220 Ω resistor | about 14 mA ✔ |
-| A small DC motor | about 500 mA ✘ — needs a transistor |
+| 一根针安全 | 20毫安 |
+| 一根引脚的绝对最大值 | 40毫安 |
+| 带有 220 Ω 电阻的 LED | 约 14 毫安✔ |
+| 小型直流电机 | 约 500 mA ✘ — 需要晶体管 |
 
-In our 3D lab a pin that has to give **more than 40 mA is damaged** and stops working, just like on a real board. And if **5V is wired straight to GND**, the board is short-circuited: more than 1 A flows and the whole board is burnt. Read [how not to burn your Arduino](/learn/short-circuits-how-not-to-burn-your-arduino/) before you build anything with motors.
+在我们的 3D 实验台中，必须提供一个引脚 **超过40mA损坏** 然后停止工作，就像在真正的板上一样。如果 **5V 直接连接至 GND**，板子短路：超过1A流过，整块板烧毁。读 [如何不烧毁你的Arduino](/learn/short-circuits-how-not-to-burn-your-arduino/) 在你用电机建造任何东西之前。
 
-## How to wire things to it
+## 如何将东西连接到它
 
-Every circuit is a loop: out of a pin (or 5V), through your parts, and back to **GND**. If a part does not work, the first question is always: *is its minus side really connected to GND?*
+每个电路都是一个循环：从引脚（或 5V）开始，通过您的部件，然后返回 **GND**。如果某个部件不起作用，第一个问题始终是： *它的负端真的连接到GND吗？*
 
-- An output (LED, buzzer): a digital pin → the part → GND.
-- An input (button, knob, sensor): 5V and GND power it, and its signal goes to a pin — digital for on/off, A0–A5 for "how much".
-- Power for the board: the USB cable gives 5 V. The round jack takes 7–12 V when you are away from a computer.
+- 输出（LED、蜂鸣器）：数字引脚 → 部件 → GND。
+- 输入（按钮、旋钮、传感器）：5V 和 GND 为其供电，其信号发送至引脚 — 数字表示开/关，A0–A5 表示“多少”。
+- 开发板电源：USB 电缆提供 5 V 电压。当您远离计算机时，圆形插孔需要 7-12 V 电压。
 
-## Example code
+## 示例代码
 
-You can try the UNO with nothing plugged in: pin 13 is joined to a tiny LED marked **L** on the board. This is the sketch of our first project:
+您可以在不插入任何东西的情况下尝试 UNO：引脚 13 连接到一个带有标记的微型 LED **L** 在黑板上。这是我们第一个项目的程序：
 
 ```cpp
-// The board's own LED (marked L) is on pin 13.
+// 板载 L 指示灯连接到 13 号引脚。
 int blinks = 0;
 
 void setup() {
@@ -86,54 +86,54 @@ void loop() {
 }
 ```
 
-- **`LED_BUILTIN`** is just another name for 13.
-- **`Serial.begin(9600)`** opens the link to your computer over USB — through pins D0 and D1, which is why you should leave those two free.
-- **`Serial.println()`** sends a line of text to the serial monitor.
+- **`LED_BUILTIN`** 只是13的另一个名字。
+- **`Serial.begin(9600)`** 通过 USB 引脚 D0 和 D1 打开与计算机的链接，这就是为什么您应该将这两个引脚留空。
+- **`Serial.println()`** 向串口监视器发送一行文本。
 
-::: 3d board "Press Run and watch the L LED next to pin 13 blink while the serial monitor counts"
+::: 3d board "按“运行”并在串口监视器计数时观察引脚 13 旁边的 L LED 闪烁"
 
-## Common mistakes
+## 常见错误
 
-- **Using D0 or D1 for a part.** They share the USB serial line, so uploads and the serial monitor fail. Start at D2.
-- **`analogWrite()` on a pin without ~.** Pins like 7 or 13 can only be fully on or off. Use 3, 5, 6, 9, 10 or 11 to dim.
-- **Forgetting GND.** The part and the board must share ground, or no current can flow back.
-- **A motor straight on a pin.** It wants far more than 40 mA. Use a transistor.
-- **5V touching GND.** A short circuit — the fastest way to kill a board.
+- **将 D0 或 D1 用于零件。** 它们共享 USB 串行线，因此上传和串口监视器失败。从 D2 开始。
+- **`analogWrite()` 在没有~的针上。** 7 或 13 等引脚只能完全打开或关闭。使用 3、5、6、9、10 或 11 进行调暗。
+- **忘记接地。** 该部件和电路板必须共用地，否则电流不会回流。
+- **直接安装在销钉上的电机。** 它需要远超过 40 mA 的电流。使用晶体管。
+- **5V 接触 GND。** 短路——毁坏电路板的最快方法。
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? Which of these pins can dim an LED with analogWrite()?
+? 以下哪些引脚可以使用 AnalogWrite() 对 LED 进行调光？
 - 7
 - 9 *
 - 13
-= Only the pins marked ~ (3, 5, 6, 9, 10, 11) can do PWM.
-? What number does analogRead() give for 5 V on A0?
+= 只有标记为 ~ (3, 5, 6, 9, 10, 11) 的引脚可以进行 PWM。
+? 对于 A0 上的 5 V 电压，analogRead() 给出的数字是多少？
 - 255
 - 1023 *
 - 5000
-= The analog pins turn 0–5 V into 0–1023.
-? What is the absolute most current one pin can give?
-- 4 mA
-- 40 mA *
+= 模拟引脚将 0–5 V 转换为 0–1023。
+? 一个引脚可以提供的绝对最大电流是多少？
+- 4毫安
+- 40毫安 *
 - 1 A
-= 20 mA is comfortable; above 40 mA the pin is damaged.
+= 20mA比较舒服；超过 40 mA 引脚已损坏。
 :::
 
-## Questions people ask
+## 常见问题
 
-### How many pins does the Arduino UNO have?
-It has 14 digital pins (D0–D13), 6 of which can do PWM, and 6 analog inputs (A0–A5). On top of that come the power pins: 5V, 3.3V, VIN and several GND pins.
+### Arduino UNO 有多少个引脚？
+它有 14 个数字引脚 (D0–D13)，其中 6 个可以执行 PWM，以及 6 个模拟输入 (A0–A5)。最重要的是电源引脚：5V、3.3V、VIN 和几个 GND 引脚。
 
-### What is the difference between the 5V and 3.3V pins?
-Both give power for your parts. Most beginner sensors and modules here use 5V; 3.3V is for parts that would be damaged by 5 V. Neither should ever be wired straight to GND.
+### 5V 和 3.3V 引脚有什么区别？
+两者都为您的零件提供动力。这里大多数初学者传感器和模块都使用 5V； 3.3V 适用于可能被 5V 损坏的部件。两者都不应直接连接到 GND。
 
-### Can I power the Arduino UNO without a computer?
-Yes. Plug a 7–12 V adapter or battery pack into the round jack, or use a USB power bank. The sketch you uploaded last starts by itself.
+### 我可以在没有计算机的情况下为 Arduino UNO 供电吗？
+是的。将 7–12 V 适配器或电池组插入圆形插孔，或使用 USB 移动电源。您上次上传的程序会自行启动。
 
-### Why are some pins marked with a ~ sign?
-The ~ marks the six PWM pins. They can switch on and off hundreds of times a second, which lets `analogWrite()` set brightness or speed instead of only on and off.
+### 为什么有些引脚标有 ~ 符号？
+~ 标记了六个 PWM 引脚。它们每秒可以开关数百次，这让 `analogWrite()` 设置亮度或速度，而不仅仅是打开和关闭。
 
-## Where it is used
+## 使用地点
 
-In every project here — it is the brain. Start with [meet the board](/learn/meet-the-arduino-uno-board/), then plug in your first part in [Blink an LED](/learn/blink-an-led/).
+这里的每个项目都是大脑。开始于 [与开发板会面](/learn/meet-the-arduino-uno-board/)，然后将您的第一部分插入 [闪烁 LED](/learn/blink-an-led/).

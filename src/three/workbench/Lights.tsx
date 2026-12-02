@@ -1,13 +1,11 @@
-import { useThemeStore } from '../../theme/themeStore';
-import { THEMES } from '../../theme/themes';
+import { SCENE } from '../../theme/themes';
 import type { Quality } from './quality';
 
 // Soft, low-contrast light for the matte illustration look.
 export function Lights({ quality }: { quality: Quality }) {
-  const theme = useThemeStore((s) => s.theme);
   return (
     <>
-      <hemisphereLight args={['#FFF9EF', '#B9AC93', THEMES[theme].scene.hemi]} />
+      <hemisphereLight args={['#FFF9EF', '#B9AC93', SCENE.hemi]} />
       <directionalLight
         color="#FFF4E2"
         intensity={1.9}

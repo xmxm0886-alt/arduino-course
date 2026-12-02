@@ -1,21 +1,16 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { t } from '../../i18n/en';
 import { useQualityStore } from '../../state/qualityStore';
-import { useThemeStore } from '../../theme/themeStore';
-import type { ThemeName } from '../../theme/themes';
-
-const SWATCHES: { name: ThemeName; bg: string; accent: string }[] = [
-  { name: 'lab', bg: '#E8EDF2', accent: '#2563EB' },
-  { name: 'mint', bg: '#E9F5EF', accent: '#10B981' },
-];
 
 // Dev builds and the on-device test build (vite --mode device) show the fps chip; tapping it cycles the quality tier.
 export const SHOW_FPS = import.meta.env.DEV || import.meta.env.VITE_SHOW_FPS === '1';
 
+const QUALITY_LABEL = { desktop: '高画质', phone: '标准画质', low: '低画质' };
+
 function FpsChip() {
   const { tier, cycle } = useQualityStore();
-  return <button type="button" className="fps" onClick={cycle} title="Quality tier (tap to change)"><span id="fps">-- fps</span> · {tier}</button>;
+  return <button type="button" className="fps" onClick={cycle} title="点击切换画质"><span id="fps">-- fps</span> · {QUALITY_LABEL[tier]}</button>;
 }
 
 export function Header() {
@@ -29,48 +24,6 @@ export function Header() {
       </div>
       {SHOW_FPS && <FpsChip />}
     </header>
-  );
-}
-
-// Settings slides in from the side: themes and About.
-export function SettingsPanel({ open, onClose, onAbout }: { open: boolean; onClose(): void; onAbout(): void }) {
-  const { theme, setTheme } = useThemeStore();
-  const closeRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    closeRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    addEventListener('keydown', onKey);
-    return () => removeEventListener('keydown', onKey);
-  }, [open, onClose]);
-
-  if (!open) return null;
-  return (
-    <div className="side-menu__backdrop" onClick={onClose}>
-      <aside className="side-menu" role="dialog" aria-modal="true" aria-label={t('settings.title')} onClick={(e) => e.stopPropagation()}>
-        <div className="side-menu__head">
-          <h2>{t('settings.title')}</h2>
-          <button ref={closeRef} type="button" className="icon-btn" aria-label={t('menu.close')} onClick={onClose}>
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
-          </button>
-        </div>
-        <h3>{t('menu.theme')}</h3>
-        <div className="side-menu__themes">
-          {SWATCHES.map((s) => (
-            <button key={s.name} type="button" aria-label={t(`theme.${s.name}`)} aria-pressed={theme === s.name}
-              className={`side-menu__theme${theme === s.name ? ' is-on' : ''}`} onClick={() => setTheme(s.name)}>
-              <i style={{ background: `linear-gradient(135deg, ${s.bg} 50%, ${s.accent} 50%)` }} aria-hidden />
-              <span>{t(`themeName.${s.name}`)}</span>
-            </button>
-          ))}
-        </div>
-        <button type="button" className="side-menu__item" onClick={() => { onClose(); onAbout(); }}>
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.5h.01" /></svg>
-          {t('about.open')}
-        </button>
-      </aside>
-    </div>
   );
 }
 

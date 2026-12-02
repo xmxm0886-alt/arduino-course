@@ -1,18 +1,18 @@
-// Builds the tutorials (learnarduino.tech/learn/…) as plain, fast HTML pages from content/learn/*.md, into dist/learn — after
-// `vite build` (npm run build runs it). Each page is HTML, one stylesheet and a few lines of our own script. The tutorials are
-// where Learn Arduino earns: they carry Google AdSense (non-personalized ads: many readers are school students). Nothing else from
-// other sites, and the 3D lab itself never shows ads.
+// Builds the Chinese tutorials from content/learn into the selected output directory.
 //   node tools/learn/build.mjs [outDir=dist]
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { escapeHtml, frontMatter, inline, readingMinutes, render } from './markdown.mjs';
 
-export const SITE = 'https://learnarduino.tech';
-export const ADSENSE = 'ca-pub-8562469101558842'; // the AdSense account (public/ads.txt names it too)
+const owner = process.env.PAGES_OWNER;
+const repo = process.env.PAGES_REPO;
+const sitePath = repo?.toLowerCase() === `${owner?.toLowerCase()}.github.io` ? '' : `/${repo}`;
+export const SITE = owner && repo ? `https://${owner}.github.io${sitePath}` : 'https://learnarduino.tech';
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const CONTENT = path.join(ROOT, 'content/learn');
-const KINDS = { project: 'Projects', component: 'Components', guide: 'Guides' };
+const levelName = (level) => level === 'Intermediate' ? '进阶' : '入门';
+const KINDS = { project: '实验项目', component: '电子元件', guide: '基础指南' };
 
 // Every card and share card shows ONE component on its own (its clean 3D render from src/assets/components), never the whole
 // bench: a project shows its main part, a component itself, a guide the part it is about.
@@ -26,33 +26,33 @@ const GUIDE_PART = {
 // the component an article's card shows (a file in src/assets/components, copied to /learn/parts/)
 export const thumbOf = (a) => (a.kind === 'project' ? MAIN[a.project] : a.kind === 'component' ? a.image?.replace(/-3d\.jpg$/, '') : GUIDE_PART[a.slug] ?? 'uno');
 
-// What a project needs (the "What you need" box). Pictures are the components' own 3D renders. Buy links come from
+// What a project needs (the "所需器材" box). Pictures are the components' own 3D renders. Buy links come from
 // content/learn/affiliate.json (part id → URL) when there are any: they are marked as sponsored, with a note saying so.
 export const PARTS = {
-  uno: { name: 'Arduino UNO R3 (or a compatible board)', img: 'uno' },
-  usb: { name: 'USB cable (A to B)' },
-  breadboard: { name: 'Half-size breadboard', img: 'breadboard' },
-  jumpers: { name: 'Jumper wires (male–male)' },
-  led: { name: '5 mm LED', img: 'led' },
-  'resistor-220': { name: '220 Ω resistor', img: 'resistor' },
-  'resistor-1k': { name: '1 kΩ resistor', img: 'resistor' },
-  'resistor-10k': { name: '10 kΩ resistor', img: 'resistor' },
-  button: { name: 'Push button (6 mm)', img: 'button' },
-  pot: { name: '10 kΩ potentiometer', img: 'pot' },
-  rgb: { name: 'RGB LED (common cathode)', img: 'rgb' },
-  ldr: { name: 'Light sensor (LDR)', img: 'ldr' },
-  hcsr04: { name: 'HC-SR04 ultrasonic distance sensor', img: 'hcsr04' },
-  buzzer: { name: 'Passive piezo buzzer', img: 'buzzer' },
-  servo: { name: 'SG90 micro servo', img: 'servo' },
-  motor: { name: 'Small DC motor', img: 'motor' },
-  npn: { name: 'TIP120 transistor', img: 'npn' },
-  diode: { name: '1N4001 diode', img: 'diode' },
-  tmp36: { name: 'TMP36 temperature sensor', img: 'tmp36' },
-  stepper: { name: '28BYJ-48 stepper + ULN2003 driver', img: 'stepper' },
-  oled: { name: '0.96" I²C OLED display', img: 'oled' },
-  soil: { name: 'Capacitive soil-moisture sensor', img: 'soil' },
-  fsr: { name: 'Force-sensing resistor (FSR)', img: 'fsr' },
-  traffic: { name: 'Traffic-light LED module', img: 'traffic' },
+  uno: { name: 'Arduino UNO R3 或兼容开发板', img: 'uno' },
+  usb: { name: 'USB A 转 B 数据线' },
+  breadboard: { name: '半尺寸面包板', img: 'breadboard' },
+  jumpers: { name: '公对公跳线' },
+  led: { name: '5 mm 发光二极管', img: 'led' },
+  'resistor-220': { name: '220 Ω 电阻', img: 'resistor' },
+  'resistor-1k': { name: '1 kΩ 电阻', img: 'resistor' },
+  'resistor-10k': { name: '10 kΩ 电阻', img: 'resistor' },
+  button: { name: '6 mm 轻触按钮', img: 'button' },
+  pot: { name: '10 kΩ 电位器', img: 'pot' },
+  rgb: { name: 'RGB 共阴极发光二极管', img: 'rgb' },
+  ldr: { name: '光敏电阻（LDR）', img: 'ldr' },
+  hcsr04: { name: 'HC-SR04 超声波测距模块', img: 'hcsr04' },
+  buzzer: { name: '无源压电蜂鸣器', img: 'buzzer' },
+  servo: { name: 'SG90 微型舵机', img: 'servo' },
+  motor: { name: '小型直流电机', img: 'motor' },
+  npn: { name: 'TIP120 三极管', img: 'npn' },
+  diode: { name: '1N4001 二极管', img: 'diode' },
+  tmp36: { name: 'TMP36 温度传感器', img: 'tmp36' },
+  stepper: { name: '28BYJ-48 步进电机与 ULN2003 驱动板', img: 'stepper' },
+  oled: { name: '0.96 英寸 I²C OLED 显示屏', img: 'oled' },
+  soil: { name: '电容式土壤湿度传感器', img: 'soil' },
+  fsr: { name: '薄膜压力传感器（FSR）', img: 'fsr' },
+  traffic: { name: 'LED 交通灯模块', img: 'traffic' },
 };
 
 // --- pictures ----------------------------------------------------------------------------------------------------------
@@ -99,9 +99,9 @@ function figure(src, alt, caption) {
 // tapping it loads the 3D lab's own view of the project in a frame (?embed): run the code, press the parts, turn it around.
 function lab(project, caption, poster = posterOf(project), alt = '') {
   const src = `/?embed#/projects/${encodeURIComponent(project)}`;
-  const img = poster ? `<img src="${imgUrl(poster)}" alt="${escapeHtml(alt || caption || 'The project in 3D')}"${sizeAttrs(poster)} decoding="async" />` : '';
-  const cap = caption ? `<figcaption>${inline(caption)} · <a href="/#/projects/${encodeURIComponent(project)}">open it full screen</a></figcaption>` : '';
-  return `<figure class="lab3d"><div class="lab3d__frame" data-src="${src}" data-title="${escapeHtml(caption || 'The project in 3D')}">${img}<button type="button" class="lab3d__play" aria-label="Play this project in 3D"><span class="lab3d__icon" aria-hidden="true">${ICON.play}</span><span><b>Play in 3D</b><small>Run the code · press the parts · turn it around</small></span></button></div>${cap}</figure>`;
+  const img = poster ? `<img src="${imgUrl(poster)}" alt="${escapeHtml(alt || caption || '3D 实验')}"${sizeAttrs(poster)} decoding="async" />` : '';
+  const cap = caption ? `<figcaption>${inline(caption)} · <a href="/#/projects/${encodeURIComponent(project)}">全屏打开</a></figcaption>` : '';
+  return `<figure class="lab3d"><div class="lab3d__frame" data-src="${src}" data-title="${escapeHtml(caption || '3D 实验')}">${img}<button type="button" class="lab3d__play" aria-label="在 3D 实验台打开此项目"><span class="lab3d__icon" aria-hidden="true">${ICON.play}</span><span><b>打开 3D 实验</b><small>运行代码、操作元件、旋转视角</small></span></button></div>${cap}</figure>`;
 }
 const posterOf = (project) => [`${project}-3d.jpg`, `${project}-hero.jpg`].find((f) => fs.existsSync(path.join(CONTENT, 'img', f)));
 
@@ -113,44 +113,44 @@ const ICON = {
 };
 
 function shareBar(a) {
-  const link = encodeURIComponent(SITE + url(a.slug)), text = encodeURIComponent(`${a.title} — free, in 3D, no hardware needed`);
-  return `<div class="share" aria-label="Share this tutorial">
-  <button type="button" class="share__btn share__native" data-share hidden>${ICON.share}<span>Share</span></button>
+  const link = encodeURIComponent(SITE + url(a.slug)), text = encodeURIComponent(`${a.title} — 免费 3D 实验，无需硬件`);
+  return `<div class="share" aria-label="分享此教程">
+  <button type="button" class="share__btn share__native" data-share hidden>${ICON.share}<span>分享</span></button>
   <a class="share__btn" href="https://wa.me/?text=${text}%20${link}" rel="noopener" target="_blank">WhatsApp</a>
   <a class="share__btn" href="https://x.com/intent/post?text=${text}&amp;url=${link}" rel="noopener" target="_blank">X</a>
   <a class="share__btn" href="https://www.linkedin.com/sharing/share-offsite/?url=${link}" rel="noopener" target="_blank">LinkedIn</a>
   <a class="share__btn" href="https://www.facebook.com/sharer/sharer.php?u=${link}" rel="noopener" target="_blank">Facebook</a>
-  <button type="button" class="share__btn" data-copy="${SITE + url(a.slug)}">${ICON.link}<span>Copy link</span></button>
+  <button type="button" class="share__btn" data-copy="${SITE + url(a.slug)}">${ICON.link}<span>复制链接</span></button>
 </div>`;
 }
 
 function tryBox(a) {
-  if (!a.project) return `<a class="try" href="/#/build"><span class="try__icon">${ICON.cube}</span><span><b>Build it yourself in 3D</b><small>Free, in your browser — no board, no wires, nothing to buy.</small></span><span class="try__go">Open the 3D lab →</span></a>`;
-  return `<a class="try" href="/#/projects/${encodeURIComponent(a.project)}"><span class="try__icon">${ICON.cube}</span><span><b>Try this project in 3D</b><small>Run the code, press the parts, break things safely — free, in your browser.</small></span><span class="try__go">Open in 3D →</span></a>`;
+  if (!a.project) return `<a class="try" href="/#/build"><span class="try__icon">${ICON.cube}</span><span><b>在 3D 实验台自由搭建</b><small>在浏览器中免费搭建，无需购买开发板或导线。</small></span><span class="try__go">打开 3D 实验台 →</span></a>`;
+  return `<a class="try" href="/#/projects/${encodeURIComponent(a.project)}"><span class="try__icon">${ICON.cube}</span><span><b>在 3D 实验台试做</b><small>在浏览器中免费运行代码、操作元件，安全地尝试各种接法。</small></span><span class="try__go">打开 3D 实验 →</span></a>`;
 }
 
 function partsBox(a, affiliate) {
   if (!a.parts?.length) return '';
   const any = a.parts.some((p) => affiliate[p]);
   return `<section class="parts" aria-labelledby="parts-title">
-  <h2 id="parts-title">What you need</h2>
+  <h2 id="parts-title">所需器材</h2>
   <ul>${a.parts.map((p) => {
     const img = partImg(p), buy = affiliate[p];
-    return `<li>${img ? `<img src="${img}" alt="" width="56" height="56" loading="lazy" />` : '<span class="parts__dot" aria-hidden="true"></span>'}<span>${escapeHtml(PARTS[p].name)}</span>${buy ? `<a class="parts__buy" href="${escapeHtml(buy)}" rel="sponsored nofollow noopener" target="_blank">Buy</a>` : ''}</li>`;
+    return `<li>${img ? `<img src="${img}" alt="" width="56" height="56" loading="lazy" />` : '<span class="parts__dot" aria-hidden="true"></span>'}<span>${escapeHtml(PARTS[p].name)}</span>${buy ? `<a class="parts__buy" href="${escapeHtml(buy)}" rel="sponsored nofollow noopener" target="_blank">购买</a>` : ''}</li>`;
   }).join('')}</ul>
-  <p class="parts__note">${any ? 'Some links are affiliate links: if you buy through them we may earn a small commission, at no extra cost to you. ' : ''}Don't have the parts? <a href="${a.project ? `/#/projects/${a.project}` : '/#/build'}">Build it in 3D</a> first.</p>
+  <p class="parts__note">${any ? '部分链接是推广链接。通过这些链接购买时，我们可能获得少量佣金，你无需额外付费。' : ''}手边没有元件？ <a href="${a.project ? `/#/projects/${a.project}` : '/#/build'}">在 3D 实验台搭建</a>。</p>
 </section>`;
 }
 
 // data-slug: the page marks the tutorials you have finished (kept on your device only); data-find: what the search box looks in
 function card(a) {
   const part = thumbOf(a);
-  return `<a class="card" href="${url(a.slug)}" data-slug="${a.slug}" data-level="${escapeHtml(a.level ?? 'Beginner')}" data-find="${escapeHtml(`${a.title} ${a.description} ${(a.parts ?? []).join(' ')}`.toLowerCase())}"><span class="card__art"><img src="/learn/parts/${part}.png" alt="" loading="lazy" decoding="async" /></span><span class="card__done" aria-hidden="true">✓ Done</span><span class="card__body"><small>${a.kind === 'project' && a.number ? `Project ${a.number} · ` : `${KINDS[a.kind].replace(/s$/, '')} · `}${escapeHtml(a.level ?? 'Beginner')} · ${a.minutes} min read</small><b>${escapeHtml(a.title)}</b><span>${escapeHtml(a.description)}</span></span></a>`;
+  return `<a class="card" href="${url(a.slug)}" data-slug="${a.slug}" data-level="${escapeHtml(levelName(a.level))}" data-find="${escapeHtml(`${a.title} ${a.description} ${(a.parts ?? []).join(' ')}`.toLowerCase())}"><span class="card__art"><img src="/learn/parts/${part}.png" alt="" loading="lazy" decoding="async" /></span><span class="card__done" aria-hidden="true">✓ 已完成</span><span class="card__body"><small>${a.kind === 'project' && a.number ? `实验 ${a.number} · ` : `${KINDS[a.kind]} · `}${escapeHtml(levelName(a.level))} · 阅读约 ${a.minutes} 分钟</small><b>${escapeHtml(a.title)}</b><span>${escapeHtml(a.description)}</span></span></a>`;
 }
 
 // "Questions people ask": each ### question and the paragraph after it, for Google's FAQ results
 export function faqOf(md) {
-  const at = md.indexOf('## Questions people ask');
+  const at = md.search(/^## (?:常见问题|Questions people ask)\s*$/m);
   if (at < 0) return [];
   const part = md.slice(at).split(/\n## /)[0];
   const plain = (s) => s.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*`]/g, '').replace(/\s+/g, ' ').trim();
@@ -160,26 +160,26 @@ export function faqOf(md) {
 // Teachers and bloggers can put the live project on their own page (it links back here).
 function embedBox(a) {
   if (!a.project) return '';
-  const code = `<iframe src="${SITE}/?embed#/projects/${a.project}" title="${escapeHtml(a.title)} — live in 3D" width="100%" height="480" style="border:0;border-radius:12px" allow="fullscreen" loading="lazy"></iframe>`;
-  return `<section class="embed" aria-labelledby="embed-title"><h2 id="embed-title">Teach with this project</h2><p>Put the live 3D project on your own class page or blog — free. Copy this code:</p><pre class="embed__code"><code>${escapeHtml(code)}</code></pre><button type="button" class="share__btn" data-copy="${escapeHtml(code)}">${ICON.link}<span>Copy embed code</span></button></section>`;
+  const code = `<iframe src="${SITE}/?embed#/projects/${a.project}" title="${escapeHtml(a.title)} · 3D 实验" width="100%" height="480" style="border:0;border-radius:12px" allow="fullscreen" loading="lazy"></iframe>`;
+  return `<section class="embed" aria-labelledby="embed-title"><h2 id="embed-title">将此实验用于教学</h2><p>将互动 3D 实验免费嵌入课程网页或博客。复制下方代码即可使用。</p><pre class="embed__code"><code>${escapeHtml(code)}</code></pre><button type="button" class="share__btn" data-copy="${escapeHtml(code)}">${ICON.link}<span>复制嵌入代码</span></button></section>`;
 }
 
 function doneBox(a, next) {
-  return `<section class="done" data-done-box="${a.slug}"><button type="button" class="done__btn" data-mark="${a.slug}"><span class="done__tick" aria-hidden="true">✓</span><span data-label>Mark this tutorial as done</span></button>${next ? `<a class="done__next" href="${url(next.slug)}">Next: ${escapeHtml(next.title)} →</a>` : '<a class="done__next" href="/learn/">See all tutorials →</a>'}<p class="done__note">Your progress stays on this device — no account, nothing sent anywhere.</p></section>`;
+  return `<section class="done" data-done-box="${a.slug}"><button type="button" class="done__btn" data-mark="${a.slug}"><span class="done__tick" aria-hidden="true">✓</span><span data-label>标记此教程为已完成</span></button>${next ? `<a class="done__next" href="${url(next.slug)}">下一篇 · ${escapeHtml(next.title)} →</a>` : '<a class="done__next" href="/learn/">查看所有教程 →</a>'}<p class="done__note">学习进度仅保存在当前设备，无需账号。</p></section>`;
 }
 
 function page({ title, description, canonical, ogImage, body, jsonLd, type = 'article' }) {
   return `<!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${escapeHtml(title)}</title>
 <meta name="description" content="${escapeHtml(description)}" />
 <link rel="canonical" href="${canonical}" />
-<meta name="theme-color" content="#0E7C86" />
+<meta name="theme-color" content="#087957" />
 <meta property="og:type" content="${type}" />
-<meta property="og:site_name" content="Learn Arduino" />
+<meta property="og:site_name" content="开源硬件与创意编程 · 3D 实验台" />
 <meta property="og:title" content="${escapeHtml(title)}" />
 <meta property="og:description" content="${escapeHtml(description)}" />
 <meta property="og:url" content="${canonical}" />
@@ -188,31 +188,27 @@ ${ogImage ? `<meta property="og:image" content="${ogImage}" />\n<meta property="
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="preload" href="/learn/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/learn/learn.css" />
-<meta name="google-adsense-account" content="${ADSENSE}" />
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE}" crossorigin="anonymous"></script>
-<script>(window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;</script>
 <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the tutorial</a>
+<a class="skip" href="#main">跳到教程正文</a>
 <div class="readbar" aria-hidden="true"><span data-readbar></span></div>
 <header class="top">
-  <a class="brand" href="/learn/"><img src="/favicon.svg" alt="" width="28" height="28" /><span>Learn Arduino <small>Tutorials</small></span></a>
-  <nav aria-label="Tutorials">${Object.entries(KINDS).map(([k, v]) => `<a href="/learn/#${k}">${v}</a>`).join('')}</nav>
-  <a class="top__lab" href="/">Open the 3D lab</a>
+  <a class="brand" href="/learn/"><img src="/favicon.svg" alt="" width="28" height="28" /><span>3D 实验台 <small>教程</small></span></a>
+  <nav aria-label="教程">${Object.entries(KINDS).map(([k, v]) => `<a href="/learn/#${k}">${v}</a>`).join('')}</nav>
+  <a class="top__lab" href="/">打开 3D 实验台</a>
 </header>
 ${body}
 <footer class="foot">
-  <p><b>Learn Arduino</b> — learn electronics by building in 3D, free. Made by Ajeet Jain.</p>
-  <p class="foot__small">Ads on the tutorials keep Learn Arduino free. The 3D lab never shows ads.</p>
-  <p class="foot__small">Not affiliated with or endorsed by Arduino. “Arduino” is a trademark of Arduino SA. Board layout based on Arduino UNO Rev3 design files (CC BY-SA 4.0).</p>
-  <p class="foot__small"><a href="/learn/">All tutorials</a> · <a href="/">3D lab</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/disclaimer">Disclaimer</a></p>
+  <p>3D 电子实验台，免费使用。教程译自 Ajeet Jain 的 <a href="https://learnarduino.tech/learn/">Learn Arduino</a>，经翻译改编，按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 发布。</p>
+  <p class="foot__small">本项目与 Arduino 无关联，也未获其背书。「Arduino」是 Arduino SA 的商标。主板布局基于 Arduino UNO Rev3 设计文件（CC BY-SA 4.0）。</p>
+  <p class="foot__small"><a href="/learn/">所有教程</a> · <a href="/">3D 实验台</a> · <a href="/about.html">关于</a> · <a href="/contact.html">联系</a> · <a href="/privacy.html">隐私政策</a> · <a href="/terms.html">使用条款</a> · <a href="/disclaimer.html">免责声明</a></p>
 </footer>
 <script>
-document.querySelectorAll('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { navigator.clipboard && navigator.clipboard.writeText(b.dataset.copy).then(function () { var s = b.querySelector('span'); if (s) { s.textContent = 'Copied!'; setTimeout(function () { s.textContent = 'Copy link'; }, 1600); } }); }); });
+document.querySelectorAll('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { navigator.clipboard && navigator.clipboard.writeText(b.dataset.copy).then(function () { var s = b.querySelector('span'); if (s) { var label = s.textContent; s.textContent = '已复制！'; setTimeout(function () { s.textContent = label; }, 1600); } }); }); });
 document.querySelectorAll('.lab3d__frame').forEach(function (f) { f.addEventListener('click', function () {
   if (f.classList.contains('is-live')) return;
-  var i = document.createElement('iframe'); i.src = f.dataset.src; i.title = f.dataset.title || 'The project in 3D'; i.allow = 'fullscreen';
+  var i = document.createElement('iframe'); i.src = f.dataset.src; i.title = f.dataset.title || '3D 实验'; i.allow = 'fullscreen';
   f.classList.add('is-live'); f.textContent = ''; f.appendChild(i); i.focus();
 }); });
 document.querySelectorAll('[data-quiz]').forEach(function (z) {
@@ -223,22 +219,22 @@ document.querySelectorAll('[data-quiz]').forEach(function (z) {
     g.querySelectorAll('.quiz__a').forEach(function (x) { x.disabled = true; if (x.hasAttribute('data-ok')) x.classList.add('is-right'); });
     if (!b.hasAttribute('data-ok')) b.classList.add('is-wrong');
     var why = g.parentNode.querySelector('.quiz__why'); if (why) why.hidden = false;
-    if (done === total) score.textContent = right === total ? 'All ' + total + ' right — brilliant! 🎉' : right + ' of ' + total + ' right. Read the parts you missed and try the project in 3D.';
+    if (done === total) score.textContent = right === total ? '全部 ' + total + ' 题回答正确！🎉' : '答对 ' + right + ' 题，共 ' + total + ' 题。可以回顾错题并在 3D 实验台试一试。';
   }); });
 });
 // how far through the article you are
 var bar = document.querySelector('[data-readbar]'), prose = document.querySelector('.prose');
 if (bar && prose) addEventListener('scroll', function () { var r = prose.getBoundingClientRect(); bar.style.width = Math.max(0, Math.min(100, (innerHeight - r.top) / r.height * 100)) + '%'; }, { passive: true });
 // a Copy button on every code block
-document.querySelectorAll('pre.code').forEach(function (p) { var b = document.createElement('button'); b.type = 'button'; b.className = 'code__copy'; b.textContent = 'Copy code';
-  b.addEventListener('click', function () { navigator.clipboard && navigator.clipboard.writeText(p.querySelector('code').innerText).then(function () { b.textContent = 'Copied!'; setTimeout(function () { b.textContent = 'Copy code'; }, 1600); }); }); p.appendChild(b); });
+document.querySelectorAll('pre.code').forEach(function (p) { var b = document.createElement('button'); b.type = 'button'; b.className = 'code__copy'; b.textContent = '复制代码';
+  b.addEventListener('click', function () { navigator.clipboard && navigator.clipboard.writeText(p.querySelector('code').innerText).then(function () { b.textContent = '已复制！'; setTimeout(function () { b.textContent = '复制代码'; }, 1600); }); }); p.appendChild(b); });
 // finished tutorials, kept on this device only
 var KEY = 'la-done', done = {}; try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
 function paint() {
   document.querySelectorAll('[data-slug]').forEach(function (c) { c.classList.toggle('is-done', !!done[c.dataset.slug]); });
-  document.querySelectorAll('[data-mark]').forEach(function (b) { var on = !!done[b.dataset.mark]; b.classList.toggle('is-on', on); b.querySelector('[data-label]').textContent = on ? 'Done — nice work!' : 'Mark this tutorial as done'; });
-  document.querySelectorAll('[data-progress]').forEach(function (p) { var n = Object.keys(done).length; p.textContent = n ? 'You have finished ' + n + ' of ' + p.dataset.total + ' tutorials. Keep going!' : ''; });
+  document.querySelectorAll('[data-mark]').forEach(function (b) { var on = !!done[b.dataset.mark]; b.classList.toggle('is-on', on); b.querySelector('[data-label]').textContent = on ? '已完成！' : '标记此教程为已完成'; });
+  document.querySelectorAll('[data-progress]').forEach(function (p) { var n = Object.keys(done).length; p.textContent = n ? '已完成 ' + n + ' 篇教程，共 ' + p.dataset.total + ' 篇。' : ''; });
 }
 document.querySelectorAll('[data-mark]').forEach(function (b) { b.addEventListener('click', function () { if (done[b.dataset.mark]) delete done[b.dataset.mark]; else done[b.dataset.mark] = 1; save(); paint(); }); });
 paint();
@@ -270,12 +266,12 @@ function articlePage(a, all, affiliate) {
   const jsonLd = [
     {
       '@context': 'https://schema.org', '@type': 'TechArticle', headline: a.title, description: a.description, url: canonical,
-      image: ogImage, datePublished: a.date, dateModified: a.updated ?? a.date, inLanguage: 'en', proficiencyLevel: a.level ?? 'Beginner',
+      image: ogImage, datePublished: a.date, dateModified: a.updated ?? a.date, inLanguage: 'zh-CN', proficiencyLevel: levelName(a.level),
       author: { '@type': 'Person', name: 'Ajeet Jain' }, publisher: { '@type': 'Organization', name: 'Learn Arduino', url: SITE },
       isAccessibleForFree: true, timeRequired: `PT${a.minutes}M`,
     },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Tutorials', item: `${SITE}/learn/` },
+      { '@type': 'ListItem', position: 1, name: '教程', item: `${SITE}/learn/` },
       { '@type': 'ListItem', position: 2, name: KINDS[a.kind], item: `${SITE}/learn/#${a.kind}` },
       { '@type': 'ListItem', position: 3, name: a.title, item: canonical },
     ] },
@@ -283,9 +279,9 @@ function articlePage(a, all, affiliate) {
   const faq = faqOf(a.body);
   if (faq.length) jsonLd.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
   const body = `<main id="main" class="article">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/learn/">Tutorials</a> › <a href="/learn/#${a.kind}">${KINDS[a.kind]}</a> › <span>${escapeHtml(a.title)}</span></nav>
+  <nav class="crumbs" aria-label="当前位置"><a href="/learn/">教程</a> › <a href="/learn/#${a.kind}">${KINDS[a.kind]}</a> › <span>${escapeHtml(a.title)}</span></nav>
   <header class="hero">
-    <p class="kicker">${a.kind === 'project' && a.number ? `Project ${a.number} · ` : ''}${escapeHtml(a.level ?? 'Beginner')} · ${a.minutes} min read${a.build ? ` · ${escapeHtml(String(a.build))} to build` : ''}</p>
+    <p class="kicker">${a.kind === 'project' && a.number ? `实验 ${a.number} · ` : ''}${escapeHtml(levelName(a.level))} · 阅读约 ${a.minutes} 分钟${a.build ? ` · 搭建约 ${escapeHtml(String(a.build))}` : ''}</p>
     <h1>${escapeHtml(a.title)}</h1>
     <p class="lead">${inline(a.lead ?? a.description)}</p>
     ${a.project ? `<div class="hero__img">${lab(a.project, '', a.image, a.imageAlt ?? a.title)}</div>` : a.kind === 'component' ? `<figure class="hero__img hero__part"><img src="/learn/parts/${thumbOf(a)}.png" alt="${escapeHtml(a.imageAlt ?? a.title)}" fetchpriority="high" decoding="async" /></figure>` : a.image ? `<figure class="hero__img"><img src="${imgUrl(a.image)}" alt="${escapeHtml(a.imageAlt ?? a.title)}"${sizeAttrs(a.image)} fetchpriority="high" decoding="async" /></figure>` : ''}
@@ -293,56 +289,56 @@ function articlePage(a, all, affiliate) {
     ${shareBar(a)}
   </header>
   <div class="layout">
-    ${toc.length > 2 ? `<nav class="toc" aria-label="On this page"><b>On this page</b><ol>${toc.filter((t) => t.level === 2).map((t) => `<li><a href="#${t.id}">${escapeHtml(t.text)}</a></li>`).join('')}</ol></nav>` : ''}
+    ${toc.length > 2 ? `<nav class="toc" aria-label="本页目录"><b>本页目录</b><ol>${toc.filter((t) => t.level === 2).map((t) => `<li><a href="#${t.id}">${escapeHtml(t.text)}</a></li>`).join('')}</ol></nav>` : ''}
     <article class="prose">
       ${partsBox(a, affiliate)}
       ${html}
       ${tryBox(a)}
       ${doneBox(a, next)}
       ${embedBox(a)}
-      <p class="updated">Last updated ${escapeHtml(a.updated ?? a.date ?? '')}</p>
+      <p class="updated">更新日期 ${escapeHtml(a.updated ?? a.date ?? '')}</p>
     </article>
   </div>
   ${shareBar(a)}
-  ${related.length ? `<section class="more"><h2>Read next</h2><div class="cards">${related.map(card).join('')}</div></section>` : ''}
-  <nav class="pager" aria-label="More ${KINDS[a.kind].toLowerCase()}">${prev ? `<a href="${url(prev.slug)}"><small>← Previous</small>${escapeHtml(prev.title)}</a>` : '<span></span>'}${next ? `<a class="pager__next" href="${url(next.slug)}"><small>Next →</small>${escapeHtml(next.title)}</a>` : ''}</nav>
+  ${related.length ? `<section class="more"><h2>延伸阅读</h2><div class="cards">${related.map(card).join('')}</div></section>` : ''}
+  <nav class="pager" aria-label="更多${KINDS[a.kind]}">${prev ? `<a href="${url(prev.slug)}"><small>← 上一篇</small>${escapeHtml(prev.title)}</a>` : '<span></span>'}${next ? `<a class="pager__next" href="${url(next.slug)}"><small>下一篇 →</small>${escapeHtml(next.title)}</a>` : ''}</nav>
 </main>`;
-  return page({ title: `${a.title} — Arduino tutorial | Learn Arduino`, description: a.description, canonical, ogImage, body, jsonLd });
+  return page({ title: `${a.title} · Arduino 教程`, description: a.description, canonical, ogImage, body, jsonLd });
 }
 
 // a title without its hook: "What is Arduino? A beginner's guide…" → "What is Arduino?"
-export const shortTitle = (t) => (t.match(/^[^—:?(]+\??/)?.[0] ?? t).trim();
+export const shortTitle = (t) => (t.match(/^[^—:：?(？（]+[?？]?/)?.[0] ?? t).trim();
 // the first steps for a beginner, in order
 const START = ['what-is-arduino', 'what-is-a-breadboard', 'blink-an-led', 'push-button-arduino', 'potentiometer-arduino', 'arduino-code-basics-setup-loop'];
 
 function indexPage(all) {
-  const description = 'Free Arduino tutorials for beginners: blink an LED, read sensors, drive motors — every project explained step by step, and you can build each one in 3D in your browser.';
+  const description = '免费的 Arduino 入门教程，分步讲解 LED 闪烁、读取传感器和驱动电机，并提供可在浏览器中搭建的 3D 实验。';
   const body = `<main id="main" class="hub">
   <header class="hub__hero">
-    <p class="kicker">Free · Beginner friendly · In 3D</p>
-    <h1>Arduino tutorials you can try right away</h1>
-    <p class="lead">Every project explained step by step — how it works, the wiring, the code line by line — and every one of them runs in our free 3D lab, so you can try it before you buy a single part.</p>
-    <a class="top__lab big" href="/">Open the 3D lab →</a>
+    <p class="kicker">免费 · 适合初学者 · 支持 3D 实验</p>
+    <h1>可动手实践的 Arduino 教程</h1>
+    <p class="lead">每个实验都分步讲解工作原理、接线方法和代码。购买元件前，可以先在免费的 3D 实验台试做。</p>
+    <a class="top__lab big" href="/">打开 3D 实验台 →</a>
   </header>
-  <div class="hub__live">${lab('blink', 'Try one now: press Play, then Run the code — this is the real Blink project, running in your browser')}</div>
+  <div class="hub__live">${lab('blink', '先试做一个实验：打开 3D 实验后点击「运行」，即可在浏览器中看到 LED 闪烁。')}</div>
   <section class="start" aria-labelledby="start-title">
-    <h2 id="start-title">New to Arduino? Start here</h2>
-    <ol class="start__path">${START.map((s, n) => { const a = all.find((x) => x.slug === s); return a ? `<li><a href="${url(a.slug)}" data-slug="${a.slug}"><span class="start__n">${n + 1}</span><span><b>${escapeHtml(shortTitle(a.title))}</b><small>${a.minutes} min</small></span></a></li>` : ''; }).join('')}</ol>
+    <h2 id="start-title">Arduino 初学者从这里开始</h2>
+    <ol class="start__path">${START.map((s, n) => { const a = all.find((x) => x.slug === s); return a ? `<li><a href="${url(a.slug)}" data-slug="${a.slug}"><span class="start__n">${n + 1}</span><span><b>${escapeHtml(shortTitle(a.title))}</b><small>${a.minutes} 分钟</small></span></a></li>` : ''; }).join('')}</ol>
     <p class="start__progress" data-progress data-total="${all.length}"></p>
   </section>
   <div class="finder">
-    <label class="finder__search"><span class="visually-hidden">Search the tutorials</span><input type="search" placeholder="Search: LED, servo, sensor, PWM…" data-find-input /></label>
-    <div class="finder__chips" role="group" aria-label="Level">${['All', 'Beginner', 'Intermediate'].map((l, n) => `<button type="button" class="chip${n ? '' : ' is-on'}" data-level-chip="${l}">${l}</button>`).join('')}</div>
+    <label class="finder__search"><span class="visually-hidden">搜索教程</span><input type="search" placeholder="搜索 LED、舵机、传感器、PWM…" data-find-input /></label>
+    <div class="finder__chips" role="group" aria-label="难度">${['All', 'Beginner', 'Intermediate'].map((l, n) => `<button type="button" class="chip${n ? '' : ' is-on'}" data-level-chip="${l}">${l === 'All' ? '全部' : levelName(l)}</button>`).join('')}</div>
   </div>
-  <p class="finder__none" data-none hidden>No tutorial matches that yet — try another word.</p>
+  <p class="finder__none" data-none hidden>没有找到匹配的教程，请换个关键词。</p>
   ${Object.entries(KINDS).map(([k, v]) => {
     const list = all.filter((a) => a.kind === k);
     return list.length ? `<section class="more" id="${k}" data-group><h2>${v} <small>${list.length}</small></h2><div class="cards">${list.map(card).join('')}</div></section>` : '';
   }).join('\n')}
 </main>`;
-  const jsonLd = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Arduino tutorials', description, url: `${SITE}/learn/`,
+  const jsonLd = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Arduino 教程', description, url: `${SITE}/learn/`,
     hasPart: all.map((a) => ({ '@type': 'TechArticle', headline: a.title, url: SITE + url(a.slug) })) };
-  return page({ title: 'Free Arduino tutorials for beginners, in 3D | Learn Arduino', description, canonical: `${SITE}/learn/`, ogImage: all[0]?.og ? SITE + imgUrl(all[0].og) : undefined, body, jsonLd, type: 'website' });
+  return page({ title: '免费 Arduino 3D 入门教程', description, canonical: `${SITE}/learn/`, ogImage: all[0]?.og ? SITE + imgUrl(all[0].og) : undefined, body, jsonLd, type: 'website' });
 }
 
 // The home page is the 3D lab (an app drawn by script), so on its own it has no words for a reader or a search engine until
@@ -356,28 +352,28 @@ function homeText(out, all) {
   const group = (kind) => all.filter((a) => a.kind === kind).map((a) => `<li><a href="${url(a.slug)}">${escapeHtml(a.title)}</a><br /><span>${escapeHtml(a.description)}</span></li>`).join('');
   const section = (kind, intro) => `<h2>${KINDS[kind]}</h2><p>${intro}</p><ul>${group(kind)}</ul>`;
   const text = `<div id="root"><main id="home-text">
-<h1>Learn Arduino: learn electronics by building in 3D</h1>
-<p>Learn Arduino is a free 3D electronics lab that runs in your browser. You get an UNO-compatible board, a breadboard and real parts (LEDs, resistors, buttons, a potentiometer, a buzzer, sensors, motors and an OLED screen). You wire them with jumper wires, write Arduino code, and run it. The code is compiled by the real AVR compiler and runs on a simulated ATmega328P, so what you see is what a real board would do.</p>
-<p>Mistakes are safe here. Forget the resistor and the LED burns, with a puff of smoke, and the lab tells you why. Short 5V to GND and you see it happen. Nothing costs money and nothing gets damaged, so you can try things before you buy a single part.</p>
-<h2>What you can do in the lab</h2>
+<h1>开源硬件与创意编程 · 3D 实验台</h1>
+<p>在浏览器中免费使用 3D 电子实验台。你可以用跳线连接 UNO 兼容开发板、面包板、LED、电阻、按键、传感器和电机等元件，编写并运行 Arduino 代码。程序通过 AVR 编译器编译，并在模拟的 ATmega328P 上运行。</p>
+<p>实验台会模拟 LED 因未接限流电阻而烧毁，也会展示 5 V 和 GND 直接相连时发生的短路。你可以先在浏览器中尝试各种接法，再决定是否购买实体元件。</p>
+<h2>在实验台上可以做什么</h2>
 <ul class="plain">
-<li>Explore the board in 3D: tap a part to learn what it does and which pins it uses.</li>
-<li>Build circuits on a breadboard and watch the current flow through the wires.</li>
-<li>Write and run real Arduino code, and read what it prints in the Serial Monitor.</li>
-<li>See your circuit as a schematic, and edit it like a real schematic editor.</li>
-<li>Follow guided projects, from Blink to a parking sensor and a plant monitor.</li>
+<li>在 3D 视图中探索开发板。点击元件可了解用途及引脚功能。</li>
+<li>在面包板上搭建电路，观察导线中的电流。</li>
+<li>编写并运行 Arduino 代码，在串口监视器中查看输出。</li>
+<li>查看并编辑电路原理图。</li>
+<li>按教程完成 LED 闪烁、倒车雷达、植物监测等实验。</li>
 </ul>
-<p><a href="/learn/">Read all ${all.length} tutorials</a>. Every project tutorial has the same circuit live in 3D inside the page.</p>
-${section('project', 'Step-by-step builds: the parts, the wiring, the code line by line, and what to try next.')}
-${section('component', 'How each part works, its pins, and the mistakes beginners make with it.')}
-${section('guide', 'The ideas behind every project: voltage and current, digital and analog, PWM, schematics.')}
-<p class="small">Made by Ajeet Jain. Not affiliated with or endorsed by Arduino. “Arduino” is a trademark of Arduino SA. Board layout based on Arduino UNO Rev3 design files (CC BY-SA 4.0).</p>
-<p class="small"><a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/disclaimer">Disclaimer</a></p>
+<p><a href="/learn/">阅读全部 ${all.length} 篇教程</a>. 每篇实验教程都可在页面内打开对应的 3D 电路。</p>
+${section('project', '逐步讲解所需元件、接线、每行代码以及后续练习。')}
+${section('component', '认识元件的工作原理、引脚和常见接线错误。')}
+${section('guide', '学习实验涉及的电压、电流、数字信号、模拟信号、PWM 和电路原理图。')}
+<p class="small">原项目由 Ajeet Jain 制作。 本项目与 Arduino 无关联，也未获其背书。「Arduino」是 Arduino SA 的商标。主板布局基于 Arduino UNO Rev3 设计文件（CC BY-SA 4.0）。</p>
+<p class="small"><a href="/about.html">关于</a> · <a href="/contact.html">联系</a> · <a href="/privacy.html">隐私政策</a> · <a href="/terms.html">使用条款</a> · <a href="/disclaimer.html">免责声明</a></p>
 </main></div>`;
-  const style = `<style>#home-text{max-width:760px;margin:0 auto;padding:32px 16px 64px;font:16px/1.6 system-ui,sans-serif;color:#E2E8F0;background:#0F172A}
-#home-text h1{font-size:30px;line-height:1.2}#home-text h2{margin-top:32px;font-size:22px}#home-text a{color:#7DD3FC}
-#home-text ul{padding-left:20px}#home-text li{margin:10px 0}#home-text li span{color:#94A3B8;font-size:15px}#home-text .small{color:#94A3B8;font-size:14px}
-html,body{background:#0F172A}</style>
+  const style = `<style>#home-text{max-width:760px;margin:0 auto;padding:32px 16px 64px;font:16px/1.6 system-ui,sans-serif;color:#12261E;background:#E9F5EF}
+#home-text h1{font-size:30px;line-height:1.2}#home-text h2{margin-top:32px;font-size:22px}#home-text a{color:#087957}
+#home-text ul{padding-left:20px}#home-text li{margin:10px 0}#home-text li span{color:#425F54;font-size:15px}#home-text .small{color:#425F54;font-size:14px}
+html,body{background:#E9F5EF}</style>
 <script>if(/[?&]embed/.test(location.search))document.documentElement.className+=' embed';</script>
 <style>html.embed #home-text{display:none}</style>`;
   fs.writeFileSync(file, html.replace('<div id="root"></div>', text).replace('</head>', `${style}\n</head>`));
@@ -404,7 +400,7 @@ export function build(out = path.join(ROOT, 'dist')) {
   // search engines: every page, and where the list is
   const today = new Date().toISOString().slice(0, 10);
   const urls = [{ loc: `${SITE}/`, lastmod: today }, { loc: `${SITE}/learn/`, lastmod: today }, ...all.map((a) => ({ loc: SITE + url(a.slug), lastmod: a.updated ?? a.date ?? today })),
-    { loc: `${SITE}/about` }, { loc: `${SITE}/contact` }, { loc: `${SITE}/privacy` }, { loc: `${SITE}/terms` }, { loc: `${SITE}/disclaimer` }];
+    { loc: `${SITE}/about.html` }, { loc: `${SITE}/contact.html` }, { loc: `${SITE}/privacy.html` }, { loc: `${SITE}/terms.html` }, { loc: `${SITE}/disclaimer.html` }];
   fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
   fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
   return all;

@@ -7,5 +7,5 @@ it('About links to the public source of the compiler we ship (GPL)', () => {
 
 it('About credits everything the compiler and simulator are built from', () => {
   const all = CREDITS.join('\n');
-  for (const name of ['GCC', 'binutils', 'GPL', 'avr8js', 'MIT', 'Arduino AVR core', 'AVR-LibC']) expect(all, name).toContain(name);
+  for (const name of ['GCC', 'binutils', 'GPL', 'avr8js', 'MIT', 'Arduino AVR 核心库', 'AVR-LibC']) expect(all, name).toContain(name);
 });

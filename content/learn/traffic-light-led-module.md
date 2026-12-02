@@ -1,66 +1,66 @@
 ---
-title: Traffic light LED module with Arduino: wiring, pins and code
-description: The traffic light LED module explained: red, yellow and green LEDs with built-in 220 Ω resistors, its 4 pins, the wiring and the code. Try it live in 3D.
-lead: Three LEDs, three resistors and a ground pin on one little board. Wire four jumpers and your Arduino can say go, slow down and stop — no extra parts needed.
+title: 带 Arduino 的交通灯 LED 模块：接线、引脚和代码
+description: 交通灯 LED 模块说明：内置 220 Ω 电阻的红、黄、绿 LED、其 4 个引脚、接线和代码。尝试一下现场的 3D 效果。
+lead: 一块小板上有三个 LED、三个电阻和一个接地引脚。连接四个跳线，您的 Arduino 就可以发出“开始”、“减速”和“停止”的指令——无需额外的零件。
 kind: component
 level: Beginner
 order: 112
 image: traffic-3d.jpg
-imageAlt: A small traffic-light module with a red, a yellow and a green LED and four pins, shown in the 3D lab
+imageAlt: 3D 实验台中显示的小型交通灯模块，带有红色、黄色和绿色 LED 以及四个引脚
 og: traffic-part-og.jpg
 date: 2026-10-29
 parts: [uno, usb, breadboard, jumpers, traffic]
 related: [arduino-parking-sensor, how-an-led-works, what-is-a-resistor, blink-an-led]
 ---
-# The traffic light module
+# 交通灯模块
 
-## What it is
+## 它是什么
 
-A traffic light module is a small board with a **red**, a **yellow** and a **green** LED, each with its **own 220 Ω resistor** already soldered on. It has four pins: **R**, **Y**, **G** and **GND**. Wire each colour to an Arduino pin, GND to GND, and you are done — no loose resistors, no wondering which leg is long.
+交通灯模块是一块小板，上面有 **红色的**, a **黄色的** 和一个 **绿色的** LED，每个都有其 **自带220Ω电阻** 已经焊接上了。它有四个引脚： **R**, **Y**, **G** 和 **GND**。将每种颜色连接到 Arduino 引脚，GND 到 GND，然后就完成了——没有松动的电阻，也不用想知道哪条腿长。
 
-It is perfect for traffic lights (of course), but also for any three-level signal: battery full / half / low, distance far / near / stop, temperature OK / warm / hot. [See it in 3D](/#/components/traffic).
+它非常适合交通灯（当然），但也适用于任何三级信号：电池满/半/低，距离远/近/停止，温度正常/温暖/热。 [以 3D 方式观看](/#/components/traffic).
 
-## How it works
+## 它是如何运作的
 
-Each colour is just an LED and a resistor in a row, from its pin to the shared **GND**. When the Arduino sets a pin **HIGH** (5 V), current flows through that resistor and LED and the colour lights. **LOW** (0 V) and it goes dark.
+每种颜色只是一个 LED 和一个电阻，从它的引脚到共享的 **GND**。当Arduino设置一个引脚时 **HIGH** (5 V)，电流流过该电阻和 LED，颜色亮起。 **LOW** (0 V) 然后它就变暗了。
 
-The resistor sets the current. Each colour needs a slightly different voltage to light (its *forward voltage*), and the rest of the 5 V falls across the 220 Ω resistor:
+电阻器设置电流。每种颜色需要稍微不同的电压来点亮（其 *正向电压*），其余 5 V 电压落在 220 Ω 电阻上：
 
-| Colour | LED voltage | Left for the resistor | Current (÷ 220 Ω) |
+| 颜色 | LED电压 | 左边为电阻 | 电流（÷220Ω） |
 |---|---|---|---|
-| Red | 1.9 V | 3.1 V | ≈ 14 mA |
-| Yellow | 2.0 V | 3.0 V | ≈ 13.6 mA |
-| Green | 2.1 V | 2.9 V | ≈ 13.2 mA |
+| 红色的 | 1.9 V | 3.1 V | 约 14 毫安 |
+| 黄色的 | 2.0 V | 3.0 V | 约13.6毫安 |
+| 绿色的 | 2.1 V | 2.9 V | 约13.2毫安 |
 
-All three are well below a pin's 20 mA, so you can light all three at once safely. If you are new to this sum, read [how an LED works](/learn/how-an-led-works/) and [what a resistor does](/learn/what-is-a-resistor/).
+这三个引脚的电流均远低于 20 mA，因此您可以安全地同时点亮所有三个引脚。如果您对这个金额不熟悉，请阅读 [LED 的工作原理](/learn/how-an-led-works/) 和 [电阻器的作用是什么](/learn/what-is-a-resistor/).
 
-> **Did you know?** Because the three LEDs share one GND pin, this kind of module is "common cathode": HIGH means on. Some other modules are wired the other way round, so always check.
+> **你知道吗？** 由于三个LED共用一个GND引脚，这种模块是“共阴极”：HIGH表示亮。其他一些模块的接线方式相反，因此请务必检查。
 
-## Pins
+## 引脚
 
-| Pin | Goes to | What it does |
+| 别针 | 前往 | 它的作用 |
 |---|---|---|
-| R | A digital pin (D4 in the parking sensor) | Red LED, HIGH = on |
-| Y | A digital pin (D3) | Yellow LED, HIGH = on |
-| G | A digital pin (D2) | Green LED, HIGH = on |
-| GND | GND | The shared return for all three |
+| R | 数字引脚（停车传感器中的 D4） | 红色 LED，高 = 亮 |
+| Y | 数字引脚 (D3) | 黄色 LED，高 = 亮 |
+| G | 数字引脚 (D2) | 绿色 LED，高 = 亮 |
+| GND | GND | 三者共享回报 |
 
-## How to wire it to an Arduino
+## 如何将其连接到 Arduino
 
-In the parking-sensor project the module stands in the breadboard with its four legs in four strips:
+在停车传感器项目中，模块位于面包板中，其四个腿分成四个条带：
 
-1. **R** strip → **pin 4**.
-2. **Y** strip → **pin 3**.
-3. **G** strip → **pin 2**.
-4. **GND** strip → the UNO's **GND**.
+1. **R** 条带 → **引脚 4**.
+2. **Y** 条带 → **引脚 3**.
+3. **G** 条带 → **引脚 2**.
+4. **GND** 脱衣舞 → UNO 的 **GND**.
 
-Any digital pins work; you just change the numbers in the code. No extra resistors — they are on the board already.
+任何数字引脚都可以工作；您只需更改代码中的数字即可。无需额外的电阻——它们已经在板上了。
 
-::: 3d parking "Drag the obstacle closer: green, then yellow, then red"
+::: 3d parking "将障碍物拖近：绿色，然后黄色，然后红色"
 
-## Example code
+## 示例代码
 
-This is the [parking sensor](/learn/arduino-parking-sensor/) sketch. An HC-SR04 measures the distance, and the module shows how close you are:
+这是 [停车传感器](/learn/arduino-parking-sensor/) 程序。 HC-SR04 测量距离，模块显示您的距离：
 
 ```cpp
 const int TRIG = 9, ECHO = 10;
@@ -93,52 +93,52 @@ void loop() {
 }
 ```
 
-- **`const int RED = 4, YELLOW = 3, GREEN = 2;`** names the three pins, so the rest of the code reads like a sentence.
-- **`pinMode(..., OUTPUT)`** for each colour — the Arduino drives them.
-- **`digitalWrite(GREEN, cm > 30);`** is a neat trick: a comparison is either true (1, HIGH) or false (0, LOW), so the light simply follows the answer.
-- **`cm > 15 && cm <= 30`** — `&&` means "and": yellow only between 16 and 30 cm.
-- Exactly one of the three conditions is true for any distance, so exactly one light is on.
+- **`const int RED = 4, YELLOW = 3, GREEN = 2;`** 命名三个引脚，因此代码的其余部分读起来就像一个句子。
+- **`pinMode(..., OUTPUT)`** 对于每种颜色——Arduino 驱动它们。
+- **`digitalWrite(GREEN, cm > 30);`** 这是一个巧妙的技巧：比较要么为真（1，高），要么为假（0，低），因此灯光只是跟随答案。
+- **`cm > 15 && cm <= 30`** — `&&` 意思是“和”：黄色仅在 16 至 30 厘米之间。
+- 对于任何距离，这三个条件之一都成立，因此只有一盏灯亮。
 
-> **Try it:** Make a real traffic light: green 2 s, yellow 0.8 s, red 2 s, over and over, with `digitalWrite` and `delay`. Then press Play in the 3D lab and check your timing.
+> **试一试：** 制作一个真正的交通灯：绿色 2 秒，黄色 0.8 秒，红色 2 秒，一遍又一遍， `digitalWrite` 和 `delay`。然后按 3D 实验台中的“播放”并检查您的时间。
 
-## Common mistakes
+## 常见错误
 
-- **Nothing lights.** GND is not connected. All three colours return through that one pin.
-- **The wrong colour lights.** Two signal wires are swapped. Compare the pin numbers in the code with the R / Y / G labels.
-- **Adding a second resistor "to be safe".** It works, but the LEDs get dimmer. The 220 Ω is already on the board.
-- **Pins left as inputs.** Forget `pinMode(..., OUTPUT)` and the LED glows only faintly, if at all.
+- **什么也没有亮。** GND 未连接。所有三种颜色都通过该一根引脚返回。
+- **灯光颜色错误。** 两根信号线互换。将代码中的引脚编号与 R/Y/G 标签进行比较。
+- **“为了安全”添加第二个电阻。** 它可以工作，但 LED 灯会变暗。 220 Ω 已经在板上了。
+- **引脚保留为输入。** 忘记 `pinMode(..., OUTPUT)` LED 灯即使有也只能微弱地发光。
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? Do you need extra resistors with this module?
-- No, each LED already has a 220 Ω resistor *
-- Yes, one 220 Ω per colour
-- Yes, one 10 kΩ on GND
-= The resistors are built onto the module's board.
-? Roughly how much current does the red LED take from a 5 V pin?
-- About 14 mA *
-- About 220 mA
-- About 1.9 mA
-= (5 − 1.9) V ÷ 220 Ω ≈ 14 mA.
+? 该模块需要额外的电阻吗？
+- 不，每个 LED 已经有一个 220 Ω 电阻 *
+- 是的，每种颜色一个 220 Ω
+- 是的，GND 上有一个 10 kΩ
+= 电阻器内置在模块板上。
+? 红色 LED 从 5 V 引脚获取的电流大约是多少？
+- 约14毫安 *
+- 约220毫安
+- 约1.9毫安
+= (5 − 1.9) V ÷ 220 Ω ≈ 14 mA。
 ? What does digitalWrite(GREEN, cm > 30) do when cm is 50?
 - Turns green on, because 50 > 30 is true (HIGH) *
-- Turns green off
-- Sets the green brightness to 30
-= A true comparison counts as 1, which is HIGH.
+- 绿色熄灭
+- 将绿色亮度设置为 30
+= 真正的比较计数为 1，即 HIGH。
 :::
 
-## Questions people ask
+## 常见问题
 
-### Can I dim the traffic light LEDs with PWM?
-Yes. Wire a colour to a ~ pin (3, 5, 6, 9, 10 or 11) and use `analogWrite(pin, 0–255)`. Pin 3 is a PWM pin, so in the parking-sensor wiring yellow can already fade.
+### 我可以使用 PWM 调暗交通灯 LED 吗？
+是的。将颜色连接到 ~ 引脚（3、5、6、9、10 或 11）并使用 `analogWrite(pin, 0–255)`。引脚 3 是 PWM 引脚，因此驻车传感器接线中的黄色已经褪色。
 
-### Does the traffic light module work with 3.3 V boards?
-Usually yes, but dimmer: with 3.3 V only about 1.2–1.4 V is left for the resistor, so each LED gets roughly 6 mA.
+### 交通灯模块可以使用3.3V板吗？
+通常是的，但调光器：3.3 V 时，仅为电阻器留下约 1.2-1.4 V，因此每个 LED 获得大约 6 mA 的电流。
 
-### Can I build the same thing from loose LEDs?
-Of course: three LEDs, three 220 Ω resistors and a breadboard. The module just saves six legs and three resistors.
+### 我可以用松散的 LED 构建同样的东西吗？
+当然：三个 LED、三个 220 Ω 电阻器和一个面包板。该模块仅节省了六个引脚和三个电阻。
 
-## Where it is used
+## 使用地点
 
-The module is the display of the [parking sensor](/learn/arduino-parking-sensor/). To learn the sensor half of that project, read the [HC-SR04 pinout guide](/learn/hc-sr04-ultrasonic-sensor-pinout/).
+该模块是显示 [停车传感器](/learn/arduino-parking-sensor/)。要了解该项目的传感器部分，请阅读 [HC-SR04 引脚排列指南](/learn/hc-sr04-ultrasonic-sensor-pinout/).

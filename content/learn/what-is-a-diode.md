@@ -1,68 +1,68 @@
 ---
-title: What is a diode? The 1N4001 flyback diode for Arduino motors
-description: What a diode does, how to find its band, and why a 1N4001 sits across every Arduino motor to catch the spike when it stops. Try it live in 3D.
-lead: A diode is a one-way street for current. It looks like a boring little black cylinder, but across a motor it quietly saves your transistor every single time the motor switches off.
+title: 什么是二极管？用于 Arduino 电机的 1N4001 反激二极管
+description: 二极管的作用、如何找到其频带，以及为什么 1N4001 位于每个 Arduino 电机上以在停止时捕捉尖峰。尝试一下现场的 3D 效果。
+lead: 二极管是电流的单向通道。它看起来像一个无聊的黑色小圆柱体，但通过电机，每次电机关闭时，它都会悄悄地保护您的晶体管。
 kind: component
 level: Beginner
 order: 110
 image: diode-3d.jpg
-imageAlt: A black 1N4001 diode with a silver band at one end, shown alone in the 3D lab
+imageAlt: 一端带有银带的黑色 1N4001 二极管，在 3D 实验台中单独显示
 og: diode-part-og.jpg
 date: 2026-10-29
 parts: [uno, usb, breadboard, jumpers, diode, npn, motor]
 related: [tip120-transistor-explained, dc-motor-explained, dc-motor-transistor-arduino, how-an-led-works]
 ---
-# What is a diode?
+# 什么是二极管？
 
-## What it is
+## 它是什么
 
-A diode is a **one-way valve for current**. Current flows easily from its **anode** to its **cathode**, and is blocked the other way round. The one in our kits is the **1N4001**: a small black cylinder with a **silver band** at one end. The band marks the cathode.
+二极管是一个 **电流单向阀**。电流很容易从其流出 **阳极** 对其 **阴极**，并且反过来被阻止。我们的套件中的那个是 **1N4001**：一个黑色小圆柱体，上面有一个 **银带** 一方面。该带标记了阴极。
 
-You already know one diode: an LED is a *light-emitting* diode. A plain diode does the same one-way job, but makes no light. Its most common Arduino job is to sit across a motor and protect the transistor that switches it — the **flyback diode**. You can [see it in 3D](/#/components/diode) and turn it around.
+您已经了解一个二极管：LED 是一个 *发光的* 二极管。普通二极管具有相同的单向工作，但不发光。它最常见的 Arduino 工作是安装在电机上并保护开关电机的晶体管 - **反激二极管**。你可以 [以 3D 形式观看](/#/components/diode) 并扭转它。
 
-## How it works
+## 它是如何运作的
 
-Inside is a tiny slice of silicon made of two layers. Push current the right way and the diode opens once the voltage across it reaches about **0.7 V**; after that it lets almost anything through (up to **1 A** for a 1N4001). Push the other way and it stays shut.
+里面是一小片由两层组成的硅片。以正确的方式推动电流，一旦二极管两端的电压达到约 **0.7 V**;之后它几乎让任何东西通过（最多 **1 A** 对于 1N4001）。向另一个方向推，它就会保持关闭状态。
 
-| | Right way round (anode +) | Wrong way round (cathode +) |
+| | 正向循环（阳极+） | 错误方向（阴极+） |
 |---|---|---|
-| Current | Flows | Blocked |
-| Voltage lost across it | ≈ 0.7 V | the whole supply |
-| Like… | an open door | a locked door |
+| 当前的 | 流量 | 被阻止 |
+| 其两端电压损失 | ≈ 0.7 V | 整个供应 |
+| 喜欢… | 一扇敞开的门 | 一扇锁着的门 |
 
-### Why a motor needs one
+### 为什么需要一台电机
 
-A motor is a coil of wire, and a coil hates sudden changes. While the motor runs, current flows through it. When the transistor switches off, that current wants to keep going — and with nowhere to go, the coil pushes the voltage on the transistor's collector way **above 5 V** for a moment. That spike can kill a transistor.
+电机是一个线圈，而线圈讨厌突然的变化。当电机运行时，电流流过电机。当晶体管关闭时，电流想要继续流动——并且无处可去，线圈将电压推到晶体管的集电极上 **5V以上** 一会儿。该尖峰可以杀死晶体管。
 
-The diode is placed **backwards** across the motor: band towards **5 V**, the other end on the motor's minus side. While the motor runs normally, the diode is blocked and does nothing. The instant the transistor turns off, the spike makes the diode conduct, and the coil's current simply loops round through the motor and the diode until it fades. No spike reaches the transistor.
+二极管被放置 **向后** 穿过电机：带向 **5 V**，另一端在电机的负侧。当电机正常运行时，二极管被阻断并且不执行任何操作。晶体管关闭的瞬间，尖峰使二极管导通，线圈的电流简单地循环通过电机和二极管，直到电流消失。没有尖峰到达晶体管。
 
-> **Did you know?** This is also called a *snubber*, *freewheeling* or *catch* diode. Relays, solenoids and fans need one for exactly the same reason.
+> **你知道吗？** 这也称为 *缓冲器*, *随心所欲* 或者 *抓住* 二极管。出于完全相同的原因，继电器、螺线管和风扇也需要一个。
 
-## Pins
+## 引脚
 
-| Pin | Where it is | What it does |
+| 别针 | 它在哪里 | 它的作用 |
 |---|---|---|
-| Anode (A) | The plain end | Current goes in |
-| Cathode (K) | The end with the band | Current comes out |
+| 阳极（A） | 平淡的结局 | 电流进入 |
+| 阴极 (K) | 与乐队的结局 | 电流出来 |
 
-## How to wire it to an Arduino
+## 如何将其连接到 Arduino
 
-In the [motor project](/learn/dc-motor-transistor-arduino/) the diode lies flat on the breadboard, like a resistor:
+在 [电机项目](/learn/dc-motor-transistor-arduino/) 二极管平放在面包板上，就像电阻器一样：
 
-1. The **anode** goes in the same strip as the TIP120's **collector** — that is also where the motor's **−** wire arrives.
-2. The **cathode** (band) goes in a strip that a wire joins to **5V** — the same 5 V that feeds the motor's **+**.
-3. So the diode sits *across* the motor, pointing back towards 5 V.
+1. 这 **阳极** 与 TIP120 位于同一条带中 **集电极** — 这也是电机的位置 **−** 电报到达。
+2. 这 **阴极** （带）进入一条由电线连接的条带 **5V** — 为电机供电的相同 5 V **+**.
+3. 所以二极管位于 *穿过* 电机，指向 5 V。
 
-::: 3d motor "The 1N4001 lies across the motor's two wires, band towards 5 V"
+::: 3d motor "1N4001 跨接电机的两根电线，电压为 5 V"
 
-> **Warning:** Turn the diode round and it no longer waits for a spike: the moment the transistor switches on, current rushes from 5 V straight through the diode and the transistor to GND. That is a short circuit. Try it in the 3D lab, where nothing real gets hurt.
+> **警告：** 转动二极管，它不再等待尖峰：晶体管导通的那一刻，电流从 5 V 直接流过二极管和晶体管到达 GND。那就是短路。在 3D 实验台中尝试一下，那里不会伤害任何真实的东西。
 
-## Example code
+## 示例代码
 
-A diode needs no code — it protects the circuit by itself. Here is the sketch from the motor project it protects:
+二极管不需要代码——它可以自行保护电路。这是它保护的电机项目的程序：
 
 ```cpp
-const int MOTOR = 6;   // a ~ pin, through the transistor
+const int MOTOR = 6;   // 带 ~ 的 PWM 引脚，通过三极管驱动
 
 void setup() {
   pinMode(MOTOR, OUTPUT);
@@ -83,45 +83,45 @@ void loop() {
 }
 ```
 
-- **`analogWrite(MOTOR, speed)`** switches the transistor on and off about a thousand times a second. Every single "off" makes a small spike — so the diode works hundreds of times a second, not just at the final stop.
-- **`analogWrite(MOTOR, 0)`** is the big stop: the last spike, caught by the diode.
+- **`analogWrite(MOTOR, speed)`** 每秒大约开关晶体管一千次。每一次“关闭”都会产生一个小尖峰，因此二极管每秒工作数百次，而不仅仅是在最后停止时。
+- **`analogWrite(MOTOR, 0)`** 是大停止点：最后一个尖峰，被二极管捕获。
 
-## Common mistakes
+## 常见错误
 
-- **Diode the wrong way round.** Band towards GND or the collector instead of 5 V gives a short as soon as the motor turns on. The band always points to **+**.
-- **Both legs in the same strip.** The diode is shorted out and protects nothing. Its legs must be in two different strips.
-- **Leaving it out "because it works without".** It does — until the transistor dies weeks later. Always fit it with a motor, relay or solenoid.
-## Check yourself
+- **二极管接反了。** 一旦电机启动，带向 GND 或集电极（而不是 5 V）就会发生短路。乐队总是指向 **+**.
+- **两条腿在同一条带上。** 二极管短路，无法提供任何保护。它的腿必须是两条不同的条带。
+- **把它排除在外“因为没有它也能工作”。** 确实如此——直到几周后晶体管死亡。始终为其安装电机、继电器或电磁阀。
+## 自测题
 
 ::: quiz
-? Which end of a 1N4001 is the cathode?
-- The end with the silver band *
-- The plain end
-- Either end, it does not matter
-= The band marks the cathode, where current comes out.
-? In the motor circuit, where does the diode's band go?
-- To 5 V *
-- To GND
-- To pin 6
-= The band goes to 5 V and the anode to the motor's minus side, so the diode is blocked while the motor runs normally.
-? About how much voltage is lost across a silicon diode that is conducting?
+? 1N4001的哪一端是阴极？
+- 银带结束 *
+- 平淡的结局
+- 无论结局如何，都无所谓
+= 该带标记了阴极，电流从这里流出。
+? 在电机电路中，二极管的带通到哪里？
+- 至 5V *
+- 至接地端
+- 至引脚 6
+= 该带变为 5 V，阳极连接到电机的负端，因此在电机正常运行时二极管被阻断。
+? 导通的硅二极管上大约损失了多少电压？
 - 0.7 V *
 - 5 V
 - 0 V
-= A silicon diode drops about 0.7 V once it conducts.
+= 硅二极管导通后电压会下降约 0.7V。
 :::
 
-## Questions people ask
+## 常见问题
 
-### What does a diode do in an Arduino circuit?
-It lets current flow only one way. With motors it catches the voltage spike when the motor switches off; elsewhere it can stop a battery wired backwards from damaging the circuit.
+### 二极管在Arduino电路中起什么作用？
+它让电流仅以一种方式流动。对于电机，当电机关闭时，它会捕获电压尖峰；在其他地方，它可以阻止电池反向连接损坏电路。
 
-### Can I use a 1N4007 instead of a 1N4001?
-Yes. They are the same 1 A diode; the 1N4007 just blocks a higher reverse voltage. Either is fine for a small 5 V motor.
+### 我可以使用 1N4007 代替 1N4001 吗？
+是的。它们是相同的 1 A 二极管； 1N4007 只是阻挡更高的反向电压。对于小型 5 V 电机来说，两者都适用。
 
-### Why is it called a flyback diode?
-Because when the motor switches off, the voltage "flies back" — it jumps up suddenly. The diode gives that energy a safe path.
+### 为什么叫反激二极管？
+因为当电机关闭时，电压会“飞回”——突然跳升。二极管为能量提供了安全路径。
 
-## Where it is used
+## 使用地点
 
-The diode protects the transistor in the [motor project](/learn/dc-motor-transistor-arduino/) and in the [thermostat](/learn/arduino-thermostat-tmp36-fan/), which drives the same fan. Next, meet the part it protects: [the TIP120 transistor](/learn/tip120-transistor-explained/).
+二极管保护晶体管 [电机项目](/learn/dc-motor-transistor-arduino/) 并在 [恒温器](/learn/arduino-thermostat-tmp36-fan/)，驱动同一个风扇。接下来，看看它保护的部分： [TIP120晶体管](/learn/tip120-transistor-explained/).

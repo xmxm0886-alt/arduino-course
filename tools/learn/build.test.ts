@@ -40,9 +40,10 @@ describe('the tutorials', () => {
     expect(html).toContain('<meta property="og:image" content="https://learnarduino.tech/learn/img/blink-og.jpg" />');
     expect(html).toContain('"@type":"TechArticle"');
     expect(html).toContain('data-src="/?embed#/projects/blink"');           // the project, live in 3D
-    // the only script from elsewhere is AdSense's (non-personalized), on tutorial pages only
-    expect([...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map((m) => m[1])).toEqual(['https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8562469101558842']);
-    expect(html).toContain('requestNonPersonalizedAds = 1');
+    // The localized tutorials do not load external scripts.
+    expect([...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map((m) => m[1])).toEqual([]);
+    expect(html).toContain('<html lang="zh-CN">');
+    expect(html).toContain('主板布局基于 Arduino UNO Rev3 设计文件');
     expect(fs.readFileSync(path.join(out, 'sitemap.xml'), 'utf8')).toContain('https://learnarduino.tech/learn/what-is-a-breadboard/');
     expect(fs.readFileSync(path.join(out, 'robots.txt'), 'utf8')).toContain('Sitemap: https://learnarduino.tech/sitemap.xml');
     fs.rmSync(out, { recursive: true, force: true });
@@ -64,7 +65,7 @@ describe('search features', () => {
   it('every article has a quiz and questions people ask', () => {
     for (const a of loadArticles()) {
       expect(a.body, a.slug).toContain('::: quiz');
-      expect(a.body, a.slug).toContain('## Questions people ask');
+      expect(a.body, a.slug).toContain('## 常见问题');
     }
   });
 });

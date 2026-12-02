@@ -1,6 +1,6 @@
 import { PART_CATEGORIES } from '../../content/partCatalog';
 import { anyCurrent } from '../../circuit/evaluate';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { BB_HOLES, UNO_PINS } from '../../circuit/board';
 import { partPoints } from '../../circuit/parts';
 import type { PartInstance, PartType } from '../../circuit/types';
@@ -19,9 +19,8 @@ import { Workbench } from '../../three/workbench/Workbench';
 import { CodeCard } from '../explorer/CodeCard';
 import { StatusPill, ViewerToolbar } from '../explorer/Dock';
 import type { Panel } from '../explorer/ExpandButton';
-import { AboutSheet } from '../explorer/InfoSheet';
 import { NavBar, type Screen } from '../explorer/NavBar';
-import { Header, SettingsPanel } from '../explorer/TopBar';
+import { Header } from '../explorer/TopBar';
 import '../explorer/explorer.css';
 import '../explorer/layout.css';
 import type { Project } from '../../content/projects';
@@ -73,9 +72,6 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
   const tabs: Tab[] = project ? ['about', 'parts', 'wiring', 'code'] : ['parts', 'wiring', 'code'];
   const [panel, setPanel] = useState<Panel>(null);
   const [area, setArea] = useState<'small' | 'normal' | 'large'>('normal');
-  const [settings, setSettings] = useState(false);
-  const [about, setAbout] = useState(false);
-  const closeSettings = useCallback(() => setSettings(false), []);
   const guard = useContextGuard(true);
   const circuit = useMemo(() => ({ parts, wires }), [parts, wires]); // sent to the simulator only when it changes
   // points a wire can be dragged from/to: every UNO pin, and the holes nothing sits in yet
@@ -120,7 +116,7 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
 
   return (
     <main className={project ? "app layout build-layout" : "app layout build-layout free-build"} data-area={area} data-testid="build-screen">
-      <NavBar current={project ? 'projects' : 'build'} onNavigate={onNavigate} onSettings={() => setSettings(true)} />
+      <NavBar current={project ? 'projects' : 'build'} onNavigate={onNavigate} />
       <Header />
       <section className="viewer" data-testid="viewer" aria-label={t('viewer.toolbar')}>
         <GlErrorBoundary onReload={guard.reload}>
@@ -170,8 +166,6 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
         </section>
         {tab === 'code' && <><WiringWarnings /><CodeCard panel={panel} onPanel={setPanel} /></>}
       </div>
-      <AboutSheet open={about} onClose={() => setAbout(false)} />
-      <SettingsPanel open={settings} onClose={closeSettings} onAbout={() => setAbout(true)} />
     </main>
   );
 }

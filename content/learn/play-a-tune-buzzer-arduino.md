@@ -1,72 +1,72 @@
 ---
-title: Play a tune with an Arduino buzzer — tone(), arrays and Ode to Joy
-description: Make a passive buzzer play Ode to Joy with an Arduino UNO: how tone() turns frequencies into notes, and how arrays and a loop hold a tune. Try it live in 3D.
-lead: Your Arduino can sing. One small buzzer, two wires and fifteen numbers are enough to play Beethoven's "Ode to Joy". You will learn what a musical note really is, and how arrays and a for loop turn a list of numbers into music. 🎵
+title: 使用 Arduino 蜂鸣器演奏一首曲子 —tone()、数组和欢乐颂
+description: 使用 Arduino UNO 让无源蜂鸣器演奏《欢乐颂》：tone() 如何将频率转换为音符，以及数组和循环如何保持曲调。尝试一下现场的 3D 效果。
+lead: 你的 Arduino 会唱歌。一个小蜂鸣器、两根电线和十五个数字就足以演奏贝多芬的《欢乐颂》。您将了解音符到底是什么，以及数组和 for 循环如何将数字列表变成音乐。 🎵
 kind: project
 project: tune
 number: 8
 level: Beginner
-build: 10 minutes
+build: 10 分钟
 order: 8
 image: tune-hero.jpg
-imageAlt: An Arduino UNO wired to a small round passive piezo buzzer on a breadboard
+imageAlt: Arduino UNO 连接到面包板上的小型圆形无源压电蜂鸣器
 og: tune-og.jpg
 date: 2026-10-29
 parts: [uno, usb, breadboard, buzzer, jumpers]
 related: [passive-buzzer-explained, arduino-piano-buttons-buzzer, pwm-explained-analogwrite, arduino-code-basics-setup-loop]
 ---
-# Play a tune
+# 演奏一首曲子
 
-## What you will build
+## 你将构建什么
 
-A small round buzzer that plays the first line of **"Ode to Joy"** by Beethoven — fifteen notes — then pauses for a second and a half and plays it again. The serial monitor prints the frequency of each note as it plays.
+一个小圆形蜂鸣器，播放第一行 **《欢乐颂》** 贝多芬的作品——十五个音符——然后暂停一分半，然后再次播放。串口监视器打印每个音符演奏时的频率。
 
-Buzzers like this beep in microwaves, alarm clocks, washing machines and toys. The same code idea — a list of notes and a list of lengths — is how ringtones and old video-game music were made.
+蜂鸣器就像微波炉、闹钟、洗衣机和玩具​​中的蜂鸣声。相同的代码理念——音符列表和长度列表——就是铃声和旧视频游戏音乐的制作方式。
 
-## How it works
+## 它是如何运作的
 
-A **passive piezo buzzer** contains a thin disc that bends a tiny bit every time the voltage on it changes. One change makes one click. Many clicks a second make a **tone** — and the faster the clicks, the higher the note. More in [the passive buzzer explained](/learn/passive-buzzer-explained/).
+A **无源压电蜂鸣器** 包含一个薄圆盘，每当其上的电压发生变化时，它就会稍微弯曲一点。一键更改即可完成。每秒多次点击 **语气** ——点击的速度越快，音符就越高。更多内容请参见 [无源蜂鸣器解释](/learn/passive-buzzer-explained/).
 
-The Arduino function **`tone(pin, frequency)`** does the switching for you: it flips the pin HIGH and LOW exactly that many times per second, in the background, while your program carries on.
+Arduino的功能 **`tone(pin, frequency)`** 为您进行切换：当您的程序继续运行时，它会在后台将引脚精确地每秒翻转高电平和低电平多次。
 
-A musical note *is* just a frequency, measured in **hertz (Hz)**, cycles per second:
+一个音符 *是* 只是一个频率，以 **赫兹 (Hz)**，每秒周期数：
 
-| Note | Name in the song | Frequency | One cycle lasts |
+| 笔记 | 歌里的名字 | 频率 | 一个周期持续 |
 |---|---|---|---|
-| C | Do | 262 Hz | 3.8 ms |
-| D | Re | 294 Hz | 3.4 ms |
-| E | Mi | 330 Hz | 3.0 ms |
-| F | Fa | 349 Hz | 2.9 ms |
-| G | Sol | 392 Hz | 2.6 ms |
+| C | 做 | 262赫兹 | 3.8毫秒 |
+| D | 关于 | 294赫兹 | 3.4毫秒 |
+| E | 米 | 330赫兹 | 3.0毫秒 |
+| F | 法 | 349赫兹 | 2.9 毫秒 |
+| G | 索尔 | 392赫兹 | 2.6毫秒 |
 
-> **Did you know?** The A above middle C is **440 Hz** — orchestras tune to it. Double any frequency and you get the same note one **octave** higher: 880 Hz is A again.
+> **你知道吗？** 中间C上面的A是 **440赫兹** - 管弦乐队对此进行调音。将任意频率加倍，您会得到相同的音符 **八度** 更高：880 Hz 又是 A。
 
-The tune's timing: one beat is **300 ms**. Each note sounds for its beats minus 30 ms, so repeated notes (E E, G G) are heard as two separate notes, not one long one. The whole line is 16 beats = 4.8 seconds.
+曲调的节奏：一拍是 **300毫秒**。每个音符的节拍为负 30 毫秒，因此重复的音符（E E、G G）听起来像是两个单独的音符，而不是一个长音符。整行16拍=4.8秒。
 
-![Close-up of the round buzzer with its + leg marked](img/tune-close.jpg "The buzzer's + leg goes to pin 8, the other leg to GND.")
+![圆形蜂鸣器的特写，其 + 腿被标记](img/tune-close.jpg "蜂鸣器的 + 脚连接到引脚 8，另一脚连接到 GND。")
 
-## The wiring
+## 接线方式
 
-Only two wires, and no resistor: a piezo buzzer draws almost no steady current.
+只有两根电线，没有电阻：压电蜂鸣器几乎不吸收稳定电流。
 
-1. Push the **buzzer** into the breadboard with its **+** leg in **15b** and its other leg in **18b**.
-2. Jumper wire from **pin 8 → 15a**.
-3. Jumper wire from **18a → GND**.
+1. 推 **蜂鸣器** 进入面包板及其 **+** 腿伸进去 **15b** 和它的另一条腿 **18b**.
+2. 跳线从 **引脚 8 → 15a**.
+3. 跳线从 **18a→接地**.
 
-| Part pin | Goes to | What it does |
+| 零件销 | 前往 | 它的作用 |
 |---|---|---|
-| Buzzer + | Pin 8 | tone() switches it on and off to make the note |
-| Buzzer − | GND | The return path |
+| 蜂鸣器+ | 引脚 8 | tone() 打开和关闭它以进行记录 |
+| 蜂鸣器 - | GND | 返回路径 |
 
-![Schematic of the tune circuit: D8 to the buzzer's + leg, the other leg to GND](img/tune-schematic.png "The schematic from the 3D lab's Wiring tab.")
+![调谐电路原理图：D8接蜂鸣器的+脚，另一脚接GND](img/tune-schematic.png "3D 实验台接线选项卡中的原理图。")
 
-> **Tip:** Make sure you have a **passive** buzzer. An *active* buzzer has its own beeper inside and plays only one fixed tone, whatever frequency you ask for.
+> **提示：** 确保您有一个 **被动的** 蜂鸣器。一个 *积极的* 蜂鸣器内部有自己的蜂鸣器，并且仅播放一种固定音调，无论您要求什么频率。
 
-## The code, line by line
+## 代码，一行一行
 
 ```cpp
 const int BUZZER = 8;
-// "Ode to Joy" (Beethoven): E E F G G F E D C C D E E D D
+// 贝多芬《欢乐颂》：E E F G G F E D C C D E E D D
 const int NOTES[] = { 330, 330, 349, 392, 392, 349, 330, 294, 262, 262, 294, 330, 330, 294, 294 };
 const int BEATS[] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2 };
 const int COUNT = 15;
@@ -87,63 +87,63 @@ void loop() {
 }
 ```
 
-- **`const int NOTES[] = { 330, … };`** is an **array**: one name for a whole list of numbers. `NOTES[0]` is the first (330), `NOTES[14]` the last. Counting starts at **0**.
-- **`BEATS[]`** is a second list, the same length: how many beats each note lasts. Only the last note is 2 beats long.
-- **`COUNT = 15`** is how many notes there are. **`BEAT = 300`** is the length of one beat in milliseconds — the tempo.
-- **`for (int i = 0; i < COUNT; i++)`** repeats the block 15 times, with `i` going 0, 1, 2 … 14. `i++` means "add one to i".
-- **`int ms = BEATS[i] * BEAT;`** works out this note's length: 300 ms, or 600 ms for the last one.
-- **`tone(BUZZER, NOTES[i], ms - 30)`** starts the note and stops it by itself after `ms − 30` milliseconds.
-- **`delay(ms)`** waits for the whole note, including the 30 ms of silence, before the next one. (`tone()` does not wait by itself.)
-- **`delay(1500)`** after the loop: a pause before the tune starts again.
+- **`const int NOTES[] = { 330, … };`** 是一个 **大批**：整个数字列表的一个名称。 `NOTES[0]` 是第一个 (330)， `NOTES[14]` 最后一个。计数开始于 **0**.
+- **`BEATS[]`** 是第二个列表，长度相同：每个音符持续多少拍。只有最后一个音符长 2 拍。
+- **`COUNT = 15`** 是有多少个音符。 **`BEAT = 300`** 是以毫秒为单位的一个节拍的长度——节奏。
+- **`for (int i = 0; i < COUNT; i++)`** 重复该块 15 次，其中 `i` 走向 0、1、2……14。 `i++` 意思是“给i加一”。
+- **`int ms = BEATS[i] * BEAT;`** 计算出这个音符的长度：300 毫秒，或者最后一个音符的长度为 600 毫秒。
+- **`tone(BUZZER, NOTES[i], ms - 30)`** 开始音符并在之后自行停止 `ms − 30` 毫秒。
+- **`delay(ms)`** 在下一个音符之前等待整个音符，包括 30 毫秒的静音。 （`tone()` 不会自行等待。）
+- **`delay(1500)`** 循环之后：曲调再次开始之前的暂停。
 
-## Common mistakes
+## 常见错误
 
-- **Only clicks, or one fixed beep.** You have an *active* buzzer. Use a passive one for tunes.
-- **All the notes blur into one.** Without the `- 30`, repeated notes join up. Keep a short gap between notes.
-- **The tune plays too fast and sounds wrong.** `delay(ms)` is missing, so every `tone()` replaces the last one immediately.
-- **Silence.** The buzzer is on a different pin than the code says (8), or both legs are in the same strip. In the 3D lab, also check that sound is on in the toolbar.
+- **仅发出咔嗒声或一声固定的蜂鸣声。** 你有一个 *积极的* 蜂鸣器。使用被动语态来演奏曲调。
+- **所有的音符都模糊为一。** 如果没有 `- 30`，重复的音符连接起来。音符之间保持较短的间隙。
+- **曲子弹得太快而且听起来不对。** `delay(ms)` 缺失，所以每个 `tone()` 立即替换最后一个。
+- **沉默。** 蜂鸣器位于与代码 (8) 不同的引脚上，或者两条腿位于同一条带中。在 3D 实验台中，还要检查工具栏中的声音是否已打开。
 
-## Try these challenges
+## 进阶练习
 
-1. Change the tempo: try `BEAT = 200` (faster) and `BEAT = 450` (slower).
-2. Play it one octave higher by doubling the frequency: `tone(BUZZER, NOTES[i] * 2, ms - 30);`.
-3. Write your own tune: change both arrays and `COUNT`. Keep the two arrays the same length!
-4. In the 3D lab, turn sound on in the toolbar, press Run, and watch the frequencies scroll by in the serial monitor.
+1. 改变节奏：尝试 `BEAT = 200` （更快）和 `BEAT = 450` （慢点）。
+2. 通过将频率加倍来演奏高一个八度： `tone(BUZZER, NOTES[i] * 2, ms - 30);`.
+3. 编写您自己的曲调：更改两个数组并 `COUNT`。保持两个数组的长度相同！
+4. 在 3D 实验台中，在工具栏中打开声音，按“运行”，然后观察频率在串口监视器中滚动。
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? What makes a higher note on a passive buzzer?
-- A higher voltage on the pin
-- More clicks per second (a higher frequency) *
-- A longer delay()
-= The pitch is the frequency: how many times a second the pin flips.
+? 是什么让无源蜂鸣器的声音更高？
+- 引脚上的电压更高
+- 每秒点击次数更多（频率更高） *
+- 更长的延迟()
+= 音高就是频率：针每秒翻转多少次。
 ? In this sketch, what is NOTES[0]?
 - 0
 - 330 *
 - 294
 = Arrays count from 0, so NOTES[0] is the first number in the list.
-? Why is there a delay(ms) after tone()?
-- tone() starts the sound but does not wait, so the program must wait for the note *
-- It makes the note louder
-- To let the buzzer cool down
-= Without it, the loop would rush through all 15 notes in an instant.
+? 为什么tone()之后有延迟(ms)？
+- tone() 启动声音但不等待，因此程序必须等待音符 *
+- 它使音符声音更大
+- 让蜂鸣器冷却
+= 如果没有它，循环会瞬间遍历所有 15 个音符。
 :::
 
-## Questions people ask
+## 常见问题
 
-### What is the difference between an active and a passive buzzer?
-An active buzzer has a built-in oscillator: give it 5 V and it beeps at one fixed pitch. A passive buzzer needs a changing signal, which `tone()` provides — so it can play any note.
+### 有源蜂鸣器和无源蜂鸣器有什么区别？
+有源蜂鸣器有一个内置振荡器：给它 5 V 电压，它就会以固定音调发出蜂鸣声。无源蜂鸣器需要变化的信号，这 `tone()` 提供 - 所以它可以演奏任何音符。
 
-### Does a buzzer need a resistor on Arduino?
-A small passive piezo buzzer, like this one, does not: it draws almost no steady current. Some people add 100 Ω to make it a little quieter.
+### Arduino上的蜂鸣器需要电阻吗？
+像这个这样的小型无源压电蜂鸣器则不会：它几乎不消耗稳定电流。有些人添加 100 Ω 使其安静一些。
 
-### Can I play two notes at once with tone()?
-No. `tone()` works on one pin at a time; starting a new tone stops the old one. For chords you need extra hardware or a special library.
+### 我可以用tone()同时演奏两个音符吗？
+不。 `tone()` 一次只对一个引脚起作用；开始一种新的音调会停止旧的音调。对于和弦，您需要额外的硬件或特殊的库。
 
-### What are the frequencies of musical notes for Arduino?
-Middle C is 262 Hz, then D 294, E 330, F 349, G 392, A 440, B 494 and the next C 523. Double them for the octave above, halve them for the octave below.
+### Arduino 的音符频率是多少？
+中间 C 为 262 Hz，然后是 D 294、E 330、F 349、G 392、A 440、B 494 和下一个 C 523。上面的八度音阶加倍，下面的八度音阶减半。
 
-## What's next
+## 下一步
 
-The buzzer plays a song by itself. Now put *you* in charge: eight buttons become keys in the [Arduino mini piano](/learn/arduino-piano-buttons-buzzer/).
+蜂鸣器会自动播放一首歌曲。现在放 *你* 负责：八个按钮成为关键 [Arduino迷你钢琴](/learn/arduino-piano-buttons-buzzer/).

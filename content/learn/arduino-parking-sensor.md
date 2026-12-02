@@ -1,99 +1,99 @@
 ---
-title: Arduino parking sensor — HC-SR04 and a traffic light that says STOP
-description: Build an Arduino parking sensor: an HC-SR04 measures distance and a traffic-light module shows green, yellow or red. Code explained. Try it live in 3D.
-lead: The grand finale: a sensor and three lights working together. Drive an obstacle toward the sensor and the light turns from green to yellow to a big red STOP — the same idea as the beeping sensor on the back of a car.
+title: Arduino 停车传感器 — HC-SR04 和显示“停止”的交通灯
+description: 构建 Arduino 停车传感器：HC-SR04 测量距离，交通灯模块显示绿色、黄色或红色。代码解释了。尝试一下现场的 3D 效果。
+lead: 最终结局：传感器和三个灯一起工作。将障碍物推向传感器，指示灯就会从绿色变为黄色，最后变成大红色“停止”——与汽车后部的蜂鸣传感器的原理相同。
 kind: project
 project: parking
 number: 16
 level: Beginner
-build: 15 minutes
+build: 15 分钟
 order: 16
 image: parking-hero.jpg
-imageAlt: An Arduino UNO with an HC-SR04 ultrasonic sensor and a red, yellow and green traffic-light module on a breadboard
+imageAlt: 面包板上带有 HC-SR04 超声波传感器和红、黄、绿交通灯模块的 Arduino UNO
 og: parking-og.jpg
 date: 2026-10-29
 parts: [uno, usb, breadboard, hcsr04, traffic, jumpers]
 related: [measure-distance-hc-sr04, traffic-light-led-module, hc-sr04-ultrasonic-sensor-pinout, blink-an-led]
 ---
-# Parking sensor
+# 停车传感器
 
-## What you will build
+## 你将构建什么
 
-An HC-SR04 ultrasonic sensor watches the space in front of it about ten times a second. A traffic-light module shows how much room is left:
+HC-SR04 超声波传感器每秒观察前方空间约十次。交通灯模块显示剩余空间：
 
-- **green** — more than 30 cm: plenty of room,
-- **yellow** — 16 to 30 cm: slow down,
-- **red** — 15 cm or less: **STOP**.
+- **绿色的** — 超过 30 厘米：有足够的空间，
+- **黄色的** — 16 至 30 厘米：放慢速度，
+- **红色的** — 15 厘米或更小： **STOP**.
 
-The Serial Monitor prints the distance too. Real cars do the same with four to eight ultrasonic sensors in the bumper, and robot vacuums use it to slow down before they touch a wall.
+串口监视器也会打印距离。真实汽车的保险杠上有四到八个超声波传感器，机器人真空吸尘器利用它在接触墙壁之前减速。
 
-## How it works
+## 它是如何运作的
 
-This project puts together two things you already know. If you have built [Measure distance](/learn/measure-distance-hc-sr04/), the sensor part is the very same code.
+这个项目将您已经知道的两件事结合在一起。如果您已经构建了 [测量距离](/learn/measure-distance-hc-sr04/)，传感器部分是完全相同的代码。
 
-### 1. Measure the distance
+### 1. 测量距离
 
-The Arduino sends a **10 µs pulse** to TRIG. The sensor sends out a burst of 40 kHz ultrasound and holds ECHO HIGH until the echo comes back. Sound needs about **58 µs to go 1 cm and back**, so the echo time divided by 58 is the distance in centimetres.
+Arduino 发送一个 **10微秒脉冲** 至触发。传感器发出 40 kHz 超声波脉冲并将 ECHO 保持为高电平，直到回声返回。声音需要大约 **1 厘米往返需要 58 µs**，因此回波时间除以 58 就是以厘米为单位的距离。
 
-| Distance | Echo time | Light |
+| 距离 | 回波时间 | 光 |
 |---|---|---|
-| 50 cm (the lab's start) | ≈ 2900 µs | Green |
-| 31 cm | ≈ 1800 µs | Green |
-| 30 cm | ≈ 1740 µs | Yellow |
-| 16 cm | ≈ 930 µs | Yellow |
-| 15 cm | ≈ 870 µs | **Red** |
+| 50 厘米（实验室起点） | ≈ 2900 µs | 绿色的 |
+| 31厘米 | ≈ 1800 µs | 绿色的 |
+| 30厘米 | ≈ 1740 µs | 黄色的 |
+| 16厘米 | ≈ 930 µs | 黄色的 |
+| 15厘米 | ≈ 870 µs | **红色的** |
 
-### 2. Choose a light
+### 2.选择灯光
 
-Three **comparisons** decide which light is on. Each one is either true or false, and they are written so that **exactly one** is true for any distance:
+三 **比较** 决定哪个灯亮。每一项要么是真，要么是假，它们被写成这样 **正好一个** 对于任何距离都成立：
 
-| Light | Is on when | In code |
+| 光 | 何时开启 | 在代码中 |
 |---|---|---|
-| Green | more than 30 cm | `cm > 30` |
-| Yellow | more than 15 **and** up to 30 cm | `cm > 15 && cm <= 30` |
-| Red | 15 cm or less | `cm <= 15` |
+| 绿色的 | 超过30厘米 | `cm > 30` |
+| 黄色的 | 超过15个 **和** 长达 30 厘米 | `cm > 15 && cm <= 30` |
+| 红色的 | 15厘米以下 | `cm <= 15` |
 
-`&&` means **and**: both sides must be true.
+`&&` 方法 **和**: 双方都必须真实。
 
-![Close-up of the traffic-light module showing yellow as the obstacle comes closer to the sensor](img/parking-close.jpg "Between 16 and 30 cm only the yellow light is on.")
+![当障碍物靠近传感器时，交通灯模块显示黄色的特写](img/parking-close.jpg "在 16 至 30 厘米之间，仅黄灯亮起。")
 
-### The traffic-light module
+### 交通灯模块
 
-The module holds a red, a yellow and a green LED, and each already has its own **220 Ω resistor** on the board — so you wire it straight to the pins. Each LED takes about 13–14 mA:
+该模块拥有一个红色、一个黄色和一个绿色 LED，每个 LED 都有自己的 **220Ω电阻** 在板上 - 所以你可以将其直接连接到引脚上。每个 LED 大约需要 13–14 mA：
 
-| LED | Forward voltage | Current: (5 V − V) ÷ 220 Ω |
+| LED | 正向电压 | 电流：（5V−V）÷220Ω |
 |---|---|---|
-| Red | ≈ 1.9 V | ≈ 14 mA |
-| Yellow | ≈ 2.0 V | ≈ 14 mA |
-| Green | ≈ 2.1 V | ≈ 13 mA |
+| 红色的 | ≈ 1.9 V | 约 14 毫安 |
+| 黄色的 | ≈ 2.0 V | 约 14 毫安 |
+| 绿色的 | ≈ 2.1 V | 约 13 毫安 |
 
-## The wiring
+## 接线方式
 
-**The distance sensor** (standing on the table, facing the open space):
+**距离传感器** （站在桌子上，面向空地）：
 
-1. **VCC → 5V**, **TRIG → pin 9**, **ECHO → pin 10**, **GND → GND**.
+1. **VCC→5V**, **TRIG → 引脚 9**, **ECHO → 引脚 10**, **接地 → 接地**.
 
-**The traffic light** (on the breadboard):
+**交通灯** （在面包板上）：
 
-2. Push the module's four pins into row c: **R in 15c, Y in 16c, G in 17c, GND in 18c**.
-3. Wires: **pin 4 → 15a** (red), **pin 3 → 16a** (yellow), **pin 2 → 17a** (green), **18a → GND**.
+2. 将模块的四个引脚推入 c 排： **15c 中为 R，16c 中为 Y，17c 中为 G，18c 中为 GND**.
+3. 电线： **引脚 4 → 15a** （红色的）， **引脚 3 → 16a** （黄色的）， **引脚 2 → 17a** （绿色的）， **18a→接地**.
 
-| Part pin | Goes to | What it does |
+| 零件销 | 前往 | 它的作用 |
 |---|---|---|
-| HC-SR04 VCC | 5V | Powers the sensor |
-| HC-SR04 TRIG | Pin 9 | Starts a measurement |
-| HC-SR04 ECHO | Pin 10 | Reports the echo time |
-| HC-SR04 GND | GND | Return path |
-| Traffic R | Pin 4 | Red light |
-| Traffic Y | Pin 3 | Yellow light |
-| Traffic G | Pin 2 | Green light |
-| Traffic GND | GND | Shared return for all three LEDs |
+| HC-SR04 VCC | 5V | 为传感器供电 |
+| HC-SR04 TRIG | 引脚 9 | 开始测量 |
+| HC-SR04 ECHO | 引脚 10 | 报告回声时间 |
+| HC-SR04 GND | GND | 返回路径 |
+| 交通R | 引脚 4 | 红灯 |
+| 交通量 Y | 引脚 3 | 黄灯 |
+| 交通G | 引脚 2 | 绿灯 |
+| 交通地线 | GND | 所有三个 LED 共享回报 |
 
-![Schematic of the parking sensor: the HC-SR04 on pins 9 and 10, the traffic light on pins 2, 3 and 4](img/parking-schematic.png "The schematic from the 3D lab's Wiring tab.")
+![停车传感器示意图：HC-SR04 位于引脚 9 和 10 上，交通灯位于引脚 2、3 和 4 上](img/parking-schematic.png "3D 实验台接线选项卡中的原理图。")
 
-> **Tip:** Keep the sensor's "eyes" pointing at open space, not at the breadboard or your wires — anything in front of it is an obstacle.
+> **提示：** 让传感器的“眼睛”指向开放空间，而不是面包板或电线——它前面的任何东西都是障碍物。
 
-## The code, line by line
+## 代码，一行一行
 
 ```cpp
 const int TRIG = 9, ECHO = 10;
@@ -126,61 +126,61 @@ void loop() {
 }
 ```
 
-- **`const int RED = 4, YELLOW = 3, GREEN = 2;`** — names for the pins, so the rest of the code reads like English.
-- **`long distanceCm() { … }`** is your own **function**: a named block of code that does one job and gives back (`return`s) an answer — here, the distance as a `long`. `loop()` stays short and clear.
-- **`pulseIn(ECHO, HIGH) / 58`** times the echo in microseconds and turns it into centimetres. Whole-number division drops the fraction, so 1790 µs gives 30 cm.
-- **`digitalWrite(GREEN, cm > 30)`** — a neat trick. A comparison is `true` (1) or `false` (0), and `digitalWrite()` treats 1 as HIGH and 0 as LOW. So the light simply follows the comparison — no `if` needed.
-- **`digitalWrite(YELLOW, cm > 15 && cm <= 30)`** — yellow is on only when **both** are true.
-- **`delay(80)`** — a short rest between measurements so old echoes can fade.
+- **`const int RED = 4, YELLOW = 3, GREEN = 2;`** — 引脚的名称，因此代码的其余部分读起来像英语。
+- **`long distanceCm() { … }`** 是你自己的 **功能**：一个命名的代码块，完成一项工作并返回（`return`s) 一个答案——这里，距离为 `long`. `loop()` 保持简短而清晰。
+- **`pulseIn(ECHO, HIGH) / 58`** 以微秒为单位乘以回波并将其转换为厘米。整数除法会去掉分数，因此 1790 µs 得出 30 cm。
+- **`digitalWrite(GREEN, cm > 30)`** ——一个巧妙的技巧。一个比较是 `true` (1) 或 `false` (0) 和 `digitalWrite()` 将 1 视为高电平，将 0 视为低电平。所以光只是跟随比较——不 `if` 需要。
+- **`digitalWrite(YELLOW, cm > 15 && cm <= 30)`** — 黄色仅在以下情况下亮起： **两个都** 是真的。
+- **`delay(80)`** — 测量之间短暂休息，以便旧的回声可以消失。
 
-## Common mistakes
+## 常见错误
 
-- **Red stays on, and the readings say 0 cm.** No echo arrives, so `pulseIn()` gives up after one second and returns 0 — and 0 is "15 or less". Check the TRIG and ECHO wires, and that VCC has 5 V.
-- **Two lights are on at once.** The comparisons overlap, for example `cm >= 30` for green and `cm <= 30` for yellow. Each distance must fit exactly one rule.
-- **The wrong colour lights.** The R, Y and G wires are swapped. Pin 4 is red, 3 is yellow, 2 is green.
-- **No light at all.** The module's GND pin is not connected. All three LEDs return through it.
+- **红色保持亮起，读数显示 0 厘米。** 没有回声到达，所以 `pulseIn()` 一秒后放弃并返回 0 — 0 表示“15 或更少”。检查TRIG和ECHO线，VCC为5V。
+- **两盏灯同时亮起。** 例如，比较重叠 `cm >= 30` 对于绿色和 `cm <= 30` 对于黄色。每个距离必须完全符合一条规则。
+- **灯光颜色错误。** R、Y 和 G 线互换。引脚 4 为红色，引脚 3 为黄色，引脚 2 为绿色。
+- **根本没有光。** 模块的GND引脚没有连接。所有三个 LED 都通过它返回。
 
-## Try these challenges
+## 进阶练习
 
-1. Make yellow start at **40 cm** (change both 30s).
-2. Add a buzzer that **beeps** on red — see [play a tune with a buzzer](/learn/play-a-tune-buzzer-arduino/).
-3. Make the beeps get faster as the obstacle gets closer, like a real car: wait `cm * 10` ms between beeps.
-4. In the 3D lab, **drag the obstacle** toward the sensor and watch the light change at 30 cm and 15 cm. Then type a distance in the sensor's window.
+1. 使黄色开始于 **40厘米** （更改两个 30 秒）。
+2. 添加一个蜂鸣器 **嘟嘟声** 红色 — 参见 [用蜂鸣器演奏一首曲子](/learn/play-a-tune-buzzer-arduino/).
+3. 随着障碍物越来越近，蜂鸣声变得越来越快，就像真正的汽车一样：等待 `cm * 10` 蜂鸣声之间的毫秒数。
+4. 在 3D 实验台中， **拖动障碍物** 朝向传感器并观察 30 厘米和 15 厘米处的光线变化。然后在传感器窗口中输入距离。
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? The sensor measures 30 cm. Which light is on?
-- Green
-- Yellow *
-- Red
-= Green needs more than 30 cm. 30 is more than 15 and not more than 30, so yellow is on.
+? 传感器尺寸为 30 厘米。哪个灯亮？
+- 绿色的
+- 黄色的 *
+- 红色的
+= 果岭需要30厘米以上。 30 大于 15 且不大于 30，因此黄色亮起。
 ? What does && mean in cm > 15 && cm <= 30?
-- Or: one of the two is true
-- And: both must be true *
-- Not: the opposite
-= && is "and". Yellow lights only when the distance is more than 15 cm and at most 30 cm.
-? Why does the traffic-light module need no extra resistors?
-- Each LED already has its own 220 Ω resistor on the board *
-- Traffic-light LEDs cannot burn out
-- The Arduino limits the current itself
-= The module has a 220 Ω resistor for each LED, so each one gets about 13–14 mA.
+- 或者：两者之一为真
+- 并且：两者都必须为真 *
+- 不：相反
+= && 是“和”。仅当距离超过 15 厘米且最多 30 厘米时，黄灯才会亮起。
+? 为什么交通灯模块不需要额外的电阻？
+- 每个 LED 板上都有自己的 220 Ω 电阻 *
+- 交通灯 LED 不会烧坏
+- Arduino 本身限制电流
+= 该模块为每个 LED 配备一个 220 Ω 电阻，因此每个 LED 电流约为 13–14 mA。
 :::
 
-## Questions people ask
+## 常见问题
 
-### How do I add a beeping buzzer to an Arduino parking sensor?
-Put a passive buzzer between a free pin (for example pin 8) and GND, and call `tone(8, 1000, 50)` when `cm <= 15`. For beeps that speed up as you get closer, make the pause between them depend on the distance.
+### 如何向 Arduino 停车传感器添加蜂鸣器？
+在空闲引脚（例如引脚 8）和 GND 之间放置一个无源蜂鸣器，然后调用 `tone(8, 1000, 50)` 什么时候 `cm <= 15`。对于随着您靠近而加速的蜂鸣声，请根据距离设置蜂鸣声之间的停顿。
 
-### Can I use separate LEDs instead of a traffic-light module?
-Yes. Use three LEDs, each with its own 220 Ω resistor, from pins 2, 3 and 4 to GND — see [Blink an LED](/learn/blink-an-led/). The code does not change at all.
+### 我可以使用单独的 LED 来代替交通灯模块吗？
+是的。使用三个 LED，每个 LED 都有自己的 220 Ω 电阻，从引脚 2、3 和 4 到 GND — 请参阅 [闪烁 LED](/learn/blink-an-led/)。代码根本没有改变。
 
-### Why does my parking sensor flicker between two colours?
-Near a limit the reading wobbles by a centimetre. Add **hysteresis** — two limits, one for each direction — just like in [the thermostat project](/learn/arduino-thermostat-tmp36-fan/).
+### 为什么我的停车传感器在两种颜色之间闪烁？
+接近极限时，读数会摆动一厘米。添加 **滞后现象** — 两个限制，每个方向一个 — 就像 [恒温器项目](/learn/arduino-thermostat-tmp36-fan/).
 
-### How far can an Arduino parking sensor see?
-The HC-SR04 measures from about 2 cm to 4 m, so it is fine for a garage. Soft or angled objects reflect less sound and may be missed.
+### Arduino 停车传感器可以看到多远？
+HC-SR04 的尺寸约为 2 cm 至 4 m，因此适合车库。柔软或有角度的物体反射的声音较少，可能会被错过。
 
-## What's next
+## 下一步
 
-You have finished all sixteen projects — well done! 🎉 Pick your next challenge from [all the tutorials](/learn/), or open [the Build bench](/#/build) and invent your own circuit.
+您已经完成了所有 16 个项目——干得好！ 🎉 选择您的下一个挑战 [所有教程](/learn/)，或打开 [构建台](/#/build) 并发明自己的电路。

@@ -11,7 +11,6 @@ import { ProjectsScreen } from './screens/projects/ProjectsScreen';
 import type { PartType } from './circuit/types';
 import { createBuildStore, projectStore } from './state/buildStore';
 import { applyTestParams } from './testMode';
-import './theme/themeStore';
 
 applyTestParams();
 

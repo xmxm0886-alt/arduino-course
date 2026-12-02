@@ -1,76 +1,76 @@
 ---
-title: HC-SR04 ultrasonic sensor pinout: VCC, TRIG, ECHO and GND explained
-description: The HC-SR04 ultrasonic sensor's 4 pins explained: power, the 10 µs trigger, the echo pulse and its timing, range and wiring to an Arduino. Try it live in 3D.
-lead: Four pins, two silver "eyes" and a crystal — the HC-SR04 is the most popular distance sensor in hobby robotics. Here is exactly what each pin does and what happens on the wires during one measurement.
+title: HC-SR04超声波传感器引脚排列：VCC、TRIG、ECHO和GND解释
+description: HC-SR04 超声波传感器的 4 个引脚解释：电源、10 µs 触发器、回波脉冲及其定时、范围和与 Arduino 的接线。尝试一下现场的 3D 效果。
+lead: 四个引脚、两个银色“眼睛”和一个水晶 — HC-SR04 是业余爱好机器人中最受欢迎的距离传感器。以下是一次测量期间每个引脚的作用以及电线上发生的情况。
 kind: component
 level: Beginner
 order: 115
 image: hcsr04-3d.jpg
-imageAlt: An HC-SR04 ultrasonic distance sensor with two round transducers and four pins, shown alone in the 3D lab
+imageAlt: HC-SR04 超声波距离传感器，带有两个圆形传感器和四个引脚，在 3D 实验台中单独显示
 og: hcsr04-part-og.jpg
 date: 2026-10-29
 parts: [uno, usb, jumpers, hcsr04]
 related: [measure-distance-hc-sr04, arduino-parking-sensor, traffic-light-led-module, digital-vs-analog-arduino]
 ---
-# The HC-SR04 ultrasonic sensor
+# HC-SR04超声波传感器
 
-## What it is
+## 它是什么
 
-The HC-SR04 measures distance with sound, like a bat. One round "eye" is a tiny **speaker** (marked T), the other a **microphone** (R). They work at **40 kHz** — too high for people to hear. It measures from **2 cm to 4 m** and needs just **four pins**.
+HC-SR04 像蝙蝠一样通过声音测量距离。一个圆圆的“眼睛”很小 **扬声器** （标记为T），另一个 **麦克风** （右）。他们工作于 **40kHz** ——太高了，人们听不到。它测量自 **2厘米至4米** 并且只需要 **四针**.
 
-This guide is about the sensor itself: its pins and its timing. For the full project with the maths step by step, see [measure distance with the HC-SR04](/learn/measure-distance-hc-sr04/). [See it in 3D](/#/components/hcsr04).
+本指南介绍的是传感器本身：其引脚和时序。有关分步计算的完整项目，请参阅 [使用 HC-SR04 测量距离](/learn/measure-distance-hc-sr04/). [以 3D 方式观看](/#/components/hcsr04).
 
-## Pins
+## 引脚
 
-Looking at the front, with the pins at the bottom, from left to right:
+从正面看，引脚在底部，从左到右：
 
-| Pin | Goes to | Direction | What it does |
+| 别针 | 前往 | 方向 | 它的作用 |
 |---|---|---|---|
-| VCC | 5V | power | Feeds the sensor (about 15 mA) |
-| TRIG | A digital pin (9) | Arduino → sensor | A 10 µs HIGH pulse starts one measurement |
-| ECHO | A digital pin (10) | sensor → Arduino | Stays HIGH as long as the sound took to come back |
-| GND | GND | power | Ground |
+| VCC | 5V | 力量 | 为传感器供电（约 15 mA） |
+| TRIG | 数字引脚 (9) | Arduino → 传感器 | 10 µs 高脉冲启动一次测量 |
+| ECHO | 数字引脚 (10) | 传感器 → Arduino | 只要声音回来就保持高电平 |
+| GND | GND | 力量 | 地面 |
 
-TRIG is an **input** to the sensor (an OUTPUT on the Arduino). ECHO is an **output** from the sensor (an INPUT on the Arduino). Both are plain digital signals: just HIGH or LOW.
+TRIG 是一个 **输入** 到传感器（Arduino 上的输出）。回声是一个 **输出** 来自传感器（Arduino 上的输入）。两者都是普通数字信号：只是高或低。
 
-## How it works: one measurement, step by step
+## 工作原理：一次测量，一步一步
 
-Here is what happens on the wires, with the same timing our 3D lab simulates:
+以下是电线上发生的情况，与我们 3D 实验台模拟的时间相同：
 
-1. **TRIG goes HIGH for at least 10 µs**, then LOW. A shorter pulse is ignored.
-2. The sensor sends **eight bursts of 40 kHz sound** — that takes a moment (about 250 µs in our lab).
-3. **ECHO goes HIGH.**
-4. The sound hits an object and bounces back. When the microphone hears it, **ECHO goes LOW**.
-5. The time ECHO was HIGH is the round trip: **58 µs for every centimetre** of distance.
+1. **TRIG 变为高电平至少 10 µs**，然后低。较短的脉冲被忽略。
+2. 传感器发送 **八次 40 kHz 声音** — 这需要一些时间（在我们的实验室中大约为 250 µs）。
+3. **ECHO 变高。**
+4. 声音击中物体并反弹回来。当麦克风听到声音时， **ECHO 变低**.
+5. ECHO 为 HIGH 的时间是往返时间： **每厘米 58 µs** 的距离。
 
-| Object at | ECHO stays HIGH for |
+| 对象位于 | ECHO 保持高电平状态 |
 |---|---|
-| 2 cm | 116 µs |
-| 30 cm | 1740 µs |
-| 1 m | 5.8 ms |
-| 4 m | 23.2 ms |
-| Nothing in range | about 38 ms (the sensor gives up) |
+| 2厘米 | 116 µs |
+| 30厘米 | 1740 µs |
+| 1 m | 5.8毫秒 |
+| 4 m | 23.2 毫秒 |
+| 范围内没有任何内容 | 约 38 ms（传感器放弃） |
 
-Why 58? Sound travels about 0.0343 cm per microsecond. There and back is two trips, so 1 cm costs 2 ÷ 0.0343 ≈ 58 µs.
+为什么是58？声音每微秒传播约 0.0343 厘米。往返有两次行程，因此 1 厘米的成本为 2 ÷ 0.0343 ≈ 58 µs。
 
-> **Did you know?** The longest echo, 38 ms, is why you should wait between measurements: send the next trigger too soon and a late echo from the last one can fool you.
+> **你知道吗？** 最长的回波为 38 毫秒，这就是您应该在测量之间等待的原因：过早发送下一个触发信号，上一个触发信号的延迟回波可能会欺骗您。
 
-## How to wire it to an Arduino
+## 如何将其连接到 Arduino
 
-No breadboard needed. Four jumper wires go straight from the sensor's pins to the UNO:
+无需面包板。四根跳线直接从传感器的引脚连接到 UNO：
 
-1. **VCC → 5V**
-2. **TRIG → pin 9**
-3. **ECHO → pin 10**
-4. **GND → GND**
+1. **VCC→5V**
+2. **TRIG → 引脚 9**
+3. **ECHO → 引脚 10**
+4. **接地 → 接地**
 
-> **Warning:** Swap VCC and GND and the sensor can be destroyed. In our 3D lab it burns — try the mistake there, not on your desk. It also needs at least about 4.5 V, so 3.3 V is not enough for the classic HC-SR04.
+> **警告：** 交换 VCC 和 GND 可能会损坏传感器。在我们的 3D 实验台中，它会被烧毁——在那里尝试错误，而不是在你的办公桌上。它还至少需要 4.5 V 左右，因此 3.3 V 对于经典的 HC-SR04 来说是不够的。
 
-::: 3d distance "Drag the toy car and watch the distance change on the Serial Monitor"
+::: 3d distance "拖动玩具车并在串口监视器上观察距离变化"
 
-## Example code
+## 示例代码
 
-The short version from the component page:
+组件页面的简短版本：
 
 ```cpp
 void setup() {
@@ -86,53 +86,53 @@ void loop() {
 }
 ```
 
-- **`pinMode(9, OUTPUT)`** for TRIG, **`pinMode(10, INPUT)`** for ECHO — the sensor drives ECHO, the Arduino only listens.
-- **`digitalWrite(9, HIGH); delayMicroseconds(10); digitalWrite(9, LOW);`** is the 10 µs trigger pulse.
-- **`pulseIn(10, HIGH)`** waits for ECHO to go HIGH, times how long it stays HIGH, and returns microseconds.
-- **`/ 58`** turns microseconds into centimetres.
-- **`delay(200)`** leaves time for old echoes to fade.
+- **`pinMode(9, OUTPUT)`** 对于TRIG， **`pinMode(10, INPUT)`** 对于 ECHO — 传感器驱动 ECHO，Arduino 只进行监听。
+- **`digitalWrite(9, HIGH); delayMicroseconds(10); digitalWrite(9, LOW);`** 是 10 µs 触发脉冲。
+- **`pulseIn(10, HIGH)`** 等待 ECHO 变为高电平，计算其保持高电平的时间，然后返回微秒。
+- **`/ 58`** 将微秒转换为厘米。
+- **`delay(200)`** 留下时间让旧的回声消退。
 
-## Common mistakes
+## 常见错误
 
-- **Always 0.** TRIG and ECHO are swapped, or ECHO is not connected: `pulseIn()` gives up after one second and returns 0.
-- **Huge numbers, about 655.** Nothing was in range — 38 ms ÷ 58 is about 655. Point it at something within 4 m.
-- **Jumpy readings.** Soft things (cloth, foam) swallow sound, and slanted surfaces bounce it away. Aim at something flat and hard.
-- **Very slow loop.** If no echo ever starts, each `pulseIn()` waits a full second. Pass a timeout: `pulseIn(10, HIGH, 30000)`.
+- **始终为 0。** TRIG 和 ECHO 交换位置，或者 ECHO 未连接： `pulseIn()` 一秒后放弃并返回 0。
+- **数量巨大，大约有655个。** 范围内没有任何东西 — 38 ms ÷ 58 约为 655。将其指向 4 m 内的某个物体。
+- **读数跳跃。** 柔软的东西（布料、泡沫）会吸收声音，而倾斜的表面会将声音反射开。瞄准平坦且坚硬的物体。
+- **非常慢的循环。** 如果没有回声开始，则每个 `pulseIn()` 等了整整一秒。传递超时： `pulseIn(10, HIGH, 30000)`.
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? How long must the TRIG pulse be?
-- At least 10 µs *
-- Exactly 58 µs
-- One second
-= A HIGH pulse of 10 µs or more starts a measurement.
-? Which pin should be an INPUT on the Arduino?
+? TRIG 脉冲必须有多长？
+- 至少 10 µs *
+- 正好 58 µs
+- 一秒钟
+= 10 µs 或更长的高脉冲开始测量。
+? 哪个引脚应该是 Arduino 上的输入？
 - ECHO *
 - TRIG
 - VCC
-= The sensor drives ECHO; the Arduino reads it with pulseIn().
-? ECHO stayed HIGH for 1160 µs. How far is the object?
-- 20 cm *
-- 58 cm
-- 1160 cm
-= 1160 ÷ 58 = 20 cm.
+= 传感器驱动ECHO； Arduino 使用pulseIn() 读取它。
+? ECHO 保持高电平 1160 µs。物体有多远？
+- 20厘米 *
+- 58 厘米
+- 1160 厘米
+= 1160 ÷ 58 = 20 厘米。
 :::
 
-## Questions people ask
+## 常见问题
 
-### What does the TRIG pin do on the HC-SR04?
-It starts a measurement. Hold it HIGH for 10 µs, and the sensor sends its burst of ultrasound and then reports the echo on the ECHO pin.
+### HC-SR04上的TRIG引脚有什么作用？
+它开始测量。将其保持为高电平 10 µs，传感器发送超声波脉冲，然后报告 ECHO 引脚上的回波。
 
-### Can I use one pin for both TRIG and ECHO?
-With some libraries, yes — the pin switches between output and input. Using two pins, as here, is simpler and easier to understand.
+### 我可以使用一根引脚同时用于 TRIG 和 ECHO 吗？
+对于某些库，是的 - 引脚在输出和输入之间切换。像这里一样使用两个引脚更简单且更容易理解。
 
-### Why does my HC-SR04 read 0 cm?
-Usually ECHO is not wired, TRIG and ECHO are swapped, or the sensor has no power. Check the four wires against the pin table.
+### 为什么我的 HC-SR04 读数为 0 厘米？
+通常ECHO没有接线，TRIG和ECHO互换，或者传感器没有电源。根据引脚表检查四根电线。
 
-### Is the HC-SR04 waterproof?
-No. For outdoor or wet places, use a sealed sensor such as the JSN-SR04T, which works in a very similar way.
+### HC-SR04防水吗？
+不需要。对于室外或潮湿的地方，请使用 JSN-SR04T 等密封传感器，其工作方式非常相似。
 
-## Where it is used
+## 使用地点
 
-It is the star of [measure distance](/learn/measure-distance-hc-sr04/) and the eyes of the [parking sensor](/learn/arduino-parking-sensor/), where a [traffic light module](/learn/traffic-light-led-module/) shows how close you are.
+它是 [测量距离](/learn/measure-distance-hc-sr04/) 和眼睛 [停车传感器](/learn/arduino-parking-sensor/)，其中一个 [交通灯模块](/learn/traffic-light-led-module/) 显示你们有多接近。

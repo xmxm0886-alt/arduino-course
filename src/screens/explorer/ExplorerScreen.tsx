@@ -1,5 +1,5 @@
 import { anyCurrent } from '../../circuit/evaluate';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { PROJECT_INFO } from '../../content/en/projects';
 import { projectById } from '../../content/projects';
 import { buildProjectInfo } from '../../content/projectInfo';
@@ -29,10 +29,10 @@ import type { Panel } from './ExpandButton';
 import { StatusPill, ViewerToolbar } from './Dock';
 import { EmbedBar } from './EmbedBar';
 import { isEmbed } from '../../app/embed';
-import { AboutSheet, InfoCard } from './InfoSheet';
+import { InfoCard } from './InfoSheet';
 import { NavBar, type Screen } from './NavBar';
 import { ProjectsRow } from './ProjectsRow';
-import { FpsProbe, Header, SettingsPanel, SHOW_FPS } from './TopBar';
+import { FpsProbe, Header, SHOW_FPS } from './TopBar';
 import './explorer.css';
 import './layout.css';
 
@@ -64,10 +64,7 @@ export function ExplorerScreen({ onNavigate, projectId, onOpenProject, onAllProj
   const selectedPart = useInspectStore((s) => s.selected);
   const selectPart = useInspectStore((s) => s.select);
   const [callout, setCallout] = useState<string | null>(null);
-  const [about, setAbout] = useState(false);
-  const [settings, setSettings] = useState(false);
   const [panel, setPanel] = useState<Panel>(null); // the side panel given extra room, if any
-  const closeSettings = useCallback(() => setSettings(false), []);
   const bridge = useMemo(createCalloutBridge, []);
   const guard = useContextGuard();
 
@@ -124,7 +121,7 @@ export function ExplorerScreen({ onNavigate, projectId, onOpenProject, onAllProj
     return h ? { title: hotName(h), text: hotText(h) } : null;
   }, [selectedPart, callout, hotspots]);
 
-  const clearAll = () => { setCallout(null); setAbout(false); selectPart(null); };
+  const clearAll = () => { setCallout(null); selectPart(null); };
   const [confirmReset, setConfirmReset] = useState(false);
   const resetProject = () => {
     if (!generic) return;
@@ -138,7 +135,7 @@ export function ExplorerScreen({ onNavigate, projectId, onOpenProject, onAllProj
 
   return (
     <main className="app layout" data-testid="explorer-screen">
-      <NavBar current="home" onNavigate={onNavigate} onSettings={() => setSettings(true)} />
+      <NavBar current="home" onNavigate={onNavigate} />
       <Header />
       <nav className="mobile-lab-jumps" aria-label="实验操作快捷入口">
         <button type="button" onClick={() => { setPanel(null); document.getElementById('lab-viewer')?.scrollIntoView({ block: 'start' }); }}>3D 电路</button>
@@ -164,7 +161,7 @@ export function ExplorerScreen({ onNavigate, projectId, onOpenProject, onAllProj
         </GlErrorBoundary>
         <div className="overlay">
           <CalloutLayer key={generic?.id ?? 'home'} hotspots={hotspots} bridge={bridge} selected={callout}
-            onSelect={(id) => { setAbout(false); selectPart(null); setCallout(id === callout ? null : id); }} />
+            onSelect={(id) => { selectPart(null); setCallout(id === callout ? null : id); }} />
           <PartTooltip />
         </div>
         <StatusPill pin13={!generic} />
@@ -188,8 +185,6 @@ export function ExplorerScreen({ onNavigate, projectId, onOpenProject, onAllProj
         <CodeCard panel={panel} onPanel={setPanel} />
       </div>
       <ProjectsRow current={projectId} onOpen={onOpenProject} onAll={onAllProjects} />
-      <AboutSheet open={about} onClose={() => setAbout(false)} />
-      <SettingsPanel open={settings} onClose={closeSettings} onAbout={() => { setCallout(null); selectPart(null); setAbout(true); }} />
     </main>
   );
 }

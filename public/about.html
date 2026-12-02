@@ -1,14 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>About — Learn Arduino</title>
-  <meta name="description" content="Learn Arduino is a free 3D Arduino lab in your browser: build circuits, write real code, press Run and see it work — plus free step-by-step tutorials. Open source." />
-  <link rel="canonical" href="https://learnarduino.tech/about" />
+  <title>关于 | 开源硬件与创意编程 · 3D 实验台</title>
+  <meta name="description" content="介绍本实验台、开源项目和第三方组件。" />
   <style>
     :root { color-scheme: light; }
-    body { margin: 0; font: 17px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; background: #F4F6F9; color: #14202E; }
+    body { margin: 0; font: 17px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; background: #E9F5EF; color: #12261E; }
     main { max-width: 42rem; margin: 0 auto; padding: 24px 16px 64px; }
     h1 { font-size: 1.8rem; margin: 0 0 .25rem; }
     h2 { font-size: 1.2rem; margin: 2rem 0 .4rem; }
@@ -19,37 +18,26 @@
 </head>
 <body>
 <main>
-  <nav><a href="/">← Back to Learn Arduino</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a></nav>
-  <h1>About Learn Arduino</h1>
-  <p class="small">A free place to learn electronics and Arduino — in 3D, in your browser, before you buy a single part.</p>
-
-  <h2>What it is</h2>
-  <p>Learn Arduino is a 3D lab that runs in your browser and on your phone. You put parts on a breadboard, join them with jumper wires, write normal Arduino code, and press Run: the code is compiled and runs on a simulated Arduino UNO, and you see the LED light, the servo turn or the buzzer play — with the current flowing through the wires.</p>
+  <nav><a href="/">← 返回实验台</a><a href="/contact.html">联系</a><a href="/privacy.html">隐私政策</a><a href="/terms.html">使用条款</a><a href="/disclaimer.html">免责声明</a></nav>
+  <h1>关于实验台</h1>
+  <p class="small">在浏览器里搭建电路，学习电子与 Arduino 编程。</p>
+  <h2>可以做什么</h2>
+  <p>把元件放在面包板上，用跳线接好，编写 Arduino 代码并点击「运行」。代码会在浏览器中编译，再由模拟的 Arduino UNO 执行。你可以观察导线中的电流、LED 的亮灭、舵机转动和蜂鸣器发声。</p>
   <ul>
-    <li><b>16 ready-made projects</b>, from blinking an LED to a parking sensor and a plant monitor.</li>
-    <li><b>19 parts</b> to build with: LEDs, buttons, sensors, motors, a servo, a stepper, an OLED screen and more.</li>
-    <li><b>A real schematic</b> for every circuit, drawn the way engineers draw them.</li>
-    <li><b>Mistakes are safe.</b> Forget the resistor and the LED burns; short 5 V to ground and the board burns — then you try again, without losing a part.</li>
-    <li><b><a href="/learn/">Free tutorials</a></b> that explain every project, every part and the ideas behind them, step by step.</li>
+    <li>可以从现成的课程实验开始，也可以自由搭建并查看电路原理图。</li>
+    <li>实验台会模拟短路和元件损坏。修正接线并更换虚拟元件，即可继续尝试。</li>
+    <li><a href="/learn/">中文教程</a>分步讲解实验、元件和基础知识。</li>
   </ul>
-
-  <h2>Why</h2>
-  <p>Electronics is easier to learn by doing — but a first kit costs money, parts break, and it is hard to see what is happening inside a wire. Learn Arduino lets anyone try first, see why a circuit works (or why it does not), and then build the real thing with confidence.</p>
-
-  <h2>Who makes it</h2>
-  <p>Learn Arduino is made by Ajeet Jain, as an independent project. It is <b>open source</b>: the code is on <a href="https://github.com/ajeetjain94608/learn-arduino">GitHub</a>, where anyone can read it, report a problem or suggest an improvement.</p>
-
-  <h2>How it stays free</h2>
-  <p>The 3D lab is free and has no ads. The written tutorials show ads from Google, which pay for hosting and new projects. See <a href="/privacy">Privacy</a> for what that means for you.</p>
-
-  <h2>Credits</h2>
+  <h2>项目来源与许可</h2>
+  <p>本站基于 Ajeet Jain 的开源项目 <a href="https://github.com/ajeetjain94608/learn-arduino">Learn Arduino</a> 改编。<a href="https://github.com/xmxm0886-alt/arduino-course">本站源码与许可证</a>可在 GitHub 上查看。</p>
   <ul>
-    <li>Board layout based on Arduino UNO Rev3 design files (CC BY-SA 4.0).</li>
-    <li>The AVR simulator is built on <a href="https://github.com/wokwi/avr8js">avr8js</a> (MIT); code is compiled with GCC for AVR (GPL), in the browser.</li>
-    <li>Learn Arduino is not affiliated with, endorsed by or sponsored by Arduino S.r.l. "Arduino" and "UNO" are its trademarks, used here only to name the board the lab simulates.</li>
+    <li>主板布局基于 Arduino UNO Rev3 设计文件（CC BY-SA 4.0）。</li>
+    <li>芯片仿真使用 <a href="https://github.com/wokwi/avr8js">avr8js</a>（MIT 许可证，版权 © 2019–2025 Uri Shaked）。</li>
+    <li>浏览器内的编译器使用 GNU GCC 7.3.0 和 GNU binutils 2.42（GPL 3），包含 GMP、MPFR 和 MPC（LGPL 3）。<a href="https://github.com/ajeetjain94608/avr-toolchain-wasm">编译器源码</a>公开提供。</li>
+    <li>随附的库包括 Arduino AVR 核心库 1.8.7（GNU LGPL 2.1）、AVR-LibC（修订版 BSD 许可证）和 libgcc（GPL 3，附 GCC 运行库例外条款）。</li>
+    <li>中文教程译自原项目，按 CC BY-NC-SA 4.0 发布。图片与示例代码的许可见本站源码。</li>
   </ul>
-
-  <p class="small">Questions or ideas? <a href="/contact">Contact</a>.</p>
+  <p>本站与 Arduino S.r.l. 无关联，也未获其认可或赞助。「Arduino」和「UNO」仅用于指明所仿真的开发板，商标归其权利人所有。</p>
 </main>
 </body>
 </html>

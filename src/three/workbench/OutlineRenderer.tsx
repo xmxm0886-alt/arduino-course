@@ -5,8 +5,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { useThemeStore } from '../../theme/themeStore';
-import { THEMES } from '../../theme/themes';
+import { SCENE } from '../../theme/themes';
 import { useQualityStore } from '../../state/qualityStore';
 import { LAYER_NO_OUTLINE } from '../shared/layers';
 import { isTestMode } from '../shared/motion';
@@ -41,7 +40,6 @@ export const EDGE_SHADER = {
 // Takes over rendering: normals+depth pass, then colour pass with ink outlines composited on top.
 export function OutlineRenderer({ quality }: { quality: Quality }) {
   const { gl, scene, camera, size } = useThree();
-  const theme = useThemeStore((s) => s.theme);
 
   const pipeline = useMemo(() => {
     const normalRT = new THREE.WebGLRenderTarget(1, 1, { depthTexture: new THREE.DepthTexture(1, 1), type: THREE.HalfFloatType });
@@ -70,7 +68,7 @@ export function OutlineRenderer({ quality }: { quality: Quality }) {
     (pipeline.edges.uniforms.texel.value as THREE.Vector2).set(1 / (size.width * pr), 1 / (size.height * pr)).multiplyScalar(pr > 1.5 ? 1.25 : 1);
   }, [gl, size.width, size.height, pipeline]);
 
-  useEffect(() => { (pipeline.edges.uniforms.ink.value as THREE.Color).set(THEMES[theme].scene.ink); }, [theme, pipeline]);
+  useEffect(() => { (pipeline.edges.uniforms.ink.value as THREE.Color).set(SCENE.ink); }, [pipeline]);
 
   useEffect(() => {
     if (!isTestMode()) return;

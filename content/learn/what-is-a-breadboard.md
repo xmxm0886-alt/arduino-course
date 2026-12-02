@@ -1,34 +1,34 @@
 ---
-title: What is a breadboard? How the holes are connected (beginner guide)
-description: A breadboard explained simply: which holes are joined inside, what the rails and the middle gap are for, and the 4 mistakes every beginner makes. With 3D pictures.
-lead: A breadboard lets you build circuits without solder — just push the legs in. But half of all "my circuit doesn't work" problems come from not knowing which holes are joined inside. Here's the whole secret in five minutes.
+title: 什么是面包板？孔如何连接（初学者指南）
+description: 面包板简单地解释了：内部连接了哪些孔、导轨和中间间隙的用途以及每个初学者都会犯的 4 个错误。有3D图片。
+lead: 面包板可以让您无需焊接即可构建电路 - 只需将支脚推入即可。但是，一半的“我的电路无法工作”问题来自于不知道内部连接了哪些孔。五分钟内即可揭晓全部秘密。
 kind: guide
 level: Beginner
 order: 1
 image: knob-hero.jpg
-imageAlt: A breadboard with a push button, a resistor and a green LED pushed into its holes
+imageAlt: 一块面包板，其孔中装有一个按钮、一个电阻器和一个绿色 LED
 og: breadboard-og.jpg
 date: 2026-10-29
 parts: [breadboard, jumpers]
 related: [blink-an-led, measure-distance-hc-sr04]
 ---
-# What is a breadboard?
+# 什么是面包板？
 
-## The short answer
+## 简短的回答
 
-A breadboard is a plastic board full of holes with **metal strips hidden inside**. When you push two legs into holes that share a strip, they are connected — exactly as if you had soldered a wire between them. Pull them out and the board is ready for the next idea.
+面包板是一块布满孔的塑料板 **金属条隐藏在里面**。当你将两条腿推入共用一条条的孔中时，它们就会连接起来——就像你在它们之间焊接了一根电线一样。把它们拉出来，开发板就为下一个想法做好了准备。
 
-The name is old: early radio builders really did nail parts onto wooden boards meant for slicing bread.
+这个名字很古老：早期的收音机制造商确实将零件钉在木板上，用于切面包。
 
-## Which holes are joined
+## 连接哪些孔
 
-<svg viewBox="0 0 640 300" role="img" aria-label="Diagram: rails run along the long edges, five-hole strips run across, and a gap splits the board in two" style="width:100%;height:auto;max-width:640px;display:block;margin:1rem auto;font-family:inherit">
+<svg viewBox="0 0 640 300" role="img" aria-label="示意图：导轨沿着长边延伸，五孔条横贯，间隙将板分成两半" style="width:100%;height:auto;max-width:640px;display:block;margin:1rem auto;font-family:inherit">
   <rect x="10" y="10" width="620" height="280" rx="14" fill="#F8F4EB" stroke="#D8CFBC"/>
   <line x1="40" y1="34" x2="600" y2="34" stroke="#E2483D" stroke-width="3"/><line x1="40" y1="52" x2="600" y2="52" stroke="#2563EB" stroke-width="3"/>
   <line x1="40" y1="248" x2="600" y2="248" stroke="#E2483D" stroke-width="3"/><line x1="40" y1="266" x2="600" y2="266" stroke="#2563EB" stroke-width="3"/>
   <text x="604" y="38" font-size="14" fill="#E2483D" font-weight="800">+</text><text x="604" y="57" font-size="14" fill="#2563EB" font-weight="800">−</text>
   <rect x="30" y="144" width="580" height="12" rx="4" fill="#EDE4D0"/>
-  <text x="320" y="154" font-size="11" text-anchor="middle" fill="#8A7F68">the middle gap — nothing crosses it</text>
+  <text x="320" y="154" font-size="11" text-anchor="middle" fill="#8A7F68">中间的缝隙——没有东西穿过它</text>
   <g fill="#3B3428">
     <circle cx="120" cy="76" r="4"/><circle cx="120" cy="92" r="4"/><circle cx="120" cy="108" r="4"/><circle cx="120" cy="124" r="4"/><circle cx="120" cy="140" r="0"/>
     <circle cx="150" cy="76" r="4"/><circle cx="150" cy="92" r="4"/><circle cx="150" cy="108" r="4"/><circle cx="150" cy="124" r="4"/>
@@ -37,66 +37,66 @@ The name is old: early radio builders really did nail parts onto wooden boards m
   <rect x="112" y="66" width="16" height="66" rx="8" fill="none" stroke="#0E7C86" stroke-width="3"/>
   <rect x="112" y="162" width="16" height="66" rx="8" fill="none" stroke="#0E7C86" stroke-width="3"/>
   <rect x="142" y="66" width="16" height="66" rx="8" fill="none" stroke="#0E7C86" stroke-width="3" stroke-dasharray="4 3"/>
-  <text x="180" y="100" font-size="15" fill="#14202E" font-weight="800">5 holes across = one strip</text>
-  <text x="180" y="120" font-size="13" fill="#4A5A6E">each column of five (a–e) is joined; f–j is a separate strip</text>
-  <text x="180" y="200" font-size="15" fill="#14202E" font-weight="800">The other side: its own strips</text>
-  <text x="40" y="26" font-size="13" fill="#4A5A6E">rails: the whole length is joined (for + and −)</text>
+  <text x="180" y="100" font-size="15" fill="#14202E" font-weight="800">跨 5 个孔 = 1 条</text>
+  <text x="180" y="120" font-size="13" fill="#4A5A6E">每列五列 (a–e) 相连； f–j 是一个单独的条带</text>
+  <text x="180" y="200" font-size="15" fill="#14202E" font-weight="800">另一面：自己的条带</text>
+  <text x="40" y="26" font-size="13" fill="#4A5A6E">导轨：整个长度连接（对于 + 和 -）</text>
 </svg>
 
-There are only three rules:
+只有三个规则：
 
-1. **Strips of five.** In the middle area, each line of **five holes** (for example 12a, 12b, 12c, 12d, 12e) is one strip. Anything pushed into those five holes is connected.
-2. **The gap.** The channel down the middle splits the board in two: 12a–12e is **not** connected to 12f–12j. Chips and buttons straddle the gap so that each of their legs gets its own strip.
-3. **The rails.** The long lines along the edges (red **+** and blue **−**) run the whole length of the board. Connect them once to 5V and GND, and you have power everywhere.
+1. **五条。** 在中间区域，每行 **五个孔** (例如12a、12b、12c、12d、12e)是一条。任何塞入这五个孔的东西都是相连的。
+2. **差距。** 中间的通道将板分成两部分：12a–12e 是 **不是** 连接到 12f–12j。芯片和纽扣横跨间隙，这样它们的每条腿都有自己的条带。
+3. **铁轨。** 沿着边缘的长线（红色 **+** 和蓝色 **−**）运行板的整个长度。将它们连接到 5V 和 GND 一次，您就可以随处通电。
 
-![A breadboard in 3D with a button, a resistor and an LED](img/breadboard-hero.jpg "Each part's legs sit in different strips — and wires bring the UNO's pins to them.")
+![带有按钮、电阻器和 LED 的 3D 面包板](img/breadboard-hero.jpg "每个部件的腿都位于不同的条带中，电线将 UNO 的引脚连接到它们。")
 
-> **Tip:** In our 3D lab, open the Wiring tab and choose **List**: every hole shows which part's leg is in it. It's the fastest way to learn the strips.
+> **提示：** 在我们的 3D 实验台中，打开“接线”选项卡并选择 **列表**：每个孔都显示腿的哪个部分在其中。这是学习连环画的最快方法。
 
-## How a real circuit uses it
+## 实际电路如何使用它
 
-Look at a knob (potentiometer) project: the knob's three legs each sit in their own strip; a jumper brings 5V to one strip, GND to another, and the middle leg's strip goes to pin A0. The resistor and LED share a strip where one leg meets the other — that shared strip *is* the connection.
+看一下旋钮（电位计）项目：旋钮的三个支腿分别位于各自的条带中；跳线为一个条带提供 5V 电压，为另一个条带提供 GND，中间腿的条带连接到引脚 A0。电阻器和 LED 共用一个条带，其中一条腿与另一条腿相交——该共享条带 *是* 连接。
 
-::: 3d knob "Turn the knob: the strips carry the voltage from the middle leg to pin A0"
+::: 3d knob "转动旋钮：条带将电压从中腿传送到引脚 A0"
 
-## The 4 mistakes every beginner makes
+## 每个初学者都会犯的4个错误
 
-- **Both legs of a part in the same strip.** The strip connects them, so the part is short-circuited — an LED never lights, a resistor does nothing. Turn the part so its legs are in **different** strips.
-- **Forgetting the gap.** Two wires at 12c and 12h are *not* connected.
-- **Split rails.** On some long breadboards the rails are broken in the middle (look for a gap in the red/blue line). Bridge them with a short wire.
-- **Loose legs.** A leg that isn't pushed in all the way connects only sometimes. Push firmly until it stops.
+- **同一条带中零件的两条腿。** 条带将它们连接起来，因此该部件是短路的——LED 永远不会亮，电阻器什么也不做。转动零件，使其腿进入 **不同的** 条。
+- **忘记了差距。** 12c 和 12h 处的两根电线是 *不是* 连接。
+- **分体式导轨。** 在一些长面包板上，导轨在中间断裂（寻找红/蓝线上的间隙）。用短线桥接它们。
+- **腿松了。** 没有完全推入的腿有时只能连接起来。用力推，直至停止。
 
-## Do I even need a breadboard?
+## 我还需要面包板吗？
 
-No! For modules with header pins (like the HC-SR04 distance sensor, a servo or an OLED screen) you can plug jumper wires straight onto the pins. In our 3D lab every part can also stand on the table with wires going straight to its legs — the breadboard is just a convenient way to join many legs at once.
+不！对于带有插头引脚的模块（例如 HC-SR04 距离传感器、伺服系统或 OLED 屏幕），您可以将跳线直接插入引脚。在我们的 3D 实验台中，每个部件都可以立在桌子上，电线直接连接到其腿上 - 面包板只是一次连接多个腿的便捷方式。
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? Which holes are connected inside a breadboard?
-- Each line of five holes (like 12a to 12e) *
-- Every hole in the same row letter (all the a holes)
-- None — you need wires for everything
-= Each column of five holes on one side of the gap is one metal strip.
-? Are 12c and 12h connected?
-- No — the middle gap separates them *
-- Yes, they are in the same column
-- Only when a part is pushed in
-= The gap splits every column in two: a–e is one strip, f–j another.
-? Why does an LED with both legs in the same strip never light?
-- The strip connects its two legs, so it is short-circuited *
-- The strip is not connected to anything
-- LEDs only work in the rails
-= Both legs are joined by the metal strip, so current goes around the LED instead of through it.
+? 面包板内部哪些孔是相连的？
+- 每行五个孔（如 12a 至 12e） *
+- 同一行字母中的每个孔（所有 a 孔）
+- 没有——一切都需要电线
+= 间隙一侧的每列五个孔是一个金属条。
+? 12c 和 12h 是否相连？
+- 不——中间的间隙将它们分开 *
+- 是的，它们在同一列
+- 仅当零件被推入时
+= 该间隙将每一列分成两部分：a–e 是一条带，f–j 是另一条。
+? 为什么两条腿都在同一条灯条上的 LED 永远不会亮？
+- 条带连接它的两条腿，所以它是短路的 *
+- 该条未连接到任何东西
+- LED 只能在导轨中工作
+= 两条腿均由金属条连接，因此电流绕过 LED，而不是流经 LED。
 :::
 
-## Questions people ask
+## 常见问题
 
-### What size breadboard should I buy?
-A **half-size** board (400 holes, 30 columns) is perfect for every beginner project here. Full-size (830 holes) helps for bigger builds.
+### 我应该购买什么尺寸的面包板？
+A **半号** 板（400 个孔，30 个柱）非常适合这里的每个初学者项目。全尺寸（830 个孔）有助于构建更大的建筑。
 
-### Can a breadboard handle high current?
-No — keep it under about 1 A. Motors that need more should be wired with thicker wires and a separate supply.
+### 面包板可以承受高电流吗？
+否 — 将电流保持在 1 A 左右。需要更多电流的电机应使用较粗的电线和单独的电源。
 
-### Why do some breadboards have numbers and letters?
-So you can describe a position exactly — "LED in 12c" — just like squares on a chessboard. Our 3D lab uses the same names.
+### 为什么有些面包板有数字和字母？
+因此，您可以准确地描述一个位置——“12c 中的 LED”——就像棋盘上的方格一样。我们的 3D 实验台使用相同的名称。

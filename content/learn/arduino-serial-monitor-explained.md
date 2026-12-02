@@ -1,25 +1,25 @@
 ---
-title: Arduino Serial Monitor explained — Serial.print, baud rate and input
-description: How the Arduino Serial Monitor works: Serial.begin(9600), print vs println, reading what you type, and using it to find bugs fast. Try it live in 3D.
-lead: The Serial Monitor is your Arduino's voice. It lets the board tell you what it is doing — and lets you talk back. It is also the fastest way to find out why a project is not working.
+title: Arduino 串口监视器解释 — Serial.print、波特率和输入
+description: Arduino 串口监视器的工作原理：Serial.begin(9600)、print 与 println、读取您键入的内容并使用它快速查找错误。尝试一下现场的 3D 效果。
+lead: 串口监视器是 Arduino 的声音。它让开发板告诉你它在做什么，并让你反驳。这也是找出项目失败原因的最快方法。
 kind: guide
 level: Beginner
 order: 7
 image: knob-hero.jpg
-imageAlt: An Arduino UNO with a potentiometer, printing its readings to the serial monitor
+imageAlt: 带有电位计的 Arduino UNO，将其读数打印到串口监视器
 og: arduino-serial-monitor-explained-og.jpg
 date: 2026-10-29
 related: [arduino-code-basics-setup-loop, potentiometer-arduino, meet-the-arduino-uno-board, measure-distance-hc-sr04]
 ---
-# The Arduino Serial Monitor
+# Arduino 串口监视器
 
-## The short answer
+## 简短的回答
 
-The **Serial Monitor** is a window that shows text sent by your Arduino over the USB cable. Three lines are all you need:
+这 **串口监视器** 是一个窗口，显示 Arduino 通过 USB 电缆发送的文本。您只需要三行：
 
 ```cpp
 void setup() {
-  Serial.begin(9600);              // open the connection at 9600 baud
+  Serial.begin(9600);              // 以 9600 波特率打开串口
   Serial.println("Hello from the UNO!");
 }
 
@@ -27,28 +27,28 @@ void loop() {
 }
 ```
 
-`Serial.begin(9600)` opens the connection; `Serial.println()` sends a line of text. Open the Serial Monitor (in the Arduino IDE: the magnifying-glass button at the top right, or **Tools → Serial Monitor**), set it to **9600 baud**, and the message appears.
+`Serial.begin(9600)` 打开连接； `Serial.println()` 发送一行文本。打开串口监视器（在 Arduino IDE 中：右上角的放大镜按钮，或者 **工具 → 串口监视器**），将其设置为 **9600波特率**，然后出现该消息。
 
-## What "serial" and "baud" mean
+## “串行”和“波特”是什么意思
 
-**Serial** means the bits travel one after another down a single wire, like people walking through a door in a line. On the UNO, that wire is pins **D0 (RX, receive)** and **D1 (TX, transmit)**, which a small chip on the board turns into USB.
+**串行** 意味着这些位沿着一根电线一个接一个地传输，就像人们排成一排穿过一扇门一样。在 UNO 上，该线是引脚 **D0（RX，接收）** 和 **D1（TX，发送）**，板上的一个小芯片变成了 USB。
 
-The **baud rate** is the speed: **9600 baud** is 9600 bits per second — roughly 960 letters a second. That is plenty for messages and sensor readings.
+这 **波特率** 是速度： **9600波特率** 是每秒 9600 位——大约每秒 960 个字母。这对于消息和传感器读数来说已经足够了。
 
-| Baud | About how many characters per second |
+| 波特 | 每秒大约有多少个字符 |
 |---|---|
 | 9600 | 960 |
 | 57600 | 5760 |
 | 115200 | 11 520 |
 
-> **Warning:** The number in `Serial.begin()` and the number chosen in the Serial Monitor **must match**. If they don't, you see gibberish like `ÿ⸮⸮x⸮`.
+> **警告：** 中的数字 `Serial.begin()` 以及串口监视器中选择的编号 **必须匹配**。如果他们不这样做，你会看到类似的乱码 `ÿ⸮⸮x⸮`.
 
-## print vs println
+## print 与 println
 
-- **`Serial.print(x)`** sends `x` and stays on the same line.
-- **`Serial.println(x)`** sends `x` and then starts a new line.
+- **`Serial.print(x)`** 发送 `x` 并保持在同一条线上。
+- **`Serial.println(x)`** 发送 `x` 然后开始新的一行。
 
-Mix them to build one tidy line from several pieces. This is from our Knob project:
+将它们混合起来，由几块组成一条整齐的线条。这是来自我们的 Knob 项目：
 
 ```cpp
 Serial.print("knob ");
@@ -57,35 +57,35 @@ Serial.print("  ->  LED ");
 Serial.println(brightness);
 ```
 
-It prints lines like `knob 512  ->  LED 127`. You can print text in quotes, whole numbers and decimals. `Serial.print(celsius, 1)` prints a decimal number with one digit after the point — the Thermostat project uses it to show `24.3 C  fan off`.
+它打印像这样的行 `knob 512  ->  LED 127`。您可以打印带引号、整数和小数的文本。 `Serial.print(celsius, 1)` 打印小数点后一位数字 - Thermostat 项目使用它来显示 `24.3 C  fan off`.
 
-::: 3d knob "Press Run and turn the knob: every reading appears in the serial monitor"
+::: 3d knob "按“运行”并转动旋钮：每个读数都出现在串口监视器中"
 
-## Using it to find bugs
+## 用它来查找错误
 
-The Serial Monitor is the best debugging tool a beginner has. When something does not work, **print what the board thinks is happening**:
+串口监视器是初学者最好的调试工具。当某事不起作用时， **打印开发板认为正在发生的事情**:
 
-- **Is the code even running?** Print `"setup done"` at the end of `setup()`. If you never see it, the board is not running your sketch.
-- **What is the sensor reading?** Print the raw number. If a light sensor always shows 0 or 1023, the wiring is wrong, not the code.
-- **Which way did the `if` go?** Print inside each branch: `Serial.println("dark");` / `Serial.println("bright");`.
-- **Did the button change?** Print only when the value changes, like our Push-a-button project:
+- **代码还在运行吗？** 打印 `"setup done"` 结束时 `setup()`。如果您从未看到它，则说明板未运行您的程序。
+- **传感器读数是多少？** 打印原始数字。如果光传感器总是显示0或1023，则接线错误，而不是代码错误。
+- **哪条路做了 `if` 去？** 在每个分支内打印： `Serial.println("dark");` / `Serial.println("bright");`.
+- **按钮变了吗？** 仅在值更改时打印，例如我们的 Push-a-button 项目：
 
 ```cpp
 int now = digitalRead(BUTTON);
 digitalWrite(LED, now);
-if (now != was) {         // only report a change
+if (now != was) {         // 仅在状态变化时输出
   Serial.println(now == HIGH ? "pressed" : "released");
   was = now;
 }
 ```
 
-> **Tip:** Add a short `delay(100)` (or more) to a loop that prints. Without it, the board prints thousands of lines a second and the window scrolls too fast to read.
+> **提示：** 添加一个短 `delay(100)` （或更多）到打印的循环。如果没有它，主板每秒会打印数千行，并且窗口滚动得太快而无法阅读。
 
-## Reading what you type
+## 读取您输入的内容
 
-The Serial Monitor works both ways: type in the box at the top, press Send (or Enter), and the text goes to the board. `Serial.available()` tells you how many characters have arrived; `Serial.read()` takes one of them.
+串口监视器有两种工作方式：在顶部的框中键入内容，按“发送”（或 Enter）键，文本就会发送到板上。 `Serial.available()` 告诉你有多少个角色已经到达； `Serial.read()` 需要其中之一。
 
-Here is a small sketch that switches the board's LED with the letters **1** and **0**:
+这是一个小程序，可将电路板的 LED 与字母切换 **1** 和 **0**:
 
 ```cpp
 void setup() {
@@ -109,51 +109,51 @@ void loop() {
 }
 ```
 
-Every character you type arrives separately, including the invisible **newline** at the end of the line — that is why we check for `'1'` and `'0'` and simply ignore everything else. To read a whole number like `120`, use `Serial.parseInt()`.
+您输入的每个字符都会单独到达，包括不可见的字符 **换行符** 在线的末尾 - 这就是我们检查的原因 `'1'` 和 `'0'` 并忽略其他一切。读取一个整数，例如 `120`， 使用 `Serial.parseInt()`.
 
-> **Try it:** In our 3D lab, open [the Build bench](/#/build), paste this sketch, press Run, and type into the serial monitor's *Send text to the board* box. It sends a newline at the end, just like the Arduino IDE.
+> **试一试：** 在我们的 3D 实验台中，打开 [构建台](/#/build)，粘贴此程序，按“运行”，然后在串口监视器的 *发送文本到黑板* 盒子。它在末尾发送一个换行符，就像 Arduino IDE 一样。
 
-## The Serial Plotter
+## 串行绘图仪
 
-The Arduino IDE also has a **Serial Plotter** (**Tools → Serial Plotter**). It draws a live graph of the numbers you print, one per line. Print a sensor reading with `Serial.println(reading);` and watch it as a wave — great for knobs, light sensors and distance sensors.
+Arduino IDE 还有一个 **串行绘图仪** (**工具 → 串行绘图仪**）。它会绘制您打印的数字的实时图表，每行一个。打印传感器读数 `Serial.println(reading);` 并将其视为波浪——非常适合旋钮、光传感器和距离传感器。
 
-## Common mistakes
+## 常见错误
 
-- **Nothing appears.** You forgot `Serial.begin(9600);` in `setup()`, or the monitor is closed, or the wrong port is selected.
-- **Gibberish.** The baud rates don't match. Set both to 9600.
-- **Upload fails while the circuit uses pins 0 and 1.** Those pins are the serial line. Move your parts to pins 2–13.
-- **Everything prints on one long line.** Use `println`, not `print`, for the last piece.
+- **什么也没有出现。** 你忘了 `Serial.begin(9600);` 在 `setup()`，或监视器已关闭，或选择了错误的端口。
+- **胡言乱语。** 波特率不匹配。将两者都设置为 9600。
+- **当电路使用引脚 0 和 1 时，上传失败。** 这些引脚是串行线。将零件移至引脚 2-13。
+- **所有内容都打印在一条长线上。** 使用 `println`， 不是 `print`，对于最后一块。
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? What does Serial.begin(9600) do?
-- Opens the serial connection at 9600 bits per second *
-- Waits 9600 milliseconds
-- Prints the number 9600
-= It starts serial communication; the Serial Monitor must also be set to 9600 baud.
-? What is the difference between Serial.print and Serial.println?
-- println starts a new line after the text *
-- print is faster than println
-- println only prints numbers
-= print stays on the same line; println ends the line.
-? The Serial Monitor shows strange symbols. What is the most likely cause?
-- The baud rates do not match *
-- The LED is in backwards
-- The USB cable is too long
-= Set the same speed in Serial.begin() and in the monitor.
+? Serial.begin(9600) 是做什么的？
+- 以每秒 9600 位的速度打开串口连接 *
+- 等待 9600 毫秒
+- 打印数字 9600
+= 开始串口通信；串口监视器还必须设置为 9600 波特。
+? Serial.print 和 Serial.println 有什么区别？
+- println 在文本后开始一个新行 *
+- print 比 println 快
+- println 只打印数字
+= 打印保持在同一行； println 结束该行。
+? 串口监视器显示奇怪的符号。最可能的原因是什么？
+- 波特率不匹配 *
+- LED 朝后
+- USB 线太长
+= 在 Serial.begin() 和监视器中设置相同的速度。
 :::
 
-## Questions people ask
+## 常见问题
 
-### Why is my Arduino Serial Monitor not showing anything?
-Check four things: `Serial.begin(9600)` is in `setup()`, the monitor's baud rate is 9600, the right COM port is selected under Tools → Port, and your code actually reaches a `Serial.print` line.
+### 为什么我的 Arduino 串口监视器没有显示任何内容？
+检查四件事： `Serial.begin(9600)` 是在 `setup()`，显示器的波特率为9600，在工具→端口下选择正确的COM端口，你的代码实际上达到了 `Serial.print` 线。
 
-### What baud rate should I use for Arduino?
-9600 is the classic choice and works for almost every beginner project. Use 115200 when you print a lot of data quickly. Just make sure the sketch and the monitor use the same value.
+### 我应该为 Arduino 使用什么波特率？
+9600 是经典选择，几乎适用于每个初学者项目。当您快速打印大量数据时，请使用 115200。只需确保程序和显示器使用相同的值即可。
 
-### Can I use pins 0 and 1 while using the Serial Monitor?
-Better not. On the UNO, pins 0 (RX) and 1 (TX) carry the USB serial data, so parts on them can block uploads and garble messages.
+### 使用串口监视器时可以使用引脚 0 和 1 吗？
+最好不要。在 UNO 上，引脚 0 (RX) 和 1 (TX) 承载 USB 串行数据，因此它们上的部件可能会阻止上传和乱码消息。
 
-### Does Serial.print slow down my Arduino?
-A little. At 9600 baud each character takes about 1 ms to send, and if the send buffer fills up, `Serial.print` waits. Print less often, or use a faster baud rate.
+### Serial.print 会减慢我的 Arduino 速度吗？
+一点。在 9600 波特率下，每个字符发送大约需要 1 毫秒，如果发送缓冲区已满， `Serial.print` 等待。减少打印频率，或使用更快的波特率。

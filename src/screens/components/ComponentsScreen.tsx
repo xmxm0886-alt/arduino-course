@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { footprintOf, PART_DEFS } from '../../circuit/parts';
 import type { PartInstance, PartType } from '../../circuit/types';
 import { COMPONENT_ORDER, COMPONENTS, type ComponentId } from '../../content/components';
@@ -15,9 +15,8 @@ import { GlErrorBoundary } from '../../three/workbench/GlErrorBoundary';
 import { Workbench } from '../../three/workbench/Workbench';
 import { PartWindow } from '../build/PartWindow';
 import { ViewerToolbar } from '../explorer/Dock';
-import { AboutSheet } from '../explorer/InfoSheet';
 import { NavBar, type Screen } from '../explorer/NavBar';
-import { Header, SettingsPanel } from '../explorer/TopBar';
+import { Header } from '../explorer/TopBar';
 import '../build/build.css';
 import '../explorer/explorer.css';
 import '../explorer/layout.css';
@@ -26,25 +25,11 @@ import '../pages.css';
 const isPart = (id: string): id is PartType => id in PART_DEFS;
 const usedIn = (id: ComponentId) => PROJECTS.filter((p) => (id === 'uno' ? true : id === 'breadboard' ? p.build.parts.some((x) => !('x' in x.at)) : p.build.parts.some((x) => x.type === id)));
 
-function usePageChrome() {
-  const [settings, setSettings] = useState(false);
-  const [about, setAbout] = useState(false);
-  const closeSettings = useCallback(() => setSettings(false), []);
-  const chrome = (
-    <>
-      <AboutSheet open={about} onClose={() => setAbout(false)} />
-      <SettingsPanel open={settings} onClose={closeSettings} onAbout={() => setAbout(true)} />
-    </>
-  );
-  return { openSettings: () => setSettings(true), chrome };
-}
-
 // Components: every part, grouped, each with what it is for.
 export function ComponentsScreen({ onNavigate, onOpen }: { onNavigate(s: Screen): void; onOpen(id: string): void }) {
-  const { openSettings, chrome } = usePageChrome();
   return (
     <main className="app page" data-testid="components-screen">
-      <NavBar current="components" onNavigate={onNavigate} onSettings={openSettings} />
+      <NavBar current="components" onNavigate={onNavigate} />
       <Header />
       <div className="page__body">
         <div className="page__intro"><h2>{t('components.title')}</h2><p>{t('components.text')}</p></div>
@@ -67,7 +52,6 @@ export function ComponentsScreen({ onNavigate, onOpen }: { onNavigate(s: Screen)
           </section>
         ))}
       </div>
-      {chrome}
     </main>
   );
 }
@@ -78,7 +62,6 @@ type Tab = 'overview' | 'pins' | 'specs' | 'example';
 export function ComponentScreen({ type, onNavigate, onOpen, onUse }: { type: string; onNavigate(s: Screen): void; onOpen(id: string): void; onUse(part?: PartType): void }) {
   const id = (type in COMPONENTS ? type : 'uno') as ComponentId;
   const info = COMPONENTS[id];
-  const { openSettings, chrome } = usePageChrome();
   const guard = useContextGuard();
   const [tab, setTab] = useState<Tab>('overview');
   // a bench of its own, not saved, with just this part on it
@@ -107,7 +90,7 @@ export function ComponentScreen({ type, onNavigate, onOpen, onUse }: { type: str
   return (
     <BuildStoreContext.Provider value={store}>
       <main className="app layout component-page" data-testid="component-screen">
-        <NavBar current="components" onNavigate={onNavigate} onSettings={openSettings} />
+        <NavBar current="components" onNavigate={onNavigate} />
         <Header />
         <section className="viewer" data-testid="viewer" aria-label={t('viewer.toolbar')}>
           <GlErrorBoundary onReload={guard.reload}>
@@ -145,7 +128,6 @@ export function ComponentScreen({ type, onNavigate, onOpen, onUse }: { type: str
             ))}
           </div>
         </section>
-        {chrome}
       </main>
     </BuildStoreContext.Provider>
   );

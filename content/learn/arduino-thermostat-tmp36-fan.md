@@ -1,90 +1,90 @@
 ---
-title: Arduino thermostat with a TMP36 sensor — a fan that turns itself on
-description: Build an Arduino thermostat: read a TMP36 temperature sensor, turn volts into °C, and switch a fan with hysteresis. The code explained. Try it live in 3D.
-lead: Your first automatic machine. A temperature sensor watches the room, and when it gets too warm the Arduino switches a fan on — all by itself. Point the hairdryer at it in the 3D lab and watch the fan wake up.
+title: 带有 TMP36 传感器的 Arduino 恒温器 — 一个自动打开的风扇
+description: 构建 Arduino 恒温器：读取 TMP36 温度传感器，将伏特转换为°C，并以磁滞方式切换风扇。代码解释了。尝试一下现场的 3D 效果。
+lead: 您的第一台自动机器。温度传感器监视房间，当房间变得太热时，Arduino 会自动打开风扇。在 3D 实验台中将吹风机对准它，观察风扇被唤醒。
 kind: project
 project: thermostat
 number: 11
 level: Intermediate
-build: 20 minutes
+build: 20 分钟
 order: 11
 image: thermostat-hero.jpg
-imageAlt: An Arduino UNO with a TMP36 temperature sensor and a fan motor driven by a TIP120 transistor on a breadboard
+imageAlt: Arduino UNO，带有 TMP36 温度传感器和由面包板上 TIP120 晶体管驱动的风扇电机
 og: thermostat-og.jpg
 date: 2026-10-29
 parts: [uno, usb, breadboard, tmp36, motor, npn, resistor-1k, diode, jumpers]
 related: [tmp36-temperature-sensor-explained, dc-motor-transistor-arduino, digital-vs-analog-arduino, arduino-serial-monitor-explained]
 ---
-# Thermostat
+# 恒温器
 
-## What you will build
+## 你将构建什么
 
-A fan that switches **on above 30 °C** and **off again below 28 °C**, with no button to press. The Arduino reads a TMP36 temperature sensor three times a second, prints the temperature to the Serial Monitor, and decides what the fan should do.
+一个可以开关的风扇 **30°C以上** 和 **低于 28 °C 再次关闭**，没有按钮可按。 Arduino 每秒读取 TMP36 温度传感器 3 次，将温度打印到串口监视器，并决定风扇应该做什么。
 
-That is exactly what the thermostat on a wall heater, a fridge, a 3D printer or a computer's cooling fan does: **measure, compare, act**. Swap the fan for a heater (through a relay) and you have a heating controller.
+这正是壁式加热器、冰箱、3D 打印机或计算机冷却风扇上的恒温器的作用： **测量、比较、行动**。将风扇换成加热器（通过继电器），您就拥有了一个加热控制器。
 
-## How it works
+## 它是如何运作的
 
-### The TMP36: a voltage that follows the temperature
+### TMP36：跟随温度变化的电压
 
-The **TMP36** is a tiny chip with three legs that gives out a voltage that rises with the temperature. Its rule is simple:
+这 **TMP36** 是一个具有三个引脚的微型芯片，可发出随温度升高的电压。它的规则很简单：
 
-**volts = 0.5 V + 0.01 V × °C**
+**伏特 = 0.5V + 0.01V × °C**
 
-So it gives 0.5 V at 0 °C, and **10 mV more for every degree**. Because of the 0.5 V start it can show temperatures below zero too, down to −40 °C.
+所以它在 0 °C 时给出 0.5 V，并且 **每度增加 10 mV**。由于 0.5 V 启动，它也可以显示低于零的温度，低至 −40 °C。
 
-| Temperature | TMP36 output | `analogRead()` gives |
+| 温度 | TMP36输出 | `analogRead()` 给出 |
 |---|---|---|
 | 0 °C | 0.50 V | ≈ 102 |
-| 24 °C (the lab's start) | 0.74 V | ≈ 151 |
-| 28 °C (fan off below) | 0.78 V | ≈ 160 |
-| 30 °C (fan on above) | 0.80 V | ≈ 164 |
+| 24°C（实验室开始） | 0.74 V | ≈ 151 |
+| 28 °C（下方风扇关闭） | 0.78 V | ≈ 160 |
+| 30°C（风扇在上方） | 0.80 V | ≈ 164 |
 | 40 °C | 0.90 V | ≈ 184 |
 
-`analogRead()` turns 0–5 V into a number from 0 to 1023, so one step is 5 ÷ 1023 ≈ **4.9 mV — about half a degree**. That is the finest change this circuit can see.
+`analogRead()` 将 0–5 V 转换为 0 到 1023 之间的数字，因此一步为 5 ÷ 1023 ≈ **4.9 mV — 大约半度**。这是该电路所能看到的最好的变化。
 
-![Close-up of the TMP36 temperature sensor on the breadboard with the hairdryer nearby](img/thermostat-close.jpg "The TMP36's flat face points at you: 5 V on the left leg, the signal in the middle, GND on the right.")
+![面包板上 TMP36 温度传感器的特写，附近有吹风机](img/thermostat-close.jpg "TMP36 的平面指向您：5 V 位于左腿，信号位于中间，GND 位于右侧。")
 
-### Hysteresis: two limits instead of one
+### 迟滞：两个限制而不是一个
 
-Why two limits, 30 °C and 28 °C? Imagine a single limit at 30 °C. The room sits at 30.0 °C, the reading wobbles by half a degree, and the fan clicks on, off, on, off, many times a minute. That wears out motors and drives people mad.
+为什么有两个限制：30 °C 和 28 °C？想象一下 30 °C 的单一极限。房间温度为 30.0 °C，读数摆动半度，风扇每分钟打开、关闭、打开、关闭多次。这会磨损电机并使人发疯。
 
-With a **gap** between the two limits — called **hysteresis** — the fan turns on above 30 °C, and then stays on until the room has really cooled below 28 °C. Every heater and air conditioner works this way.
+与一个 **差距** 两个极限之间——称为 **滞后现象** — 风扇在 30°C 以上时打开，然后一直保持打开状态，直到房间真正冷却到 28°C 以下。每个加热器和空调都是这样工作的。
 
-### The fan driver
+### 风扇驱动器
 
-The fan is the motor from [the DC motor project](/learn/dc-motor-transistor-arduino/), wired exactly the same: pin 6 through a **1 kΩ** resistor into a **TIP120** transistor, the motor between 5 V and the collector, and a **1N4001** flyback diode across the motor. The pin gives about 3.6 mA; the transistor switches up to about 0.5 A for the motor.
+风扇的电机来自 [直流电机项目](/learn/dc-motor-transistor-arduino/)，接线完全相同：引脚 6 通过 **1 kΩ** 电阻成 **TIP120** 晶体管，5 V 和集电极之间的电机，以及 **1N4001** 电机上的反激二极管。该引脚提供约 3.6 mA 的电流；晶体管为电机切换高达约 0.5 A 的电流。
 
-## The wiring
+## 接线方式
 
-**The sensor:**
+**传感器：**
 
-1. Push the **TMP36** into row c with its flat face toward you: **+Vs in 4c, OUT in 5c, GND in 6c**.
-2. A wire from **5V** to **4a**.
-3. A wire from **5a** to **A0**.
-4. A wire from **6a** to **GND**.
+1. 推 **TMP36** 进入 c 排，使其平面朝向您： **+Vs 在 4c，OUT 在 5c，GND 在 6c**.
+2. 一根电线来自 **5V** 到 **4a**.
+3. 一根电线来自 **5a** 到 **A0**.
+4. 一根电线来自 **6a** 到 **GND**.
 
-**The fan driver** (the same as the motor project):
+**风扇驱动器** （与电机项目相同）：
 
-5. **TIP120** in row c: base **20c**, collector **21c**, emitter **22c**, label toward you.
-6. **1 kΩ resistor** from **16d** to **20d**, and **1N4001 diode** from **21e** (anode) to **25e** (band).
-7. Wires: **pin 6 → 16a**, **5V → motor +**, **motor − → 21a**, **22a → GND**, **5V → 25a**.
+5. **TIP120** c 行：底座 **20c**, 收集器 **21c**, 发射极 **22c**，标签朝向您。
+6. **1kΩ电阻** 从 **16d** 到 **20d**， 和 **1N4001二极管** 从 **21e** （阳极）至 **25e** （乐队）。
+7. 电线： **引脚 6 → 16a**, **5V→电机+**, **电机 − → 21a**, **22a→接地**, **5V → 25a**.
 
-| Part pin | Goes to | What it does |
+| 零件销 | 前往 | 它的作用 |
 |---|---|---|
-| TMP36 +Vs | 5V | Powers the sensor (it needs at least 2.7 V) |
-| TMP36 OUT | A0 | The temperature, as a voltage |
-| TMP36 GND | GND | Return path |
-| 1 kΩ → TIP120 base | Pin 6 | The Arduino switches the fan |
-| Motor + / − | 5V / collector | The fan's power, switched by the transistor |
-| TIP120 emitter | GND | The fan's current goes back to ground |
-| 1N4001 diode | Across the motor, band to 5V | Catches the spike when the fan stops |
+| TMP36+Vs | 5V | 为传感器供电（至少需要 2.7 V） |
+| TMP36 OUT | A0 | 温度，作为电压 |
+| TMP36 GND | GND | 返回路径 |
+| 1 kΩ → TIP120 底座 | 引脚 6 | Arduino 控制风扇 |
+| 电机+/- | 5V/集电极 | 风扇的功率，由晶体管切换 |
+| TIP120发射器 | GND | 风扇的电流回到地面 |
+| 1N4001二极管 | 穿过电机，带至 5V | 当风扇停止时捕捉尖峰 |
 
-![Schematic of the thermostat: the TMP36 to 5 V, A0 and GND, and the fan driven by a TIP120 from pin 6](img/thermostat-schematic.png "The schematic from the 3D lab's Wiring tab.")
+![恒温器原理图：TMP36 连接至 5 V、A0 和 GND，风扇由引脚 6 的 TIP120 驱动](img/thermostat-schematic.png "3D 实验台接线选项卡中的原理图。")
 
-> **Warning:** The TMP36 looks just like a common transistor. Put it in backwards (5 V on the GND leg) and it gets hot fast. Flat face toward you, 5 V on the left.
+> **警告：** TMP36 看起来就像一个普通的晶体管。将其反向插入（GND 引脚上为 5 V），它会很快变热。平面朝向您，5 V 位于左侧。
 
-## The code, line by line
+## 代码，一行一行
 
 ```cpp
 const int SENSOR = A0;
@@ -108,62 +108,62 @@ void loop() {
 }
 ```
 
-- **`bool fanOn = false;`** — a `bool` holds only `true` or `false`. It is the thermostat's memory: is the fan on right now? It lives outside `loop()` so it keeps its value between rounds.
-- **`analogRead(SENSOR) * 5.0 / 1023.0`** turns the 0–1023 reading back into volts. Writing `5.0` (not `5`) makes it a **float** — a number with decimals — so nothing is rounded away.
-- **`(volts - 0.5) * 100.0`** undoes the TMP36's rule: take away the 0.5 V start, then 10 mV per degree means multiply by 100.
-- **`if (celsius > 30) fanOn = true;`** and **`if (celsius < 28) fanOn = false;`** — the hysteresis. Between 28 and 30 °C neither line runs, so the fan keeps doing whatever it was doing.
-- **`fanOn ? 220 : 0`** is a short *if*: "if `fanOn`, use 220, else 0". 220 out of 255 runs the fan at about 86 % power.
-- **`Serial.print(celsius, 1)`** prints the temperature with **one** decimal place.
+- **`bool fanOn = false;`** — a `bool` 只持有 `true` 或者 `false`。这是恒温器的记忆：风扇现在开着吗？它住在外面 `loop()` 所以它在回合之间保持其价值。
+- **`analogRead(SENSOR) * 5.0 / 1023.0`** 将 0–1023 读数重新转换为伏特。写作 `5.0` （不是 `5`）使其成为 **漂浮** - 带小数的数字 - 所以没有四舍五入。
+- **`(volts - 0.5) * 100.0`** 撤销了 TMP36 的规则：去掉 0.5 V 起始电压，则每度 10 mV 意味着乘以 100。
+- **`if (celsius > 30) fanOn = true;`** 和 **`if (celsius < 28) fanOn = false;`** — 滞后现象。在 28 到 30 °C 之间，两条线路都不会运行，因此风扇会继续执行其正在执行的操作。
+- **`fanOn ? 220 : 0`** 是一个短 *如果*： “如果 `fanOn`，使用 220，否则使用 0"。255 个中的 220 个以大约 86% 的功率运行风扇。
+- **`Serial.print(celsius, 1)`** 打印温度 **一** 小数位。
 
-## Common mistakes
+## 常见错误
 
-- **It reads −50 °C.** A0 sees 0 V, and (0 − 0.5) × 100 = −50. The A0 wire is on the GND leg, or the sensor has no power. Flat face toward you: 5V, OUT, GND.
-- **The temperature jumps by half a degree.** That is one step of `analogRead()` (4.9 mV). Average a few readings for a steadier number.
-- **The fan clicks on and off.** You used one limit for both on and off. Keep a gap of at least a degree or two.
-- **The fan never starts.** Check the driver like in the motor project: the emitter must go to GND, the motor's − to the collector.
-- **Integer maths.** `analogRead(SENSOR) * 5 / 1023` with whole numbers rounds everything down to 0 or 1 volt. Use `5.0` and `1023.0`.
+- **读数为-50°C。** A0 为 0 V，且 (0 − 0.5) × 100 = −50。 A0 线位于 GND 引脚上，或者传感器未通电。平面朝向您：5V、OUT、GND。
+- **气温骤升半度。** 这是一个步骤 `analogRead()` （4.9毫伏）。平均一些读数以获得更稳定的数字。
+- **风扇发出咔嗒声打开和关闭。** 您对开启和关闭都使用了一个限制。保持至少一两度的间隙。
+- **风扇永远不会启动。** 像电机项目一样检查驱动器：发射极必须连接到 GND，电机的 − 必须连接到集电极。
+- **整数数学。** `analogRead(SENSOR) * 5 / 1023` 整数将所有值四舍五入到 0 或 1 伏。使用 `5.0` 和 `1023.0`.
 
-## Try these challenges
+## 进阶练习
 
-1. Change the limits to **25 °C and 23 °C**.
-2. Print the temperature in **Fahrenheit** too: `celsius * 9.0 / 5.0 + 32`.
-3. Make the fan **faster the hotter it gets**: 150 at 30 °C, up to 255 at 35 °C (try `map()`).
-4. In the 3D lab, drag the **hairdryer** close to the sensor and watch the number climb; then type a temperature in the sensor's window.
+1. 将限制更改为 **25℃和23℃**.
+2. 打印温度 **华氏度** 也： `celsius * 9.0 / 5.0 + 32`.
+3. 做扇子 **越快越热**：30°C 时为 150，35°C 时高达 255（尝试 `map()`).
+4. 在 3D 实验台中，将 **电吹风** 靠近传感器并观察数字爬升；然后在传感器窗口中输入温度。
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? The TMP36 gives 0.75 V. What is the temperature?
+? TMP36 给出 0.75 V。温度是多少？
 - 75 °C
 - 25 °C *
 - 7.5 °C
-= Take away 0.5 V to get 0.25 V, then multiply by 100: 25 °C.
-? Why does the thermostat use two limits, 30 °C and 28 °C?
-- So the fan does not flick on and off when the temperature sits near one limit *
-- Because the TMP36 has two outputs
-- To make the fan spin faster
-= This gap is called hysteresis. The fan turns on above 30 °C and stays on until it is below 28 °C.
-? Why does the code write 5.0 instead of 5?
-- 5.0 volts is more exact than 5 volts
-- To make it a float, so the maths keeps its decimals *
-- The Arduino cannot read the number 5
-= With only whole numbers the division would round down. A decimal point makes it floating-point maths.
+= 去掉 0.5 V 得到 0.25 V，然后乘以 100：25 °C。
+? 为什么恒温器使用两个限值：30 °C 和 28 °C？
+- 因此，当温度接近某一极限时，风扇不会突然打开和关闭 *
+- 因为TMP36有两个输出
+- 为了让风扇转得更快
+= 这种间隙称为磁滞。风扇在 30 °C 以上时开启，并保持开启状态直至低于 28 °C。
+? 为什么代码写的是5.0而不是5呢？
+- 5.0 伏比 5 伏更准确
+- 为了使其成为浮点数，以便数学保留其小数 *
+- Arduino无法读取数字5
+= 如果只有整数，则除法会向下舍入。小数点使其成为浮点数学。
 :::
 
-## Questions people ask
+## 常见问题
 
-### How accurate is the TMP36?
-About ±2 °C out of the box, and the Arduino's analog input adds about half a degree of steps. That is fine for a fan; for weather stations use a digital sensor like the DS18B20 or the BME280.
+### TMP36 的准确度如何？
+开箱即用时约为 ±2 °C，Arduino 的模拟输入增加了约半度的步长。对于粉丝来说这很好；对于气象站，请使用 DS18B20 或 BME280 等数字传感器。
 
-### What is the formula to convert TMP36 voltage to Celsius?
-°C = (volts − 0.5) × 100. In Arduino code: `float celsius = (analogRead(A0) * 5.0 / 1023.0 - 0.5) * 100.0;`. See [the TMP36 explained](/learn/tmp36-temperature-sensor-explained/) for more.
+### TMP36电压转换为摄氏度的公式是什么？
+°C = (伏特 − 0.5) × 100。在 Arduino 代码中： `float celsius = (analogRead(A0) * 5.0 / 1023.0 - 0.5) * 100.0;`。看 [TMP36 解释](/learn/tmp36-temperature-sensor-explained/) 了解更多。
 
-### Can I switch a real heater or air conditioner this way?
-Not with a transistor on 5 V. Mains devices need a **relay module** (or a solid-state relay) controlled by the pin — and mains wiring should be done only by someone qualified.
+### 我可以用这种方式切换真正的加热器或空调吗？
+不适用于 5 V 晶体管。电源设备需要一个 **继电器模块** （或固态继电器）由引脚控制 - 并且电源接线只能由合格的人员完成。
 
-### Why does my TMP36 get hot?
-It is in backwards. The TMP36 draws only microamps when wired correctly, so if it is warm to the touch, unplug at once and turn it around.
+### 为什么我的 TMP36 会变热？
+它是向后的。正确接线时，TMP36 仅消耗微安电流，因此如果摸起来很热，请立即拔掉插头并转动它。
 
-## What's next
+## 下一步
 
-You have switched a motor on and off. Now point a motor at an exact angle: [sweep a servo motor](/learn/servo-motor-arduino/).
+您已打开和关闭电机。现在将电机指向一个精确的角度： [扫频伺服电机](/learn/servo-motor-arduino/).

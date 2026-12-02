@@ -1,28 +1,28 @@
 ---
-title: How to read a schematic — circuit symbols for Arduino beginners
-description: Learn to read circuit diagrams: the symbols for resistor, LED, diode, switch, potentiometer, transistor, GND and VCC, plus net labels. Try it live in 3D.
-lead: A schematic is the map of a circuit. It looks scary at first, but it uses only a dozen symbols — learn them here and any Arduino diagram on the internet will make sense.
+title: 如何阅读原理图 — Arduino 初学者的电路符号
+description: 学习阅读电路图：电阻器、LED、二极管、开关、电位器、晶体管、GND 和 VCC 的符号以及网络标签。尝试一下现场的 3D 效果。
+lead: 原理图是电路图。它乍一看很吓人，但它只使用了十几个符号——在这里学习它们，互联网上的任何 Arduino 图都会有意义。
 kind: guide
 level: Beginner
 order: 10
 image: blink-hero.jpg
-imageAlt: The Blink circuit in 3D: an Arduino UNO, a red LED and a 220 ohm resistor on a breadboard
+imageAlt: 3D 中的 Blink 电路：面包板上的 Arduino UNO、红色 LED 和 220 欧姆电阻
 og: how-to-read-a-schematic-og.jpg
 date: 2026-10-29
 related: [blink-an-led, what-is-a-breadboard, voltage-current-resistance-ohms-law, arduino-uno-pinout-explained]
 ---
-# How to read a schematic
+# 如何阅读原理图
 
-## The short answer
+## 简短的回答
 
-A **schematic** (or circuit diagram) shows **what is connected to what** — not where the parts sit on the table. Each part is a small symbol, and **lines are wires**. Two rules cover most of it:
+A **示意图** （或电路图）显示 **什么与什么相关** ——不是零件放在桌子上的地方。每个部分都是一个小符号，并且 **线是电线**。两条规则涵盖了大部分内容：
 
-1. **Anything joined by a line is connected.** Where lines cross with a **dot**, they are joined; where they cross with no dot, they are not.
-2. **Points with the same label are connected**, even with no line between them. Every **GND** symbol is the same ground; every **5V** is the same supply.
+1. **任何由线连接的东西都是相连的。** 线与 a 交叉的地方 **点**，它们被连接；如果它们没有交叉，则它们不是。
+2. **具有相同标签的点相连**，即使它们之间没有线。每一个 **GND** 符号是同一个地；每一个 **5V** 是同一个供给。
 
-## The symbols you will meet
+## 你会遇到的符号
 
-<svg viewBox="0 0 640 400" role="img" aria-label="Chart of circuit symbols: resistor, LED, diode, push button, potentiometer, NPN transistor, ground and VCC" style="width:100%;height:auto;max-width:640px;display:block;margin:1rem auto;font-family:inherit">
+<svg viewBox="0 0 640 400" role="img" aria-label="电路符号图：电阻、LED、二极管、按钮、电位器、NPN晶体管、地和VCC" style="width:100%;height:auto;max-width:640px;display:block;margin:1rem auto;font-family:inherit">
   <rect x="10" y="10" width="620" height="380" rx="14" fill="#F8F4EB" stroke="#D8CFBC"/>
   <g fill="none" stroke="#14202E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
     <polyline points="40,80 70,80 76,66 88,94 100,66 112,94 124,66 136,94 142,80 170,80"/>
@@ -38,99 +38,99 @@ A **schematic** (or circuit diagram) shows **what is connected to what** — not
     <line x1="560" y1="230" x2="560" y2="200" stroke="#E2483D"/><line x1="540" y1="200" x2="580" y2="200" stroke="#E2483D"/>
   </g>
   <g font-size="14" font-weight="800" fill="#14202E">
-    <text x="40" y="125">Resistor</text><text x="350" y="125">LED</text><text x="540" y="125">GND</text>
-    <text x="40" y="235">Diode</text><text x="350" y="235">Push button</text><text x="540" y="250">VCC / 5V</text>
-    <text x="40" y="345">Potentiometer</text><text x="470" y="360">NPN transistor</text>
+    <text x="40" y="125">电阻器</text><text x="350" y="125">LED</text><text x="540" y="125">GND</text>
+    <text x="40" y="235">二极管</text><text x="350" y="235">按钮</text><text x="540" y="250">VCC / 5V</text>
+    <text x="40" y="345">电位器</text><text x="470" y="360">NPN晶体管</text>
   </g>
   <g font-size="12" fill="#4A5A6E">
-    <text x="40" y="143">a zigzag (or a box)</text><text x="350" y="143">arrows = light out</text><text x="540" y="143">0 V, ground</text>
-    <text x="40" y="253">current flows → one way only</text><text x="350" y="253">joins when pressed</text><text x="540" y="268">the supply</text>
-    <text x="40" y="363">a resistor + arrow (wiper)</text><text x="470" y="378">base · collector · emitter</text>
+    <text x="40" y="143">之字形（或盒子）</text><text x="350" y="143">箭头=熄灭</text><text x="540" y="143">0V，接地</text>
+    <text x="40" y="253">电流→单向流动</text><text x="350" y="253">按下时加入</text><text x="540" y="268">供应</text>
+    <text x="40" y="363">电阻+箭头（雨刮器）</text><text x="470" y="378">基极·集电极·发射极</text>
   </g>
 </svg>
 
-| Symbol | Part | What to look for |
+| 象征 | 部分 | 寻找什么 |
 |---|---|---|
-| Zigzag (US) or a plain box (Europe) | **Resistor** | Its value is written next to it: 220, 10k, 1k |
-| Triangle + bar + two arrows | **LED** | The triangle points the way current flows: from the **anode (+, long leg)** to the **cathode (−, bar)** |
-| Triangle + bar | **Diode** | Same as an LED without the light. The bar end is the stripe on the real part |
-| Two dots and a bridge | **Push button / switch** | Open until pressed |
-| Resistor with an arrow pointing at it | **Potentiometer** | The arrow is the middle leg (the *wiper*) |
-| Circle with three legs, an arrow on one | **Transistor (NPN)** | Base (B), collector (C), emitter (E, the leg with the arrow) |
-| Three shrinking lines | **GND** | Ground, 0 V — where every current returns |
-| A bar or an arrow pointing up | **VCC / 5V** | The positive supply |
+| Zigzag（美国）或普通盒子（欧洲） | **电阻器** | 它的值写在旁边：220、10k、1k |
+| 三角形+条形+两个箭头 | **LED** | 三角形指向电流流动的方向：从 **阳极（+，长脚）** 到 **阴极（−，条）** |
+| 三角形+条形 | **二极管** | 与不带灯的 LED 相同。条形末端是真实部分上的条纹 |
+| 两个点和一座桥 | **按钮/开关** | 打开直至按下 |
+| 带有箭头的电阻 | **电位器** | 箭头是中腿（ *雨刮器*) |
+| 圆圈有三条腿，一条腿有一个箭头 | **晶体管（NPN）** | 基极 (B)、集电极 (C)、发射极 (E，带箭头的腿) |
+| 三条收缩线 | **GND** | 接地，0 V — 每个电流返回的地方 |
+| 向上的条形或箭头 | **VCC / 5V** | 正供给 |
 
-> **Did you know?** The letter **k** means "thousand", and it often replaces the decimal point: **4k7** means 4.7 kΩ, **2R2** means 2.2 Ω. Writing it this way stops a tiny dot from getting lost when a diagram is printed.
+> **你知道吗？** 这封信 **k** 意思是“千”，它经常代替小数点： **4k7** 表示 4.7 kΩ， **2R2** 表示 2.2 Ω。以这种方式编写可以防止打印图表时丢失一个小点。
 
-## Net labels: wires without lines
+## 网络标签：有线无线
 
-A **net** is a group of points that are all connected. On a big diagram, drawing every wire would be a mess, so engineers give a net a **name** instead: `D13`, `A0`, `5V`, `GND`. Wherever you see the same name, imagine a wire between them.
+A **网** 是一组全部相连的点。在一张大图上，画出每根电线会很混乱，所以工程师给了一个网络 **姓名** 反而： `D13`, `A0`, `5V`, `GND`。无论你在哪里看到相同的名字，想象一下它们之间有一根电线。
 
-This is exactly how our 3D lab draws your circuit. Open the **Wiring** tab on the Build page and choose **Schematic**: the lab draws the UNO's pins and every part you have placed, and pins with the same label are connected. You can even wire from there — pick one pin, then another.
+这正是我们的 3D 实验台绘制电路的方式。打开 **接线** 构建页面上的选项卡并选择 **示意图**：实验室绘制了UNO的引脚和您放置的每个部件，并且具有相同标签的引脚被连接。您甚至可以从那里接线 - 选择一个引脚，然后选择另一个。
 
-![Schematic of the Blink circuit: UNO pin D13 to the LED, the LED to the resistor, the resistor to GND](img/blink-schematic.png "The Blink circuit as our 3D lab draws it: D13 → LED → 220 Ω → GND.")
+![Blink 电路原理图：UNO 引脚 D13 到 LED，LED 到电阻，电阻到 GND](img/blink-schematic.png "我们 3D 实验台绘制的闪烁电路为：D13 → LED → 220 Ω → GND。")
 
-## Reading one, step by step
+## 读一读，循序渐进
 
-Take the Blink schematic above and follow the current like water:
+拿上面的Blink原理图，顺流而下：
 
-1. **Find the supply.** Here it is pin **D13** — when the code sets it HIGH, it gives 5 V.
-2. **Follow the line.** D13 goes to the LED's **anode** (the flat side of the triangle).
-3. **Through the part.** The triangle points right, so current may flow that way. Out of the cathode (the bar)…
-4. **…into the resistor**, 220 Ω…
-5. **…and back to GND.** The loop is complete.
+1. **寻找货源。** 这是引脚 **D13** — 当代码将其设置为高电平时，它提供 5 V。
+2. **跟着线走。** D13 连接 LED **阳极** （三角形的平边）。
+3. **通过部分。** 三角形指向右边，因此电流可以朝那个方向流动。从阴极（棒）出来……
+4. **…进入电阻器**, 220 Ω…
+5. **…然后回到GND。** 循环完成。
 
-If you cannot trace a closed path from a supply back to GND, no current can flow — and that is often the bug.
+如果您无法跟踪从电源返回 GND 的闭合路径，则没有电流可以流动 - 这通常是错误。
 
-::: 3d blink "Open Build → Wiring → Schematic to see this circuit drawn as a diagram"
+::: 3d blink "打开“构建”→“接线”→“原理图”以查看绘制为图表的电路"
 
-## Schematic vs breadboard picture
+## 原理图与面包板图片
 
-| | Schematic | Breadboard picture |
+| | 示意图 | 面包板图片 |
 |---|---|---|
-| Shows | What connects to what | Where every leg and wire really goes |
-| Good for | Understanding and checking a circuit | Copying a build hole by hole |
-| Used by | Engineers, datasheets, PCB design | Beginner tutorials |
+| 演出 | 什么与什么相连 | 每条腿和电线真正去向的地方 |
+| 适合 | 理解和检查电路 | 逐孔复制构建 |
+| 使用者 | 工程师、数据表、PCB 设计 | 初学者教程 |
 
-One schematic can be built many ways on a breadboard — the strips are just the lines of the schematic. See [how a breadboard works](/learn/what-is-a-breadboard/).
+一个原理图可以通过多种方式在面包板上构建 - 这些条只是原理图的线条。看 [面包板的工作原理](/learn/what-is-a-breadboard/).
 
-## Tips for your first diagrams
+## 第一个图表的提示
 
-- **Read left to right, top to bottom.** Supplies are usually at the top, GND at the bottom, inputs on the left, outputs on the right.
-- **Look for the dot.** A dot where lines meet means connected. No dot means they only cross.
-- **Check the values.** "220" next to a resistor, "1N4001" next to a diode — they tell you exactly which part to buy.
-- **Match the pins.** The UNO is drawn as a box with its pin names (D2, D13, A0, 5V, GND) — the [pinout guide](/learn/arduino-uno-pinout-explained/) shows where each one is on the real board.
+- **从左到右、从上到下阅读。** 电源通常在顶部，GND 在底部，输入在左侧，输出在右侧。
+- **寻找那个点。** 线相交的点表示相连。没有点意味着它们只是交叉。
+- **检查数值。** 电阻旁边的“220”，二极管旁边的“1N4001”——它们准确地告诉您要购买哪个部件。
+- **匹配引脚。** UNO 被绘制为一个盒子，其引脚名称为（D2、D13、A0、5V、GND）—— [引脚排列指南](/learn/arduino-uno-pinout-explained/) 显示每个人在真实棋盘上的位置。
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? Two lines cross on a schematic with no dot. Are they connected?
-- No, they only cross *
-- Yes, always
-- Only if they are the same colour
-= A dot means joined; no dot means the wires just pass over each other.
-? Which way does current flow through an LED symbol?
-- In the direction the triangle points, toward the bar *
-- From the bar to the triangle
-- Both ways equally
-= Current flows from anode to cathode — the way the triangle points.
-? Two points on a diagram both say GND. What does that mean?
-- They are connected *
-- They are two different grounds that must not touch
-- Nothing; labels are just decoration
-= Points with the same net label are connected, even without a line.
+? 原理图上两条线交叉，没有点。他们有联系吗？
+- 不，他们只是交叉 *
+- 是的，总是
+- 仅当它们颜色相同时
+= 点表示连接；没有点意味着电线只是相互交叉。
+? 电流通过 LED 符号的方式是什么？
+- 沿着三角形指向的方向，朝向钢筋 *
+- 从条形到三角形
+- 双向均等
+= 电流按照三角形指向的方向从阳极流向阴极。
+? 图表上的两个点都表示 GND。这意味着什么？
+- 他们是相连的 *
+- 这是两个不同的领域，不能碰触
+- 没有什么;标签只是装饰
+= 即使没有线，具有相同网络标签的点也会连接起来。
 :::
 
-## Questions people ask
+## 常见问题
 
-### What is the difference between a schematic and a wiring diagram?
-A schematic shows the electrical connections with standard symbols, not where the parts sit. A wiring (or breadboard) diagram is a picture of the real layout. Learn the schematic — it works for any layout.
+### 原理图和接线图有什么区别？
+示意图显示了带有标准符号的电气连接，而不是零件所在的位置。接线（或面包板）图是真实布局的图片。了解原理图——它适用于任何布局。
 
-### What does VCC mean on a circuit diagram?
-VCC is the positive supply voltage — on an Arduino UNO usually 5 V. You will also see VDD, V+ or simply 5V; they mean the same kind of thing.
+### 电路图中VCC是什么意思？
+VCC 是正电源电压 — 在 Arduino UNO 上通常为 5 V。您还会看到 VDD、V+ 或简单的 5V；它们的意思是一样的。
 
-### How do I tell an LED from a diode on a schematic?
-Both are a triangle with a bar. The LED has two small arrows pointing **away** from it — the light coming out.
+### 如何区分原理图上的 LED 和二极管？
+两者都是带有条形的三角形。 LED 有两个小箭头指向 **离开** 从它——光出来了。
 
-### Can I draw a schematic of my Arduino circuit automatically?
-Yes. Build it in our free 3D lab and open the **Wiring** tab on the Build page: it draws the schematic of your circuit for you, with every pin labelled.
+### 我可以自动绘制 Arduino 电路原理图吗？
+是的。在我们的免费 3D 实验台中构建它并打开 **接线** “构建”页面上的选项卡：它为您绘制电路原理图，并标记每个引脚。

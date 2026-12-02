@@ -1,60 +1,60 @@
 ---
-title: What is Arduino? A beginner's guide to the UNO and what it can build
-description: What Arduino is, in plain words: the UNO board, the code you write, the things you can build, and how to start for free in your browser. Try it live in 3D.
-lead: Arduino is a small programmable board that lets your code switch lights, read sensors and drive motors. Here is what it is, what the UNO has on it, what people build with it, and how to start today without buying anything.
+title: 什么是Arduino？ UNO 及其功能的初学者指南
+description: 简而言之，Arduino 是什么：UNO 板、您编写的代码、您可以构建的东西以及如何在浏览器中免费启动。尝试一下现场的 3D 效果。
+lead: Arduino 是一个小型可编程板，可让您的代码开关灯、读取传感器和驱动电机。以下是它的本质、UNO 上有什么、人们用它构建了什么，以及如何在不购买任何东西的情况下开始今天的工作。
 kind: guide
 level: Beginner
 order: 1
 image: blink-hero.jpg
-imageAlt: An Arduino UNO connected to a red LED and a resistor on a breadboard
+imageAlt: 连接到红色 LED 和面包板上电阻的 Arduino UNO
 og: what-is-arduino-og.jpg
 date: 2026-10-29
 related: [meet-the-arduino-uno-board, blink-an-led, arduino-code-basics-setup-loop, what-is-a-breadboard]
 ---
-# What is Arduino?
+# 什么是Arduino？
 
-## The short answer
+## 简短的回答
 
-**Arduino is a small computer on a board, made for building things.** You write a short program on your computer, send it to the board over a USB cable, and the board runs it forever: it reads buttons and sensors through its **input pins** and switches LEDs, buzzers and motors through its **output pins**.
+**Arduino 是一款板上小型计算机，专为构建事物而设计。** 您在计算机上编写一个简短的程序，通过 USB 电缆将其发送到开发板，开发板将永远运行它：它通过其读取按钮和传感器。 **输入引脚** 并通过其开关 LED、蜂鸣器和电机 **输出引脚**.
 
-"Arduino" is three things with one name:
+“Arduino”是同一个名字的三件事：
 
-1. **The boards** — the most famous is the **Arduino UNO**.
-2. **The language** — simple C++ with ready-made commands like `digitalWrite()` and `delay()`.
-3. **The software** — the Arduino IDE (the program where you type code and press Upload).
+1. **开发板** ——最著名的是 **Arduino UNO**.
+2. **语言** — 带有现成命令的简单 C++，例如 `digitalWrite()` 和 `delay()`.
+3. **软件** — Arduino IDE（您可以在其中键入代码并按“上传”的程序）。
 
-It was created in 2005 in Ivrea, Italy, so that art and design students could build interactive projects without an engineering degree. Today it is used in schools, maker spaces, universities and real product prototypes all over the world.
+它于 2005 年在意大利伊夫雷亚创建，以便艺术和设计学生无需工程学位即可构建交互式项目。如今，它已在世界各地的学校、创客空间、大学和实际产品原型中使用。
 
-## What is on an Arduino UNO
+## Arduino UNO 上有什么
 
-The UNO is the board almost every beginner starts with. Its heart is an **ATmega328P** microcontroller — a whole tiny computer (processor, memory and pins) in one chip.
+UNO 是几乎每个初学者都会从的棋盘。它的心脏是一个 **ATmega328P** 微控制器 — 一个芯片中的一整套微型计算机（处理器、内存和引脚）。
 
-| Feature | Arduino UNO |
+| 特征 | Arduino UNO |
 |---|---|
-| Chip | ATmega328P, 16 MHz |
-| Program memory | 32 KB (your code lives here) |
-| Working memory (RAM) | 2 KB |
-| Digital pins | 14 (D0–D13); 6 of them can dim with PWM (marked ~) |
-| Analog inputs | 6 (A0–A5), each reads 0–1023 |
-| Power pins | 5V, 3.3V, VIN and GND |
-| Power | USB cable, or 7–12 V on the barrel jack |
+| 芯片 | ATmega328P，16 MHz |
+| 程序存储器 | 32 KB（您的代码位于此处） |
+| 工作内存（RAM） | 2 KB |
+| 数字引脚 | 14（D0-D13）；其中 6 个可以通过 PWM 调光（标记为 ~） |
+| 模拟输入 | 6 (A0–A5)，每个读取 0–1023 |
+| 电源引脚 | 5V、3.3V、车辆识别号和接地 |
+| 力量 | USB 电缆，或桶式插孔上的 7–12 V |
 
-The numbers look small next to a phone, but they are plenty: a sketch (an Arduino program) that blinks an LED uses about 1 KB. For a tour of every pin, see [the UNO pinout explained](/learn/arduino-uno-pinout-explained/) and [meet the Arduino UNO board](/learn/meet-the-arduino-uno-board/).
+这些数字在手机旁边看起来很小，但数量很多：一个使 LED 闪烁的程序（一个 Arduino 程序）大约使用 1 KB。有关每个引脚的概览，请参阅 [UNO 引脚排列解释](/learn/arduino-uno-pinout-explained/) 和 [认识 Arduino UNO 板](/learn/meet-the-arduino-uno-board/).
 
-> **Did you know?** The UNO already has an LED on the board, marked **L**, wired to pin 13. You can make it blink with no parts at all.
+> **你知道吗？** UNO 板上已经有一个 LED，标记为 **L**，连接到引脚 13。您无需任何部件即可使其闪烁。
 
-## How it works: input, think, output
+## 工作原理：输入、思考、输出
 
-Every Arduino project follows the same three steps, again and again:
+每个 Arduino 项目都一遍又一遍地遵循相同的三个步骤：
 
-- **Input:** read something — is the button pressed? How far away is that wall? How bright is the room?
-- **Think:** your code decides — "if it is dark, turn the light on".
-- **Output:** do something — light an LED, beep a buzzer, turn a servo to 90°.
+- **输入：** 读到一些东西——按钮被按下了吗？那堵墙有多远？房间有多亮？
+- **思考：** 你的代码决定——“如果天黑，就打开灯”。
+- **输出：** 做某事——点亮 LED、发出蜂鸣声、将舵机旋转 90°。
 
-Here is the first program from our 3D lab. It needs nothing but the board:
+这是我们 3D 实验台的第一个程序。它只需要开发板：
 
 ```cpp
-// The board's own LED (marked L) is on pin 13.
+// 板载 L 指示灯连接到 13 号引脚。
 int blinks = 0;
 
 void setup() {
@@ -74,73 +74,73 @@ void loop() {
 }
 ```
 
-`setup()` runs once when the board starts; `loop()` runs again and again, forever. That is the whole shape of every Arduino program — read [Arduino code basics](/learn/arduino-code-basics-setup-loop/) for the rest.
+`setup()` 开发板启动时运行一次； `loop()` 一次又一次地运行，直到永远。这就是每个 Arduino 程序的整体结构 — 阅读 [Arduino 代码基础知识](/learn/arduino-code-basics-setup-loop/) 其余的。
 
-::: 3d board "The UNO on its own: press Run and watch the L LED blink and the serial monitor count"
+::: 3d board "UNO 本身：按 Run 并观察 L LED 闪烁和串口监视器计数"
 
-## What can you build with Arduino?
+## 您可以使用 Arduino 构建什么？
 
-Almost anything that senses and reacts. A few ideas, from first day to first robot:
+几乎所有能感知并做出反应的东西。从第一天到第一个机器人的一些想法：
 
-- **Lights:** a blinking LED, a night light that turns on in the dark, a colour-mixing RGB lamp.
-- **Sound:** a buzzer that plays a tune, a small piano with buttons.
-- **Sensors:** a distance meter, a thermometer, a plant that tells you when it is thirsty.
-- **Movement:** a fan whose speed you control, a servo arm, a wheel driven by a stepper motor.
-- **Bigger builds:** line-following robots, weather stations, parking sensors, home automation, science experiments.
+- **灯：** 闪烁的 LED、在黑暗中打开的夜灯、混色 RGB 灯。
+- **声音：** 一个播放曲子的蜂鸣器，一个带有按钮的小钢琴。
+- **传感器：** 测距仪、温度计、告诉你口渴的植物。
+- **移动：** 一个由您控制速度的风扇、一个伺服臂、一个由步进电机驱动的轮子。
+- **更大的构建：** 巡线机器人、气象站、停车传感器、家庭自动化、科学实验。
 
-Every one of these starts with the same skills: switching a pin on and off, reading a pin, and a little bit of code.
+其中每一个都以相同的技能开始：打开和关闭引脚、读取引脚和一点代码。
 
-## Do I need to buy an Arduino to start?
+## 我需要购买 Arduino 才能开始使用吗？
 
-No. Our free [3D lab](/) runs right in your browser. You get a real-looking UNO, a breadboard and parts on a bench. You wire them by dragging, write code, and press Run — the code is really compiled and runs on a simulated ATmega328P, the same chip as on the UNO. Current flows on the wires, LEDs glow, the serial monitor prints.
+不，我们免费 [3D 实验台](/) 直接在您的浏览器中运行。您将获得一个真实的 UNO、一块面包板和放在长凳上的零件。您可以通过拖动来连接它们，编写代码，然后按“运行”——代码实际上是在模拟的 ATmega328P 上编译并运行的，该芯片与 UNO 上的芯片相同。电流在电线上流动，LED 发光，串口监视器打印。
 
-Best of all, you can make mistakes safely. Forget a resistor and the LED burns out with a puff of smoke; press *Replace part* and try again. With a real board that mistake costs money.
+最重要的是，您可以安全地犯错误。如果忘记加一个电阻，LED 就会烧毁并冒出一股烟；按 *更换零件* 然后再试一次。对于真正的主板来说，这个错误会带来金钱损失。
 
-> **Tip:** Start with [Blink an LED](/learn/blink-an-led/) in 3D. When you are ready for real hardware, an UNO, a USB cable, a breadboard, some LEDs and resistors are all you need for the first ten projects.
+> **提示：** 开始于 [闪烁 LED](/learn/blink-an-led/) 在 3D 中。当您准备好真正的硬件时，前十个项目只需要一个 UNO、一根 USB 电缆、一块面包板、一些 LED 和电阻器。
 
-## Arduino UNO vs Raspberry Pi
+## Arduino UNO 与 Raspberry Pi
 
-People often ask which one to buy. They are different tools:
+人们经常会问买哪一款。它们是不同的工具：
 
-| | Arduino UNO | Raspberry Pi |
+| | Arduino UNO | 树莓派 |
 |---|---|---|
-| What it is | Microcontroller board | Full computer running Linux |
-| Starts in | About a second | 20–40 seconds |
-| Runs | One program, forever | Many programs, a desktop |
-| Best for | Reading sensors, driving motors, exact timing | Cameras, internet, screens, heavy software |
+| 它是什么 | 微控制器板 | 运行 Linux 的完整计算机 |
+| 开始于 | 大约一秒钟 | 20–40 秒 |
+| 跑步 | 一个程序，永远 | 许多程序，一个桌面 |
+| 最适合 | 读取传感器、驱动电机、精确计时 | 相机、互联网、屏幕、重型软件 |
 
-For learning electronics, Arduino is simpler: there is no operating system between your code and the pins.
+对于学习电子产品，Arduino 更简单：代码和引脚之间没有操作系统。
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? What does an Arduino do with your program after you upload it?
-- It runs it again and again, as long as it has power *
-- It runs it once and then deletes it
-- It only runs it while the computer is open
-= The program stays in the board's memory and loop() runs forever, even after you unplug and replug it.
-? Which chip is at the heart of the Arduino UNO?
+? 上传程序后，Arduino 会对其执行什么操作？
+- 只要还有电，它就会一次又一次地运行 *
+- 它运行一次然后将其删除
+- 它仅在计算机打开时运行
+= 该程序保留在开发板的内存中，并且循环（）永远运行，即使在拔下并重新插入它之后也是如此。
+? 哪个芯片是 Arduino UNO 的核心？
 - ATmega328P *
-- A Raspberry Pi processor
-- An Intel Core i5
-= The UNO uses the ATmega328P microcontroller, running at 16 MHz.
-? What are the three steps of almost every Arduino project?
-- Input, think, output *
-- Solder, glue, paint
-- Download, install, restart
-= Read something, let the code decide, then do something — over and over.
+- 树莓派处理器
+- 英特尔酷睿 i5
+= UNO 使用 ATmega328P 微控制器，运行频率为 16 MHz。
+? 几乎每个 Arduino 项目都分为哪三个步骤？
+- 输入、思考、输出 *
+- 焊料、胶水、油漆
+- 下载、安装、重启
+= 读一些东西，让代码决定，然后做一些事情——一遍又一遍。
 :::
 
-## Questions people ask
+## 常见问题
 
-### Is Arduino hard to learn for a complete beginner?
-No. Your first program is about ten lines long, and you see the result straight away — a light blinking. Most people go from zero to a working sensor project in a weekend.
+### Arduino对于初学者来说很难学吗？
+不。您的第一个程序大约有十行长，您可以立即看到结果 - 指示灯闪烁。大多数人在一个周末就从零开始开发一个可行的传感器项目。
 
-### What programming language does Arduino use?
-Arduino code is C++ with a friendly set of ready-made commands such as `pinMode()`, `digitalWrite()`, `analogRead()` and `delay()`. You do not need to know C++ first; you learn the parts you need as you go.
+### Arduino 使用什么编程语言？
+Arduino 代码是 C++，具有一组友好的现成命令，例如 `pinMode()`, `digitalWrite()`, `analogRead()` 和 `delay()`。您不需要先了解 C++；您可以边学习边学习所需的部分。
 
-### Which Arduino board should a beginner buy?
-The **Arduino UNO** (or a compatible UNO board). It is sturdy, has the most tutorials, and every project on this site uses it.
+### 初学者应该购买哪种 Arduino 板？
+这 **Arduino UNO** （或兼容的 UNO 板）。它很坚固，有最多的教程，并且该网站上的每个项目都使用它。
 
-### Can I learn Arduino without hardware?
-Yes. Our [3D lab](/) lets you wire circuits and run real Arduino code in your browser for free, so you can learn the ideas before you buy any parts.
+### 没有硬件可以学Arduino吗？
+是的。我们的 [3D 实验台](/) 让您可以免费连接电路并在浏览器中运行真正的 Arduino 代码，因此您可以在购买任何部件之前了解其中的想法。

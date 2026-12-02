@@ -1,74 +1,74 @@
 ---
-title: TIP120 transistor explained: switch a motor with an Arduino pin
-description: How a TIP120 Darlington transistor lets a 20 mA Arduino pin switch a 0.5 A motor: pins B, C, E, the 1 kΩ base resistor and the maths. Try it live in 3D.
-lead: An Arduino pin is a whisper; a motor needs a shout. The TIP120 is the translator — a few milliamps into one leg let hundreds of milliamps flow through the other two.
+title: TIP120晶体管解释：用Arduino引脚切换电机
+description: TIP120 达林顿晶体管如何让 20 mA Arduino 引脚切换 0.5 A 电机：引脚 B、C、E、1 kΩ 基极电阻和数学。尝试一下现场的 3D 效果。
+lead: Arduino 引脚是一个耳语；马达需要大声喊叫。 TIP120 是一个转换器——几毫安的电流流入一条腿，数百毫安的电流流过另外两条腿。
 kind: component
 level: Beginner
 order: 111
 image: npn-3d.jpg
-imageAlt: A black TIP120 transistor in a TO-220 package with a metal tab and three legs, shown in the 3D lab
+imageAlt: 3D 实验台中显示的 TO-220 封装中的黑色 TIP120 晶体管，带有金属片和三个引脚
 og: npn-part-og.jpg
 date: 2026-10-29
 parts: [uno, usb, breadboard, jumpers, npn, resistor-1k, diode, motor]
 related: [what-is-a-diode, dc-motor-explained, dc-motor-transistor-arduino, voltage-current-resistance-ohms-law]
 ---
-# The TIP120 transistor
+# TIP120晶体管
 
-## What it is
+## 它是什么
 
-A transistor is a **switch worked by a small current**. The TIP120 is a strong one: a black block with a metal tab (the TO-220 package) and three legs. A few milliamps into its **base** let up to **5 A** flow from its **collector** to its **emitter** — enough for motors, fans and strips of lights.
+晶体管是一个 **开关通过小电流工作**。 TIP120 是一款坚固的产品：带有金属片（TO-220 封装）和三个支脚的黑色块。几毫安进入其 **根据** 放宽到 **5 A** 流自其 **集电极** 对其 **发射器** — 足以容纳电机、风扇和灯带。
 
-Why bother? An Arduino UNO pin can give about **20 mA** (40 mA is the absolute limit). A small hobby motor wants about **500 mA**. That is 25 times too much. The pin controls the transistor; the transistor carries the motor's current straight from the 5 V supply. [See it in 3D](/#/components/npn).
+何苦呢？ Arduino UNO 引脚可以提供大约 **20毫安** （40 mA 是绝对极限）。小型爱好马达想要 **500毫安**。这是25倍太多了。该引脚控制晶体管；晶体管直接承载来自 5 V 电源的电机电流。 [以 3D 方式观看](/#/components/npn).
 
-## How it works
+## 它是如何运作的
 
-The TIP120 is an **NPN Darlington**: two transistors inside one case, the first one driving the second. Each multiplies current, so together a tiny base current controls a big collector current — the data sheet promises a gain of at least 1000.
+TIP120 是一个 **NPN 达林顿管**：一个外壳内有两个晶体管，第一个晶体管驱动第二个晶体管。每个都使电流倍增，因此微小的基极电流一起控制大的集电极电流 - 数据表承诺增益至少为 1000。
 
-It switches on once the base is about **1.4 V** above the emitter (two transistors, about 0.7 V each). Below that, the collector–emitter path is closed: no current, the motor stops.
+一旦底座大约，它就会打开 **1.4 V** 发射极上方（两个晶体管，每个约 0.7 V）。低于该值，集电极-发射极路径闭合：没有电流，电机停止。
 
-### The maths in the motor project
+### 电机项目中的数学
 
-| Step | Numbers |
+| 步 | 数字 |
 |---|---|
-| Pin 6 HIGH | 5 V |
-| Across the 1 kΩ base resistor | 5 V − 1.4 V = 3.6 V |
-| Base current | 3.6 V ÷ 1000 Ω = **3.6 mA** — easy for a pin |
-| Motor current | 5 V ÷ (8 Ω motor + about 2 Ω transistor) = **0.5 A** |
+| 引脚 6 高电平 | 5 V |
+| 跨接 1 kΩ 基极电阻 | 5 V − 1.4 V = 3.6 V |
+| 基极电流 | 3.6 V ÷ 1000 Ω = **3.6毫安** — 很容易用图钉 |
+| 电机电流 | 5 V ÷ (8 Ω 电机 + 约 2 Ω 晶体管) = **0.5 A** |
 
-So **3.6 mA controls 500 mA**. In our 3D lab the TIP120 behaves like about 2 Ω when fully on, so it eats roughly 1 V and warms up a little — real TIP120s do the same.
+所以 **3.6mA控制500mA**。在我们的 3D 实验台中，TIP120 在完全开启时的表现约为 2 Ω，因此它消耗大约 1 V 的电压并稍微预热 — 真正的 TIP120 也会这样做。
 
-> **Did you know?** The 1 kΩ resistor is not optional. Without it the base would pull as much current as the pin can give, and the pin would burn.
+> **你知道吗？** 1 kΩ 电阻不是可选的。如果没有它，底座将拉动引脚所能提供的尽可能多的电流，并且引脚会烧毁。
 
-## Pins
+## 引脚
 
-Hold it with the printed face towards you and the legs down. From left to right:
+握住它，使印刷面朝您，腿朝下。从左到右：
 
-| Pin | Goes to | What it does |
+| 别针 | 前往 | 它的作用 |
 |---|---|---|
-| B (base) | A PWM pin, through 1 kΩ | The control input |
-| C (collector) | The motor's − wire | The big current comes in here |
-| E (emitter) | GND | The big current leaves here |
+| B（底座） | 一个 PWM 引脚，通过 1 kΩ | 控制输入 |
+| C（收集器） | 电机的 - 线 | 大电流从这里涌来 |
+| E（发射极） | GND | 大水流从这里离开 |
 
-The metal tab is joined to the collector — don't let it touch other wires.
+金属片连接到集电器 - 不要让它接触其他电线。
 
-## How to wire it to an Arduino
+## 如何将其连接到 Arduino
 
-This is the motor project's wiring, all on one breadboard:
+这是电机项目的接线，全部在一个面包板上：
 
-1. Push the TIP120 into three strips: **B, C, E**.
-2. A **1 kΩ resistor** joins pin **6**'s strip to the **base**.
-3. The motor's **+** goes to **5V**; its **−** goes to the **collector**.
-4. The **emitter** goes to **GND**.
-5. A **1N4001 diode** goes across the motor: anode on the collector, band on 5 V. It catches the spike when the motor stops — see [what a diode does](/learn/what-is-a-diode/).
+1. 将TIP120推入三条： **B, C, E**.
+2. A **1kΩ电阻** 连接销 **6**的条带到 **根据**.
+3. 电机的 **+** 去 **5V**;它是 **−** 去 **集电极**.
+4. 这 **发射器** 去 **GND**.
+5. A **1N4001二极管** 穿过电机：集电极上的阳极，5V 上的带。当电机停止时，它捕获尖峰 - 请参阅 [二极管的作用是什么](/learn/what-is-a-diode/).
 
-::: 3d motor "Pin 6 → 1 kΩ → base: a few milliamps switch the fan's half an amp"
+::: 3d motor "引脚 6 → 1 kΩ → 底座：几毫安可切换风扇的半安培"
 
-## Example code
+## 示例代码
 
-The transistor follows pin 6. `analogWrite()` switches it on and off very fast, and the motor feels the average:
+晶体管位于引脚 6 后面。 `analogWrite()` 开关速度很快，电机感觉一般：
 
 ```cpp
-const int MOTOR = 6;   // a ~ pin, through the transistor
+const int MOTOR = 6;   // 带 ~ 的 PWM 引脚，通过三极管驱动
 
 void setup() {
   pinMode(MOTOR, OUTPUT);
@@ -89,47 +89,47 @@ void loop() {
 }
 ```
 
-- **`const int MOTOR = 6;`** — pin 6 has a **~**, so it can do PWM. A pin without ~ could only switch the motor fully on or off.
-- **`analogWrite(MOTOR, speed)`** — 0 keeps the transistor off, 255 keeps it on, 128 has it on half the time: about half speed. Learn more in [PWM explained](/learn/pwm-explained-analogwrite/).
+- **`const int MOTOR = 6;`** — 引脚 6 有一个 **~**，所以可以做PWM。没有 ~ 的引脚只能完全打开或关闭电机。
+- **`analogWrite(MOTOR, speed)`** — 0 保持晶体管关闭，255 保持晶体管开启，128 开启一半时间：大约一半速度。了解更多信息 [脉宽调制解释](/learn/pwm-explained-analogwrite/).
 
-## Common mistakes
+## 常见错误
 
-- **Motor straight on the pin.** 5 V across the pin's own resistance and the 8 Ω motor is about 150 mA — far over the 40 mA limit. In the 3D lab the pin burns. Always go through the transistor.
-- **No base resistor.** The pin pushes too much current into the base. Use 1 kΩ.
-- **Collector and emitter swapped.** The TIP120 does not switch properly. Check the B-C-E order with the printed face towards you.
-- **No diode.** It works — until a spike kills the transistor.
+- **电机直接在销钉上。** 引脚自身电阻和 8 Ω 电机两端的 5 V 电流约为 150 mA — 远远超过 40 mA 限制。在 3D 实验台中，销钉会烧毁。始终通过晶体管。
+- **无基极电阻。** 该引脚将过多的电流推入底座。使用 1 kΩ。
+- **集电极和发射极交换。** TIP120 无法正常切换。检查 B-C-E 顺序，使打印面朝向您。
+- **无二极管。** 它会起作用——直到尖峰杀死晶体管。
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? Which TIP120 leg goes to GND?
-- The emitter (E) *
-- The base (B)
-- The collector (C)
-= In an NPN low-side switch the emitter goes to GND and the load sits between 5 V and the collector.
-? Why is there a 1 kΩ resistor before the base?
-- To keep the base current small and safe for the pin *
-- To slow the motor down
-- To make the motor spin backwards
-= (5 − 1.4) V ÷ 1000 Ω ≈ 3.6 mA, well inside what a pin can give.
-? About how much current does the fan motor draw at full speed?
+? TIP120 的哪条腿连接至 GND？
+- 发射器 (E) *
+- 底座（B）
+- 收集器（C）
+= 在 NPN 低侧开关中，发射极接地，负载位于 5V 和集电极之间。
+? 为什么基极前要加一个1kΩ的电阻？
+- 保持基极电流较小且对引脚安全 *
+- 减慢电机速度
+- 使电机向后旋转
+= (5 − 1.4) V ÷ 1000 Ω ≈ 3.6 mA，完全在引脚所能提供的范围内。
+? 风扇电机全速运转时的电流大约是多少？
 - 0.5 A *
-- 20 mA
+- 20毫安
 - 5 A
-= 5 V ÷ (8 Ω + 2 Ω) = 0.5 A, much more than a pin's 20 mA.
+= 5 V ÷ (8 Ω + 2 Ω) = 0.5 A，远高于引脚的 20 mA。
 :::
 
-## Questions people ask
+## 常见问题
 
-### Can I use a 2N2222 instead of a TIP120?
-For a small motor under about 500 mA, a 2N2222 can work, but it runs close to its limit and gets hot. The TIP120 has plenty of margin, which is why beginner kits use it.
+### 我可以使用 2N2222 代替 TIP120 吗？
+对于500mA以下的小型电机，2N2222可以工作，但它的运行接近其极限并且会变热。 TIP120 有足够的余量，这就是初学者套件使用它的原因。
 
-### Why does my TIP120 get hot?
-When fully on it still drops about 1 V or more, and that times the current is heat: 1 V × 0.5 A is half a watt. That is fine; for several amps, add a heatsink to the tab.
+### 为什么我的 TIP120 会变热？
+当完全开启时，它仍然会下降约 1 V 或更多，而电流的倍数就是热量：1 V × 0.5 A 是半瓦。那很好；对于多个安培，请在选项卡上添加散热器。
 
-### Is the TIP120 a MOSFET?
-No. It is a bipolar Darlington transistor, controlled by current. A logic-level MOSFET is controlled by voltage and wastes less power, but the TIP120 is simple and hard to break.
+### TIP120是MOSFET吗？
+不。它是双极达林顿晶体管，由电流控制。逻辑电平MOSFET由电压控制，功耗较小，但TIP120简单且难以破解。
 
-## Where it is used
+## 使用地点
 
-The TIP120 drives the fan in the [motor project](/learn/dc-motor-transistor-arduino/) and switches it on in the [thermostat](/learn/arduino-thermostat-tmp36-fan/). Next, look inside the part it drives: [the DC motor](/learn/dc-motor-explained/).
+TIP120 驱动风扇 [电机项目](/learn/dc-motor-transistor-arduino/) 并将其打开 [恒温器](/learn/arduino-thermostat-tmp36-fan/)。接下来看看它驱动的部分内部： [直流电机](/learn/dc-motor-explained/).

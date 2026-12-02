@@ -1,7 +1,7 @@
 ---
-title: Resistor color code — how to read the bands (220 Ω, 1 kΩ, 10 kΩ)
-description: Read any resistor's color bands in seconds: the full color code table, 4-band and 5-band resistors, and worked examples for 220 Ω, 1 kΩ and 10 kΩ.
-lead: Resistors are too small to print numbers on, so they wear colored stripes instead. Learn one table and a three-step trick, and you will never mix up a 220 Ω and a 10 kΩ again.
+title: 电阻器颜色代码 — 如何读取频段（220 Ω、1 kΩ、10 kΩ）
+description: 在几秒钟内读取任何电阻器的色环：完整的色码表、4 环和 5 环电阻器以及 220 Ω、1 kΩ 和 10 kΩ 的工作示例。
+lead: 电阻器太小，无法在其上打印数字，因此它们会带有彩色条纹。学会一张表和一个三步技巧，您就再也不会混淆 220 Ω 和 10 kΩ 了。
 kind: guide
 level: Beginner
 order: 9
@@ -9,20 +9,20 @@ og: resistor-color-code-og.jpg
 date: 2026-10-29
 related: [what-is-a-resistor, voltage-current-resistance-ohms-law, blink-an-led, pull-up-pull-down-resistors]
 ---
-# Resistor color code
+# 电阻器颜色代码
 
-## The short answer
+## 简短的回答
 
-On a common **4-band** resistor:
+在一个共同的 **4频段** 电阻：
 
-1. **Band 1** = first digit
-2. **Band 2** = second digit
-3. **Band 3** = multiplier (how many zeros to add)
-4. **Band 4** = tolerance (how exact it is) — usually **gold** (±5 %)
+1. **频段 1** = 第一个数字
+2. **乐队 2** = 第二位数字
+3. **频段 3** = 乘数（添加多少个零）
+4. **乐队 4** = 公差（精确程度） — 通常 **金子** (±5 %)
 
-So **red, red, brown, gold** = 2, 2, one zero = **220 Ω**, ±5 %.
+所以 **红色、红色、棕色、金色** = 2, 2, 一个零 = **220 Ω**, ±5 %.
 
-<svg viewBox="0 0 640 230" role="img" aria-label="Diagram: a 220 ohm resistor with red, red, brown and gold bands, each band labelled" style="width:100%;height:auto;max-width:640px;display:block;margin:1rem auto;font-family:inherit">
+<svg viewBox="0 0 640 230" role="img" aria-label="图表：一个 220 欧姆电阻，带有红色、红色、棕色和金色条带，每个条带都有标记" style="width:100%;height:auto;max-width:640px;display:block;margin:1rem auto;font-family:inherit">
   <rect x="10" y="10" width="620" height="210" rx="14" fill="#F8F4EB" stroke="#D8CFBC"/>
   <line x1="40" y1="110" x2="190" y2="110" stroke="#9AA3AD" stroke-width="5"/>
   <line x1="450" y1="110" x2="600" y2="110" stroke="#9AA3AD" stroke-width="5"/>
@@ -35,122 +35,122 @@ So **red, red, brown, gold** = 2, 2, one zero = **220 Ω**, ±5 %.
     <text x="233" y="58">2</text><text x="273" y="58">2</text><text x="313" y="58">× 10</text><text x="403" y="58">±5 %</text>
   </g>
   <g font-size="12" text-anchor="middle" fill="#4A5A6E">
-    <text x="233" y="172">red</text><text x="273" y="172">red</text><text x="313" y="172">brown</text><text x="403" y="172">gold</text>
-    <text x="233" y="190">digit</text><text x="273" y="190">digit</text><text x="313" y="190">multiplier</text><text x="403" y="190">tolerance</text>
+    <text x="233" y="172">红色的</text><text x="273" y="172">红色的</text><text x="313" y="172">棕色的</text><text x="403" y="172">金子</text>
+    <text x="233" y="190">数字</text><text x="273" y="190">数字</text><text x="313" y="190">乘数</text><text x="403" y="190">宽容</text>
   </g>
   <text x="320" y="210" font-size="15" text-anchor="middle" fill="#0E7C86" font-weight="800">22 × 10 = 220 Ω</text>
 </svg>
 
-## The color code table
+## 颜色代码表
 
-| Color | Digit | Multiplier | Tolerance |
+| 颜色 | 数字 | 乘数 | 宽容 |
 |---|---|---|---|
-| Black | 0 | × 1 | — |
-| Brown | 1 | × 10 | ±1 % |
-| Red | 2 | × 100 | ±2 % |
-| Orange | 3 | × 1 000 (1 k) | — |
-| Yellow | 4 | × 10 000 (10 k) | — |
-| Green | 5 | × 100 000 (100 k) | ±0.5 % |
-| Blue | 6 | × 1 000 000 (1 M) | ±0.25 % |
-| Violet | 7 | — | ±0.1 % |
-| Grey | 8 | — | — |
-| White | 9 | — | — |
-| Gold | — | × 0.1 | ±5 % |
-| Silver | — | × 0.01 | ±10 % |
+| 黑色的 | 0 | × 1 | — |
+| 棕色的 | 1 | × 10 | ±1 % |
+| 红色的 | 2 | × 100 | ±2 % |
+| 橙子 | 3 | × 1 000 (1 k) | — |
+| 黄色的 | 4 | × 10 000 (10 k) | — |
+| 绿色的 | 5 | × 100 000 (100 k) | ±0.5 % |
+| 蓝色的 | 6 | × 1 000 000 (1 M) | ±0.25 % |
+| 紫色 | 7 | — | ±0.1 % |
+| 灰色的 | 8 | — | — |
+| 白色的 | 9 | — | — |
+| 金子 | — | × 0.1 | ±5 % |
+| 银 | — | × 0.01 | ±10 % |
 
-The digits follow the rainbow, with black and brown in front and grey and white behind. A popular memory line for 0 to 9: "**B**etter **B**e **R**ight **O**r **Y**our **G**reat **B**ig **V**enture **G**oes **W**rong" — black, brown, red, orange, yellow, green, blue, violet, grey, white.
+数字遵循彩虹，前面是黑色和棕色，后面是灰色和白色。流行的 0 到 9 记忆线：“**B**埃特 **B**e **R**右 **O**r **Y**我们的 **G**雷特 **B**IG **V**恩图尔 **G**厄斯 **W**rong”——黑色、棕色、红色、橙色、黄色、绿色、蓝色、紫色、灰色、白色。
 
-> **Tip:** Think of the multiplier band as "**how many zeros**". Black = no zeros, brown = 1 zero, red = 2 zeros, orange = 3 zeros, yellow = 4 zeros.
+> **提示：** 将乘数带视为“**有多少个零**”。黑色 = 无零，棕色 = 1 个零，红色 = 2 个零，橙色 = 3 个零，黄色 = 4 个零。
 
-## Which end do I start from?
+## 我该从哪一端开始呢？
 
-Hold the resistor so that the **gold or silver band is on the right**. That band is the tolerance, so you read from the other end. The tolerance band also usually has a slightly bigger gap before it. If there is no gold or silver band, start from the end where the bands sit closest to the edge.
+握住电阻器，使 **金或银带位于右侧**。该带是容差，因此您从另一端读取。公差带前面通常还有一个稍大的间隙。如果没有金环或银环，请从最靠近边缘的一端开始。
 
-## Worked example 1: 220 Ω (for LEDs)
+## 工作示例 1：220 Ω（用于 LED）
 
-| Band | Color | Means |
+| 乐队 | 颜色 | 方法 |
 |---|---|---|
-| 1 | Red | 2 |
-| 2 | Red | 2 |
-| 3 | Brown | × 10 (one zero) |
-| 4 | Gold | ±5 % |
+| 1 | 红色的 | 2 |
+| 2 | 红色的 | 2 |
+| 3 | 棕色的 | × 10（一零） |
+| 4 | 金子 | ±5 % |
 
-2, 2, add one zero → **220 Ω**. This is the resistor in front of almost every LED on this site, from [Blink](/learn/blink-an-led/) to the [RGB LED](/learn/rgb-led-arduino/). With ±5 %, the real value can be anywhere from 209 Ω to 231 Ω — no problem at all.
+2, 2, 加一个零 → **220 Ω**。这是该网站上几乎每个 LED 前面的电阻器，来自 [眨](/learn/blink-an-led/) 到 [RGB LED](/learn/rgb-led-arduino/)。 ±5% 时，实际值可以是 209 Ω 到 231 Ω 之间的任何值 — 完全没有问题。
 
-## Worked example 2: 1 kΩ
+## 实施例2：1kΩ
 
-| Band | Color | Means |
+| 乐队 | 颜色 | 方法 |
 |---|---|---|
-| 1 | Brown | 1 |
-| 2 | Black | 0 |
-| 3 | Red | × 100 (two zeros) |
-| 4 | Gold | ±5 % |
+| 1 | 棕色的 | 1 |
+| 2 | 黑色的 | 0 |
+| 3 | 红色的 | × 100（两个零） |
+| 4 | 金子 | ±5 % |
 
-1, 0, add two zeros → 1 000 Ω = **1 kΩ**. Our [DC motor project](/learn/dc-motor-transistor-arduino/) uses a 1 kΩ resistor between pin 6 and the transistor's base.
+1, 0, 加两个零 → 1 000 Ω = **1 kΩ**。我们的 [直流电机项目](/learn/dc-motor-transistor-arduino/) 在引脚 6 和晶体管基极之间使用 1 kΩ 电阻。
 
-## Worked example 3: 10 kΩ
+## 实施例3：10kΩ
 
-| Band | Color | Means |
+| 乐队 | 颜色 | 方法 |
 |---|---|---|
-| 1 | Brown | 1 |
-| 2 | Black | 0 |
-| 3 | Orange | × 1 000 (three zeros) |
-| 4 | Gold | ±5 % |
+| 1 | 棕色的 | 1 |
+| 2 | 黑色的 | 0 |
+| 3 | 橙子 | × 1 000（三个零） |
+| 4 | 金子 | ±5 % |
 
-1, 0, add three zeros → 10 000 Ω = **10 kΩ**. This is the pull-down in the [push button project](/learn/push-button-arduino/) and the partner of the light sensor in the [night light](/learn/night-light-ldr-arduino/).
+1, 0, 加三个零 → 10 000 Ω = **10 kΩ**。这是下拉 [按钮项目](/learn/push-button-arduino/) 以及光传感器的合作伙伴 [夜灯](/learn/night-light-ldr-arduino/).
 
-> **Warning:** 1 kΩ (brown black **red**) and 10 kΩ (brown black **orange**) look alike in dim light. Red and orange are the most common mix-up — check twice, or measure.
+> **警告：** 1 kΩ（棕黑色 **红色的**）和 10 kΩ（棕黑色 **橙子**）在昏暗的灯光下看起来很相似。红色和橙色是最常见的混淆 - 检查两次或测量。
 
-::: 3d button "This project uses both: a 10 kΩ pull-down (brown black orange) and a 220 Ω for the LED (red red brown)"
+::: 3d button "该项目同时使用：10 kΩ 下拉电阻（棕黑橙）和 220 Ω LED（红红棕）"
 
-## 5-band resistors
+## 5环电阻
 
-Precision resistors (often with a blue body) have **three digit bands**, then the multiplier, then the tolerance — usually **brown (±1 %)**.
+精密电阻器（通常带有蓝色主体）具有 **三位数带**，然后是乘数，然后是容差——通常 **棕色（±1%）**.
 
-| Resistor | 4-band | 5-band |
+| 电阻器 | 4频段 | 5频段 |
 |---|---|---|
-| 220 Ω | red red brown gold | red red black black brown |
-| 1 kΩ | brown black red gold | brown black black brown brown |
-| 10 kΩ | brown black orange gold | brown black black red brown |
+| 220 Ω | 红色 红色 棕色 金色 | 红色 红色 黑色 黑色 棕色 |
+| 1 kΩ | 棕色 黑色 红色 金色 | 棕色 黑色 黑色 棕色 棕色 |
+| 10 kΩ | 棕色 黑色 橙色 金色 | 棕色 黑色 黑色 红棕色 |
 
-For 220 Ω on a 5-band resistor: 2, 2, 0, then black (no more zeros) → 220 Ω.
+对于 5 环电阻器上的 220 Ω：2、2、0，然后黑色（不再有零）→ 220 Ω。
 
-## Quick ways to check
+## 快速检查方法
 
-- **A multimeter** on the Ω setting gives the real value in a second. Don't hold both legs with your fingers — your body adds resistance.
-- **Keep them sorted.** Tape a strip of each value to a card and write the value on it.
-- **In our 3D lab** you can set each resistor's resistance on [the Build bench](/#/build) — handy for seeing how 220 Ω, 1 kΩ and 10 kΩ change an LED's brightness.
+- **万用表** Ω 设置在一秒钟内给出实际值。不要用手指握住双腿——身体会增加阻力。
+- **让它们排序。** 将每个值的条带粘贴到卡片上并在上面写下该值。
+- **在我们的 3D 实验台** 您可以将每个电阻的阻值设置为 [构建台](/#/build) — 方便了解 220 Ω、1 kΩ 和 10 kΩ 如何改变 LED 的亮度。
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? What value is brown, black, orange, gold?
+? 棕色、黑色、橙色、金色分别代表什么价值？
 - 10 kΩ *
 - 1 kΩ
 - 103 Ω
-= 1, 0, then orange = three zeros: 10 000 Ω.
-? What colors are on a 220 Ω 4-band resistor?
-- Red, red, brown, gold *
-- Red, red, red, gold
-- Brown, red, red, gold
-= 2, 2, and brown adds one zero: 220.
-? What does a gold fourth band mean?
-- The value is within ±5 % *
-- The resistor is made of gold
-- Multiply by 1 000
-= In the fourth position, gold is the tolerance: ±5 %.
+= 1、0，然后橙色 = 三个零：10 000 Ω。
+? 220 Ω 4 环电阻有哪些颜色？
+- 红色、红色、棕色、金色 *
+- 红、红、红、金
+- 棕色、红色、红色、金色
+= 2、2、棕色加一零：220。
+? 黄金第四环意味着什么？
+- 数值在±5%以内 *
+- 电阻是金做的
+- 乘以 1 000
+= 第四位，金是公差：±5%。
 :::
 
-## Questions people ask
+## 常见问题
 
-### How do you read a resistor color code?
-Put the gold or silver band on the right. The first two bands are digits, the third tells you how many zeros to add, and the last is the tolerance. Red-red-brown is 2, 2 and one zero: 220 Ω.
+### 如何读取电阻器颜色代码？
+将金环或银环放在右侧。前两个带是数字，第三个带告诉您要添加多少个零，最后一个是容差。红-红-棕是2、2和1个零：220Ω。
 
-### What is the color code for a 220 ohm resistor?
-On a 4-band resistor: red, red, brown, gold. On a 5-band resistor: red, red, black, black, brown.
+### 220欧姆电阻的颜色代码是什么？
+在 4 环电阻上：红色、红色、棕色、金色。 5 环电阻上：红、红、黑、黑、棕。
 
-### What color is a 10k resistor?
-Brown, black, orange, gold on a 4-band resistor; brown, black, black, red, brown on a 5-band one.
+### 10k电阻是什么颜色的？
+4 环电阻器上有棕色、黑色、橙色、金色；棕色、黑色、黑色、红色、棕色，五环一色。
 
-### Does it matter which way round a resistor goes?
-No. A resistor works the same in both directions, so you can push it into the breadboard either way. The direction only matters for reading its bands.
+### 电阻的绕向有关系吗？
+不会。电阻器在两个方向上的工作原理相同，因此您可以将其推入面包板。方向只对阅读其乐队很重要。

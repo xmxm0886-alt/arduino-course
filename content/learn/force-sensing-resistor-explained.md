@@ -1,89 +1,89 @@
 ---
-title: Force-sensing resistor (FSR) explained — how to measure a press
-description: How a force-sensing resistor works, why it needs a 10 kΩ resistor, what it reads from a light touch to a hard press, and the Arduino code. Try it in 3D.
-lead: A force-sensing resistor is a thin, flexible pad that tells your Arduino how hard you press it. It is behind drum pads, smart insoles and robot fingertips — and it works exactly like the light sensor, just with a squeeze instead of light.
+title: 力敏电阻 (FSR) 说明 — 如何测量压力
+description: 力感应电阻器的工作原理、为什么需要 10 kΩ 电阻器、从轻触到用力按压时读取的数据以及 Arduino 代码。尝试一下 3D 模式。
+lead: 力感应电阻器是一个薄而灵活的垫子，可以告诉您的 Arduino 您按压它的力度。它位于鼓垫、智能鞋垫和机器人指尖后面，其工作原理与光传感器完全相同，只是通过挤压而不是光。
 kind: component
 level: Beginner
 order: 109
 image: fsr-3d.jpg
-imageAlt: A round force-sensing resistor (FSR) pad in 3D on a thin strip with two legs
+imageAlt: 具有两条腿的细条上的 3D 圆形力敏电阻 (FSR) 垫
 og: fsr-part-og.jpg
 date: 2026-10-29
 parts: [fsr, resistor-10k, uno, breadboard, jumpers]
 related: [force-sensor-strength-tester-arduino, ldr-light-sensor-explained, digital-vs-analog-arduino, voltage-current-resistance-ohms-law]
 ---
-# The force-sensing resistor (FSR)
+# 力敏电阻 (FSR)
 
-## What it is
+## 它是什么
 
-A **force-sensing resistor** (FSR) is a thin round pad, 18 mm across, on a flat strip with two legs. Its resistance **falls as you press harder**: from millions of ohms when nobody touches it to a few hundred ohms under a hard push. Like any resistor it has no + or −, so it works **either way round**. [See it in 3D](/#/components/fsr).
+A **力敏电阻** (FSR) 是一个薄圆形垫，宽 18 毫米，位于有两条腿的扁平条上。它的电阻 **当你用力按压时会掉落**：从无人触摸时的数百万欧姆到用力推动时的数百欧姆。与任何电阻器一样，它没有 + 或 -，所以它可以工作 **无论哪种方式**. [以 3D 方式观看](/#/components/fsr).
 
-## How it works inside
+## 内部如何运作
 
-The pad is a sandwich of two thin plastic layers:
+该垫是由两层薄塑料层组成的三明治：
 
-- one layer is printed with two sets of interleaved metal "fingers" — the two legs;
-- the other is coated with a conductive ink full of tiny particles;
-- a thin spacer keeps them apart.
+- 一层印有两组交错的金属“手指”——两条腿；
+- 另一个涂有充满微小颗粒的导电油墨；
+- 薄垫片将它们分开。
 
-When nothing presses, the ink does not touch the fingers, and almost no current can pass. Press, and the ink touches the fingers in more and more places — the harder you press, the more paths, the lower the resistance.
+当没有任何东西按压时，墨水不会接触到手指，几乎没有电流可以通过。按压时，墨水接触手指的地方越来越多——按压越用力，路径越多，阻力越低。
 
-These are the values the 3D lab uses (a typical FSR 402-type pad):
+这些是 3D 实验台使用的值（典型的 FSR 402 型垫）：
 
-| Weight on the pad | FSR resistance |
+| 垫上的重量 | FSR电阻 |
 |---|---|
-| Nothing | 10 MΩ (open) |
-| 100 g (a light touch) | 10 kΩ |
-| 1 kg (a firm press) | 1 kΩ |
-| 5 kg (a hard push) | 200 Ω |
+| 没有什么 | 10MΩ（开路） |
+| 100克（轻触） | 10 kΩ |
+| 1公斤（用力按压） | 1 kΩ |
+| 5公斤（用力推） | 200 Ω |
 
-Ten times the force gives about ten times less resistance. It is great for "how hard", but it is **not a precise scale**: two pads, or the same pad pressed with a fingertip or a thumb, give different numbers.
+十倍的力所产生的阻力大约是十倍。对于“有多难”来说这很棒，但它是 **不是一个精确的尺度**：两个垫，或者用指尖或拇指按压同一个垫，会给出不同的数字。
 
-## Why it needs a 10 kΩ resistor
+## 为什么需要 10 kΩ 电阻
 
-The Arduino measures **voltage**, not resistance. So the FSR goes into a **voltage divider** with a fixed 10 kΩ resistor: FSR from 5V to A0, 10 kΩ from A0 to GND. As the FSR's resistance falls, more of the 5 V appears across the 10 kΩ resistor — and A0 rises.
+Arduino 测量 **电压**，不是电阻。所以 FSR 进入 **分压器** 使用固定的 10 kΩ 电阻：FSR 从 5V 到 A0，10 kΩ 从 A0 到 GND。随着 FSR 的电阻下降，10 kΩ 电阻器上会出现更多的 5 V 电压，并且 A0 上升。
 
-> **Reading on A0 ≈ 1023 × 10 kΩ ÷ (FSR + 10 kΩ)**
+> **A0 上的读数 ≈ 1023 × 10 kΩ ÷ (FSR + 10 kΩ)**
 
-| Press | FSR | `analogRead(A0)` |
+| 按 | FSR | `analogRead(A0)` |
 |---|---|---|
-| Nothing | 10 MΩ | about 1 |
-| 100 g | 10 kΩ | about 511 |
-| 500 g | 2 kΩ | about 852 |
-| 1 kg | 1 kΩ | about 930 |
-| 5 kg | 200 Ω | about 1003 |
+| 没有什么 | 10 MΩ | 约1 |
+| 100 g | 10 kΩ | 关于511 |
+| 500 g | 2 kΩ | 约 852 |
+| 1公斤 | 1 kΩ | 约930 |
+| 5公斤 | 200 Ω | 约1003 |
 
-**Harder = higher reading.** Without the 10 kΩ resistor, A0 has nothing pulling it down and floats when the pad is not pressed. The same trick reads light in the [LDR guide](/learn/ldr-light-sensor-explained/).
+**更难=更高的阅读量。** 如果没有 10 kΩ 电阻，A0 就没有任何东西将其拉低，并且在未按下焊盘时会浮动。同样的技巧读取光 [LDR指南](/learn/ldr-light-sensor-explained/).
 
-## The pins
+## 引脚
 
-| Pin | What it does |
+| 别针 | 它的作用 |
 |---|---|
-| Leg 1, leg 2 | Either way round |
+| 腿1、腿2 | 无论哪种方式 |
 
-| Spec | Value |
+| 规格 | 数值 |
 |---|---|
-| Pad | 18 mm round |
-| Resistance | ≈ 10 kΩ at 100 g, 1 kΩ at 1 kg |
+| 软垫 | 18毫米圆形 |
+| 反抗 | ≈ 10 kΩ（100 g 时），1 kΩ（1 kg 时） |
 
-## How to wire it to an Arduino
+## 如何将其连接到 Arduino
 
-This is the sensor's side of the [strength tester project](/learn/force-sensor-strength-tester-arduino/):
+这是传感器的一侧 [强度测试仪项目](/learn/force-sensor-strength-tester-arduino/):
 
-1. Push the FSR's two legs into the breadboard, each in its own row.
-2. **5V** → one leg.
-3. The other leg → **A0**, and in the same row one leg of a **10 kΩ resistor**.
-4. The resistor's other leg → **GND**.
+1. 将 FSR 的两条腿推入面包板，每条腿各占一行。
+2. **5V** → 一条腿。
+3. 另一条腿→ **A0**，并且在同一行中a的一条腿 **10kΩ电阻**.
+4. 电阻器的另一条腿 → **GND**.
 
-| Part pin | Goes to | What it does |
+| 零件销 | 前往 | 它的作用 |
 |---|---|---|
-| FSR leg 1 | 5V | Top of the divider |
-| FSR leg 2 + 10 kΩ | A0 | The voltage we read |
-| 10 kΩ other leg | GND | Pulls A0 down when nothing presses |
+| FSR 腿 1 | 5V | 分隔线顶部 |
+| FSR 支路 2 + 10 kΩ | A0 | 我们读到的电压 |
+| 10 kΩ 另一条腿 | GND | 当没有按下时将 A0 拉低 |
 
-## Example code
+## 示例代码
 
-To just see the numbers, this sketch from the component library is all you need:
+如果只是查看数字，您只需要组件库中的这个程序：
 
 ```cpp
 void setup() {
@@ -91,12 +91,12 @@ void setup() {
 }
 
 void loop() {
-  Serial.println(analogRead(A0)); // harder = higher
+  Serial.println(analogRead(A0)); // 按得越用力，读数越大
   delay(100);
 }
 ```
 
-The strength tester goes further: a servo on pin 9 swings a needle, and a buzzer on pin 8 rings a bell. This is its exact code:
+强度测试仪更进一步：引脚 9 上的伺服机构使针摆动，引脚 8 上的蜂鸣器发出铃声。这是它的确切代码：
 
 ```cpp
 #include <Servo.h>
@@ -114,7 +114,7 @@ void setup() {
 
 void loop() {
   int force = analogRead(PAD);
-  if (force >= best || millis() - bestAt > 1500) { best = force; bestAt = millis(); } // hold the best for 1.5 s
+  if (force >= best || millis() - bestAt > 1500) { best = force; bestAt = millis(); } // 保持最高值 1.5 秒
   needle.write(map(best, 0, 1023, 0, 180));
   if (best >= RING_AT && !rung) { tone(BELL, 1568, 400); rung = true; Serial.println("DING!"); }
   if (best < RING_AT - 100) rung = false;
@@ -123,53 +123,53 @@ void loop() {
 }
 ```
 
-- **`map(best, 0, 1023, 0, 180)`** turns the force into a needle angle.
-- **`millis()`** counts milliseconds since the start, so the needle can hold your best for 1.5 s without `delay()` stopping everything.
-- **`RING_AT = 880`** means the FSR is down to about 1.6 kΩ — roughly a 600 g press rings the bell.
+- **`map(best, 0, 1023, 0, 180)`** 将力转变为针角。
+- **`millis()`** 从开始开始计算毫秒数，因此针可以在 1.5 秒内保持最佳状态，而无需 `delay()` 停止一切。
+- **`RING_AT = 880`** 意味着 FSR 降至约 1.6 kΩ — 大约 600 g 的压力会响起。
 
-::: 3d strength "Press the pad and drag down to push harder — the needle follows and a hard press rings the bell"
+::: 3d strength "按下垫并向下拖动以更用力地推动 - 针跟随并且用力按会响铃"
 
-## Common mistakes
+## 常见错误
 
-- **No 10 kΩ resistor.** The reading floats or sits near 1023. The divider needs both parts.
-- **Bending the strip near the legs.** The thin tail cracks easily. Tape the pad down and let the strip lie flat.
-- **Expecting grams.** An FSR shows "harder or softer", not exact weight. Use a load cell for a kitchen scale.
-- **Soldering the legs.** Real FSR tails melt. Use a breadboard or crimp connectors.
+- **无 10 kΩ 电阻。** 读数浮动或位于 1023 附近。分隔符需要这两个部分。
+- **弯曲腿部附近的带子。** 细尾很容易开裂。用胶带将垫子粘下来，然后将条带平放。
+- **期待克。** FSR 显示“更硬或更软”，而不是确切的重量。使用厨房秤的称重传感器。
+- **焊接腿。** 真正的 FSR 尾部融化。使用面包板或压接连接器。
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? What happens to an FSR's resistance as you press harder?
-- It rises
-- It falls *
-- It stays the same
-= More pressure makes more contact inside, so it conducts better.
-? With the FSR on the 5V side and 10 kΩ to GND, about what does a 100 g press read?
-- About 100
-- About 511 *
-- About 1023
-= At 100 g the FSR is about 10 kΩ, equal to the fixed resistor, so A0 gets half of 5 V.
-? Is an FSR a good choice for a precise kitchen scale?
-- Yes, it reads exact grams
-- No, it is good for how hard but not precise weight *
-- Only with a 220 Ω resistor
-= Readings vary between pads and with how you press. A load cell is the part for weighing.
+? 当您用力按压时，FSR 的阻力会发生什么变化？
+- 它升起
+- 它掉下来了 *
+- 它保持不变
+= 压力越大，内部接触越多，因此传导得更好。
+? 当 FSR 位于 5V 侧且 10 kΩ 接地时，100 g 的压力大约会读取什么？
+- 约100
+- 关于511 *
+- 约1023
+= 在 100 g 时，FSR 约为 10 kΩ，等于固定电阻，因此 A0 获得 5 V 的一半。
+? FSR 是精密厨房秤的不错选择吗？
+- 是的，它读取精确的克数
+- 不，它对硬度有好处，但不精确重量 *
+- 仅使用 220 Ω 电阻
+= 读数因电极垫和按压方式而异。称重传感器是称重部件。
 :::
 
-## Questions people ask
+## 常见问题
 
-### What is a force-sensing resistor used for?
-For sensing a press or a squeeze: drum pads, game controllers, robot grippers, seat or bed sensors, and "is something standing here?" mats.
+### 力敏电阻有什么用？
+用于感测按压或挤压：鼓垫、游戏控制器、机器人夹具、座椅或床传感器以及“这里有什么东西吗？”垫子。
 
-### How do I connect an FSR to Arduino?
-One leg to 5V, the other to A0, and a 10 kΩ resistor from A0 to GND. Then `analogRead(A0)` goes up the harder you press.
+### 如何将 FSR 连接到 Arduino？
+一条腿连接至 5V，另一条腿连接至 A0，A0 至 GND 之间有一个 10 kΩ 电阻。然后 `analogRead(A0)` 你按得越用力，就会上升。
 
-### Can an FSR measure weight in kilograms?
-Only roughly. Readings change between pads and with where and how you press. For real weighing, use a load cell with an HX711 amplifier.
+### FSR 可以测量公斤重量吗？
+只是大概。读数会随着按键的位置和按压方式而变化。对于实际称重，请使用带有 HX711 放大器的称重传感器。
 
-### Does an FSR have a positive and negative side?
-No. It is a resistor, so either leg can go to 5V.
+### FSR 有积极的一面和消极的一面吗？
+不会。它是一个电阻，因此任一引脚都可以达到 5V。
 
-## Where it is used
+## 使用地点
 
-Build the [strength tester](/learn/force-sensor-strength-tester-arduino/): an FSR, a servo needle and a buzzer bell.
+构建 [强度测试仪](/learn/force-sensor-strength-tester-arduino/)：一个FSR、一个伺服针和一个蜂鸣器。

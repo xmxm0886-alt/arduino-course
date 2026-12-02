@@ -4,11 +4,6 @@ const status = (page: Page) => page.getByTestId('status');
 const card = (page: Page, id: string) => page.locator(`[data-hotspot="${id}"]`);
 const electronsVisible = (page: Page) => page.evaluate(() => Boolean(window.__rq?.debug.electronsVisible));
 const canvas = (page: Page) => page.locator('canvas[data-engine]');
-// Themes and About live in Settings (main navigation); the project cards switch Board / Circuit.
-const settings = async (page: Page, name: string) => {
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Settings' }).click();
-  await page.getByRole('dialog', { name: 'Settings' }).getByRole('button', { name }).click();
-};
 const project = (page: Page, name: RegExp) => page.getByTestId('projects').getByRole('button', { name }).click();
 
 test('Run starts the blink program', async ({ page }) => {
@@ -21,11 +16,11 @@ test('Run starts the blink program', async ({ page }) => {
   await expect(status(page)).toHaveText('Program stopped');
 });
 
-test('the chosen theme survives a reload', async ({ page }) => {
-  await page.goto('/?test');
-  await settings(page, 'Night Workshop theme');
-  await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'night');
+test('mint is fixed and settings are absent, even with a saved theme', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('rq.theme', 'lab'));
+  await page.goto('/?test&theme=lab');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'mint');
+  await expect(page.getByRole('navigation', { name: '主导航' }).getByRole('button', { name: '设置', exact: true })).toHaveCount(0);
 });
 
 test('circuit view shows circuit labels and hides board-only ones', async ({ page }) => {
@@ -45,10 +40,13 @@ test('tapping a label explains the part; tapping the bench closes it', async ({ 
   await expect(page.getByTestId('info-sheet')).toBeHidden();
 });
 
-test('About lists the licence credits', async ({ page }) => {
+test('the board credit links to the Chinese licence information', async ({ page, request }) => {
   await page.goto('/?test');
-  await settings(page, 'About');
-  await expect(page.getByRole('dialog', { name: 'About Learn Arduino' }).getByText('Board layout based on Arduino UNO Rev3 design files (CC BY-SA 4.0)')).toBeVisible();
+  const credit = page.getByRole('link', { name: '主板布局基于 Arduino UNO Rev3 设计文件（CC BY-SA 4.0）' });
+  await expect(credit).toHaveAttribute('href', '/about.html');
+  const about = await request.get('/about.html');
+  expect(about.ok()).toBeTruthy();
+  expect(await about.text()).toContain('项目来源与许可');
 });
 
 test('current shows only in the circuit view while pin 13 is HIGH, even with rapid toggling', async ({ page }) => {
@@ -96,28 +94,10 @@ test('a lost 3D context that never returns offers a reload that works', async ({
   expect(ok).toBe(true);
 });
 
-test('Settings opens from the navigation and closes with its close button or a tap outside', async ({ page }) => {
-  await page.goto('/?test');
-  const open = () => page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Settings' }).click();
-  const dialog = page.getByRole('dialog', { name: 'Settings' });
-  await open();
-  await expect(dialog.getByRole('button', { name: 'Mint theme' })).toBeVisible();
-  await dialog.getByRole('button', { name: 'Close' }).click();
-  await expect(dialog).toBeHidden();
-  await open();
-  await page.mouse.click(30, 200); // the dimmed area outside the panel
-  await expect(dialog).toBeHidden();
-});
-
-test('About links to the privacy policy and the terms, and both pages are served', async ({ page, request }) => {
-  await page.goto('/?test');
-  await settings(page, 'About');
-  const about = page.getByRole('dialog', { name: 'About Learn Arduino' });
-  await expect(about.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy.html');
-  await expect(about.getByRole('link', { name: 'Terms of use' })).toHaveAttribute('href', '/terms.html');
-  for (const path of ['/privacy.html', '/terms.html']) {
-    const r = await request.get(path);
-    expect(r.status(), path).toBe(200);
-    expect(await r.text()).toContain('Learn Arduino');
+test('the Chinese privacy and terms pages are served', async ({ request }) => {
+  for (const [path, title] of [['/privacy.html', '隐私政策'], ['/terms.html', '使用条款']]) {
+    const response = await request.get(path);
+    expect(response.status(), path).toBe(200);
+    expect(await response.text()).toContain(title);
   }
 });

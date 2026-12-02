@@ -1,75 +1,75 @@
 ---
-title: LDR light sensor with Arduino — build an automatic night light
-description: Build an Arduino night light: an LDR and a 10 kΩ resistor make a voltage divider on A0, and an LED glows brighter as the room gets darker. Try it live in 3D.
-lead: Switch off the lamp and a little light comes on by itself — and the darker it gets, the brighter it glows. You will turn light into a voltage, a voltage into a number, and a number into a decision with if / else.
+title: LDR 光传感器与 Arduino — 构建自动夜灯
+description: 构建一个 Arduino 夜灯：一个 LDR 和一个 10 kΩ 电阻器在 A0 上形成分压器，当房间变暗时，LED 会发出更亮的光。尝试一下现场的 3D 效果。
+lead: 关掉灯，一盏小灯会自动亮起——灯越暗，发出的光就越亮。你将把光变成电压，把电压变成数字，再把数字变成 if / else 的决定。
 kind: project
 project: night-light
 number: 6
 level: Beginner
-build: 15 minutes
+build: 15 分钟
 order: 6
 image: night-light-hero.jpg
-imageAlt: An Arduino UNO wired to a light-dependent resistor, a 10 kilo-ohm resistor and a white LED on a breadboard, with a desk lamp beside it
+imageAlt: Arduino UNO 连接到光敏电阻、10 kΩ 电阻和面包板上的白色 LED，旁边有一盏台灯
 og: night-light-og.jpg
 date: 2026-10-29
 parts: [uno, usb, breadboard, ldr, resistor-10k, led, resistor-220, jumpers]
 related: [ldr-light-sensor-explained, potentiometer-arduino, voltage-current-resistance-ohms-law, pwm-explained-analogwrite]
 ---
-# Night light
+# 夜灯
 
-## What you will build
+## 你将构建什么
 
-A light sensor and a white LED. While the room is bright, the LED stays off. When it gets dark, the LED switches on — dimly at dusk, fully in the dark. The serial monitor prints the light level five times a second, so you can watch it change as you move the lamp.
+光传感器和白色 LED。当房间明亮时，LED 保持关闭状态。当天黑时，LED 就会打开——黄昏时光线昏暗，完全处于黑暗中。串口监视器每秒打印五次灯光级别，因此您可以在移动灯时看到它的变化。
 
-Street lights, phone screens that dim at night, garden solar lamps and cars whose headlights switch on in a tunnel all use this idea: **measure the light, compare it with a threshold, act**.
+路灯、夜间变暗的手机屏幕、花园太阳能灯和在隧道中打开前灯的汽车都使用了这个想法： **测量光线，将其与阈值进行比较，然后采取行动**.
 
-## How it works
+## 它是如何运作的
 
-An **LDR** (light-dependent resistor) is a resistor that changes with light. In bright light its resistance is low; in the dark it climbs to about **1 MΩ** (a million ohms). More in [the LDR explained](/learn/ldr-light-sensor-explained/).
+一个 **LDR** （光敏电阻）是随光变化的电阻。在强光下其电阻较低；在黑暗中它会爬升到大约 **1 MΩ** （一百万欧姆）。更多内容请参见 [LDR解释说](/learn/ldr-light-sensor-explained/).
 
-The Arduino cannot measure resistance directly — it measures **voltage**. So the LDR and a fixed **10 kΩ resistor** make a **voltage divider**: the LDR from 5V to A0, the 10 kΩ from A0 to GND. The two share the 5 V. When the LDR's resistance is low (bright), most of the voltage lands on the 10 kΩ, so A0 is high. When it is high (dark), A0 drops toward 0 V.
+Arduino 无法直接测量电阻 - 它测量 **电压**。所以LDR和固定的 **10kΩ电阻** 做一个 **分压器**：LDR从5V到A0，10 kΩ从A0到GND。两者共用5V。当LDR的电阻较低（亮）时，大部分电压落在10kΩ上，因此A0较高。当它为高（暗）时，A0 向 0 V 下降。
 
-The voltage on A0 = 5 V × 10 kΩ ÷ (10 kΩ + the LDR's resistance). With the LDR our 3D lab uses (about 10 kΩ at 10 lux):
+A0 上的电压 = 5 V × 10 kΩ ÷ (10 kΩ + LDR 电阻)。对于我们 3D 实验台使用的 LDR（10 勒克斯时约为 10 kΩ）：
 
-| Light | LDR resistance | Voltage on A0 | analogRead() |
+| 光 | 抗LDR | A0 上的电压 | 模拟读取() |
 |---|---|---|---|
-| Desk lamp, 300 lux | ≈ 660 Ω | ≈ 4.7 V | ≈ 960 |
-| Dim room, 10 lux | ≈ 10 kΩ | 2.5 V | ≈ 512 |
-| Dusk, about 6 lux | ≈ 15.6 kΩ | ≈ 1.95 V | ≈ 400 — the switch point |
-| Very dark, 1 lux | ≈ 63 kΩ | ≈ 0.68 V | ≈ 140 |
-| Total darkness | ≈ 1 MΩ | ≈ 0.05 V | ≈ 10 |
+| 台灯，300 勒克斯 | ≈ 660 Ω | ≈ 4.7 V | ≈ 960 |
+| 昏暗的房间，10 勒克斯 | ≈ 10 kΩ | 2.5 V | ≈ 512 |
+| 黄昏，约6勒克斯 | ≈ 15.6 kΩ | ≈ 1.95 V | ≈ 400 — 切换点 |
+| 非常暗，1 勒克斯 | ≈ 63 kΩ | ≈ 0.68 V | ≈ 140 |
+| 完全黑暗 | ≈ 1 MΩ | ≈ 0.05 V | ≈ 10 |
 
-The sketch says "dark" below **400**. Then it maps the reading to a brightness: at 400 the LED glows at level 30 (dim); at 0 it glows at 255 (full). The white LED (about 3.0 V) takes at most (5 − 3.0) V ÷ 220 Ω ≈ **9 mA**.
+程序下面写着“黑暗” **400**。然后它将读数映射到亮度：在 400 时，LED 发出 30 级（暗淡）的光；在 0 时，它在 255（满）时发光。白光 LED（约 3.0 V）最多需要 (5 − 3.0) V ÷ 220 Ω ≈ **9毫安**.
 
-![Close-up of the LDR with its wavy track next to the 10 kΩ resistor](img/night-light-close.jpg "The LDR and the 10 kΩ resistor share the strip that goes to A0.")
+![LDR 的特写，其波状轨道位于 10 kΩ 电阻旁边](img/night-light-close.jpg "LDR 和 10 kΩ 电阻共享连接至 A0 的条带。")
 
-## The wiring
+## 接线方式
 
-1. Push the **LDR** in with its legs in **5c** and **7c** (either way round).
-2. Put the **10 kΩ** resistor from **7d** to **11d**.
-3. Jumper wires: **5V → 5a**, **7a → A0**, **11a → GND**.
-4. Push the **white LED** in with its long leg (+) in **18d** and its short leg in **19d**.
-5. Put the **220 Ω** resistor from **19b** to **23b**.
-6. Jumper wires: **pin 9 → 18a**, **23a → GND**.
+1. 推 **LDR** 它的腿在里面 **5c** 和 **7c** （无论哪种方式）。
+2. 把 **10 kΩ** 电阻器来自 **7d** 到 **11d**.
+3. 跳线： **5V → 5a**, **7a → A0**, **11a→接地**.
+4. 推 **白色LED** 其长脚 (+) 位于 **18d** 和它的短脚 **19d**.
+5. 把 **220 Ω** 电阻器来自 **19b** 到 **23b**.
+6. 跳线： **引脚 9 → 18a**, **23a→接地**.
 
-| Part pin | Goes to | What it does |
+| 零件销 | 前往 | 它的作用 |
 |---|---|---|
-| LDR leg (5c) | 5V | The top of the divider |
-| LDR leg (7c) and 10 kΩ | A0 | The middle of the divider: the light level |
-| 10 kΩ other leg (11d) | GND | The bottom of the divider |
-| LED long leg (+) | Pin 9 (~) | PWM sets the night light's brightness |
-| LED short leg (−) | 220 Ω → GND | Limits the current |
+| LDR 腿 (5c) | 5V | 分隔线的顶部 |
+| LDR 桥臂 (7c) 和 10 kΩ | A0 | 中间分隔线：亮度等级 |
+| 10 kΩ 另一条腿 (11d) | GND | 分隔线的底部 |
+| LED长脚(+) | 引脚 9 (~) | PWM 设置夜灯亮度 |
+| LED 短脚 (−) | 220Ω→接地 | 限制电流 |
 
-![Schematic of the night light: LDR from 5V to A0, 10 kΩ from A0 to GND, and D9 to a white LED and 220 Ω resistor](img/night-light-schematic.png "The schematic from the 3D lab's Wiring tab.")
+![夜灯原理图：LDR从5V到A0，10 kΩ从A0到GND，D9到白色LED和220 Ω电阻](img/night-light-schematic.png "3D 实验台接线选项卡中的原理图。")
 
-> **Tip:** Swap the LDR and the 10 kΩ, and the reading flips: brighter gives *lower* numbers. Both work — just know which one you built.
+> **提示：** 交换 LDR 和 10 kΩ，读数翻转：更亮给出 *降低* 数字。两者都有效——只要知道你构建的是哪一个即可。
 
-## The code, line by line
+## 代码，一行一行
 
 ```cpp
 const int SENSOR = A0;
 const int LED = 9;
-const int DARK = 400;   // below this it counts as dark
+const int DARK = 400;   // 低于此阈值时视为黑暗
 
 void setup() {
   pinMode(LED, OUTPUT);
@@ -77,11 +77,11 @@ void setup() {
 }
 
 void loop() {
-  int light = analogRead(SENSOR);   // brighter = higher
+  int light = analogRead(SENSOR);   // 光线越亮，读数越大
   Serial.print("light ");
   Serial.println(light);
   if (light < DARK) {
-    // the darker it is, the brighter the night light
+    // 环境越暗，小夜灯越亮
     analogWrite(LED, map(light, 0, DARK, 255, 30));
   } else {
     analogWrite(LED, 0);
@@ -90,61 +90,61 @@ void loop() {
 }
 ```
 
-- **`const int DARK = 400;`** is the **threshold**: the number where "light" becomes "dark". Giving it a name makes it easy to tune.
-- **`analogRead(SENSOR)`** reads the divider: 0–1023, brighter = higher.
-- **`if (light < DARK) { … } else { … }`** — the program makes a decision. If it is darker than 400, run the first block; otherwise, run the second.
-- **`map(light, 0, DARK, 255, 30)`** turns the range 0–400 into 255–30, *backwards*: the darker (smaller) the reading, the bigger the brightness. At 140 it gives about 177.
-- **`analogWrite(LED, 0)`** keeps the LED off while it is bright.
-- **`delay(200)`** checks five times a second.
+- **`const int DARK = 400;`** 是 **临界点**：“亮”变为“暗”的数字。给它一个名字可以很容易地调整。
+- **`analogRead(SENSOR)`** 读取分隔线：0–1023，更亮=更高。
+- **`if (light < DARK) { … } else { … }`** — 程序做出决定。如果颜色比 400 深，则运行第一个块；否则，运行第二个。
+- **`map(light, 0, DARK, 255, 30)`** 将范围 0–400 变为 255–30， *向后*：读数越暗（越小），亮度越大。 140 时大约为 177。
+- **`analogWrite(LED, 0)`** 当 LED 亮时保持 LED 关闭。
+- **`delay(200)`** 每秒检查五次。
 
-## Common mistakes
+## 常见错误
 
-- **The LED is always on, or never.** Your room is brighter or darker than the lab's. Watch the serial monitor in your normal light and in the dark, and set `DARK` between the two numbers.
-- **The reading barely changes.** The 10 kΩ is missing or in the wrong strip, so there is no divider. A0 must sit between the LDR and the 10 kΩ.
-- **It works backwards.** The LDR and the resistor are swapped (see the tip above). Swap them back, or change `<` to `>`.
-- **The LED flickers at dusk.** The reading wobbles around 400. Use two thresholds: on below 380, off above 420 (this is called *hysteresis*).
+- **LED 始终亮起，或从不亮起。** 您的房间比实验室的房间更亮或更暗。在正常光线和黑暗中观察串口监视器，然后设置 `DARK` 两个数字之间。
+- **读数几乎没有变化。** 10 kΩ 缺失或位于错误的条带中，因此没有分压器。 A0 必须位于 LDR 和 10 kΩ 之间。
+- **它向后工作。** LDR 和电阻互换（参见上面的提示）。交换回来，或者改变 `<` 到 `>`.
+- **LED 在黄昏时闪烁。** 读数在 400 左右摆动。使用两个阈值：低于 380 开启，高于 420 关闭（这称为 *滞后现象*).
 
-## Try these challenges
+## 进阶练习
 
-1. Print `"dark"` or `"bright"` next to the number.
-2. Change `400` to a different threshold and find the value that suits your room.
-3. Make the LED simply on or off with `digitalWrite`, without `map()`. Which do you prefer?
-4. In the 3D lab, drag the desk lamp away from the sensor, or set the light in lux in the sensor's window, and compare the numbers with the table above.
+1. 打印 `"dark"` 或者 `"bright"` 号码旁边。
+2. 改变 `400` 到不同的阈值并找到适合您房间的值。
+3. 简单地打开或关闭 LED `digitalWrite`， 没有 `map()`。你更喜欢哪一个？
+4. 在 3D 实验台中，将台灯拖离传感器，或在传感器窗口中设置光（以勒克斯为单位），并将数字与上表进行比较。
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? What happens to an LDR's resistance when it gets darker?
-- It goes down
-- It goes up *
-- It stays the same
-= Darkness raises the resistance, to about 1 MΩ in total darkness.
-? Why is the 10 kΩ resistor needed?
-- To protect the LDR from burning
-- To make a voltage divider, so A0 sees a voltage that follows the light *
-- To make the LED dimmer
-= analogRead() measures voltage. The divider turns the LDR's resistance into a voltage.
-? With this sketch, what does the LED do when analogRead() gives 700?
-- It glows at full brightness
-- It glows dimly
-- It is off *
-= 700 is not below DARK (400), so the else block runs: analogWrite(LED, 0).
+? 当颜色变暗时，LDR 的电阻会发生什么变化？
+- 它下降了
+- 它上升 *
+- 它保持不变
+= 黑暗会使电阻升高，在完全黑暗的情况下达到约 1 MΩ。
+? 为什么需要 10 kΩ 电阻？
+- 保护LDR不被烧毁
+- 做一个分压器，让A0看到跟随光的电压 *
+- 使 LED 调光
+= AnalogRead() 测量电压。分压器将 LDR 的电阻转换为电压。
+? 通过这个程序，当analogRead()给出700时LED会做什么？
+- 它以全亮度发光
+- 它发出微弱的光芒
+- 已关闭 *
+= 700 不低于 DARK (400)，因此 else 块运行：analogWrite(LED, 0)。
 :::
 
-## Questions people ask
+## 常见问题
 
-### How do I connect an LDR to an Arduino?
-Put the LDR between 5V and an analog pin (A0), and a 10 kΩ resistor between that pin and GND. `analogRead(A0)` then gives a higher number in brighter light.
+### 如何将 LDR 连接到 Arduino？
+将 LDR 放在 5V 和模拟引脚 (A0) 之间，并在该引脚和 GND 之间放置一个 10 kΩ 电阻。 `analogRead(A0)` 然后在更亮的光线下给出更高的数字。
 
-### What resistor should I use with an LDR?
-Pick one close to the LDR's resistance in the light you care about. 10 kΩ is a good all-round choice for a typical LDR in a room; a bigger one makes it more sensitive in the dark.
+### LDR 应该使用什么电阻？
+根据您关心的情况选择接近 LDR 电阻的一个。对于房间内的典型 LDR 来说，10 kΩ 是一个不错的全面选择；越大，它在黑暗中就越敏感。
 
-### Can an LDR measure light in lux?
-Only roughly. LDRs differ a lot from part to part and react slowly. They are great for "brighter or darker" decisions; for real lux values use a light sensor module made for it.
+### LDR 可以以勒克斯为单位测量光吗？
+只是大概。 LDR 各部分差异很大且反应缓慢。它们非常适合做出“更光明或更黑暗”的决定；对于真正的勒克斯值，请使用为其制造的光传感器模块。
 
-### Why does my night light flicker on and off?
-The reading hovers right at the threshold, so tiny changes switch it back and forth. Use two thresholds (switch on below one, off above another) or average a few readings.
+### 为什么我的夜灯会忽明忽暗？
+读数正好徘徊在阈值处，因此微小的变化会来回切换。使用两个阈值（低于一个阈值打开，高于另一个阈值关闭）或对几个读数求平均值。
 
-## What's next
+## 下一步
 
-You have used light as an input. Next, sense **distance** with sound you cannot hear: the [HC-SR04 ultrasonic sensor](/learn/measure-distance-hc-sr04/).
+您已使用光作为输入。接下来，感 **距离** 你听不到的声音： [HC-SR04超声波传感器](/learn/measure-distance-hc-sr04/).

@@ -1,127 +1,127 @@
 ---
-title: Short circuits — how not to burn your Arduino (5 mistakes to avoid)
-description: What a short circuit is, the 40 mA pin limit, why an LED needs a resistor, and 5 wiring mistakes that kill Arduinos. Make them safely in our 3D lab.
-lead: Most Arduinos don't die of old age — they die of one wrong wire. Learn the five mistakes that burn pins, LEDs and boards, why they do it, and how to spot them before you plug in the USB cable.
+title: 短路——如何不烧毁你的 Arduino（要避免 5 个错误）
+description: 什么是短路、40 mA 引脚限制、为什么 LED 需要电阻器以及导致 Arduino 损坏的 5 个接线错误。在我们的 3D 实验台中安全地制作它们。
+lead: 大多数 Arduino 不会因老化而死亡，而是因一根错误的电线而死亡。了解导致引脚、LED 和电路板烧坏的五个错误、原因以及如何在插入 USB 电缆之前发现它们。
 kind: guide
 level: Beginner
 order: 11
 image: blink-hero.jpg
-imageAlt: An Arduino UNO safely driving a red LED through a 220 ohm resistor
+imageAlt: Arduino UNO 通过 220 欧姆电阻安全驱动红色 LED
 og: short-circuits-how-not-to-burn-your-arduino-og.jpg
 date: 2026-10-29
 related: [voltage-current-resistance-ohms-law, blink-an-led, how-an-led-works, arduino-uno-pinout-explained]
 ---
-# Short circuits: how not to burn your Arduino
+# 短路：如何不烧毁你的 Arduino
 
-## The short answer
+## 简短的回答
 
-A **short circuit** is a path with (almost) **no resistance** between a supply and ground — or between two points that should not meet. With nothing to hold it back, the current shoots up (remember Ohm's law: I = V ÷ R, and R is nearly zero), and something gets hot and fails.
+A **短路** 是一条（几乎）路径 **没有抵抗力** 电源和地之间，或者不应相交的两点之间。如果没有任何东西可以阻止，电流就会激增（记住欧姆定律：I = V ÷ R，并且 R 几乎为零），并且某些东西会变热并发生故障。
 
-The limits to remember on an Arduino UNO:
+Arduino UNO 需要记住的限制：
 
-| Thing | Safe | Damage |
+| 事物 | 安全的 | 损害 |
 |---|---|---|
-| One I/O pin | up to about 20 mA | **40 mA** is the absolute maximum |
-| A normal 5 mm LED | 10–20 mA | above about 50 mA it burns (our lab's limit) |
-| Whole chip, all pins together | — | about 200 mA |
-| 5V pin to GND | never | a dead short |
+| 1 个 I/O 引脚 | 高达约 20 mA | **40毫安** 是绝对最大值 |
+| 普通 5 毫米 LED | 10–20毫安 | 超过约 50 mA 就会燃烧（我们实验室的限制） |
+| 整个芯片，所有引脚都在一起 | — | 约200毫安 |
+| 5V 引脚接地 | 绝不 | 完全短路 |
 
-> **Try it:** In our free 3D lab you can make every mistake on this page safely. Parts burn out with a puff of smoke (and a *zzt* when Sound is on), the lab tells you why, and you press *Replace part* (or *Replace board*) to try again. It is the cheapest way to learn where the limits are.
+> **试一试：** 在我们的免费 3D 实验台中，您可以安全地犯此页面上的每个错误。零件烧毁时会冒出一股烟雾（并且 *泽涛* 当声音打开时），实验室会告诉您原因，然后您按 *更换零件* （或者 *更换板卡*）再试一次。这是了解限制所在的最便宜的方法。
 
-## Mistake 1: an LED with no resistor
+## 错误1：没有电阻的LED
 
-An LED has almost no resistance once it lights, so it must have a resistor in series (in the same loop). Here is the [Blink](/learn/blink-an-led/) circuit worked out both ways, with the numbers our 3D lab uses (a red LED drops 1.9 V; a pin has about 25 Ω inside it; the lit LED itself about 15 Ω):
+LED一旦点亮就几乎没有电阻，因此必须串联一个电阻（在同一回路中）。这是 [眨](/learn/blink-an-led/) 电路以两种方式计算，我们的 3D 实验台使用的数字（红色 LED 电压下降 1.9 V；引脚内部电阻约为 25 Ω；点亮的 LED 本身电阻约为 15 Ω）：
 
-| | With 220 Ω | Without a resistor |
+| | 220Ω | 不带电阻器 |
 |---|---|---|
-| Voltage left over | 5 − 1.9 = 3.1 V | 3.1 V |
-| Resistance in the loop | 220 + 25 + 15 = 260 Ω | 25 + 15 = 40 Ω |
-| Current | ≈ 12 mA ✓ | ≈ **78 mA** ✗ |
+| 剩余电压 | 5 − 1.9 = 3.1 V | 3.1 V |
+| 回路中的电阻 | 220 + 25 + 15 = 260 Ω | 25 + 15 = 40 Ω |
+| 当前的 | 约 12 毫安 ✓ | ≈ **78毫安** ✗ |
 
-78 mA is more than the LED's 50 mA and the pin's 40 mA. The LED pops — and on a real board the pin can be damaged too. **Fix:** put 150 Ω–1 kΩ in series with every LED; [Ohm's law](/learn/voltage-current-resistance-ohms-law/) picks the value.
+78 mA 大于 LED 的 50 mA 和引脚的 40 mA。 LED 会弹出——而且在真正的板上，引脚也可能会损坏。 **使固定：** 将 150 Ω–1 kΩ 与每个 LED 串联； [欧姆定律](/learn/voltage-current-resistance-ohms-law/) 选择值。
 
-::: 3d blink "The safe version: 220 Ω keeps the current near 12 mA. Try breaking it on the Build bench"
+::: 3d blink "安全版本：220 Ω 使电流保持在 12 mA 附近。尝试在构建台上打破它"
 
-## Mistake 2: a pin wired straight to GND or 5V
+## 错误 2：引脚直接连接到 GND 或 5V
 
-If a pin is set as an `OUTPUT` and driven HIGH while a wire joins it to GND, only the pin's own small resistance is left:
+如果引脚设置为 `OUTPUT` 并驱动为高电平，同时用电线将其连接到 GND，只剩下引脚自身的小电阻：
 
-| | Working | Result |
+| | 在职的 | 结果 |
 |---|---|---|
-| Pin HIGH, wired to GND | 5 V ÷ 25 Ω | ≈ 200 mA ✗ |
+| 引脚高电平，连接至 GND | 5 V ÷ 25 Ω | ≈ 200 毫安 ✗ |
 
-Five times the limit. The same happens with a pin set LOW and wired to 5V. In our lab, the pin is marked damaged, with a message like *"Pin D7 was damaged: it was wired straight to GND. Remove that wire."*
+限制的五倍。当引脚设置为低电平并连接到 5V 时，也会发生同样的情况。在我们的实验室中，该引脚被标记为损坏，并带有类似的消息 *“引脚 D7 已损坏：它直接连接到 GND。拆掉那根线。”*
 
-**Fix:** never connect a pin directly to GND or 5V. A button between a pin and 5V is fine — as long as the pin is an **input** and has a [pull-down resistor](/learn/pull-up-pull-down-resistors/).
+**使固定：** 切勿将引脚直接连接至 GND 或 5V。引脚和 5V 之间的按钮就可以 — 只要引脚是 **输入** 并有一个 [下拉电阻](/learn/pull-up-pull-down-resistors/).
 
-> **Did you know?** While the board is stopped, every pin is an input, so a wrong pin wire does no harm until your code makes it an output. That is why the lab warns you about a pin wired to GND *before* you press Run.
+> **你知道吗？** 当电路板停止时，每个引脚都是输入，因此错误的引脚线不会造成任何损害，直到您的代码将其设为输出。这就是为什么实验室会警告您有关连接到 GND 的引脚的原因 *前* 你按运行。
 
-## Mistake 3: 5V wired to GND
+## 错误3：5V接GND
 
-The worst one. A wire (or a part with both legs in one breadboard strip) between **5V and GND** shorts the board's power supply. It does not need any code — it happens the moment the USB cable goes in.
+最糟糕的一个。之间的一根电线（或一条面包板条中两条腿的零件） **5V和地** 主板电源短路。它不需要任何代码——USB 电缆插入时就会发生。
 
-On a real UNO, a resettable fuse on the USB power usually cuts out at about 500 mA, and your computer may switch the port off; on the barrel jack, the regulator gets very hot. In our lab the board burns: *"Short circuit! 5V is wired straight to GND."* — then *Replace board*. The same goes for **3.3V to GND** and for two supplies wired together.
+在真正的 UNO 上，USB 电源上的可复位保险丝通常在大约 500 mA 时切断，并且您的计算机可能会关闭端口；在桶形千斤顶上，调节器变得非常热。在我们的实验室中，电路板烧毁： *“短路！5V 直接接到 GND。”* - 然后 *更换板卡*。同样适用于 **3.3V 至地** 以及连接在一起的两个电源。
 
-**Fix:** before plugging in, follow the red (5V) and black (GND) wires with your finger, and make sure the breadboard's + and − rails are never bridged.
+**使固定：** 插入之前，用手指沿着红色 (5V) 和黑色 (GND) 线移动，并确保面包板的 + 和 - 导轨从未桥接。
 
-## Mistake 4: two outputs fighting
+## 错误4：两个输出打架
 
-Two pins joined by a wire, one set HIGH and one LOW, are a short between them:
+通过电线连接的两个引脚，一组为高电平，一组为低电平，它们之间存在短路：
 
-| | Working | Result |
+| | 在职的 | 结果 |
 |---|---|---|
-| Pin A HIGH, pin B LOW | 5 V ÷ (25 Ω + 25 Ω) | ≈ 100 mA ✗ |
+| 引脚 A 高，引脚 B 低 | 5 V ÷ (25 Ω + 25 Ω) | 约 100 毫安 ✗ |
 
-One of the pins gives up. It often happens when a wire lands one hole off. **Fix:** one output per wire; if two pins must share a line, put a 1 kΩ resistor between them.
+其中一根销钉放弃。当一根电线落在一个洞外时，经常会发生这种情况。 **使固定：** 每线一个输出；如果两个引脚必须共用一条线，请在它们之间放置一个 1 kΩ 电阻。
 
-## Mistake 5: a module wired backwards
+## 错误5：模块接反
 
-Sensor modules like the HC-SR04 distance sensor, a servo or an OLED screen have a **VCC** (+) pin and a **GND** (−) pin. Swap them and the module's chip gets its power upside down — most modules die instantly.
+HC-SR04 距离传感器、伺服器或 OLED 屏幕等传感器模块具有 **VCC** (+) 引脚和 **GND** (−) 引脚。交换它们，模块的芯片的电源就会颠倒——大多数模块会立即死亡。
 
-In our lab, a module whose + is 2.5 V or more below its − burns the moment it is powered: *"A module burnt out: its + and − were wired the wrong way round. Swap those two wires."*
+在我们的实验室中，+ 电压低于 - 电压 2.5 V 或更多的模块在通电时就会烧毁： *“一个模块烧坏了：它的 + 和 - 接线错误。交换这两根线。”*
 
-**Fix:** read the labels on the module, not the colour of the wire. Wire GND first, then VCC.
+**使固定：** 阅读模块上的标签，而不是电线的颜色。先连接 GND，然后连接 VCC。
 
-::: 3d distance "VCC to 5V, GND to GND — the HC-SR04 wired the right way round"
+::: 3d distance "VCC 至 5V，GND 至 GND — HC-SR04 接线正确"
 
-> **Tip:** Motors draw hundreds of milliamps (about 0.5 A for the small motor in our lab) — never run one from a pin. Use a transistor and a flyback diode, like the [DC motor project](/learn/dc-motor-transistor-arduino/).
+> **提示：** 电机消耗数百毫安电流（我们实验室的小型电机约为 0.5 A）——切勿通过引脚运行电机。使用晶体管和反激二极管，例如 [直流电机项目](/learn/dc-motor-transistor-arduino/).
 
-## A 20-second check before you plug in
+## 插入前 20 秒检查
 
-1. Every LED has a resistor.
-2. No wire runs from 5V or 3.3V straight to GND.
-3. No pin goes straight to 5V or GND.
-4. Every module's VCC goes to 5V and GND to GND.
-5. No part has both legs in the same breadboard strip.
+1. 每个 LED 都有一个电阻。
+2. 没有电线从 5V 或 3.3V 直接连接到 GND。
+3. 没有引脚直接连接到 5V 或 GND。
+4. 每个模块的 VCC 接 5V，GND 接 GND。
+5. 没有任何零件的两条腿位于同一面包板条中。
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? What is the absolute maximum current for one pin of an Arduino UNO?
-- 40 mA *
-- 400 mA
+? Arduino UNO 的一个引脚的绝对最大电流是多少？
+- 40毫安 *
+- 400毫安
 - 5 A
-= The ATmega328P's limit is 40 mA per pin; about 20 mA is a comfortable working value.
-? Why does an LED need a resistor?
-- To limit the current, which would otherwise be far too high *
-- To make the LED change colour
-- Because LEDs only work at 3.3 V
-= Once lit, an LED has very little resistance; the resistor sets a safe current.
-? Which of these is a short circuit?
-- A jumper wire from 5V to GND *
-- A 10 kΩ resistor from pin 2 to GND
-- An LED and 220 Ω from pin 13 to GND
-= 5V straight to GND has almost no resistance, so the current is enormous.
+= ATmega328P 的限制为每个引脚 40 mA；大约 20 mA 是一个舒适的工作值。
+? 为什么LED需要电阻？
+- 限制电流，否则电流会太高 *
+- 使LED改变颜色
+- 因为 LED 只能在 3.3 V 下工作
+= 一旦点亮，LED 的电阻就非常小；电阻设置安全电流。
+? 其中哪一个是短路？
+- 5V 到 GND 的跳线 *
+- 连接引脚 2 至 GND 的 10 kΩ 电阻
+- LED 和从引脚 13 到 GND 的 220 Ω
+= 5V直连GND几乎没有电阻，所以电流很大。
 :::
 
-## Questions people ask
+## 常见问题
 
-### Can a short circuit destroy an Arduino?
-Yes. A pin pushed past 40 mA can die while the rest of the board keeps working, and a short on the power pins can damage the regulator or the chip. The UNO's USB fuse protects the computer and often the board, but do not rely on it.
+### 短路会毁掉Arduino吗？
+是的。当电路板的其余部分继续工作时，电流超过 40 mA 的引脚可能会死亡，并且电源引脚上的短路可能会损坏稳压器或芯片。 UNO 的 USB 保险丝可保护计算机和主板，但不要依赖它。
 
-### How do I know if my Arduino pin is damaged?
-Upload Blink to that pin with an LED and resistor. If the LED does not light, or `digitalRead` on the pin always gives the same value, the pin is probably dead. The other pins usually still work — just move to another one.
+### 我如何知道我的 Arduino 引脚是否损坏？
+使用 LED 和电阻将 Blink 上传到该引脚。如果 LED 不亮，或 `digitalRead` 引脚上始终给出相同的值，该引脚可能已损坏。其他引脚通常仍然可以工作——只需移至另一个引脚即可。
 
-### What happens if I connect an LED to Arduino without a resistor?
-The current rises far above the LED's limit. The LED may flash very bright and then fail, and the pin can be damaged. Always use about 220 Ω for a 5 V pin.
+### 如果我在没有电阻的情况下将 LED 连接到 Arduino，会发生什么？
+电流上升远远超过 LED 的极限。 LED 可能会非常亮地闪烁，然后失效，并且引脚可能会损坏。 5 V 引脚始终使用约 220 Ω。
 

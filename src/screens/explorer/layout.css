@@ -139,6 +139,7 @@ html.embed .viewer { order: 0; height: 100% !important; min-height: 0 !important
 .code__line { display: block; white-space: pre; }
 .code__no { display: inline-block; width: 2ch; margin-right: 12px; text-align: right; color: var(--ink-2); opacity: .7; user-select: none; }
 .credit { margin: 0; font-size: 14px; color: var(--ink-2); }
+.credit a { color: inherit; }
 
 .toast { position: fixed; z-index: 7; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%);
   background: var(--primary-bg); color: var(--primary-fg); padding: 12px 18px; border-radius: 14px; font-size: 15px; font-weight: 800; }

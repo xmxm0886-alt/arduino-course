@@ -1,83 +1,83 @@
 ---
-title: TMP36 temperature sensor explained — pinout, formula and Arduino code
-description: How the TMP36 turns temperature into a voltage, which leg is which, the formula from analogRead() to °C, and why it burns if wired backwards. Try it in 3D.$
-lead: The TMP36 looks just like a transistor, but it is a tiny thermometer: three legs, no calibration, and a voltage that rises by exactly 10 millivolts for every degree. One line of maths turns it into °C — and one wrong turn of the part makes it scorching hot.
+title: TMP36 温度传感器解释 - 引脚排列、公式和 Arduino 代码
+description: TMP36 如何将温度转换为电压、哪条腿是哪条腿、从 AnalogRead() 到 °C 的公式，以及如果反向接线会烧毁的原因。尝试一下 3D 模式。$
+lead: TMP36 看起来就像一个晶体管，但它是一个微型温度计：三个腿，没有校准，电压每升高一度就精确地上升 10 毫伏。一行数学运算就能将其转化为°C，而零件的一转错误就会使其变得灼热。
 kind: component
 level: Beginner
 order: 108
 image: tmp36-3d.jpg
-imageAlt: A TMP36 temperature sensor in 3D, a small black half-round body with a flat face and three legs
+imageAlt: 3D TMP36温度传感器，黑色小半圆体，平面三脚
 og: tmp36-part-og.jpg
 date: 2026-10-29
 parts: [tmp36, uno, breadboard, jumpers]
 related: [arduino-thermostat-tmp36-fan, digital-vs-analog-arduino, short-circuits-how-not-to-burn-your-arduino, ldr-light-sensor-explained]
 ---
-# The TMP36 temperature sensor
+# TMP36温度传感器
 
-## What it is
+## 它是什么
 
-The **TMP36** is a small temperature sensor in a black plastic body with one **flat face** and three legs. Give it power and its middle leg puts out a **voltage that follows the temperature**. Read that voltage on an analog pin, and one line of code turns it into degrees Celsius. [See it in 3D](/#/components/tmp36).
+这 **TMP36** 是一个黑色塑料体中的小型温度传感器，带有一个 **扁平脸** 和三条腿。给它力量，它的中腿就会发出 **电压随温度变化**。读取模拟引脚上的电压，一行代码将其转换为摄氏度。 [以 3D 方式观看](/#/components/tmp36).
 
-## How it works inside
+## 内部如何运作
 
-Inside is a tiny chip. It uses a property of silicon junctions — the voltage across them changes in a very regular way with temperature — and amplifies it into a neat, simple output:
+里面有一个小芯片。它利用硅结的特性——它们两端的电压随温度以非常规律的方式变化——并将其放大为简洁、简单的输出：
 
-- **0.5 V at 0 °C**,
-- plus **10 mV (0.01 V) for every degree** warmer.
+- **0°C 时为 0.5V**,
+- 加 **每度 10 mV (0.01 V)** 更温暖。
 
-The 0.5 V start is there so that temperatures below zero still give a positive voltage: −40 °C is 0.1 V.
+0.5 V 启动电压存在，因此低于零的温度仍会产生正电压：-40 °C 为 0.1 V。
 
-| Temperature | Output voltage | `analogRead()` on 5 V |
+| 温度 | 输出电压 | `analogRead()` 5V |
 |---|---|---|
-| 0 °C | 0.50 V | about 102 |
-| 22 °C (room) | 0.72 V | about 147 |
-| 25 °C | 0.75 V | about 153 |
-| 30 °C | 0.80 V | about 164 |
-| 60 °C | 1.10 V | about 225 |
+| 0 °C | 0.50 V | 约102 |
+| 22°C（室内） | 0.72 V | 约 147 |
+| 25 °C | 0.75 V | 约 153 |
+| 30 °C | 0.80 V | 约 164 |
+| 60 °C | 1.10 V | 约 225 |
 
-## The formula
+## 公式
 
-Two steps, both in the code below:
+两个步骤，都在下面的代码中：
 
-1. Reading to volts: **volts = reading × 5.0 ÷ 1023**
-2. Volts to degrees: **°C = (volts − 0.5) × 100**
+1. 读数为伏特： **伏特 = 读数 × 5.0 ÷ 1023**
+2. 伏特换算为度数： **°C =（伏特 - 0.5）× 100**
 
-Example: a reading of 153 → 153 × 5 ÷ 1023 = 0.748 V → (0.748 − 0.5) × 100 ≈ **24.8 °C**.
+示例：读数 153 → 153 × 5 ÷ 1023 = 0.748 V → (0.748 − 0.5) × 100 ≈ **24.8 °C**.
 
-> **Did you know?** One step of `analogRead()` is 5 V ÷ 1023 ≈ 4.9 mV, and the TMP36 changes 10 mV per degree — so the UNO sees the temperature in steps of about **0.5 °C**.
+> **你知道吗？** 一步 `analogRead()` 为 5 V ÷ 1023 ≈ 4.9 mV，TMP36 每度变化 10 mV — 因此 UNO 看到的温度步长约为 **0.5 °C**.
 
-## The pins
+## 引脚
 
-Hold it with the **flat face towards you** and the legs down. From left to right:
+用 **平坦的脸朝向你** 和双腿放下。从左到右：
 
-| Pin | What it does |
+| 别针 | 它的作用 |
 |---|---|
 | VS (+Vs) | 5V |
-| OUT (Vout) | To an analog pin, e.g. A0 |
-| GND | Ground |
+| 输出（输出电压） | 至模拟引脚，例如A0 |
+| GND | 地面 |
 
-| Spec | Value |
+| 规格 | 数值 |
 |---|---|
-| Range | −40 … 125 °C |
-| Output | 10 mV/°C, 750 mV at 25 °C |
-| Supply | 2.7 V or more (5V is fine) |
+| 范围 | −40 … 125 °C |
+| 输出 | 10 mV/°C，25°C 时 750 mV |
+| 供应 | 2.7V以上（5V即可） |
 
-> **Warning:** Turned round, the TMP36 gets 5 V on its GND leg and 0 V on its supply leg. A real one gets hot enough to burn your finger and is ruined — and in our 3D lab a TMP36 wired backwards burns the moment the board is powered. Check the flat face before you plug in the USB cable.
+> **警告：** 反过来，TMP36 的 GND 引脚电压为 5 V，电源引脚电压为 0 V。真正的主板会很热，足以烧伤您的手指并被毁掉 - 在我们的 3D 实验台中，反向接线的 TMP36 在电路板通电时就会烧毁。插入 USB 电缆之前检查平面。
 
-## How to wire it to an Arduino
+## 如何将其连接到 Arduino
 
-This is the sensor's side of the [thermostat project](/learn/arduino-thermostat-tmp36-fan/):
+这是传感器的一侧 [恒温器项目](/learn/arduino-thermostat-tmp36-fan/):
 
-1. Push the TMP36 into the breadboard, flat face towards you, each leg in its own row.
-2. **5V** → the left leg (VS).
-3. The middle leg (OUT) → **A0**.
-4. The right leg → **GND**.
+1. 将 TMP36 推入面包板，面朝您，每条腿各成一排。
+2. **5V** → 左腿（VS）。
+3. 中腿（OUT）→ **A0**.
+4. 右腿→ **GND**.
 
-No resistor is needed: the TMP36 makes its own voltage.
+不需要电阻：TMP36 产生自己的电压。
 
-## Example code
+## 示例代码
 
-The exact code of the thermostat. The fan sits on pin 6 behind a transistor; the sensor part is just the first two lines of `loop()`:
+恒温器的确切代码。风扇位于晶体管后面的引脚 6 上；传感器部分只是前两行 `loop()`:
 
 ```cpp
 const int SENSOR = A0;
@@ -101,55 +101,55 @@ void loop() {
 }
 ```
 
-- **`float`** holds numbers with decimals; `int` would cut 0.748 V to 0.
-- **`5.0 / 1023.0`** — the `.0` matters: it makes the division keep its decimals.
-- **`(volts - 0.5) * 100.0`** is the TMP36 formula.
-- **Two limits, 30 °C and 28 °C** (hysteresis): the fan switches on above 30 and off only below 28, so it does not flick on and off at 29.9.
-- **`Serial.print(celsius, 1)`** prints one decimal place.
+- **`float`** 保存带小数的数字； `int` 会将 0.748 V 削减至 0。
+- **`5.0 / 1023.0`** - 这 `.0` 重要的是：它使除法保留小数。
+- **`(volts - 0.5) * 100.0`** 是TMP36公式。
+- **两个限制：30 °C 和 28 °C** （迟滞）：风扇在 30 以上时打开，仅在 28 以下时关闭，因此不会在 29.9 时快速打开和关闭。
+- **`Serial.print(celsius, 1)`** 打印一位小数。
 
-::: 3d thermostat "Drag the hairdryer close to the TMP36: above 30 °C the fan starts"
+::: 3d thermostat "将吹风机拖至靠近 TMP36：高于 30 °C 风扇启动"
 
-## Common mistakes
+## 常见错误
 
-- **Sensor in backwards.** Very hot and ruined. Flat face towards you: 5V, A0, GND.
-- **Readings around −50 °C.** The OUT leg is not reaching A0, so the pin reads close to 0. Check that wire.
-- **Integer maths.** `analogRead(A0) * 5 / 1023` drops the decimals — use `5.0 / 1023.0`.
-- **It reads too warm.** The sensor sits next to something hot, like a busy regulator or a lamp. Move it away.
+- **传感器向后。** 非常热而且被毁了。平面朝向您：5V、A0、GND。
+- **读数约为−50 °C。** OUT 引脚未到达 A0，因此引脚读数接近 0。检查该电线。
+- **整数数学。** `analogRead(A0) * 5 / 1023` 去掉小数——使用 `5.0 / 1023.0`.
+- **读起来太温暖了。** 传感器位于热物体旁边，例如繁忙的调节器或灯。把它移开。
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? What voltage does a TMP36 give at 20 °C?
+? TMP36 在 20 °C 时的电压是多少？
 - 0.20 V
 - 0.70 V *
 - 2.0 V
 = 0.5 V + 20 × 0.01 V = 0.70 V.
-? Holding the flat face towards you, which leg goes to A0?
-- The left one
-- The middle one *
-- The right one
-= Left to right: VS (5V), OUT (A0), GND.
-? Why does the thermostat use two limits, 30 °C and 28 °C?
-- To save power
-- So the fan does not flick on and off around one value *
-- Because the sensor has two outputs
-= With a gap between on and off (hysteresis), small wobbles do not switch the fan.
+? 将平坦的脸朝向您，哪条腿指向 A0？
+- 左边那个
+- 中间那一个 *
+- 正确的一个
+= 从左到右：VS（5V）、OUT（A0）、GND。
+? 为什么恒温器使用两个限值：30 °C 和 28 °C？
+- 为了节省电力
+- 因此风扇不会在某个值附近开关 *
+- 因为传感器有两个输出
+= 由于开和关之间存在间隙（滞后），微小的摆动不会切换风扇。
 :::
 
-## Questions people ask
+## 常见问题
 
-### How do I convert TMP36 readings to Celsius on Arduino?
-Turn the reading into volts with `reading * 5.0 / 1023.0`, then use `(volts - 0.5) * 100.0`. For Fahrenheit, multiply the Celsius value by 9 ÷ 5 and add 32.
+### 如何在 Arduino 上将 TMP36 读数转换为摄氏度？
+将读数转换为伏特 `reading * 5.0 / 1023.0`，然后使用 `(volts - 0.5) * 100.0`。对于华氏温度，请将摄氏温度值乘以 9 ÷ 5 再加上 32。
 
-### Why is my TMP36 getting hot?
-It is almost certainly in backwards, with 5V on its GND leg. Unplug the USB at once, let it cool, and turn it round — flat face towards you: 5V, OUT, GND.
+### 为什么我的 TMP36 变热？
+几乎可以肯定它是反向的，其 GND 引脚上有 5V 电压。立即拔掉 USB 插头，让其冷却，然后将其转动 — 平面朝向您：5V、OUT、GND。
 
-### How accurate is the TMP36?
-Within about 1–2 °C, and the UNO reads it in steps of about 0.5 °C. That is plenty for a thermostat or a weather display, not for a fever thermometer.
+### TMP36 的准确度如何？
+在大约 1–2 °C 内，UNO 以大约 0.5 °C 的步长读取。这对于恒温器或天气显示器来说已经足够了，但对于发烧温度计来说就不够了。
 
-### Can I use a TMP36 with 3.3 V?
-Yes, it works from 2.7 V up, and its output is the same: 0.5 V at 0 °C, 10 mV per degree. Keep 5.0 in the formula — that number is the UNO's analog reference, not the sensor's supply.
+### 我可以使用 3.3 V 的 TMP36 吗？
+是的，它的工作电压为 2.7 V 以上，并且其输出相同：0 °C 时为 0.5 V，每度 10 mV。公式中保留 5.0 — 该数字是 UNO 的模拟参考值，而不是传感器的电源。
 
-## Where it is used
+## 使用地点
 
-Build the [Arduino thermostat](/learn/arduino-thermostat-tmp36-fan/), where the TMP36 switches a fan through a transistor.
+构建 [Arduino恒温器](/learn/arduino-thermostat-tmp36-fan/)，其中 TMP36 通过晶体管开关风扇。

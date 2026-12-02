@@ -1,72 +1,72 @@
 ---
-title: Push button with Arduino — digitalRead() and the pull-down resistor
-description: Wire a push button to an Arduino UNO, read it with digitalRead(), and learn why a 10 kΩ pull-down resistor stops the pin floating. Try it live in 3D.
-lead: Until now the Arduino only talked. Now it listens. Press a button and an LED lights; let go and it goes dark — and the serial monitor tells you every change. Along the way you meet the little resistor that makes every button reliable.
+title: 带 Arduino 的按钮 — digitalRead() 和下拉电阻
+description: 将按钮连接到 Arduino UNO，使用 digitalRead() 读取它，并了解为什么 10 kΩ 下拉电阻会阻止引脚浮动。尝试一下现场的 3D 效果。
+lead: 到目前为止，Arduino 还只是说话。现在它在听。按一下按钮，LED灯亮；松开手，它就会变黑——串口监视器会告诉你每一个变化。一路上您会遇到使每个按钮都可靠的小电阻。
 kind: project
 project: button
 number: 3
 level: Beginner
-build: 15 minutes
+build: 15 分钟
 order: 3
 image: button-hero.jpg
-imageAlt: An Arduino UNO wired to a push button with a 10 kilo-ohm pull-down resistor and a green LED on a breadboard
+imageAlt: 一个 Arduino UNO 连接到一个带有 10 kΩ 下拉电阻的按钮和面包板上的绿色 LED
 og: button-og.jpg
 date: 2026-10-29
 parts: [uno, usb, breadboard, button, resistor-10k, led, resistor-220, jumpers]
 related: [how-a-push-button-works, pull-up-pull-down-resistors, digital-vs-analog-arduino, blink-an-led]
 ---
-# Push a button
+# 按下按钮
 
-## What you will build
+## 你将构建什么
 
-A push button and a green LED. Hold the button and the LED lights; let go and it turns off. The sketch also writes **pressed** or **released** to the serial monitor — but only when something *changes*, not thousands of times a second.
+一个按钮和一个绿色 LED。按住按钮，LED灯亮；松开它，它就会关闭。程序还写到 **按下** 或者 **释放** 到串口监视器 - 但只有当有东西 *变化*，不是每秒数千次。
 
-This is your first **input**: the program reacts to the world instead of just following a timetable. Doorbells, keyboards, game controllers and the "start" button on a microwave all work this way.
+这是你的第一次 **输入**：程序对世界做出反应，而不仅仅是遵循时间表。门铃、键盘、游戏控制器和微波炉上的“开始”按钮都是这样工作的。
 
-## How it works
+## 它是如何运作的
 
-A push button is a switch with a spring. Press it and two metal contacts touch; let go and they spring apart. In this circuit the button sits between **5 V** and **pin 2**:
+按钮是带有弹簧的开关。按下它，两个金属触点接触；放手，他们就会分开。在该电路中，按钮位于 **5 V** 和 **引脚 2**:
 
-- **Pressed:** 5 V reaches pin 2. `digitalRead(2)` gives **HIGH**.
-- **Released:** the button is open. A **10 kΩ resistor** from pin 2 to GND gently pulls the pin down to 0 V. `digitalRead(2)` gives **LOW**.
+- **按下：** 5 V 到达引脚 2。 `digitalRead(2)` 给出 **HIGH**.
+- **发布：** 按钮已打开。一个 **10kΩ电阻** 从引脚 2 到 GND 轻轻地将引脚拉低至 0 V。 `digitalRead(2)` 给出 **LOW**.
 
-Why the resistor? Without it, a released button leaves pin 2 connected to *nothing*. An input pin with nothing on it "floats": it picks up tiny charges from your hand and nearby wires and reads HIGH, LOW, HIGH at random. The resistor gives the pin a clear LOW. It is called a **pull-down resistor** because it pulls the pin down to ground. Read more in [pull-up and pull-down resistors](/learn/pull-up-pull-down-resistors/).
+为什么要加电阻？如果没有它，释放按钮会使引脚 2 连接到 *没有什么*。一个没有任何东西的输入引脚“浮动”：它从你的手和附近的电线上拾取微小的电荷，并随机读取高、低、高。该电阻器使引脚处于明显的低电平。它被称为 **下拉电阻** 因为它将引脚拉到地。阅读更多内容 [上拉和下拉电阻](/learn/pull-up-pull-down-resistors/).
 
-| | Value |
+| | 数值 |
 |---|---|
-| Pin 2 when pressed | 5 V → HIGH |
-| Pin 2 when released | 0 V (through 10 kΩ) → LOW |
-| Current through the 10 kΩ when pressed | 5 V ÷ 10 000 Ω = **0.5 mA** |
-| Green LED current | (5 − 2.1) V ÷ 220 Ω ≈ **13 mA** |
+| 按下时引脚 2 | 5V → 高 |
+| 释放后的引脚 2 | 0 V（通过 10 kΩ）→ 低 |
+| 按下时通过 10 kΩ 的电流 | 5 V ÷ 10 000 Ω = **0.5毫安** |
+| 绿色LED电流 | (5 − 2.1) V ÷ 220 Ω ≈ **13毫安** |
 
-The 10 kΩ is big on purpose: when you press, 5 V meets GND through it, and a big resistor keeps that current tiny. A 0 Ω "resistor" there would be a short circuit.
+10 kΩ 故意很大：当您按下时，5 V 通过它与 GND 相连，并且大电阻器使电流保持很小。一个0Ω的“电阻”就会出现短路。
 
-![Close-up of the push button across the breadboard's middle gap with the 10 kΩ resistor beside it](img/button-close.jpg "The button straddles the gap; the 10 kΩ resistor holds pin 2 at 0 V until you press.")
+![面包板中间间隙上的按钮特写，旁边有 10 kΩ 电阻](img/button-close.jpg "按钮横跨间隙； 10 kΩ 电阻将引脚 2 保持在 0 V，直到您按下。")
 
-## The wiring
+## 接线方式
 
-The button has four legs and sits **across the middle gap** of the breadboard, in columns 10 and 12. The legs facing each other across the gap are always joined; pressing joins column 10 to column 12. See [how a push button works](/learn/how-a-push-button-works/).
+该按钮有四个腿并且固定 **穿过中间的缝隙** 面包板的第 10 列和第 12 列中。隔着间隙彼此相对的支腿始终连接在一起；按 将第 10 列连接到第 12 列。请参阅 [按钮的工作原理](/learn/how-a-push-button-works/).
 
-1. Push the button in across the gap, legs in **10e, 12e, 10f, 12f**.
-2. Put the **10 kΩ** resistor from **12c** to **16c**.
-3. Jumper wires: **5V → 10a**, **pin 2 → 12a**, **16a → GND**.
-4. Push the **green LED** in with its long leg (+) in **20d** and its short leg in **21d**.
-5. Put the **220 Ω** resistor from **21b** to **25b**.
-6. Jumper wires: **pin 13 → 20a**, **25a → GND**.
+1. 将按钮推入间隙，双腿伸入 **10e, 12e, 10f, 12f**.
+2. 把 **10 kΩ** 电阻器来自 **12c** 到 **16c**.
+3. 跳线： **5V → 10a**, **引脚 2 → 12a**, **16a→接地**.
+4. 推 **绿色LED** 其长脚 (+) 位于 **20d** 和它的短脚 **21d**.
+5. 把 **220 Ω** 电阻器来自 **21b** 到 **25b**.
+6. 跳线： **引脚 13 → 20a**, **25a→接地**.
 
-| Part pin | Goes to | What it does |
+| 零件销 | 前往 | 它的作用 |
 |---|---|---|
-| Button, column 10 | 5V | Brings 5 V to the button |
-| Button, column 12 | Pin 2 | The pin that reads the button |
-| 10 kΩ resistor | Column 12 → column 16 → GND | Pull-down: keeps pin 2 LOW when released |
-| LED long leg (+) | Pin 13 | The program switches the LED |
-| LED short leg (−) | 220 Ω → GND | The resistor limits the current |
+| 按钮，第 10 列 | 5V | 为按钮提供 5 V 电压 |
+| 按钮，第 12 列 | 引脚 2 | 读取按钮的引脚 |
+| 10kΩ电阻 | 第 12 列 → 第 16 列 → GND | 下拉：释放时将引脚 2 保持为低电平 |
+| LED长脚(+) | 引脚 13 | 程序切换 LED |
+| LED 短脚 (−) | 220Ω→接地 | 电阻限制电流 |
 
-![Schematic of the button circuit: 5V through the button to D2, 10 kΩ from D2 to GND, and D13 to an LED and 220 Ω resistor](img/button-schematic.png "The schematic from the 3D lab's Wiring tab.")
+![按钮电路原理图：5V 通过按钮连接至 D2，10 kΩ 从 D2 连接至 GND，D13 连接至 LED 和 220 Ω 电阻](img/button-schematic.png "3D 实验台接线选项卡中的原理图。")
 
-> **Did you know?** Pin 13 also drives the board's own **L** LED, so it lights together with the green one.
+> **你知道吗？** 引脚 13 还驱动电路板自己的 **L** LED，因此它与绿色灯一起亮起。
 
-## The code, line by line
+## 代码，一行一行
 
 ```cpp
 const int BUTTON = 2;
@@ -74,7 +74,7 @@ const int LED = 13;
 int was = LOW;
 
 void setup() {
-  pinMode(BUTTON, INPUT);   // the 10 kΩ resistor pulls it down to LOW
+  pinMode(BUTTON, INPUT);   // 10 kΩ 下拉电阻将引脚保持为低电平
   pinMode(LED, OUTPUT);
   Serial.begin(9600);
 }
@@ -82,69 +82,69 @@ void setup() {
 void loop() {
   int now = digitalRead(BUTTON);
   digitalWrite(LED, now);
-  if (now != was) {         // only report a change
+  if (now != was) {         // 仅在状态变化时输出
     Serial.println(now == HIGH ? "pressed" : "released");
     was = now;
   }
 }
 ```
 
-- **`const int BUTTON = 2;`** and **`LED = 13`** give the pins names. **`int was = LOW;`** remembers what the button was last time.
-- **`pinMode(BUTTON, INPUT)`** makes pin 2 an input: the program only *reads* it.
-- **`digitalRead(BUTTON)`** returns **HIGH** (1) or **LOW** (0). The result goes into `now`.
-- **`digitalWrite(LED, now)`** copies the button to the LED: HIGH in, HIGH out.
-- **`if (now != was)`** — `!=` means "is not equal". This is true only in the moment the button changes.
-- **`now == HIGH ? "pressed" : "released"`** is a short if/else: *if* `now` is HIGH, use "pressed", *otherwise* "released".
-- **`was = now;`** stores the new state, so the same change is not reported twice.
+- **`const int BUTTON = 2;`** 和 **`LED = 13`** 给出引脚名称。 **`int was = LOW;`** 记住上次按钮是什么。
+- **`pinMode(BUTTON, INPUT)`** 将引脚 2 设置为输入：仅用于程序 *读* 它。
+- **`digitalRead(BUTTON)`** 回报 **HIGH** (1) 或 **LOW** (0)。结果进入 `now`.
+- **`digitalWrite(LED, now)`** 将按钮复制到 LED：高输入、高输出。
+- **`if (now != was)`** — `!=` 意思是“不等于”。仅在按钮更改时才如此。
+- **`now == HIGH ? "pressed" : "released"`** 是一个简短的 if/else： *如果* `now` 为高时，使用“按下”， *否则* “释放”。
+- **`was = now;`** 存储新状态，因此相同的更改不会报告两次。
 
-## Common mistakes
+## 常见错误
 
-- **The LED flickers or turns on by itself.** The pull-down is missing or in the wrong strip, so pin 2 floats. The 10 kΩ must join pin 2's strip to GND.
-- **The LED is always on.** The button is turned the wrong way, so 5 V and pin 2 are in legs that are *always* joined. Put it across the gap as shown, or turn it a quarter turn.
-- **One press prints "pressed" several times.** A real button's contacts bounce for a few milliseconds. Add `delay(20);` at the end of `loop()` as a simple fix (this is called *debouncing*).
-- **Nothing happens at all.** The button is not across the gap, or the wire goes to the wrong pin. The code reads pin 2.
+- **LED 闪烁或自行点亮。** 下拉缺失或位于错误的条带中，因此引脚 2 悬空。 10 kΩ 必须将引脚 2 的带连接至 GND。
+- **LED 始终亮起。** 按钮转动方向错误，因此 5 V 和引脚 2 位于 *总是* 加入了。如图所示将其穿过间隙，或将其旋转四分之一圈。
+- **一台印刷机打印“按下”多次。** 真实按钮的触点会弹跳几毫秒。添加 `delay(20);` 结束时 `loop()` 作为一个简单的修复（这称为 *去抖*).
+- **什么也没发生。** 按钮没有跨过间隙，或者电线连接到错误的引脚。该代码读取引脚 2。
 
-## Try these challenges
+## 进阶练习
 
-1. Swap the meaning: make the LED **off** while the button is held (hint: `digitalWrite(LED, !now);`).
-2. Count presses and print the number each time, like `press 3`.
-3. Make a toggle: one press turns the LED on, the next press turns it off.
-4. In the 3D lab, use **Keep it pressed** in the button's window and watch the serial monitor print just one line.
+1. 交换意义：制作LED **离开** 按住按钮时（提示： `digitalWrite(LED, !now);`).
+2. 计算按下次数并每次打印数字，例如 `press 3`.
+3. 进行切换：按一下将 LED 打开，再按一下将其关闭。
+4. 在 3D 实验台中，使用 **保持按下状态** 在按钮的窗口中观察串口监视器仅打印一行。
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? What does the 10 kΩ pull-down resistor do?
-- It makes the LED brighter
-- It holds pin 2 at LOW when the button is not pressed *
-- It protects the button from too much current
-= Without it, the input floats and reads random values when the button is open.
-? What does digitalRead() return?
-- A number from 0 to 1023
-- HIGH or LOW *
-- The voltage in volts
-= digitalRead() only knows two states. For in-between values, use analogRead() on an analog pin.
-? Why does the sketch compare now with was?
-- To print a message only when the button changes *
-- To make the LED blink
-- To debounce the button
-= If it printed every loop, the serial monitor would fill with thousands of lines a second.
+? 10 kΩ 下拉电阻有什么作用？
+- 它使 LED 更亮
+- 当按钮未被按下时，它将引脚 2 保持在低电平 *
+- 它可以保护按钮免受过多电流的影响
+= 如果没有它，当按钮打开时，输入会浮动并读取随机值。
+? digitalRead() 返回什么？
+- 0 到 1023 之间的数字
+- 高或低 *
+- 电压（以伏特为单位）
+= digitalRead() 只知道两种状态。对于中间值，请在模拟引脚上使用analogRead()。
+? 为什么现在的程序与过去相比？
+- 仅当按钮更改时打印消息 *
+- 使 LED 闪烁
+- 使按钮去抖
+= 如果它打印每个循环，串口监视器每秒将填充数千行。
 :::
 
-## Questions people ask
+## 常见问题
 
-### Do I need a resistor for a push button on Arduino?
-Yes — either an external pull-down (like here) or a pull-up. The easy alternative is the UNO's built-in pull-up: `pinMode(2, INPUT_PULLUP)`, with the button between pin 2 and GND. Then a pressed button reads LOW. The [piano project](/learn/arduino-piano-buttons-buzzer/) uses exactly that.
+### Arduino 上的按钮需要电阻吗？
+是的——外部下拉（如这里）或上拉。最简单的替代方案是 UNO 的内置上拉电阻： `pinMode(2, INPUT_PULLUP)`，按钮位于引脚 2 和 GND 之间。然后按下的按钮读数为低。这 [钢琴项目](/learn/arduino-piano-buttons-buzzer/) 正是使用这个。
 
-### Why does my button read random values?
-Because the pin is floating — connected to nothing when the button is open. Add a 10 kΩ pull-down to GND, or use `INPUT_PULLUP`.
+### 为什么我的按钮读取随机值？
+因为引脚是浮动的——当按钮打开时，引脚没有连接。添加 10 kΩ 下拉至 GND，或使用 `INPUT_PULLUP`.
 
-### Which way round does a 4-leg push button go?
-Across the breadboard's middle gap. The two legs facing each other across the gap are always connected; pressing connects the left pair to the right pair. If the button seems "always pressed", turn it a quarter turn.
+### 四脚按钮朝哪边走？
+穿过面包板的中间间隙。隔着间隙相对的两条腿始终相连；按下将左对连接到右对。如果按钮看起来“总是按下”，请将其旋转四分之一圈。
 
-### Can I use any pin for a button?
-Yes. Any digital pin from 2 to 13 works, and the analog pins A0–A5 can read buttons too. Avoid pins 0 and 1: they carry the serial monitor.
+### 我可以使用任何引脚作为按钮吗？
+是的。 2 到 13 的任何数字引脚都可以工作，模拟引脚 A0-A5 也可以读取按钮。避免使用引脚 0 和 1：它们承载串口监视器。
 
-## What's next
+## 下一步
 
-A button is either on or off. Next, read a value **in between**: turn a [potentiometer knob](/learn/potentiometer-arduino/) and dim an LED smoothly.
+按钮要么打开，要么关闭。接下来，读取一个值 **之间**: 转一个 [电位器旋钮](/learn/potentiometer-arduino/) 并平稳地调暗 LED。

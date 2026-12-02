@@ -1,69 +1,69 @@
 ---
-title: Measure distance with Arduino and the HC-SR04 ultrasonic sensor
-description: How the HC-SR04 ultrasonic sensor measures distance with sound: wiring to an Arduino UNO, the pulseIn() code explained, and the math. Try it live in 3D.
-lead: Bats do it, parking sensors do it, and in fifteen minutes your Arduino will do it too — measure distance with sound you cannot hear. Drag the toy car in the 3D lab and watch the numbers change.
+title: 使用Arduino和HC-SR04超声波传感器测量距离
+description: HC-SR04 超声波传感器如何通过声音测量距离：连接到 Arduino UNO、pulseIn() 代码解释以及数学。尝试一下现场的 3D 效果。
+lead: 蝙蝠可以做到这一点，停车传感器可以做到这一点，十五分钟后您的 Arduino 也会做到这一点 - 用您听不到的声音测量距离。在 3D 实验台中拖动玩具车并观察数字的变化。
 kind: project
 project: distance
 number: 7
 level: Beginner
-build: 15 minutes
+build: 15 分钟
 order: 7
 image: distance-hero.jpg
-imageAlt: An Arduino UNO wired to an HC-SR04 ultrasonic distance sensor with a toy car in front of it
+imageAlt: Arduino UNO 连接到 HC-SR04 超声波距离传感器，前面有一辆玩具车
 og: distance-og.jpg
 date: 2026-10-29
 parts: [uno, usb, hcsr04, jumpers]
 related: [blink-an-led, what-is-a-breadboard]
 ---
-# Measure distance
+# 测量距离
 
-## What you will build
+## 你将构建什么
 
-The Arduino sends out a burst of ultrasound, listens for the echo, and prints the distance in centimetres to the Serial Monitor — about seven times a second. It is the heart of every robot that avoids walls and every car that beeps when you reverse.
+Arduino 发出一阵超声波，监听回声，然后将距离（以厘米为单位）打印到串口监视器 - 大约每秒七次。它是每个避开墙壁的机器人和每辆倒车时发出蜂鸣声的汽车的核心。
 
-## How ultrasound measures distance
+## 超声波如何测量距离
 
-The HC-SR04 has two round "eyes": one is a tiny **speaker** (the transmitter, T), the other a **microphone** (the receiver, R). They work at **40 kHz** — far too high for people to hear.
+HC-SR04 有两个圆形“眼睛”：一个是小眼睛 **扬声器** （发射机，T），另一个 **麦克风** （接收者，R）。他们工作于 **40kHz** ——太高了，人们听不到。
 
-1. The Arduino sends a short **10 µs pulse** to the **TRIG** pin.
-2. The sensor answers by sending eight bursts of 40 kHz sound.
-3. It then holds its **ECHO** pin HIGH until the sound bounces off something and comes back.
-4. The Arduino measures **how long ECHO stayed HIGH**. That time is the distance.
+1. Arduino 发送一个短信号 **10微秒脉冲** 到 **TRIG** 别针。
+2. 传感器通过发送八次 40 kHz 声音来做出响应。
+3. 然后它保持其 **ECHO** 引脚高，直到声音从某物反弹回来。
+4. Arduino 测量 **ECHO 保持高电平多长时间**。那个时间就是距离。
 
-![Close-up of the HC-SR04 sensor sending a pulse toward the toy car](img/distance-close.jpg "The sound goes out, bounces off the car and comes back.")
+![HC-SR04 传感器向玩具车发送脉冲的特写](img/distance-close.jpg "声音消失，从汽车上弹回，然后又回来。")
 
-## The math: from microseconds to centimetres
+## 数学：从微秒到厘米
 
-Sound travels at about **343 metres per second** at room temperature — that is 0.0343 cm per microsecond.
+声音的传播速度约为 **每秒343米** 在室温下——即每微秒 0.0343 厘米。
 
-The echo time covers the trip **there and back**, so we divide by two:
+回波时间覆盖行程 **那里和回来**，所以我们除以二：
 
-| Step | Formula |
+| 步 | 公式 |
 |---|---|
-| Distance sound travelled | time × 0.0343 cm/µs |
-| Distance to the object | time × 0.0343 ÷ 2 |
-| Simplified | time ÷ 58 |
+| 声音传播的距离 | 时间×0.0343厘米/微秒 |
+| 到物体的距离 | 时间 × 0.0343 ÷ 2 |
+| 简化版 | 时间 ÷ 58 |
 
-So an echo that lasts **1740 µs** means 1740 ÷ 58 = **30 cm**.
+所以一个持续的回声 **1740 µs** 意味着 1740 ÷ 58 = **30厘米**.
 
-> **Did you know?** Sound is about 0.6 m/s faster for every 1 °C warmer. For precise work, measure the temperature too — try combining this with the TMP36 project.
+> **你知道吗？** 每升高 1 °C，声音的速度就会加快约 0.6 m/s。为了进行精确的工作，还可以测量温度 - 尝试将其与 TMP36 项目结合起来。
 
-## The wiring
+## 接线方式
 
-The HC-SR04 has four pins. No breadboard needed: four jumper wires go straight from the sensor to the UNO.
+HC-SR04 有四个引脚。无需面包板：四根跳线直接从传感器连接到 UNO。
 
-| Sensor pin | Goes to | What it does |
+| 传感器引脚 | 前往 | 它的作用 |
 |---|---|---|
-| VCC | 5V | Power for the sensor |
-| TRIG | Pin 9 | The Arduino starts a measurement |
-| ECHO | Pin 10 | The sensor reports the echo time |
-| GND | GND | The return path for current |
+| VCC | 5V | 传感器电源 |
+| TRIG | 引脚 9 | Arduino 开始测量 |
+| ECHO | 引脚 10 | 传感器报告回波时间 |
+| GND | GND | 电流返回路径 |
 
-![Schematic of the distance sensor wired to the Arduino](img/distance-schematic.png "The schematic from the 3D lab's Wiring tab.")
+![连接到 Arduino 的距离传感器示意图](img/distance-schematic.png "3D 实验台接线选项卡中的原理图。")
 
-> **Warning:** Swap VCC and GND and the sensor can be damaged. In our 3D lab it burns — try it safely there first.
+> **警告：** 交换 VCC 和 GND 可能会损坏传感器。在我们的 3D 实验台中它会燃烧 - 首先在那里安全地尝试。
 
-## The code, line by line
+## 代码，一行一行
 
 ```cpp
 const int TRIG = 9;
@@ -76,10 +76,10 @@ void setup() {
 }
 
 void loop() {
-  digitalWrite(TRIG, HIGH);       // a 10 µs pulse starts a measurement
+  digitalWrite(TRIG, HIGH);       // 用 10 µs 脉冲触发一次测量
   delayMicroseconds(10);
   digitalWrite(TRIG, LOW);
-  long echo = pulseIn(ECHO, HIGH); // how long the echo took, in µs
+  long echo = pulseIn(ECHO, HIGH); // 回波高电平的持续时间，单位为 µs
   long cm = echo / 58;
   Serial.print(cm);
   Serial.println(" cm");
@@ -87,56 +87,56 @@ void loop() {
 }
 ```
 
-- **`const int TRIG = 9;`** gives pin numbers a name, so the code reads like English and a pin change is one edit.
-- **`pinMode(TRIG, OUTPUT)`** — the Arduino drives TRIG. **`pinMode(ECHO, INPUT)`** — the sensor drives ECHO, the Arduino only listens.
-- **`digitalWrite(TRIG, HIGH); delayMicroseconds(10); digitalWrite(TRIG, LOW);`** makes the 10 µs trigger pulse. `delayMicroseconds` is like `delay`, but a thousand times finer.
-- **`pulseIn(ECHO, HIGH)`** waits for ECHO to go HIGH, times how long it stays HIGH, and returns that time in microseconds.
-- **`echo / 58`** turns the time into centimetres (see the math above). `long` is used because the time can be bigger than an `int` holds.
-- **`delay(150)`** gives the old echoes time to fade before the next measurement.
+- **`const int TRIG = 9;`** 为引脚编号命名，因此代码读起来像英语，并且引脚更改就是一次编辑。
+- **`pinMode(TRIG, OUTPUT)`** — Arduino 驱动 TRIG。 **`pinMode(ECHO, INPUT)`** — 传感器驱动 ECHO，Arduino 仅监听。
+- **`digitalWrite(TRIG, HIGH); delayMicroseconds(10); digitalWrite(TRIG, LOW);`** 产生 10 µs 触发脉冲。 `delayMicroseconds` 就像 `delay`，但精细一千倍。
+- **`pulseIn(ECHO, HIGH)`** 等待 ECHO 变为高电平，计算它保持高电平的时间，并以微秒为单位返回该时间。
+- **`echo / 58`** 将时间转换为厘米（参见上面的数学）。 `long` 使用是因为时间可能大于 `int` 成立。
+- **`delay(150)`** 为旧回波在下一次测量之前提供消退时间。
 
-## Common mistakes
+## 常见错误
 
-- **Readings of 0 or very large numbers.** Nothing is in range (2 cm to 4 m), the surface is soft (cloth absorbs sound), or it is at a steep angle.
-- **TRIG and ECHO swapped.** The code triggers the wrong pin and `pulseIn` waits forever. Check the table above.
-- **Measuring too fast.** Without the `delay`, an old echo can be mistaken for a new one.
+- **读数为 0 或非常大的数字。** 范围内没有任何物体（2 cm 至 4 m）、表面柔软（布料吸收声音）或处于陡峭角度。
+- **TRIG 和 ECHO 交换了。** 该代码触发了错误的引脚并且 `pulseIn` 永远等待。检查上表。
+- **测量速度太快。** 如果没有 `delay`，旧的回声可能会被误认为是新的。
 
-## Try these challenges
+## 进阶练习
 
-1. Print **"Too close!"** when the distance is under 10 cm.
-2. Show the distance in **inches** too (divide the echo time by 148).
-3. Add an LED that lights when something is closer than 20 cm — that's a parking sensor. Then compare with the **Parking sensor** project in the 3D lab.
+1. 打印 **“太近了！”** 当距离小于10厘米时。
+2. 显示距离 **英寸** 也是（将回波时间除以 148）。
+3. 添加一个 LED，当物体距离小于 20 厘米时该 LED 会亮起——这就是停车传感器。然后与 **停车传感器** 3D 实验台中的项目。
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? What does the Arduino measure to know the distance?
-- How long the ECHO pin stays HIGH *
-- How loud the echo is
-- The voltage on the TRIG pin
-= The longer the sound takes to come back, the longer ECHO stays HIGH — and the farther the object is.
-? Why do we divide the echo time by 58 to get centimetres?
-- Sound takes about 58 µs to go 1 cm and come back *
-- The sensor counts in 58ths of a second
-- 58 is the speed of sound in cm/s
-= 343 m/s is 0.0343 cm/µs; there and back is 2 cm per centimetre of distance: 2 ÷ 0.0343 ≈ 58 µs.
-? How long is the trigger pulse the Arduino sends?
-- 10 microseconds *
-- 10 milliseconds
-- 1 second
-= digitalWrite HIGH, delayMicroseconds(10), digitalWrite LOW: a 10 µs pulse starts each measurement.
+? Arduino 通过测量什么来了解距离？
+- ECHO 引脚保持高电平多长时间 *
+- 回声有多大
+- TRIG 引脚上的电压
+= 声音返回的时间越长，ECHO 保持高电平的时间就越长，物体距离就越远。
+? 为什么我们要将回波时间除以 58 来得到厘米？
+- 声音传播 1 厘米并返回大约需要 58 µs *
+- 传感器的计数时间为 58 秒
+- 58 是声速，单位为 cm/s
+= 343 m/s 为 0.0343 cm/μs；那里和后面每厘米的距离为 2 厘米：2 ÷ 0.0343 ≈ 58 µs。
+? Arduino发送的触发脉冲有多长？
+- 10微秒 *
+- 10毫秒
+- 1秒
+= digitalWrite 高电平、delayMicroseconds(10)、digitalWrite 低电平：10 µs 脉冲启动每次测量。
 :::
 
-## Questions people ask
+## 常见问题
 
-### How far can the HC-SR04 measure?
-About 2 cm to 400 cm. Closer than 2 cm the echo returns before the sensor is ready to listen.
+### HC-SR04 可以测量多远？
+约2厘米至400厘米。距离小于 2 厘米时，回声会在传感器准备好监听之前返回。
 
-### Does it work on a 3.3 V board?
-The classic HC-SR04 needs 5 V. For 3.3 V boards look for the HC-SR04P, or use a level shifter on ECHO.
+### 它可以在 3.3 V 板上工作吗？
+经典的 HC-SR04 需要 5 V。对于 3.3 V 板，请寻找 HC-SR04P，或在 ECHO 上使用电平转换器。
 
-### Why divide by 58?
-Because sound needs about 58 µs to go 1 cm and come back (29 µs each way).
+### 为什么要除以58？
+因为声音需要大约 58 µs 才能传播 1 厘米并返回（单程 29 µs）。
 
-## What's next
+## 下一步
 
-Combine sensing and control: use the distance to light a traffic light in the **Parking sensor** project, or learn exactly [how the breadboard joins your parts](/learn/what-is-a-breadboard/).
+结合传感和控制：利用距离来点亮交通灯 **停车传感器** 项目，或准确学习 [面包板如何连接您的零件](/learn/what-is-a-breadboard/).

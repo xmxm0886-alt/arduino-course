@@ -1,77 +1,77 @@
 ---
-title: Arduino piano with 8 buttons and a buzzer — INPUT_PULLUP explained
-description: Build an 8-key Arduino piano: buttons with INPUT_PULLUP (no resistors), a for loop that scans the keys, and tone() on a buzzer. Try it live in 3D.
-lead: Eight buttons, one buzzer, zero resistors — and you can play Do Re Mi. This project shows the trick that saves you a resistor on every button, and how one short loop can watch many inputs at once.
+title: 带有 8 个按钮和一个蜂鸣器的 Arduino 钢琴 — INPUT_PULLUP 解释
+description: 构建一个 8 键 Arduino 钢琴：带有 INPUT_PULLUP 的按钮（无电阻）、扫描琴键的 for 循环以及蜂鸣器上的tone()。尝试一下现场的 3D 效果。
+lead: 八个按钮、一个蜂鸣器、零电阻 — 您就可以玩 Do Re Mi。该项目展示了在每个按钮上节省一个电阻的技巧，以及一个短循环如何同时监视多个输入。
 kind: project
 project: piano
 number: 9
 level: Intermediate
-build: 20 minutes
+build: 20 分钟
 order: 9
 image: piano-hero.jpg
-imageAlt: An Arduino UNO wired to eight push buttons in a row and a passive buzzer on a breadboard, like a little keyboard
+imageAlt: Arduino UNO 连接到面包板上的八个连续按钮和无源蜂鸣器，就像一个小键盘
 og: piano-og.jpg
 date: 2026-10-29
 parts: [uno, usb, breadboard, button, buzzer, jumpers]
 related: [pull-up-pull-down-resistors, push-button-arduino, play-a-tune-buzzer-arduino, how-a-push-button-works]
 ---
-# Mini piano
+# 迷你钢琴
 
-## What you will build
+## 你将构建什么
 
-A row of **eight buttons** that work like piano keys, and a buzzer. Press a key and its note plays for as long as you hold it; let go and it stops. The eight keys play one octave of the C major scale — **Do, Re, Mi, Fa, Sol, La, Ti, Do** — and the serial monitor prints the name of each note you play.
+一排 **八个按钮** 其工作原理类似于钢琴键和蜂鸣器。按下一个键，只要按住它，就会播放其音符；放手它就会停止。八个键演奏 C 大调音阶的一个八度 — **Do、Re、Mi、Fa、Sol、La、Ti、Do** — 并且串口监视器会打印您弹奏的每个音符的名称。
 
-Musical keyboards, keypads on alarm panels and the buttons on arcade machines all do what this sketch does: **scan many inputs, find the one that is pressed, react**.
+音乐键盘、警报面板上的键盘和街机上的按钮都执行此程序的功能： **扫描多个输入，找到被按下的那个，做出反应**.
 
-## How it works
+## 它是如何运作的
 
-In the [push button project](/learn/push-button-arduino/), each button needed a 10 kΩ pull-down resistor. Eight buttons would need eight resistors. The UNO has a shortcut built in: every pin has its own **pull-up resistor** inside the chip that you can switch on in code with **`INPUT_PULLUP`**.
+在 [按钮项目](/learn/push-button-arduino/)，每个按钮需要一个 10 kΩ 的下拉电阻。八个按钮需要八个电阻。 UNO 有一个内置的快捷方式：每个引脚都有自己的 **上拉电阻** 在芯片内部，您可以通过代码打开它 **`INPUT_PULLUP`**.
 
-- **Key not pressed:** the internal pull-up (about 20–50 kΩ; our lab uses 35 kΩ) holds the pin at **5 V**. It reads **HIGH**.
-- **Key pressed:** the button joins the pin straight to **GND**. It reads **LOW**.
+- **未按下按键：** 内部上拉电阻（大约 20–50 kΩ；我们的实验室使用 35 kΩ）将引脚保持在 **5 V**。上面写着 **HIGH**.
+- **按下按键：** 该按钮直接将销钉连接到 **GND**。上面写着 **LOW**.
 
-So the logic is "upside down": **pressed = LOW**. The current through the pull-up while you press is tiny: 5 V ÷ 35 kΩ ≈ **0.14 mA**. More in [pull-up and pull-down resistors](/learn/pull-up-pull-down-resistors/).
+所以逻辑是“颠倒”的： **按下 = 低**。按下时通过上拉电阻的电流很小：5 V ÷ 35 kΩ ≈ **0.14毫安**。更多内容请参见 [上拉和下拉电阻](/learn/pull-up-pull-down-resistors/).
 
-Each key has its own pin and its own note:
+每个按键都有自己的引脚和注释：
 
-| Key | Pin | Note | Frequency |
+| 钥匙 | 别针 | 笔记 | 频率 |
 |---|---|---|---|
-| 1 | 2 | Do (C) | 262 Hz |
-| 2 | 3 | Re (D) | 294 Hz |
-| 3 | 4 | Mi (E) | 330 Hz |
-| 4 | 5 | Fa (F) | 349 Hz |
-| 5 | 6 | Sol (G) | 392 Hz |
-| 6 | 7 | La (A) | 440 Hz |
-| 7 | 8 | Ti (B) | 494 Hz |
-| 8 | 9 | Do (high C) | 523 Hz |
+| 1 | 2 | 做（C） | 262赫兹 |
+| 2 | 3 | 红色的） | 294赫兹 |
+| 3 | 4 | 米 (E) | 330赫兹 |
+| 4 | 5 | 法（女） | 349赫兹 |
+| 5 | 6 | 索尔 (G) | 392赫兹 |
+| 6 | 7 | 拉（A） | 440赫兹 |
+| 7 | 8 | 钛（B） | 494赫兹 |
+| 8 | 9 | 做（高C） | 523赫兹 |
 
-The last Do is twice the first (262 × 2 ≈ 523): one octave higher.
+最后一个 Do 是第一个的两倍 (262 × 2 ≈ 523)：高一个八度。
 
-![Close-up of the eight push buttons in a row across the breadboard's middle gap](img/piano-close.jpg "Each key joins its pin to the ground rail while you hold it.")
+![面包板中间间隙上连续的八个按钮的特写](img/piano-close.jpg "当您握住每个钥匙时，会将其销钉连接到接地导轨。")
 
-## The wiring
+## 接线方式
 
-The buttons sit across the breadboard's middle gap in a row, starting in columns **1, 4, 7, 10, 13, 16, 19 and 22**. Each button spans its own column and the column two to the right (so the first spans columns 1 and 3).
+这些按钮从面包板的中间间隙排成一排，从列开始 **1、4、7、10、13、16、19 和 22**。每个按钮跨越其自己的列和右侧第二列（因此第一个按钮跨越第 1 列和第 3 列）。
 
-1. Push the eight buttons in across the gap, one at each of those columns.
-2. Jumper wire from **GND → the top − rail** (at column 2). Now the whole rail is ground.
-3. For each key: a wire from its **pin** to the top of its **first column** — pin 2 → 1a, pin 3 → 4a, pin 4 → 7a, pin 5 → 10a, pin 6 → 13a, pin 7 → 16a, pin 8 → 19a, pin 9 → 22a.
-4. For each key: a short wire from the **− rail** down to the top of its **second column** — 3a, 6a, 9a, 12a, 15a, 18a, 21a, 24a.
-5. Push the **buzzer** in with its **+** leg in **26b** and its other leg in **29b**.
-6. Jumper wires: **pin 10 → 26a**, **29a → GND**.
+1. 将八个按钮推入间隙，每一列都有一个按钮。
+2. 跳线从 **GND → 顶部 − 导轨** （第 2 栏）。现在整个铁轨都已磨平。
+3. 对于每个键：从其上引出一根电线 **别针** 到其顶部 **第一栏** — 引脚 2 → 1a、引脚 3 → 4a、引脚 4 → 7a、引脚 5 → 10a、引脚 6 → 13a、引脚 7 → 16a、引脚 8 → 19a、引脚 9 → 22a。
+4. 对于每个键：从 **− 铁路** 到其顶部 **第二栏** — 3a, 6a, 9a, 12a, 15a, 18a, 21a, 24a.
+5. 推 **蜂鸣器** 与它的 **+** 腿伸进去 **26b** 和它的另一条腿 **29b**.
+6. 跳线： **引脚 10 → 26a**, **29a → 接地**.
 
-| Part pin | Goes to | What it does |
+| 零件销 | 前往 | 它的作用 |
 |---|---|---|
-| Each key, first column | Pins 2–9 | The pin that reads that key |
-| Each key, second column | Top − rail → GND | Pressing pulls the pin LOW |
-| Buzzer + | Pin 10 | Plays the note with tone() |
-| Buzzer − | GND | The return path |
+| 每个键，第一列 | 引脚 2–9 | 读取该密钥的引脚 |
+| 每个键，第二列 | 顶部 - 导轨 → GND | 按下将引脚拉至低电平 |
+| 蜂鸣器+ | 引脚 10 | 用tone()来播放音符 |
+| 蜂鸣器 - | GND | 返回路径 |
 
-![Schematic of the mini piano: eight buttons from D2–D9 to GND, and D10 to the buzzer](img/piano-schematic.png "The schematic from the 3D lab's Wiring tab.")
+![迷你钢琴原理图：D2-D9到GND，D10到蜂鸣器的八个按钮](img/piano-schematic.png "3D 实验台接线选项卡中的原理图。")
 
-> **Tip:** No resistors on the keys — `INPUT_PULLUP` is doing that job inside the chip. If you forget it in the code, the keys float and the piano plays random notes.
+> **提示：** 按键上没有电阻器 — `INPUT_PULLUP` 正在芯片内部完成这项工作。如果您在代码中忘记了它，琴键就会浮动，钢琴会随机播放音符。
 
-## The code, line by line
+## 代码，一行一行
 
 ```cpp
 const int BUZZER = 10;
@@ -88,7 +88,7 @@ void setup() {
 void loop() {
   int down = -1;
   for (int i = 0; i < 8; i++) {
-    if (digitalRead(KEYS[i]) == LOW) down = i;   // pressed keys read LOW
+    if (digitalRead(KEYS[i]) == LOW) down = i;   // 按下时读取为低电平
   }
   if (down != playing) {
     playing = down;
@@ -101,63 +101,63 @@ void loop() {
 }
 ```
 
-- **Three arrays in step:** key *i* is on pin `KEYS[i]`, plays `NOTES[i]` and is called `NAMES[i]`. `const char*` is how C++ stores a list of words.
-- **`int playing = -1;`** remembers which key is sounding. **−1** means "none" — a number that can never be a real key.
-- **`for (…) pinMode(KEYS[i], INPUT_PULLUP);`** switches on the internal pull-up on all eight pins in one line.
-- **The scan:** `down` starts at −1; the loop checks every key, and any key that reads **LOW** is pressed, so `down = i`. If two keys are held, the higher one wins, because it is checked last.
-- **`if (down != playing)`** — only act when something *changes*, just like the button project. Otherwise `tone()` would restart thousands of times a second.
-- **`noTone(BUZZER)`** stops the sound when no key is down.
-- **`tone(BUZZER, NOTES[playing])`** — with no duration, the note plays until the next `tone()` or `noTone()`. That is why it lasts as long as you hold the key.
+- **步骤三个数组：** 钥匙 *i* 已在引脚上 `KEYS[i]`, 播放 `NOTES[i]` 并被称为 `NAMES[i]`. `const char*` 是 C++ 存储单词列表的方式。
+- **`int playing = -1;`** 记住哪个键正在响起。 **−1** 意思是“无”——一个永远不可能成为真正密钥的数字。
+- **`for (…) pinMode(KEYS[i], INPUT_PULLUP);`** 打开一根线上所有八个引脚上的内部上拉。
+- **扫描：** `down` 从-1开始；循环检查每个键以及读取的任何键 **LOW** 被按下，所以 `down = i`。如果持有两个键，则较大的一个获胜，因为它是最后检查的。
+- **`if (down != playing)`** — 仅在某事发生时才采取行动 *变化*，就像按钮项目一样。否则 `tone()` 每秒会重新启动数千次。
+- **`noTone(BUZZER)`** 当没有按下任何键时停止声音。
+- **`tone(BUZZER, NOTES[playing])`** — 没有持续时间，音符会一直播放到下一个 `tone()` 或者 `noTone()`。这就是为什么只要你握住钥匙，它就会持续存在。
 
-## Common mistakes
+## 常见错误
 
-- **Notes play by themselves.** `INPUT_PULLUP` is missing (plain `INPUT`), so the pins float. Use `INPUT_PULLUP`.
-- **A key plays all the time.** That button is not across the gap, or both its wires are on the same side of it. The pin and the rail must go to *different* columns of the button.
-- **No key works.** The − rail is not wired to GND. One wire from GND to the rail is all it takes.
-- **Notes are in the wrong order.** A key wire is on the wrong pin. Pin 2 is Do; count up from there.
-- **The note never stops.** The `noTone()` line is missing or `playing` is never reset to −1.
+- **音符自行演奏。** `INPUT_PULLUP` 缺失（简单的 `INPUT`），所以引脚浮动。使用 `INPUT_PULLUP`.
+- **一个键一直播放。** 该按钮没有跨过间隙，或者它的两条电线都在其同一侧。销钉和导轨必须连接到 *不同的* 按钮的列。
+- **没有钥匙工作。** − 轨未连接至 GND。只需一根电线从 GND 到导轨即可。
+- **注释顺序错误。** 钥匙线插错了引脚。引脚 2 为 Do；从那里开始计数。
+- **笔记永远不会停止。** 这 `noTone()` 线路缺失或 `playing` 永远不会重置为-1。
 
-## Try these challenges
+## 进阶练习
 
-1. Shift every note up an octave: double the numbers in `NOTES[]`.
-2. Make the lowest key win instead of the highest (hint: stop the scan with `break;` at the first pressed key).
-3. Light the board's L LED on pin 13 while any key is down.
-4. In the 3D lab, turn sound on in the toolbar and press the keys in 3D. Can you play "Ode to Joy" from the [tune project](/learn/play-a-tune-buzzer-arduino/)? It starts Mi Mi Fa Sol.
+1. 将每个音符向上移动一个八度：将数字加倍 `NOTES[]`.
+2. 让最低键获胜而不是最高键（提示：停止扫描 `break;` 在第一次按下的键）。
+3. 当任意键按下时，点亮板的引脚 13 上的 L LED。
+4. 在 3D 实验台中，打开工具栏中的声音并按 3D 中的按键。可以播放《欢乐颂》吗 [调整项目](/learn/play-a-tune-buzzer-arduino/)？它开始Mi Mi Fa Sol。
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? With INPUT_PULLUP, what does a pressed button read?
+? 使用 INPUT_PULLUP，按下的按钮会读取什么？
 - HIGH
 - LOW *
 - 1023
-= The pull-up holds the pin HIGH; pressing joins it to GND, so it reads LOW.
-? Why does this circuit need no resistors on the buttons?
-- The buttons have resistors inside
-- The UNO's own pull-up resistors are switched on with INPUT_PULLUP *
-- The buzzer limits the current
-= Each pin has a pull-up of about 20–50 kΩ inside the chip.
-? What does playing = -1 mean in this sketch?
-- The highest key
-- The volume is off
-- No key is being played *
-= −1 cannot be a real key number (0–7), so it safely means "none".
+= 上拉使引脚保持高电平；按下将其连接至 GND，因此读数为低电平。
+? 为什么这个电路的按钮上不需要电阻？
+- 按钮内部有电阻
+- UNO自带的上拉电阻通过INPUT_PULLUP打开 *
+- 蜂鸣器限制电流
+= 每个引脚在芯片内部都有一个大约 20-50 kΩ 的上拉电阻。
+? 在这个程序中，playing = -1 是什么意思？
+- 最高键
+- 音量已关闭
+- 没有弹奏任何琴键 *
+= −1 不可能是真正的关键数字 (0–7)，因此它安全地表示“无”。
 :::
 
-## Questions people ask
+## 常见问题
 
-### What is INPUT_PULLUP on Arduino?
-It is a pin mode that turns on a resistor inside the chip, connecting the pin to 5 V. The pin then reads HIGH when nothing is connected and LOW when a button joins it to GND — no external resistor needed.
+### Arduino 上的 INPUT_PULLUP 是什么？
+这是一种引脚模式，可打开芯片内部的电阻，将引脚连接到 5V。当未连接任何设备时，引脚读数为高电平，当按钮将其连接到 GND 时，引脚读数为低电平——无需外部电阻。
 
-### How many buttons can an Arduino UNO read?
-One per pin: up to 18 if you use D2–D13 and A0–A5 as digital inputs (keep D0 and D1 free for the serial monitor). For more, use a button matrix or a shift register.
+### Arduino UNO 可以读取多少个按钮？
+每个引脚一个：如果使用 D2–D13 和 A0–A5 作为数字输入，则最多 18 个（为串口监视器保留 D0 和 D1）。如需更多信息，请使用按钮矩阵或移位寄存器。
 
-### Can the Arduino piano play two notes at once?
-Not with one buzzer and `tone()`: it plays one frequency at a time. In this sketch the highest pressed key wins.
+### Arduino钢琴可以同时弹奏两个音符吗？
+不是用一个蜂鸣器和 `tone()`：一次播放一个频率。在此程序中，按下最高的键获胜。
 
-### Why is the logic inverted with a pull-up?
-Because the resistor holds the pin HIGH when idle, and the button pulls it LOW. Just remember: with `INPUT_PULLUP`, **LOW means pressed**.
+### 为什么上拉逻辑相反？
+因为电阻器在空闲时将引脚保持在高电平，而按钮将其拉低。只要记住：与 `INPUT_PULLUP`, **低表示按下**.
 
-## What's next
+## 下一步
 
-You have mastered inputs and sound. Next, make something **move**: drive a DC motor with a transistor in the [motor project](/learn/dc-motor-transistor-arduino/).
+您已经掌握了输入和声音。接下来，做点什么 **移动**：驱动带有晶体管的直流电机 [电机项目](/learn/dc-motor-transistor-arduino/).

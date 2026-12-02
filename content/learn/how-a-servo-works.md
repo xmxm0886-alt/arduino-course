@@ -1,73 +1,73 @@
 ---
-title: How a servo works: SG90 pulses, angles and Arduino code explained
-description: How an SG90 micro servo turns to any angle from 0° to 180°: what's inside, the 20 ms pulses, its three wires and the Servo library code. Try it live in 3D.
-lead: Tell a servo "90°" and it goes there — and stays there, even if you push it. Here's the clever little loop inside, and the pulses your Arduino sends to steer it.
+title: 舵机工作原理：SG90 脉冲、角度和 Arduino 代码说明
+description: SG90 微型伺服电机如何转动到 0° 到 180° 的任意角度：内部结构、20 毫秒脉冲、三根电线和伺服库代码。尝试一下现场的 3D 效果。
+lead: 告诉舵机“90°”，它就会到达那里，并保持在那里，即使你推动它。这是内部巧妙的小循环，以及 Arduino 发送的脉冲来引导它。
 kind: component
 level: Beginner
 order: 114
 image: servo-3d.jpg
-imageAlt: An SG90 micro servo with its horn on top and its brown, red and orange lead, shown alone in the 3D lab
+imageAlt: SG90 微型伺服系统，其喇叭位于顶部，其棕色、红色和橙色引线，在 3D 实验台中单独显示
 og: servo-part-og.jpg
 date: 2026-10-29
 parts: [uno, usb, jumpers, servo]
 related: [servo-motor-arduino, pwm-explained-analogwrite, dc-motor-explained, 28byj-48-stepper-motor-uln2003]
 ---
-# How a servo works
+# 伺服系统的工作原理
 
-## What it is
+## 它是什么
 
-A servo is a motor that knows **where it is**. Ask it for an angle from **0° to 180°**, and it turns there and holds. The one in our kits is the **SG90 micro servo**: a 9 g plastic box with a white arm on top (the *horn*) and a three-wire lead — **brown** GND, **red** 5 V, **orange** signal.
+伺服电机是一种知道 **它在哪里**。询问它的角度 **0°至180°**，然后它转向那里并保持。我们的套件中的那个是 **SG90微型伺服**： 9 克塑料盒，顶部有一个白色臂（ *喇叭*）和三线引线 — **棕色的** 接地， **红色的** 5 V, **橙子** 信号。
 
-Servos steer model cars, move robot arms, open little doors and point needles on gauges. [See it in 3D](/#/components/servo).
+伺服系统可以驾驶模型汽车、移动机器人手臂、打开小门以及将指针指向仪表。 [以 3D 方式观看](/#/components/servo).
 
-## How it works inside
+## 内部如何运作
 
-Open one up and you find four things:
+打开其中一个，你会发现四件事：
 
-1. A tiny **DC motor**, spinning fast.
-2. A row of **gears**, slowing it down and making it strong.
-3. A **potentiometer** (a knob) fixed to the output shaft — it reports the current angle.
-4. A small **control chip**.
+1. 一个小小的 **直流电机**，快速旋转。
+2. 一排 **齿轮**，减慢它的速度并使其变得更强。
+3. A **电位器** （旋钮）固定在输出轴上 - 它报告当前角度。
+4. 一个小 **控制芯片**.
 
-The chip compares *where the arm is* (from the potentiometer) with *where you asked it to be* (from the signal). Too far left? Drive the motor right. Too far right? Drive it left. Just right? Stop. That loop runs all the time, which is why a servo pushes back when you try to turn its arm by hand.
+芯片比较 *手臂在哪里* （来自电位计） *你要求的地方* （来自信号）。太左了？向右驱动电机。太远了吧？向左行驶。正好？停止。这个循环一直在运行，这就是为什么当你试图用手转动舵机臂时，舵机会向后推。
 
-## The signal: pulses every 20 ms
+## 信号：每 20 ms 脉冲一次
 
-The orange wire gets one **pulse every 20 ms** (50 times a second). The **width** of the pulse is the angle. Our 3D lab uses the same numbers as the Arduino Servo library:
+橙色线得到一根 **每 20 毫秒脉冲一次** （每秒 50 次）。这 **宽度** 脉冲的角度。我们的 3D 实验台使用与 Arduino 伺服库相同的数字：
 
-| Pulse width | Angle |
+| 脉冲宽度 | 角度 |
 |---|---|
-| 544 µs (about 0.5 ms) | 0° |
-| about 1472 µs (≈ 1.5 ms) | 90°, the middle |
-| 2400 µs (2.4 ms) | 180° |
+| 544微秒（约0.5毫秒） | 0° |
+| 约 1472 µs（约 1.5 毫秒） | 90°，中间 |
+| 2400 微秒（2.4 毫秒） | 180° |
 
-Every extra 10.3 µs is about one more degree: (2400 − 544) ÷ 180 ≈ 10.3. You never have to make these pulses yourself — `servo.write(angle)` does it in the background.
+每增加 10.3 µs 大约就多一级：(2400 − 544) ÷ 180 ≈ 10.3。你永远不必自己制作这些脉冲 - `servo.write(angle)` 在后台执行。
 
-> **Did you know?** This is not the same as `analogWrite()`. PWM for an LED or motor changes the *share of time* a pin is on; a servo listens to the *exact width* of each pulse.
+> **你知道吗？** 这与 `analogWrite()`。 LED 或电机的 PWM 改变了 *时间份额* 引脚已打开；伺服听 *精确宽度* 每个脉冲。
 
-## Pins
+## 引脚
 
-| Wire | Goes to | What it does |
+| 金属丝 | 前往 | 它的作用 |
 |---|---|---|
-| Brown (GND) | GND | Ground |
-| Red (V+) | 5V | Power for the motor and chip |
-| Orange (SIG) | A digital pin (pin 9 here) | The pulses that set the angle |
+| 棕色（接地） | GND | 地面 |
+| 红色（V+） | 5V | 电机和芯片电源 |
+| 橙色 (SIG) | 数字引脚（此处为引脚 9） | 设置角度的脉冲 |
 
-## How to wire it to an Arduino
+## 如何将其连接到 Arduino
 
-No breadboard needed — three jumper wires go into the servo's plug:
+不需要面包板——三根跳线插入伺服器的插头：
 
-1. **Brown → GND**
-2. **Red → 5V**
-3. **Orange → pin 9**
+1. **棕色 → 接地**
+2. **红色→5V**
+3. **橙色 → 引脚 9**
 
-> **Warning:** Plug it in back to front (brown on 5 V, red on GND) and the servo can be damaged. In our 3D lab it burns. The servo also needs at least about 4.5 V — 3.3 V is not enough.
+> **警告：** 将其从后向前插入（棕色接 5 V，红色接 GND），伺服器可能会损坏。在我们的 3D 实验台中它会燃烧。伺服系统还需要至少 4.5 V 左右的电压 — 3.3 V 是不够的。
 
-::: 3d servo "Press Play and watch the horn sweep from 0° to 180° and back"
+::: 3d servo "按“播放”并观看喇叭从 0° 扫过至 180° 并返回"
 
-## Example code
+## 示例代码
 
-The sketch from the [servo project](/learn/servo-motor-arduino/):
+程序来自于 [伺服项目](/learn/servo-motor-arduino/):
 
 ```cpp
 #include <Servo.h>
@@ -92,50 +92,50 @@ void loop() {
 }
 ```
 
-- **`#include <Servo.h>`** brings in the Servo library, which makes the 20 ms pulses for you.
-- **`Servo arm;`** creates one servo and gives it a name.
-- **`arm.attach(9);`** — start sending pulses on pin 9.
-- **`arm.write(angle);`** — go to this angle, 0–180.
-- **`delay(15)`** gives the arm time to move 2° before the next step: 91 steps × 15 ms ≈ 1.4 s for a sweep. Make it smaller to sweep faster.
+- **`#include <Servo.h>`** 引入伺服库，为您生成 20 毫秒脉冲。
+- **`Servo arm;`** 创建一个伺服系统并为其命名。
+- **`arm.attach(9);`** — 开始在引脚 9 上发送脉冲。
+- **`arm.write(angle);`** — 转到这个角度，0–180。
+- **`delay(15)`** 给予手臂在下一步之前移动 2° 的时间：91 步 × 15 ms ≈ 1.4 s（扫描一次）。让它变小，扫得更快。
 
-## Common mistakes
+## 常见错误
 
-- **The servo jitters or the board resets.** A servo can draw a few hundred milliamps when it starts or is blocked. One SG90 on USB is fine; for several, use a separate 5 V supply with its GND joined to the Arduino's GND.
-- **`analogWrite()` stopped working on pin 10.** On the UNO the Servo library takes over the timer behind pins 9 and 10, so PWM on those pins stops.
-- **It won't go to exactly 0° or 180°.** Real servos differ a little. Use `arm.attach(9, min, max)` with your own pulse widths, or stay between 5° and 175°.
-- **Nothing moves.** Check the signal wire is on the pin named in `attach()`.
+- **伺服抖动或板复位。** 伺服系统在启动或阻塞时可以消耗几百毫安的电流。 USB 上的一个 SG90 就可以了；对于多个，请使用单独的 5 V 电源，并将其 GND 连接到 Arduino 的 GND。
+- **`analogWrite()` 引脚 10 停止工作。** 在 UNO 上，伺服库接管引脚 9 和 10 后面的计时器，因此这些引脚上的 PWM 停止。
+- **它不会精确地达到 0° 或 180°。** 真正的伺服系统略有不同。使用 `arm.attach(9, min, max)` 使用您自己的脉冲宽度，或保持在 5° 到 175° 之间。
+- **什么都没有动。** 检查信号线是否位于指定的引脚上 `attach()`.
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? What tells a servo which angle to go to?
-- The width of a pulse sent every 20 ms *
-- The voltage on the red wire
-- How many pulses it gets per second
-= About 0.5 ms means 0°, about 1.5 ms the middle, and 2.4 ms 180°.
-? Which servo wire goes to the Arduino pin?
-- Orange *
-- Red
-- Brown
-= Orange is the signal; red is 5 V and brown is GND.
-? What inside the servo tells it where its arm is?
-- A potentiometer on the output shaft *
-- A light sensor
-- The Arduino's clock
-= The control chip compares the potentiometer's angle with the one asked for.
+? 什么告诉舵机去哪个角度？
+- 每 20 ms 发送一个脉冲的宽度 *
+- 红线上的电压
+- 每秒获得多少个脉冲
+= 大约0.5毫秒表示0°，大约1.5毫秒表示中间，2.4毫秒表示180°。
+? 哪根伺服线连接到 Arduino 引脚？
+- 橙子 *
+- 红色的
+- 棕色的
+= 橙色为信号；红色为 5 V，棕色为 GND。
+? 舵机内部的什么东西告诉它手臂在哪里？
+- 输出轴上有一个电位器 *
+- 光传感器
+- Arduino 的时钟
+= 控制芯片将电位器的角度与要求的角度进行比较。
 :::
 
-## Questions people ask
+## 常见问题
 
-### Can a servo turn all the way round?
-A normal SG90 stops at 0° and 180°. A *continuous rotation* servo spins freely instead: `write(90)` stops it, values below and above set the direction and speed.
+### 舵机可以全程转动吗？
+正常的 SG90 停止在 0° 和 180°。一个 *连续旋转* 伺服电机自由旋转： `write(90)` 停止它，低于和高于的值设置方向和速度。
 
-### How many servos can an Arduino UNO control?
-The Servo library can drive up to 12 on a UNO. The limit in practice is power: give them their own 5 V supply.
+### 一个Arduino UNO可以控制多少个舵机？
+伺服库可以在 UNO 上驱动多达 12 个。实践中的限制是功率：给它们自己的 5 V 电源。
 
-### Does a servo need a resistor or transistor?
-No. Its own chip drives the motor; the Arduino only sends a small signal. Just mind the power when you use more than one.
+### 伺服系统需要电阻或晶体管吗？
+不会，自己的芯片驱动电机； Arduino 只发送一个小信号。使用多个时请注意功率。
 
-## Where it is used
+## 使用地点
 
-The servo sweeps in the [servo project](/learn/servo-motor-arduino/) and becomes a needle in the strength tester in the 3D lab. Need exact turns past 360°? Meet the [28BYJ-48 stepper](/learn/28byj-48-stepper-motor-uln2003/).
+伺服扫频 [伺服项目](/learn/servo-motor-arduino/) 并成为 3D 实验台强度测试仪中的一根针。需要 360° 以上的精确转弯吗？满足 [28BYJ-48步进机](/learn/28byj-48-stepper-motor-uln2003/).

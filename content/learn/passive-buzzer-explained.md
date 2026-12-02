@@ -1,83 +1,83 @@
 ---
-title: Passive buzzer explained — how tone() plays notes on Arduino
-description: How a passive piezo buzzer makes sound, active vs passive, the frequencies of musical notes, and Arduino code with tone() to play a tune. Try it in 3D.$
-lead: A buzzer is a small disc that clicks. Click it 440 times a second and you hear the note A — and suddenly your Arduino can play music, ring alarms and beep at you. Here is how a pin turns into a sound.
+title: 无源蜂鸣器解释——tone() 如何在 Arduino 上演奏音符
+description: 无源压电蜂鸣器如何发声、有源与无源、音符的频率以及使用tone() 播放乐曲的 Arduino 代码。尝试一下 3D 模式。$
+lead: 蜂鸣器是一个会发出咔哒声的小圆盘。每秒点击 440 次，您就会听到音符 A — 突然间您的 Arduino 就可以播放音乐、响起警报并向您发出蜂鸣声。以下是图钉如何变成声音的过程。
 kind: component
 level: Beginner
 order: 106
 image: buzzer-3d.jpg
-imageAlt: A 12 mm passive piezo buzzer in 3D, a small black cylinder with a + mark on top and two legs
+imageAlt: 3D 12 毫米无源压电蜂鸣器，顶部和两条腿上有 + 标记的黑色小圆柱体
 og: buzzer-part-og.jpg
 date: 2026-10-29
 parts: [buzzer, uno, breadboard, jumpers]
 related: [play-a-tune-buzzer-arduino, digital-vs-analog-arduino, pwm-explained-analogwrite, push-button-arduino]
 ---
-# The passive buzzer
+# 无源蜂鸣器
 
-## What it is
+## 它是什么
 
-A **passive piezo buzzer** is a small round speaker, 12 mm across, with two legs. It has no sound of its own: it **clicks each time its pin changes** between HIGH and LOW. Make the pin change fast and regularly, and the clicks join into a note. Arduino's `tone()` function does exactly that, at any frequency you ask for. [See it in 3D](/#/components/buzzer).
+A **无源压电蜂鸣器** 是一个小型圆形扬声器，直径 12 毫米，有两条腿。它没有自己的声音：它 **每次其引脚更改时都会点击** 在高和低之间。快速、定期地更换图钉，然后将咔哒声加入到音符中。Arduino的 `tone()` 函数正是按照您要求的任何频率执行此操作。 [以 3D 方式观看](/#/components/buzzer).
 
-## How it works inside
+## 内部如何运作
 
-Inside the black case is a thin metal disc with a layer of **piezo crystal** on it — a material that bends a tiny bit when a voltage is put across it. Every time the pin goes HIGH the disc bends one way; every time it goes LOW it springs back. Each bend pushes the air, and pushes in the air are sound.
+黑色外壳内部是一个薄薄的金属圆盘，上面有一层 **压电晶体** 它是一种在施加电压时会稍微弯曲的材料。每次引脚变为高电平时，圆盘都会向一个方向弯曲；每次它走低时都会反弹。每一个弯曲都推空气，推空气都是有声的。
 
-The **frequency** — how many times per second the pin flips — is the note you hear. More flips per second, higher note:
+这 **频率** - 针每秒翻转多少次 - 是您听到的音符。每秒翻转次数更多，音符更高：
 
-| Note | Frequency |
+| 笔记 | 频率 |
 |---|---|
-| C (Do) | 262 Hz |
-| D (Re) | 294 Hz |
-| E (Mi) | 330 Hz |
-| F (Fa) | 349 Hz |
-| G (Sol) | 392 Hz |
-| A (La) | 440 Hz |
-| B (Ti) | 494 Hz |
-| C (high Do) | 523 Hz |
+| C（做） | 262赫兹 |
+| D（重新） | 294赫兹 |
+| E（米） | 330赫兹 |
+| F（法） | 349赫兹 |
+| G（索尔） | 392赫兹 |
+| 一个（拉） | 440赫兹 |
+| B（钛） | 494赫兹 |
+| C（高剂量） | 523赫兹 |
 
-At 440 Hz one full HIGH-then-LOW wave takes 1 ÷ 440 ≈ **2.3 ms**. Double a frequency and you get the same note **one octave higher**: 440 Hz → 880 Hz.
+在 440 Hz 时，一个完整的先高后低波需要 1 ÷ 440 ≈ **2.3毫秒**。将频率加倍，你会得到相同的音符 **高一个八度**：440 赫兹 → 880 赫兹。
 
-> **Did you know?** A piezo disc passes almost no steady current — it is more like two plates with a crystal between them than a wire. That is why it can sit straight on a pin without a resistor.
+> **你知道吗？** 压电盘几乎不通过稳定电流——它更像是两个板，中间有一个晶体，而不是一根电线。这就是为什么它可以直接安装在引脚上而不需要电阻器。
 
-## Passive or active?
+## 被动还是主动？
 
-| | Passive (this one) | Active |
+| | 被动（这个） | 积极的 |
 |---|---|---|
-| Inside | Just the piezo disc | Disc plus its own oscillator |
-| With a steady HIGH | Silent (one click) | Beeps at its one fixed pitch |
-| Can play tunes | Yes, any frequency with `tone()` | No, only on/off |
+| 里面 | 只是压电盘 | 光盘加上自己的振荡器 |
+| 具有稳定的高 | 静音（一键点击） | 以固定音调发出蜂鸣声 |
+| 可以播放乐曲 | 是的，任何频率 `tone()` | 不，只有开/关 |
 
-If your buzzer beeps when you simply put 5 V on it, it is an active one.
+如果您在简单地施加 5 V 电压时蜂鸣器发出蜂鸣声，则表明蜂鸣器处于活动状态。
 
-## The pins
+## 引脚
 
-| Pin | What it does |
+| 别针 | 它的作用 |
 |---|---|
-| + | To a digital pin (marked + on top) |
-| − | To GND |
+| + | 至数字引脚（顶部标记为 +） |
+| − | 至接地端 |
 
-| Spec | Value |
+| 规格 | 数值 |
 |---|---|
-| Type | 12 mm passive piezo |
-| Range | about 100 Hz – 10 kHz |
+| 类型 | 12 毫米无源压电 |
+| 范围 | 约 100 Hz – 10 kHz |
 
-## How to wire it to an Arduino
+## 如何将其连接到 Arduino
 
-This is the wiring of the [play a tune project](/learn/play-a-tune-buzzer-arduino/):
+这是接线的 [播放曲子项目](/learn/play-a-tune-buzzer-arduino/):
 
-1. Push the buzzer into the breadboard. Its legs are about 7.6 mm apart, so they land three columns apart.
-2. **Pin 8** → the **+** leg.
-3. The **−** leg → **GND**.
+1. 将蜂鸣器推入面包板。它的腿相距约 7.6 毫米，因此它们相距三柱落地。
+2. **引脚 8** → 的 **+** 腿。
+3. 这 **−** 腿 → **GND**.
 
-Any digital pin works, not only the ~ pins — `tone()` makes its own fast signal.
+任何数字引脚都可以工作，不仅仅是 ~ 引脚 — `tone()` 发出自己的快速信号。
 
-## Example code
+## 示例代码
 
-The exact code of the tune project — it plays "Ode to Joy" from two arrays:
+曲调项目的确切代码 - 它从两个数组中播放“欢乐颂”：
 
 ```cpp
 const int BUZZER = 8;
-// "Ode to Joy" (Beethoven): E E F G G F E D C C D E E D D
+// 贝多芬《欢乐颂》：E E F G G F E D C C D E E D D
 const int NOTES[] = { 330, 330, 349, 392, 392, 349, 330, 294, 262, 262, 294, 330, 330, 294, 294 };
 const int BEATS[] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2 };
 const int COUNT = 15;
@@ -98,54 +98,54 @@ void loop() {
 }
 ```
 
-- **`NOTES[]`** holds each note's frequency in Hz; **`BEATS[]`** how many beats it lasts.
-- **`tone(BUZZER, NOTES[i], ms - 30)`** plays the note for a little less than its beat — the 30 ms gap keeps two equal notes from blurring into one.
-- **`delay(ms)`** waits for the beat; `tone()` itself does not wait.
-- To stop a note started without a duration, call **`noTone(BUZZER)`**.
+- **`NOTES[]`** 保存每个音符的频率（以 Hz 为单位）； **`BEATS[]`** 它持续了多少节拍。
+- **`tone(BUZZER, NOTES[i], ms - 30)`** 演奏音符的时间比其节拍稍短一些 - 30 毫秒的间隙可以防止两个相同的音符模糊成一个。
+- **`delay(ms)`** 等待节拍； `tone()` 本身并不等待。
+- 要停止在没有持续时间的情况下开始的注释，请调用 **`noTone(BUZZER)`**.
 
-::: 3d tune "Turn sound on in the toolbar and press Run to hear Ode to Joy"
+::: 3d tune "在工具栏中打开声音，然后按“运行”来收听《欢乐颂》"
 
-## Common mistakes
+## 常见错误
 
-- **Silence with `digitalWrite(8, HIGH)`.** A passive buzzer needs a *changing* signal. Use `tone()`.
-- **Notes run together.** Without a gap, two equal notes sound like one long one. Play each slightly shorter than its beat.
-- **A very quiet buzzer.** Very low notes (under about 100 Hz) are weak on a small piezo. Try 400–4000 Hz.
-- **Nothing in the 3D lab.** Sound is off by default — switch it on in the toolbar.
+- **沉默与 `digitalWrite(8, HIGH)`.** 无源蜂鸣器需要一个 *改变* 信号。使用 `tone()`.
+- **笔记一起运行。** 如果没有间隙，两个相等的音符听起来就像一个长音符。演奏每个比其节拍短一些的曲子。
+- **非常安静的蜂鸣器。** 非常低的音符（大约 100 Hz 以下）在小压电上很弱。尝试 400–4000 Hz。
+- **3D 实验台里什么也没有。** 声音默认关闭 - 在工具栏中将其打开。
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? What does tone(8, 440) do?
-- Puts 4.4 V on pin 8
-- Flips pin 8 on and off 440 times a second *
-- Waits 440 ms
-= The frequency is how many times a second the pin goes HIGH and LOW again.
-? You double a note's frequency. What do you hear?
-- The same note, one octave higher *
-- The same note, louder
-- A note one step lower
-= 440 Hz is A; 880 Hz is the A one octave up.
-? Why does a passive buzzer stay silent with a steady HIGH?
-- It is broken
-- It only clicks when the pin changes *
-- It needs 12 V
-= Steady voltage bends the disc once and holds it there: one click, then silence.
+? tone(8, 440) 的作用是什么？
+- 在引脚 8 上施加 4.4 V 电压
+- 每秒打开和关闭引脚 8 440 次 *
+- 等待 440 毫秒
+= 频率是指每秒引脚再次变为高电平和低电平的次数。
+? 您将音符的频率加倍。你听到什么？
+- 相同的音符，高一个八度 *
+- 同样的音符，更大声
+- 注释低一级
+= 440赫兹是A； 880 Hz 是 A 高一个八度。
+? 为什么无源蜂鸣器保持静音并保持稳定的高电平？
+- 它坏了
+- 仅当引脚更改时才会发出咔嗒声 *
+- 需要12V
+= 稳定电压使光盘弯曲一次并将其固定在那里：单击一下，然后静音。
 :::
 
-## Questions people ask
+## 常见问题
 
-### What is the difference between an active and a passive buzzer?
-An active buzzer has its own oscillator and beeps at one pitch when you give it power. A passive buzzer needs a changing signal, like `tone()`, but can play any note.
+### 有源蜂鸣器和无源蜂鸣器有什么区别？
+有源蜂鸣器有自己的振荡器，当您给它供电时，它会以一种音调发出蜂鸣声。无源蜂鸣器需要变化的信号，例如 `tone()`，但可以演奏任何音符。
 
-### Does a buzzer need a resistor on Arduino?
-A small passive piezo buzzer passes almost no current, so it is usually wired straight to the pin and GND. A magnetic (coil) buzzer is different and needs a transistor.
+### Arduino上的蜂鸣器需要电阻吗？
+小型无源压电蜂鸣器几乎不通过电流，因此通常直接连接到引脚和 GND。磁性（线圈）蜂鸣器则不同，需要晶体管。
 
-### How do I play two notes at once?
-`tone()` can only play one note at a time on an UNO. Play them one after another quickly, or use two Arduinos.
+### 如何同时弹奏两个音符？
+`tone()` 在 UNO 上一次只能演奏一个音符。快速地依次播放它们，或者使用两个 Arduino。
 
-### How do I make the buzzer stop?
-Give `tone()` a duration in milliseconds as the third number, or call `noTone(pin)`.
+### 如何让蜂鸣器停止？
+给 `tone()` 以毫秒为单位的持续时间作为第三个数字，或调用 `noTone(pin)`.
 
-## Where it is used
+## 使用地点
 
-Play music in the [play a tune project](/learn/play-a-tune-buzzer-arduino/). In the 3D lab the buzzer also becomes an eight-key mini piano, and rings the bell of the [strength tester](/learn/force-sensor-strength-tester-arduino/).
+播放音乐在 [播放曲子项目](/learn/play-a-tune-buzzer-arduino/)。在3D 实验台中，蜂鸣器也变成了八键迷你钢琴，敲响了 [强度测试仪](/learn/force-sensor-strength-tester-arduino/).

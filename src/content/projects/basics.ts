@@ -12,7 +12,7 @@ export const BASICS: Project[] = [
     build: {
       parts: [],
       wires: [],
-      code: `// The board's own LED (marked L) is on pin 13.
+      code: `// 板载 L 指示灯连接到 13 号引脚。
 int blinks = 0;
 
 void setup() {
@@ -54,10 +54,10 @@ void setup() {
 }
 
 void loop() {
-  digitalWrite(LED, HIGH);   // 5 V on the pin: current flows, the LED lights
+  digitalWrite(LED, HIGH);   // 引脚输出 5 V，电流通过，LED 点亮
   Serial.println("on");
   delay(1000);
-  digitalWrite(LED, LOW);    // 0 V: no current, the LED goes dark
+  digitalWrite(LED, LOW);    // 引脚输出 0 V，没有电流，LED 熄灭
   Serial.println("off");
   delay(1000);
 }
@@ -87,7 +87,7 @@ const int LED = 13;
 int was = LOW;
 
 void setup() {
-  pinMode(BUTTON, INPUT);   // the 10 kΩ resistor pulls it down to LOW
+  pinMode(BUTTON, INPUT);   // 10 kΩ 下拉电阻将引脚保持为低电平
   pinMode(LED, OUTPUT);
   Serial.begin(9600);
 }
@@ -95,7 +95,7 @@ void setup() {
 void loop() {
   int now = digitalRead(BUTTON);
   digitalWrite(LED, now);
-  if (now != was) {         // only report a change
+  if (now != was) {         // 仅在状态变化时输出
     Serial.println(now == HIGH ? "pressed" : "released");
     was = now;
   }
@@ -121,7 +121,7 @@ void loop() {
         wire('uno.D9', 'bb.15a'), wire('bb.20a', 'uno.GND', 'ground'),
       ],
       code: `const int KNOB = A0;
-const int LED = 9;   // a ~ pin: it can dim
+const int LED = 9;   // 带 ~ 的引脚支持 PWM 调光
 
 void setup() {
   pinMode(LED, OUTPUT);
@@ -202,7 +202,7 @@ void loop() {
       inputs: { ldr1: { lux: 300 } },
       code: `const int SENSOR = A0;
 const int LED = 9;
-const int DARK = 400;   // below this it counts as dark
+const int DARK = 400;   // 低于此阈值时视为黑暗
 
 void setup() {
   pinMode(LED, OUTPUT);
@@ -210,11 +210,11 @@ void setup() {
 }
 
 void loop() {
-  int light = analogRead(SENSOR);   // brighter = higher
+  int light = analogRead(SENSOR);   // 光线越亮，读数越大
   Serial.print("light ");
   Serial.println(light);
   if (light < DARK) {
-    // the darker it is, the brighter the night light
+    // 环境越暗，小夜灯越亮
     analogWrite(LED, map(light, 0, DARK, 255, 30));
   } else {
     analogWrite(LED, 0);
@@ -247,10 +247,10 @@ void setup() {
 }
 
 void loop() {
-  digitalWrite(TRIG, HIGH);       // a 10 µs pulse starts a measurement
+  digitalWrite(TRIG, HIGH);       // 用 10 µs 脉冲触发一次测量
   delayMicroseconds(10);
   digitalWrite(TRIG, LOW);
-  long echo = pulseIn(ECHO, HIGH); // how long the echo took, in µs
+  long echo = pulseIn(ECHO, HIGH); // 回波高电平的持续时间，单位为 µs
   long cm = echo / 58;
   Serial.print(cm);
   Serial.println(" cm");
@@ -270,7 +270,7 @@ void loop() {
       parts: [{ id: 'buzzer1', type: 'buzzer', params: {}, at: { col: 15, row: 'b' } }],
       wires: [wire('uno.D8', 'bb.15a'), wire('bb.18a', 'uno.GND', 'ground')],
       code: `const int BUZZER = 8;
-// "Ode to Joy" (Beethoven): E E F G G F E D C C D E E D D
+// 贝多芬《欢乐颂》：E E F G G F E D C C D E E D D
 const int NOTES[] = { 330, 330, 349, 392, 392, 349, 330, 294, 262, 262, 294, 330, 330, 294, 294 };
 const int BEATS[] = { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2 };
 const int COUNT = 15;

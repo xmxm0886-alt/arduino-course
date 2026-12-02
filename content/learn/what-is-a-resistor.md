@@ -1,95 +1,95 @@
 ---
-title: What is a resistor? How it limits current in Arduino circuits
-description: What a resistor does, how Ohm's law picks its value, and its three jobs in Arduino projects: protect an LED, pull a pin down, make a divider. Try it in 3D.$
-lead: The resistor is the most common part in electronics, and the least exciting to look at. But it is the one that keeps your LEDs alive, stops your inputs from guessing, and turns a sensor into a number. Here is how it does all three.
+title: 什么是电阻器？ Arduino 电路如何限制电流
+description: 电阻器的作用、欧姆定律如何选择其值，以及它在 Arduino 项目中的三个作用：保护 LED、拉低引脚、制作分压器。尝试一下 3D 模式。$
+lead: 电阻器是电子产品中最常见的部件，也是最不令人兴奋的部件。但它可以让你的 LED 灯保持活力，阻止你的输入猜测，并将传感器转化为数字。以下是这三者的运作方式。
 kind: component
 level: Beginner
 order: 102
 image: resistor-3d.jpg
-imageAlt: A 220 ohm resistor in 3D with its red, red, brown and gold colour bands
+imageAlt: 3D 220 欧姆电阻，带有红色、红色、棕色和金色色带
 og: resistor-part-og.jpg
 date: 2026-10-29
 parts: [resistor-220, resistor-10k, led, uno, breadboard, jumpers]
 related: [resistor-color-code, voltage-current-resistance-ohms-law, how-an-led-works, pull-up-pull-down-resistors]
 ---
-# What is a resistor?
+# 什么是电阻器？
 
-## What it is
+## 它是什么
 
-A **resistor** is a small part that **limits current** — it makes it harder for electricity to flow. How hard is its **resistance**, measured in **ohms (Ω)**. 1 kΩ is 1,000 Ω and 10 kΩ is 10,000 Ω.
+A **电阻器** 是一小部分 **限制电流** - 它使电流更难流动。它有多难 **反抗**，测量于 **欧姆 (Ω)**。 1 kΩ 为 1,000 Ω，10 kΩ 为 10,000 Ω。
 
-It has two legs and **works either way round**, so you can never put one in backwards. The coloured bands on its body tell you its value. [See it in 3D](/#/components/resistor).
+它有两条腿和 **无论哪种方式都有效**，所以你永远不能把它倒过来。它身上的彩色带告诉你它的价值。 [以 3D 方式观看](/#/components/resistor).
 
-## How it works inside
+## 内部如何运作
 
-Inside the body is a thin layer of carbon or metal film wrapped around a tiny ceramic rod. The thinner and longer the path, the harder it is for current to pass. The energy it takes from the current turns into a little heat.
+体内有一层薄薄的碳或金属薄膜包裹着一根细小的陶瓷棒。路径越细、越长，电流通过就越困难。它从电流中获取的能量变成了一点热量。
 
-The rule that connects everything is **Ohm's law**:
+连接一切的规则是 **欧姆定律**:
 
-> **Current = voltage ÷ resistance** (I = V ÷ R)
+> **电流 = 电压 ÷ 电阻** (I = V ÷ R)
 
-Double the resistance and the current halves. That is the whole trick. If it is new to you, read [Ohm's law explained](/learn/voltage-current-resistance-ohms-law/).
+将电阻加倍，电流减半。这就是整个技巧。如果您不熟悉，请阅读 [欧姆定律的解释](/learn/voltage-current-resistance-ohms-law/).
 
-## The three jobs it does in Arduino projects
+## 它在 Arduino 项目中所做的三项工作
 
-The 3D lab has three values — 220 Ω, 1 kΩ and 10 kΩ — and each has its own job:
+3D 实验台具有三个值 - 220 Ω、1 kΩ 和 10 kΩ - 每个值都有自己的工作：
 
-| Value | Job | Where you see it |
+| 数值 | 工作 | 你在哪里看到它 |
 |---|---|---|
-| 220 Ω | Limits an LED's current | Blink, RGB, knob, night light |
-| 1 kΩ | Feeds a small current into a transistor's base | Motor and thermostat |
-| 10 kΩ | Pull-down: holds an input at LOW | The push button |
-| 10 kΩ | Divider: turns a sensor's resistance into a voltage | Light sensor, force sensor |
+| 220 Ω | 限制 LED 的电流 | 闪烁、RGB、旋钮、夜灯 |
+| 1 kΩ | 将小电流馈入晶体管的基极 | 电机和恒温器 |
+| 10 kΩ | 下拉：将输入保持在低电平 | 按钮 |
+| 10 kΩ | 分压器：将传感器的电阻转换为电压 | 光传感器、力传感器 |
 
-**Protecting an LED.** An LED has almost no resistance once it glows. With 220 Ω in the loop, a red LED on a 5 V pin gets:
+**保护 LED。** LED一旦发光就几乎没有电阻。环路中电阻为 220 Ω 时，5 V 引脚上的红色 LED 得到：
 
-| | Value |
+| | 数值 |
 |---|---|
-| Pin voltage | 5 V |
-| Red LED takes | 1.9 V |
-| Left for the resistor | 3.1 V |
-| Current: 3.1 V ÷ 220 Ω | ≈ 14 mA |
+| 引脚电压 | 5 V |
+| 红色 LED 灯 | 1.9 V |
+| 左边为电阻 | 3.1 V |
+| 电流：3.1V÷220Ω | 约 14 毫安 |
 
-Take the resistor away and the current is limited by almost nothing — in our 3D lab the LED burns above 50 mA.
+去掉电阻后，电流几乎不受任何限制——在我们的 3D 实验台中，LED 的电流超过 50 mA。
 
-**Pull-down.** An input pin with nothing connected "floats" and reads random HIGHs and LOWs. A 10 kΩ resistor to GND gently holds it at LOW until a button connects it to 5 V. See [pull-up and pull-down resistors](/learn/pull-up-pull-down-resistors/).
+**下拉。** 未连接任何东西的输入引脚“浮动”并读取随机高电平和低电平。连接至 GND 的 10 kΩ 电阻轻轻地将其保持在低电平，直到按下按钮将其连接至 5 V。请参阅 [上拉和下拉电阻](/learn/pull-up-pull-down-resistors/).
 
-**Divider.** A light sensor changes its resistance with light. Put it in series with a 10 kΩ resistor between 5 V and GND, and the voltage at the point in between changes too — which `analogRead()` can measure.
+**分频器。** 光传感器随光改变其电阻。将其与 5 V 和 GND 之间的 10 kΩ 电阻串联，中间点的电压也会发生变化 - 这 `analogRead()` 可以测量。
 
-## The pins
+## 引脚
 
-| Pin | What it does |
+| 别针 | 它的作用 |
 |---|---|
-| Leg 1, leg 2 | Identical — either way round |
+| 腿1、腿2 | 相同——无论哪种方式 |
 
-| Spec | Value |
+| 规格 | 数值 |
 |---|---|
-| Values in the 3D lab | 220 Ω, 1 kΩ, 10 kΩ |
-| Power | ¼ W |
-| Tolerance | ±5 % (gold band) |
+| 3D 实验台的价值 | 220 Ω, 1 kΩ, 10 kΩ |
+| 力量 | ¼ W |
+| 宽容 | ±5 %（金带） |
 
-¼ W is plenty: the 220 Ω resistor in Blink turns only 3.1 V × 14 mA ≈ 0.04 W into heat.
+1/4 W 就足够了：Blink 中的 220 Ω 电阻仅将 3.1 V × 14 mA ≈ 0.04 W 转化为热量。
 
-## How to read its value
+## 如何读取其值
 
-Four bands: **digit, digit, multiplier, tolerance**. Red (2), red (2), brown (×10), gold (±5 %) = **220 Ω**. Brown, black, orange = 10 × 1,000 = **10 kΩ**. The full table is in [the resistor colour code](/learn/resistor-color-code/).
+四个频段： **数字、数字、乘数、容差**。红色 (2)、红色 (2)、棕色 (×10)、金色 (±5 %) = **220 Ω**。棕色、黑色、橙色 = 10 × 1,000 = **10 kΩ**。完整的表格位于 [电阻颜色代码](/learn/resistor-color-code/).
 
-## How to wire it to an Arduino
+## 如何将其连接到 Arduino
 
-Put it **in series** — in the same loop — with the part it protects. In Blink:
+把它 **系列中** - 在同一个循环中 - 与其保护的部分。闪烁间：
 
-1. Pin 13 → the LED's long leg.
-2. The LED's short leg shares a breadboard row with one leg of the 220 Ω resistor.
-3. The resistor's other leg → GND.
+1. 引脚 13 → LED 的长脚。
+2. LED 的短引脚与 220 Ω 电阻器的一个引脚共享面包板行。
+3. 电阻器的另一条腿 → GND。
 
-It does not matter whether the resistor comes before or after the LED: the same current flows all the way round the loop.
+电阻器位于 LED 之前还是之后并不重要：相同的电流一直流过环路。
 
-## Example code
+## 示例代码
 
-A resistor needs no code — it just works. This sketch from the component library lights an LED on pin 9 through 220 Ω:
+电阻器不需要代码——它就能工作。组件库中的此程序通过 220 Ω 点亮引脚 9 上的 LED：
 
 ```cpp
-// An LED with a 220 Ω resistor: (5 V − 2 V) ÷ 220 Ω ≈ 14 mA
+// LED 串联 220 Ω 电阻：(5 V − 2 V) ÷ 220 Ω ≈ 14 mA
 void setup() {
   pinMode(9, OUTPUT);
   digitalWrite(9, HIGH);
@@ -97,49 +97,49 @@ void setup() {
 void loop() {}
 ```
 
-::: 3d blink "The 220 Ω resistor keeps pin 13's LED safe — remove it in the Parts tab and press Run to see why it matters"
+::: 3d blink "220 Ω 电阻可确保引脚 13 的 LED 安全 - 在“零件”选项卡中将其移除，然后按“运行”以了解其重要性"
 
-## Common mistakes
+## 常见错误
 
-- **Both legs in the same breadboard row.** The row joins them, so the resistor does nothing. Put its legs in different rows.
-- **10 kΩ instead of 220 Ω for an LED.** The LED gets about 0.3 mA and looks off. Check the bands.
-- **No resistor at all for an LED.** The LED burns and the pin can be damaged.
-- **Mixing up 220 Ω and 220 kΩ.** A yellow band (×10,000) in third place means kΩ — far too big for an LED.
+- **两条腿位于同一行面包板中。** 该行将它们连接起来，因此电阻器不起作用。将其腿放在不同的行中。
+- **LED 为 10 kΩ 而不是 220 Ω。** LED 获得约 0.3 mA 的电流并熄灭。检查乐队。
+- **LED 根本不需要电阻。** LED 会烧毁并且引脚可能会损坏。
+- **混合 220 Ω 和 220 kΩ。** 第三位的黄色带 (×10,000) 表示 kΩ — 对于 LED 来说太大了。
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? Does a resistor have a + and a − leg?
-- Yes, the band side is +
-- No, it works either way round *
-- Only 10 kΩ resistors do
-= A resistor has no direction; only parts like LEDs and diodes do.
-? What current flows through 220 Ω when 3.1 V is across it?
-- About 14 mA *
-- About 680 mA
-- About 0.7 mA
+? 电阻器有+脚和-脚吗？
+- 是的，带边是+
+- 不，无论哪种方式都有效 *
+- 只需 10 kΩ 电阻即可
+= 电阻没有方向；只有 LED 和二极管等部件可以。
+? 当 3.1 V 电压穿过 220 Ω 时，流经 220 Ω 的电流是多少？
+- 约14毫安 *
+- 约680毫安
+- 约0.7毫安
 = I = V ÷ R = 3.1 ÷ 220 ≈ 0.014 A.
-? What does a 10 kΩ pull-down resistor do for a button input?
-- Makes the button press harder
-- Holds the pin at LOW when the button is not pressed *
-- Protects the button from burning
-= Without it the pin floats and reads random values.
+? 10 kΩ 下拉电阻对于按钮输入有什么作用？
+- 使按钮按得更用力
+- 未按下按钮时将引脚保持在低电平 *
+- 保护按钮免遭烧毁
+= 如果没有它，引脚会浮动并读取随机值。
 :::
 
-## Questions people ask
+## 常见问题
 
-### What does a resistor do in an Arduino circuit?
-It limits current. That protects LEDs and pins, holds inputs at a clear level (pull-up or pull-down), and makes voltage dividers that let sensors be read on analog pins.
+### Arduino 电路中的电阻有什么作用？
+它限制电流。它可以保护 LED 和引脚，将输入保持在清晰的电平（上拉或下拉），并制作分压器，让传感器可以在模拟引脚上读取数据。
 
-### Does it matter which way a resistor goes in?
-No. Both legs are the same, so it works either way round.
+### 电阻器的接入方式有关系吗？
+不会。两条腿都是一样的，所以无论哪种方式都可以。
 
-### What happens if I use the wrong resistor value?
-Too small and an LED gets too much current and can burn. Too big and the LED is very dim or looks off. For LEDs on 5 V, 150 Ω to 1 kΩ is a safe range.
+### 如果我使用错误的电阻值会发生什么？
+太小，LED 的电流太大，可能会烧毁。太大，LED 会非常暗淡或看起来不亮。对于 5 V 的 LED，150 Ω 至 1 kΩ 是安全范围。
 
-### Why do resistors get hot?
-The energy they take from the current becomes heat. Small ¼ W resistors in beginner circuits stay cool; if one gets hot, too much current is flowing — check for a short.
+### 电阻为什么会发热？
+它们从电流中获取的能量变成了热量。初学者电路中的小型 1/4 W 电阻器可保持凉爽；如果变热，则说明电流过大——检查是否存在短路。
 
-## Where it is used
+## 使用地点
 
-In almost every project: [Blink an LED](/learn/blink-an-led/) (220 Ω), the [push button](/learn/push-button-arduino/) (10 kΩ pull-down) and the [night light](/learn/night-light-ldr-arduino/) (10 kΩ divider).
+几乎在每个项目中： [闪烁 LED](/learn/blink-an-led/) （220Ω）， [按钮](/learn/push-button-arduino/) （10kΩ下拉）和 [夜灯](/learn/night-light-ldr-arduino/) （10 kΩ 分压器）。

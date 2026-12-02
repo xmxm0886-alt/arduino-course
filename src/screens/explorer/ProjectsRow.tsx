@@ -57,7 +57,7 @@ export function ProjectsRow({ current, onOpen, onAll }: { current?: string; onOp
   );
   return (
     <section className="projects" data-testid="projects" aria-label={t('projects.title')}>
-      <div className="projects__head"><h2>{t('projects.title')}</h2><p className="credit">{t('credits.boardLayout')}</p></div>
+      <div className="projects__head"><h2>{t('projects.title')}</h2><p className="credit"><a href={`${import.meta.env.BASE_URL}about.html`}>{t('credits.boardLayout')}</a></p></div>
       <div className="projects__strip">
       {arrow(-1)}
       <div className="projects__row" ref={row} onScroll={measure}>

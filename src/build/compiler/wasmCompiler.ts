@@ -32,9 +32,9 @@ export function createWorkerCompiler(makeWorker: () => WorkerLike, timeoutMs = T
       if (!c || e.data.id !== c.id) return;
       finish();
       if (e.data.result) c.resolve(e.data.result);
-      else c.reject(new Error(e.data.error ?? 'The compiler stopped unexpectedly.'));
+      else c.reject(new Error(e.data.error ?? '编译器意外停止。'));
     };
-    w.onerror = (e) => abort(e.message || 'The compiler stopped unexpectedly.');
+    w.onerror = (e) => abort(e.message || '编译器意外停止。');
     return (worker = w);
   };
 
@@ -43,7 +43,7 @@ export function createWorkerCompiler(makeWorker: () => WorkerLike, timeoutMs = T
       if (current) abort('Compile stopped.');
       return new Promise<CompileResult>((resolve, reject) => {
         const id = ++nextId;
-        const timer = setTimeout(() => abort('The compiler took too long and was stopped. Try again.'), timeoutMs);
+        const timer = setTimeout(() => abort('编译超时，请重试。'), timeoutMs);
         current = { id, resolve, reject, timer };
         getWorker().postMessage({ id, sketch });
       });

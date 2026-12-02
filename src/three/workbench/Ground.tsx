@@ -1,8 +1,7 @@
 import { useLayoutEffect, useMemo } from 'react';
 import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import { useThemeStore } from '../../theme/themeStore';
-import { THEMES } from '../../theme/themes';
+import { SCENE } from '../../theme/themes';
 import { noOutline } from '../shared/layers';
 import { isThumbMode } from '../shared/motion';
 
@@ -13,8 +12,7 @@ export function Ground() {
 }
 
 function Floor() {
-  const theme = useThemeStore((s) => s.theme);
-  const t = THEMES[theme].scene;
+  const t = SCENE;
   const scene = useThree((s) => s.scene);
 
   useLayoutEffect(() => { scene.background = new THREE.Color(t.bg); }, [scene, t.bg]);

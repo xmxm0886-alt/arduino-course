@@ -50,7 +50,7 @@ void setup() {
 void loop() {
   int down = -1;
   for (int i = 0; i < 8; i++) {
-    if (digitalRead(KEYS[i]) == LOW) down = i;   // pressed keys read LOW
+    if (digitalRead(KEYS[i]) == LOW) down = i;   // 按下时读取为低电平
   }
   if (down != playing) {
     playing = down;
@@ -74,7 +74,7 @@ void loop() {
     build: {
       parts: [{ id: 'motor1', type: 'motor', params: { load: 'fan' }, at: { x: 75, z: -72 } }, ...fanDriver.parts],
       wires: fanDriver.wires,
-      code: `const int MOTOR = 6;   // a ~ pin, through the transistor
+      code: `const int MOTOR = 6;   // 带 ~ 的 PWM 引脚，通过三极管驱动
 
 void setup() {
   pinMode(MOTOR, OUTPUT);
@@ -185,16 +185,16 @@ void loop() {
         wire('uno.5V', 'bb.10a', 'power'), wire('uno.D2', 'bb.12a', 'data'), wire('bb.16a', 'uno.GND', 'ground'),
       ],
       code: `#include <Stepper.h>
-const int TURN = 2048;          // steps in one full turn
+const int TURN = 2048;          // 每转一圈的步数
 const int SEGMENTS = 8;
 const int BUTTON = 2;
 const char* PRIZES[] = { "50", "100", "200", "AGAIN", "500", "x2", "1000", "JACKPOT" };
 Stepper wheel(TURN, 8, 10, 9, 11); // IN1, IN3, IN2, IN4
-int at = 0;                     // the segment under the pointer
+int at = 0;                     // 指针当前指向的区段
 
 void setup() {
   pinMode(BUTTON, INPUT);
-  wheel.setSpeed(12);           // turns a minute
+  wheel.setSpeed(12);           // 每分钟转数
   randomSeed(analogRead(A0));
   Serial.begin(9600);
   Serial.println("Press the button!");
@@ -233,7 +233,7 @@ void loop() {
       code: `#include <OLED.h>
 OLED screen;
 const int SENSOR = A0;
-const int DRY = 520, WET = 260;   // readings in dry air and in water
+const int DRY = 520, WET = 260;   // 干燥空气和水中的读数
 
 void setup() {
   screen.begin();
@@ -297,7 +297,7 @@ void setup() {
 
 void loop() {
   int force = analogRead(PAD);
-  if (force >= best || millis() - bestAt > 1500) { best = force; bestAt = millis(); } // hold the best for 1.5 s
+  if (force >= best || millis() - bestAt > 1500) { best = force; bestAt = millis(); } // 保持最高值 1.5 秒
   needle.write(map(best, 0, 1023, 0, 180));
   if (best >= RING_AT && !rung) { tone(BELL, 1568, 400); rung = true; Serial.println("DING!"); }
   if (best < RING_AT - 100) rung = false;

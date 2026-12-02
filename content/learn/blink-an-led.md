@@ -1,68 +1,66 @@
 ---
-title: Blink an LED with Arduino — your first circuit, explained
-description: Make an LED blink with an Arduino UNO: the wiring, why the LED needs a resistor, and the code line by line. Try it live in 3D — no hardware needed.
-lead: The "Hello, world!" of electronics. In ten minutes you will wire an LED, write six lines of code, and understand exactly why it works — and you can do all of it right here in 3D before you buy a single part.
+title: 用 Arduino 点亮并闪烁 LED
+description: 使用 Arduino UNO 搭建第一个 LED 电路，学习接线、限流电阻和闪烁程序，并在 3D 实验台上验证。
+lead: 约十分钟，你就能接好 LED、编写闪烁程序，并在浏览器里理解电路为什么会工作。
 kind: project
 project: blink
 number: 2
 level: Beginner
-build: 10 minutes
+build: 10 分钟
 order: 2
 image: blink-hero.jpg
-imageAlt: An Arduino UNO wired to a red LED and a 220 ohm resistor on a breadboard
+imageAlt: Arduino UNO 连接到面包板上的红色 LED 和 220 欧姆电阻
 og: blink-og.jpg
 date: 2026-10-29
 parts: [uno, usb, breadboard, led, resistor-220, jumpers]
 related: [what-is-a-breadboard, measure-distance-hc-sr04]
 ---
-# Blink an LED
+# 闪烁 LED
 
-## What you will build
+## 实验目标
 
-A red LED that switches on for one second, off for one second, forever. It sounds tiny — but it is the same thing every Arduino project does: **a program decides when a pin is on or off, and a circuit turns that into something you can see**. Once you understand this one, motors, buzzers and robots are the same idea with different parts.
+让红色 LED 亮一秒、灭一秒，并不断重复。程序控制引脚输出，电路把高低电平变成可见的亮灭。用同样的方法，也可以控制电机和蜂鸣器。
 
-## How it works, in one picture
+## 工作原理
 
-An Arduino pin is like a tiny switch that the program flips between **5 V** (HIGH) and **0 V** (LOW).
+可以把数字引脚看成由程序控制的开关，在 **5 V**（高电平，HIGH）和 **0 V**（低电平，LOW）之间切换。
 
-- When pin 13 is **HIGH**, current flows out of the pin, through the LED, through the resistor, and back into **GND**. The LED lights.
-- When pin 13 is **LOW**, both ends of the circuit are at 0 V. No current flows, so the LED goes dark.
+- 13 号引脚输出高电平时，电流流经 LED 和电阻，最后回到 GND，LED 点亮。
+- 13 号引脚输出低电平时，电路两端均为 0 V，没有电流通过，LED 熄灭。
 
-Current always needs a complete loop: out of the pin, through the parts, and back to GND. Break the loop anywhere and nothing happens.
+电流需要完整的回路。引脚、元件和 GND 之间任何一处断开，LED 都不会亮。
 
-![Close-up of the LED and resistor on the breadboard](img/blink-close.jpg "The LED's long leg (+) goes toward pin 13; the resistor leads on to GND.")
+![面包板上 LED 和电阻器的特写](img/blink-close.jpg "LED 的长脚 (+) 朝向引脚 13；电阻连接至 GND。")
 
-## Why the LED needs a resistor
+## 为什么需要限流电阻
 
-An LED has almost no resistance once it starts to glow. Wired straight to 5 V it would try to pull far more current than it can take — and burn out (in our 3D lab it really does, with a puff of smoke 💨).
+LED 直接接到 5 V 时，电流可能超过额定值，导致元件损坏。串联 **220 Ω 电阻** 可以限制电流。以正向压降约 1.9 V 的红色 LED 为例：
 
-The **220 Ω resistor** limits the current. With a red LED (about 1.9 V across it), the resistor gets the rest:
-
-| | Value |
+| 项目 | 数值 |
 |---|---|
-| Pin voltage | 5 V |
-| LED voltage (red) | ≈ 1.9 V |
-| Left for the resistor | 5 − 1.9 = 3.1 V |
-| Current (Ohm's law, I = V ÷ R) | 3.1 V ÷ 220 Ω ≈ **14 mA** |
+| 引脚输出电压 | 5 V |
+| 红色 LED 的正向压降 | 约 1.9 V |
+| 电阻两端电压 | 5 − 1.9 = 3.1 V |
+| 电流（欧姆定律，I = V ÷ R） | 3.1 V ÷ 220 Ω ≈ **14 mA** |
 
-14 mA is bright, safe for the LED (max about 20 mA) and safe for the pin (max 40 mA).
+这里的 14 mA 足以点亮 LED。搭建实体电路时，应以元件数据表和开发板建议电流为准。
 
-> **Tip:** A bigger resistor (1 kΩ) makes the LED dimmer; a smaller one makes it brighter. Never go to 0 Ω.
+> **提示：** 在其他条件相同时，提高串联电阻的阻值会降低亮度。不要将限流电阻换成导线。
 
-## The wiring
+## 接线方式
 
-1. Push the LED into the breadboard. The **long leg is the anode (+)**, the short leg the cathode (−).
-2. Put the 220 Ω resistor so that one of its legs is in the same row of five holes as the LED's short leg.
-3. A jumper wire from **pin 13** to the LED's long leg.
-4. A jumper wire from the resistor's free leg to **GND**.
+1. 把 LED 插入面包板。**长脚为阳极（+）**，短脚为阴极（−）。
+2. 把 220 Ω 电阻的一端插到与 LED 短脚内部相通的孔组。
+3. 用跳线连接 **13 号引脚** 与 LED 长脚。
+4. 用跳线连接电阻的另一端与 **GND**。
 
-Here is the same circuit as a schematic, the way electronics engineers draw it. Pins with the same label are connected:
+下图是同一个电路的原理图，标注相同的连接点在电路中相通。
 
-![Schematic of the Blink circuit: UNO pin D13 to the LED, LED to resistor, resistor to GND](img/blink-schematic.png "Our 3D lab draws this for you: open the Wiring tab in Build.")
+![Blink 电路原理图：UNO 引脚 D13 到 LED，LED 到电阻，电阻到 GND](img/blink-schematic.png "我们的 3D 实验台为您绘制了此图：可在搭建页的「连线」选项卡中查看。")
 
-> **Did you know?** Pin 13 also has a tiny LED on the board itself, marked **L**. That is why Blink works even with nothing plugged in.
+> **你知道吗？** 引脚 13 板上还有一个微型 LED，标记为 **L**。这就是为什么 Blink 即使没有插入任何东西也能工作。
 
-## The code, line by line
+## 逐行解释代码
 
 ```cpp
 void setup() {
@@ -80,59 +78,59 @@ void loop() {
 }
 ```
 
-- **`setup()`** runs once, when the board powers up or resets.
-- **`pinMode(13, OUTPUT)`** makes pin 13 an output: the program drives it, instead of reading it.
-- **`Serial.begin(9600)`** opens the serial connection so the board can print messages to your computer (the Serial Monitor) at 9600 bits per second.
-- **`loop()`** runs again and again, forever.
-- **`digitalWrite(13, HIGH)`** puts 5 V on the pin — the LED turns on.
-- **`delay(1000)`** waits 1000 milliseconds = 1 second. The board does nothing else meanwhile.
-- **`digitalWrite(13, LOW)`** puts 0 V on the pin — the LED turns off.
+- **`setup()`** 当板加电或重置时运行一次。
+- **`pinMode(13, OUTPUT)`** 将引脚 13 设为输出：程序驱动它，而不是读取它。
+- **`Serial.begin(9600)`** 打开串口连接，以便板可以以每秒 9600 位的速度将消息打印到您的计算机（串口监视器）。
+- **`loop()`** 一次又一次地运行，直到永远。
+- **`digitalWrite(13, HIGH)`** 在引脚上施加 5 V 电压 — LED 亮起。
+- **`delay(1000)`** 等待 1000 毫秒 = 1 秒。等待期间，本程序不会执行下一条语句。
+- **`digitalWrite(13, LOW)`** 在引脚上施加 0 V — LED 关闭。
 
-## Common mistakes
+## 常见错误
 
-- **The LED is in backwards.** It only conducts one way. Flip it: long leg toward the pin.
-- **No resistor.** The LED is bright for a moment, then dead. Always add one.
-- **Both LED legs in the same row.** The five holes of a row are joined inside the breadboard, so the LED is short-circuited and never lights. See [how a breadboard works](/learn/what-is-a-breadboard/).
-- **Wire to the wrong pin.** The code says 13 — the wire must go to 13.
+- **LED 朝后。** 它仅以一种方式进行。翻转它：长脚朝向销钉。
+- **没有电阻。** LED 亮了一会儿，然后就熄灭了。总是添加一个。
+- **两个 LED 脚位于同一排。** 一排的五个孔在面包板内部相连，因此 LED 短路，永远不亮。看 [面包板的工作原理](/learn/what-is-a-breadboard/).
+- **接线到错误的引脚。** 代码显示 13 — 电线必须连接到 13。
 
-## Try these challenges
+## 进阶练习
 
-1. Make it blink twice as fast (change both delays to `500`).
-2. Make a heartbeat: on 100 ms, off 100 ms, on 100 ms, off 700 ms.
-3. Move the LED to pin 12 — change the wire **and** the code.
-4. In the 3D lab, delete the resistor and put a jumper wire in its place (from the LED's short-leg row to GND). Press Run and watch what happens — then press *Replace part*.
+1. 使其闪烁速度加快两倍（将两个延迟更改为 `500`).
+2. 进行心跳：开启 100 毫秒，关闭 100 毫秒，开启 100 毫秒，关闭 700 毫秒。
+3. 将 LED 移至引脚 12 — 更换电线 **和** 代码。
+4. 在 3D 实验台中，删除电阻并在其位置放置跳线（从 LED 的短脚行到 GND）。按“运行”并观察会发生什么 - 然后按 *更换零件*.
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? Which leg of the LED goes toward pin 13?
-- The long leg (anode, +) *
-- The short leg (cathode, −)
-- It does not matter
-= An LED only conducts one way: current goes in at the long leg (anode) and out at the short leg (cathode).
-? What does delay(1000) do?
-- Waits one second *
-- Makes the LED 1000 times brighter
-- Sets pin 13 to 1000
-= delay() pauses the program for that many milliseconds — 1000 ms is one second.
-? Why is the 220 Ω resistor there?
-- It limits the current so the LED and the pin are safe *
-- It makes the LED blink
-- It stores energy for the LED
-= Without it the LED would try to pull far more current than it can take, and burn out.
+? LED 的哪一条脚朝向引脚 13？
+- 长脚（阳极，+） *
+- 短脚（阴极，-）
+- 不要紧
+= LED 仅以一种方式传导：电流从长臂（阳极）流入，从短臂（阴极）流出。
+? 延迟（1000）有什么作用？
+- 等待一秒钟 *
+- 使 LED 亮度提高 1000 倍
+- 将引脚 13 设置为 1000
+= Delay() 将程序暂停那么多毫秒——1000 毫秒就是一秒。
+? 为什么会有220Ω电阻？
+- 它限制电流，因此 LED 和引脚都是安全的 *
+- 它使 LED 闪烁
+- 它为 LED 储存能量
+= 如果没有它，LED 就会试图拉出远远超过其承受能力的电流，从而烧毁。
 :::
 
-## Questions people ask
+## 常见问题
 
-### Can I use any pin, not just 13?
-Yes — pins 2 to 13 all work as outputs. Change the number in `pinMode` and `digitalWrite` to match.
+### 我可以使用任何引脚，而不仅仅是 13 吗？
+是的 — 引脚 2 至 13 全部用作输出。更改中的数字 `pinMode` 和 `digitalWrite` 匹配。
 
-### Why 220 Ω? Can I use 330 Ω or 1 kΩ?
-Anything from about 150 Ω to 1 kΩ works. Bigger is dimmer and gentler; 220 Ω or 330 Ω is the usual choice.
+### 为什么是220Ω？我可以使用 330 Ω 或 1 kΩ 吗？
+大约 150 Ω 到 1 kΩ 之间的任何电阻都可以。越大越暗淡、越柔和；通常选择 220 Ω 或 330 Ω。
 
-### Do I need an Arduino to try this?
-No. Every project here runs in our free [3D lab](/) in your browser — the code really compiles and runs on a simulated ATmega328P, the same chip as on the UNO.
+### 我需要 Arduino 来尝试这个吗？
+不。这里的每个项目都在我们的免费版本中运行 [3D 实验台](/) 在你的浏览器中 - 代码实际上在模拟的 ATmega328P 上编译并运行，该芯片与 UNO 上的芯片相同。
 
-## What's next
+## 下一步
 
-You now know how to **control** something. Next, learn how to **read** something: [a push button](/learn/push-button-arduino/) — your first input.
+你现在知道如何 **控制** 某物。接下来，学习如何 **读** 某物： [一个按钮](/learn/push-button-arduino/) ——你的第一个输入。

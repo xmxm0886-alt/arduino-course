@@ -1,92 +1,92 @@
 ---
-title: Force sensor with Arduino — a strength tester with a servo needle
-description: Build a fairground strength tester: an FSR force sensor in a voltage divider, a servo needle that holds your best with millis(), and a bell. Try it live in 3D.
-lead: How hard can you press? Push the pad and a servo needle swings up the scale, holds your best score for a moment, and — if you are strong enough — DING! the bell rings. A fairground game in four parts.
+title: 带 Arduino 的力传感器 — 带伺服针的强度测试仪
+description: 构建一个游乐场强度测试仪：分压器中的 FSR 力传感器、使用 millis() 保持最佳状态的伺服针和铃。尝试一下现场的 3D 效果。
+lead: 你能用多大的力气按？推动垫子，伺服针就会向上摆动，暂时保持您的最佳分数，然后 - 如果您足够强壮 - 叮！铃声响起。游乐场游戏分为四个部分。
 kind: project
 project: strength
 number: 15
 level: Intermediate
-build: 20 minutes
+build: 20 分钟
 order: 15
 image: strength-hero.jpg
-imageAlt: An Arduino UNO with a round force-sensing resistor pad, a 10 kΩ resistor and a buzzer on a breadboard, and a servo with a needle
+imageAlt: Arduino UNO，带有圆形力感应电阻垫、面包板上的 10 kΩ 电阻和蜂鸣器，以及带针的伺服系统
 og: strength-og.jpg
 date: 2026-10-29
 parts: [uno, usb, breadboard, fsr, resistor-10k, buzzer, servo, jumpers]
 related: [force-sensing-resistor-explained, servo-motor-arduino, play-a-tune-buzzer-arduino, voltage-current-resistance-ohms-law]
 ---
-# Strength tester
+# 强度测试仪
 
-## What you will build
+## 你将构建什么
 
-A **force-sensing resistor** (FSR) — a thin round pad — measures how hard you press. A servo swings a needle to show it, like the dial on a fairground "high striker". The needle **holds your best press for 1.5 seconds** so everyone can see it, and if you press hard enough a buzzer rings a high **bell note**. The Serial Monitor prints every reading.
+A **力敏电阻** (FSR) — 薄圆垫 — 测量按压力度。伺服系统通过摆动指针来显示它，就像游乐场“高位前锋”上的刻度盘一样。针 **保持最佳压力 1.5 秒** 这样每个人都可以看到它，如果你按得足够用力，蜂鸣器就会响起高音 **铃声**。串口监视器打印每个读数。
 
-FSRs are in drum pads that play louder when you hit harder, in robot grippers that must not crush an egg, in seats that know someone is sitting, and in many game controllers.
+FSR 存在于鼓垫中，当您用力击打时，其声音会更大；存在于不能压碎鸡蛋的机器人夹具中；存在于知道有人坐着的座椅中；以及存在于许多游戏控制器中。
 
-## How it works
+## 它是如何运作的
 
-### The FSR: a resistor you can squeeze
+### FSR：可以挤压的电阻
 
-An FSR is two thin layers with a special ink between them. Press harder and more of the ink touches, so the **resistance falls**:
+FSR 是两层薄层，中间有特殊墨水。按得更用力，接触到的墨水就越多，所以 **阻力下降**:
 
-- not pressed: about **10 MΩ** (practically open),
-- 100 g: about **10 kΩ**,
-- 1 kg: about **1 kΩ**.
+- 未按下：关于 **10 MΩ** （实际上是开放的），
+- 100克：约 **10 kΩ**,
+- 1公斤：约 **1 kΩ**.
 
-### A voltage divider turns force into volts
+### 分压器将力转化为伏特
 
-An Arduino cannot measure resistance directly — it measures **voltage**. So the FSR is paired with a fixed **10 kΩ resistor** to make a **voltage divider**: the FSR goes from 5 V to A0, the resistor from A0 to GND. The voltage at A0 is:
+Arduino 无法直接测量电阻——它测量 **电压**。所以FSR与一个固定的配对 **10kΩ电阻** 做一个 **分压器**：FSR从5V到A0，电阻从A0到GND。 A0处的电压为：
 
-**V = 5 V × 10 kΩ ÷ (10 kΩ + FSR resistance)**
+**VCC = 5V × 10kΩ ÷ (10kΩ + FSR 电阻)**
 
-The lower the FSR's resistance, the bigger its share of the 5 V that reaches A0:
+FSR 的电阻越低，达到 A0 的 5V 电压所占的份额就越大：
 
-| Press | FSR resistance | Voltage at A0 | `analogRead()` | Needle |
+| 按 | FSR电阻 | A0 电压 | `analogRead()` | 针 |
 |---|---|---|---|---|
-| Nothing | ≈ 10 MΩ | ≈ 0 V | ≈ 1 | 0° |
+| 没有什么 | ≈ 10 MΩ | ≈ 0 V | ≈ 1 | 0° |
 | 100 g | 10 kΩ | 2.50 V | ≈ 511 | 89° |
 | 200 g | 5 kΩ | 3.33 V | ≈ 682 | 120° |
 | 500 g | 2 kΩ | 4.17 V | ≈ 852 | 149° |
-| ≈ 615 g — **the bell** | ≈ 1.6 kΩ | 4.30 V | **880** | 154° |
-| 1 kg | 1 kΩ | 4.55 V | ≈ 930 | 163° |
+| ≈ 615 g — **钟声** | ≈ 1.6 kΩ | 4.30 V | **880** | 154° |
+| 1公斤 | 1 kΩ | 4.55 V | ≈ 930 | 163° |
 
-Notice the curve: the first 100 g moves the needle halfway; after that you need more and more force for each degree. That is what makes the top hard to reach — just like at the fair. Learn more in [the FSR explained](/learn/force-sensing-resistor-explained/).
+注意曲线：前 100 g 使针移动一半；之后，每升一级就需要越来越多的力量。这就是为什么很难到达顶峰——就像在博览会上一样。了解更多信息 [FSR 解释](/learn/force-sensing-resistor-explained/).
 
-![Close-up of the round FSR pad, the 10 kΩ resistor and the buzzer on the breadboard](img/strength-close.jpg "The FSR and the 10 kΩ resistor share one row: that row is A0, the middle of the divider.")
+![面包板上圆形 FSR 焊盘、10 kΩ 电阻和蜂鸣器的特写](img/strength-close.jpg "FSR 和 10 kΩ 电阻器共用一行：该行是 A0，即分压器的中间。")
 
-### Holding the best score with millis()
+### 用 millis() 保持最好成绩
 
-`delay()` stops everything. Here the Arduino must keep reading the pad **and** remember when the best score was set. **`millis()`** gives the number of milliseconds since the board started, without stopping anything. The sketch saves the time of the best press, and when more than 1500 ms have passed, it lets the needle fall back to the current reading.
+`delay()` 停止一切。这里 Arduino 必须继续读取 pad **和** 记住最好成绩是什么时候设定的。 **`millis()`** 给出自棋盘启动以来没有停止任何操作的毫秒数。该程序节省了最佳按下的时间，当超过 1500 毫秒过去时，它让指针回落到当前读数。
 
-## The wiring
+## 接线方式
 
-**The force sensor and its resistor:**
+**力传感器及其电阻：**
 
-1. Push the **FSR's** two legs into **5c** and **6c**.
-2. Put the **10 kΩ resistor** from **6d** to **10d** — it shares column 6 with the FSR.
-3. A wire from **5V** to **5a**, a wire from **6a** to **A0**, and a wire from **10a** to **GND**.
+1. 推 **FSR的** 两条腿进入 **5c** 和 **6c**.
+2. 把 **10kΩ电阻** 从 **6d** 到 **10d** — 它与 FSR 共享第 6 栏。
+3. 一根电线来自 **5V** 到 **5a**，一根电线来自 **6a** 到 **A0**，和一根电线 **10a** 到 **GND**.
 
-**The bell (buzzer):**
+**响铃（蜂鸣器）：**
 
-4. Push the **buzzer** in with its **+** leg in **20b** and its **−** leg in **23b**.
-5. A wire from **pin 8** to **20a**, and from **23a** to **GND**.
+4. 推 **蜂鸣器** 与它的 **+** 腿伸进去 **20b** 和它的 **−** 腿伸进去 **23b**.
+5. 一根电线来自 **引脚 8** 到 **20a**，并从 **23a** 到 **GND**.
 
-**The needle (servo):**
+**针（伺服）：**
 
-6. Servo **orange (SIG) → pin 9**, **red (V+) → 5V**, **brown (GND) → GND**.
+6. 伺服 **橙色 (SIG) → 引脚 9**, **红色 (V+) → 5V**, **棕色 (GND) → GND**.
 
-| Part pin | Goes to | What it does |
+| 零件销 | 前往 | 它的作用 |
 |---|---|---|
-| FSR leg 1 (column 5) | 5V | Top of the divider |
-| FSR leg 2 + resistor (column 6) | A0 | The middle of the divider: the force, as a voltage |
-| 10 kΩ resistor, other end (column 10) | GND | Bottom of the divider |
-| Buzzer + (column 20) | Pin 8 | The bell's note |
-| Buzzer − (column 23) | GND | Return path |
-| Servo SIG / V+ / GND | Pin 9 / 5V / GND | The needle |
+| FSR 第 1 条腿（第 5 列） | 5V | 分隔线顶部 |
+| FSR 支路 2 + 电阻器（第 6 列） | A0 | 分压器的中间：力，作为电压 |
+| 10 kΩ 电阻器，另一端（第 10 列） | GND | 分隔线的底部 |
+| 蜂鸣器+（第20栏） | 引脚 8 | 钟声的笔记 |
+| 蜂鸣器 - （第 23 栏） | GND | 返回路径 |
+| 舵机SIG/V+/GND | 引脚 9 / 5V / GND | 针 |
 
-![Schematic of the strength tester: the FSR and 10 kΩ divider into A0, the buzzer on pin 8, the servo on pin 9](img/strength-schematic.png "The schematic from the 3D lab's Wiring tab.")
+![强度测试仪示意图：FSR 和 10 kΩ 分压器接入 A0，蜂鸣器位于引脚 8，伺服器位于引脚 9](img/strength-schematic.png "3D 实验台接线选项卡中的原理图。")
 
-## The code, line by line
+## 代码，一行一行
 
 ```cpp
 #include <Servo.h>
@@ -104,7 +104,7 @@ void setup() {
 
 void loop() {
   int force = analogRead(PAD);
-  if (force >= best || millis() - bestAt > 1500) { best = force; bestAt = millis(); } // hold the best for 1.5 s
+  if (force >= best || millis() - bestAt > 1500) { best = force; bestAt = millis(); } // 保持最高值 1.5 秒
   needle.write(map(best, 0, 1023, 0, 180));
   if (best >= RING_AT && !rung) { tone(BELL, 1568, 400); rung = true; Serial.println("DING!"); }
   if (best < RING_AT - 100) rung = false;
@@ -113,63 +113,63 @@ void loop() {
 }
 ```
 
-- **`const int RING_AT = 880;`** — the reading that rings the bell: about 4.3 V, roughly 615 g on the pad.
-- **`int best = 0;`** is the best score so far; **`unsigned long bestAt`** is the time it was set. `millis()` grows big fast, so it needs an `unsigned long`.
-- **`bool rung = false;`** remembers that the bell has already rung, so it rings **once** per hard press, not 25 times a second.
-- **`force >= best || millis() - bestAt > 1500`** — `||` means "or". A new best is saved if this press is at least as hard, **or** the old best is more than 1.5 s old.
-- **`needle.write(map(best, 0, 1023, 0, 180))`** turns the 0–1023 score into a 0–180° needle angle.
-- **`tone(BELL, 1568, 400)`** plays 1568 Hz (a high G) for 400 ms — in the background, so the loop keeps running.
-- **`if (best < RING_AT - 100) rung = false;`** — the bell can ring again only after the score has dropped below 780. This gap stops it ringing twice on one wobbly press.
-- **`delay(40)`** — 25 readings a second, smooth enough for the needle.
+- **`const int RING_AT = 880;`** — 响铃读数：约 4.3 V，垫上约 615 g。
+- **`int best = 0;`** 是迄今为止最好的成绩； **`unsigned long bestAt`** 是它被设定的时间。 `millis()` 长得很快，所以需要 `unsigned long`.
+- **`bool rung = false;`** 记得门铃已经响过，所以它响了 **一次** 每次用力按压，而不是每秒 25 次。
+- **`force >= best || millis() - bestAt > 1500`** — `||` 意思是“或”。如果这次推举至少同样用力，则可以保存新的最佳成绩， **或者** 旧的最好超过1.5秒。
+- **`needle.write(map(best, 0, 1023, 0, 180))`** 将 0–1023 分数转换为 0–180° 针角。
+- **`tone(BELL, 1568, 400)`** 在后台播放 1568 Hz（高 G）400 毫秒，因此循环继续运行。
+- **`if (best < RING_AT - 100) rung = false;`** — 只有在分数低于 780 后，铃声才会再次响起。这个间隙会阻止铃声在一次摇摇晃晃的按下时响起两次。
+- **`delay(40)`** — 每秒 25 个读数，对于针来说足够平滑。
 
-## Common mistakes
+## 常见错误
 
-- **The reading is stuck at 1023.** The 10 kΩ resistor is not connected to GND, so nothing pulls A0 down. Check the wire from column 10.
-- **The reading is always near 0.** The FSR and the resistor are not in the same column, so A0 sees only the resistor. Both must touch column 6.
-- **The needle twitches when nothing is pressed.** Normal for a few counts. Ignore readings under about 20.
-- **The bell never rings.** You cannot press hard enough on a real FSR — lower `RING_AT`, or check that the buzzer's + leg is on pin 8.
+- **读数停留在 1023。** 10 kΩ 电阻未连接至 GND，因此没有任何东西可以拉低 A0。检查第 10 列的电线。
+- **读数始终接近 0。** FSR 和电阻不在同一列，因此 A0 只看到电阻。两者都必须触及第 6 列。
+- **当没有按下任何东西时，针会抽搐。** 数数正常。忽略大约 20 以下的读数。
+- **铃声永远不会响起。** 你无法对真正的 FSR 施加足够的压力 — 更低 `RING_AT`，或检查蜂鸣器的 + 脚是否位于引脚 8 上。
 
-## Try these challenges
+## 进阶练习
 
-1. Make the bell **easier** to ring: set `RING_AT` to 800.
-2. Hold the best score for **3 seconds** instead of 1.5.
-3. Print **"WEAK"**, **"GOOD"** or **"STRONG!"** depending on the score.
-4. In the 3D lab, press the pad and **drag down** to push harder — or put weights on it in the sensor's window. How many grams ring the bell?
+1. 敲响钟声 **更轻松** 响铃：设定 `RING_AT` 到 800。
+2. 保持最好成绩 **3秒** 而不是 1.5。
+3. 打印 **“虚弱的”**, **“好的”** 或者 **“强的！”** 取决于分数。
+4. 在 3D 实验台中，按下触摸板并 **拖下来** 更用力地推动——或者在传感器的窗口中放置重物。响铃有多少克？
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? What happens to an FSR's resistance when you press harder?
-- It goes up
-- It goes down *
-- It stays the same
-= Pressing harder makes more of the ink touch, so the resistance falls — from megohms to about 1 kΩ at 1 kg.
-? Why is there a 10 kΩ resistor from A0 to GND?
-- To protect the FSR from too much current
-- To make a voltage divider, so A0 gets a voltage that changes with the force *
-- To make the servo move
-= An Arduino measures voltage, not resistance. The FSR and the 10 kΩ resistor share the 5 V, and A0 reads the middle.
-? Why does the sketch use millis() instead of delay() to hold the best score?
-- millis() is more exact
-- delay() would stop the Arduino from reading the pad meanwhile *
-- delay() cannot wait longer than 1 second
-= millis() just tells the time, so the loop keeps reading the pad and moving the needle while it waits.
+? 当您用力按压时，FSR 的阻力会发生什么变化？
+- 它上升
+- 它下降了 *
+- 它保持不变
+= 用力按压会使墨水接触更多，因此电阻会下降 - 从兆欧姆降至 1 kg 时的约 1 kΩ。
+? 为什么A0到GND之间有一个10kΩ的电阻？
+- 保护 FSR 免受电流过大的影响
+- 做一个分压器，使A0得到随力变化的电压 *
+- 使舵机移动
+= Arduino 测量电压，而不是电阻。 FSR 和 10kΩ 电阻共用 5V，A0 读取中间值。
+? 为什么该程序使用 millis() 而不是 Delay() 来保持最佳分数？
+- millis() 更准确
+- 同时delay()会阻止Arduino读取pad *
+- delay() 等待时间不能超过 1 秒
+= millis() 只是告诉时间，因此循环在等待时不断读取垫并移动指针。
 :::
 
-## Questions people ask
+## 常见问题
 
-### Can I use an FSR as a kitchen scale?
-Not really. An FSR is great for "how hard" but drifts and changes with temperature by 10 % or more. For weighing, use a **load cell** with an HX711 amplifier.
+### 我可以使用 FSR 作为厨房秤吗？
+并不真地。 FSR 非常适合“有多难”，但会随温度漂移和变化 10% 或更多。称重时，使用 **称重传感器** 配有 HX711 放大器。
 
-### Why does the FSR reading jump when I barely touch it?
-The first few grams make the biggest change: from about 10 MΩ (open) down to kilohms. After that each extra gram changes less. That curve is normal for an FSR.
+### 为什么当我几乎不碰它时，FSR 读数就会跳跃？
+最初几克的变化最大：从约 10 MΩ（开路）降至千欧。此后，每增加一克，变化就会减少。该曲线对于 FSR 来说是正常的。
 
-### What resistor should I use with an FSR?
-10 kΩ is a good all-rounder. A bigger resistor (47 kΩ) makes light touches show more; a smaller one (3.3 kΩ) leaves more room for hard presses.
+### FSR 应该使用什么电阻？
+10 kΩ 是一个很好的多面手。更大的电阻（47 kΩ）使轻触显示更多；较小的电阻 (3.3 kΩ) 可为硬压留下更多空间。
 
-### Do I need the Servo library and tone() together?
-They work together fine on the UNO: the Servo library uses one timer and `tone()` another. Just note that while the Servo library runs, `analogWrite()` on pins 9 and 10 does not work.
+### 我需要同时使用伺服库和tone()吗？
+它们在 UNO 上协同工作得很好：Servo 库使用一个计时器， `tone()` 其他。请注意，当 Servo 库运行时， `analogWrite()` 引脚 9 和 10 不起作用。
 
-## What's next
+## 下一步
 
-One project left: put a sensor and lights together into [an Arduino parking sensor](/learn/arduino-parking-sensor/) that shows green, yellow and red as you get closer.
+还剩下一个项目：将传感器和灯放在一起 [Arduino 停车传感器](/learn/arduino-parking-sensor/) 当你靠近时，它会显示绿色、黄色和红色。

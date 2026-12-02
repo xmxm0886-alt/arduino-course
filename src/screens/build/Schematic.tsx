@@ -361,7 +361,7 @@ export function Schematic() {
             <text x={8} y={36} fill={C.val} stroke="none" fontSize={10}>learnarduino.tech</text>
             <text x={168} y={36} fill={C.val} stroke="none" fontSize={10}>{t('build.schem.sheetNo')}</text>
             <text x={8} y={55} fill={C.val} stroke="none" fontSize={10}>{today}</text>
-            <text x={168} y={55} fill={C.val} stroke="none" fontSize={10}>Rev 1.0</text>
+            <text x={168} y={55} fill={C.val} stroke="none" fontSize={10}>版本 1.0</text>
           </g>
         </svg>
       </div>

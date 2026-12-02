@@ -83,8 +83,8 @@ export function CodeCard({ panel, onPanel }: { panel: Panel; onPanel(p: Panel): 
           {diagnostics.map((d, i) => (
             <li key={i} className={`diagnostic is-${d.severity}`}>
               <button type="button" onClick={() => goToLine(d.line)}>
-                <b>{t('code.line').replace('{n}', String(d.line))}</b> <span>{d.message}</span>
-                {d.hint && <small>{d.hint}</small>}
+                <b>{t('code.line').replace('{n}', String(d.line))}</b> <span>{d.hint ?? (d.severity === 'error' ? '编译错误' : '编译警告')}</span>
+                <small>编译器原文：{d.message}</small>
               </button>
             </li>
           ))}

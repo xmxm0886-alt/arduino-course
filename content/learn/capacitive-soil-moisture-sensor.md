@@ -1,69 +1,69 @@
 ---
-title: Capacitive soil moisture sensor with Arduino: wiring and calibration
-description: How a capacitive soil moisture sensor works, why wetter soil reads lower, its 3 pins, and how map() turns 520–260 into 0–100 %. Try it live in 3D with a plant.
-lead: Is your plant thirsty? This little probe knows — without a single bit of metal touching the soil. Here's how it feels water, and how two numbers turn its reading into a moisture percentage.
+title: 带 Arduino 的电容式土壤湿度传感器：接线和校准
+description: 电容式土壤湿度传感器的工作原理、为什么较湿的土壤读数较低、它的 3 个引脚，以及 map() 如何将 520–260 转换为 0–100%。尝试用植物进行 3D 实时演示。
+lead: 你的植物渴吗？这个小探测器知道——没有任何金属接触土壤。以下是水的感觉，以及两个数字如何将其读数转化为湿度百分比。
 kind: component
 level: Beginner
 order: 118
 image: soil-3d.jpg
-imageAlt: A capacitive soil moisture sensor pushed into a plant pot, with three pins at the top, shown in the 3D lab
+imageAlt: 3D 实验台中显示的电容式土壤湿度传感器被推入花盆中，顶部有三个引脚
 og: soil-part-og.jpg
 date: 2026-10-29
 parts: [uno, usb, jumpers, soil, oled]
 related: [plant-watering-monitor-soil-sensor-oled, ssd1306-oled-display-arduino, digital-vs-analog-arduino, voltage-current-resistance-ohms-law]
 ---
-# The capacitive soil moisture sensor
+# 电容式土壤湿度传感器
 
-## What it is
+## 它是什么
 
-A capacitive soil moisture sensor is a flat probe you push into a plant pot. It gives a **voltage** that tells you how wet the soil is: about **2.5 V in dry soil** and about **1.3 V in water**. **Wetter = lower.** An Arduino's analog pin reads that voltage as a number from 0 to 1023.
+电容式土壤湿度传感器是一种推入花盆中的扁平探针。它给出了一个 **电压** 告诉您土壤的湿润程度：大约 **干燥土壤中 2.5 V** 以及关于 **水中 1.3V**. **更湿=更低。** Arduino 的模拟引脚将该电压读取为 0 到 1023 之间的数字。
 
-It has three pins — **GND**, **VCC** and **AOUT** — and runs from 3.3 V or 5 V. [See it in 3D](/#/components/soil).
+它有三个引脚 - **GND**, **VCC** 和 **AOUT** — 运行电压为 3.3 V 或 5 V。 [以 3D 方式观看](/#/components/soil).
 
-## How it works
+## 它是如何运作的
 
-Older soil sensors push current through the soil between two bare metal forks. That works for a few weeks, then the forks rust away. The capacitive sensor is cleverer: its copper is sealed **under a coating**, so nothing metal touches the soil.
+较旧的土壤传感器将电流推过两个裸露金属叉之间的土壤。这种方法可以持续几周，然后叉子就会生锈。电容式传感器更聪明：它的铜是密封的 **在涂层下**，因此没有任何金属接触土壤。
 
-The two hidden copper areas form a **capacitor** — two conductors close together that can store a little charge. How much they store depends on what is around them. **Water stores far more than dry soil or air** (about 80 times more than air), so the wetter the soil, the bigger the capacitance. A small chip on the board turns that into a voltage that **falls** as the soil gets wetter.
+两个隐藏的铜区域形成一个 **电容器** — 两个靠近的导体可以存储少量电荷。它们储存的量取决于它们周围的情况。 **水的储存量远远超过干燥的土壤或空气** （大约是空气的80倍），因此土壤越湿，电容越大。板上的一个小芯片将其转变为电压 **瀑布** 随着土壤变湿。
 
-### From voltage to a reading
+### 从电压到读数
 
-Our 3D lab uses a straight line from dry to wet, matching typical sensors:
+我们的 3D 实验台使用从干到湿的直线，与典型传感器相匹配：
 
-| Moisture | Voltage on AOUT | analogRead() |
+| 水分 | AOUT 电压 | 模拟读取() |
 |---|---|---|
-| 0 % (dry air) | 2.54 V | ≈ 520 |
+| 0%（干燥空气） | 2.54 V | ≈ 520 |
 | 25 % | 2.22 V | ≈ 455 |
 | 50 % | 1.91 V | ≈ 390 |
-| 100 % (in water) | 1.27 V | ≈ 260 |
+| 100%（在水中） | 1.27 V | ≈ 260 |
 
-The reading is volts × 1023 ÷ 5: for example 2.54 V × 1023 ÷ 5 ≈ 520. If this is new to you, read [digital vs analog](/learn/digital-vs-analog-arduino/).
+读数为伏特 × 1023 ÷ 5：例如 2.54 V × 1023 ÷ 5 ≈ 520。如果这对您来说是新的，请阅读 [数字与模拟](/learn/digital-vs-analog-arduino/).
 
-> **Did you know?** Notice the range: only 260 to 520, not 0 to 1023. A sensor never uses the whole scale — that's why you **calibrate** it.
+> **你知道吗？** 注意范围：只有 260 到 520，而不是 0 到 1023。传感器永远不会使用整个范围 - 这就是为什么你 **校准** 它。
 
-## Pins
+## 引脚
 
-| Pin | Goes to | What it does |
+| 别针 | 前往 | 它的作用 |
 |---|---|---|
-| GND | GND | Ground |
-| VCC | 5V | Power (3.3 V works too) |
-| AOUT | A0 | The moisture voltage |
+| GND | GND | 地面 |
+| VCC | 5V | 电源（3.3 V 也可以） |
+| AOUT | A0 | 湿气电压 |
 
-## How to wire it to an Arduino
+## 如何将其连接到 Arduino
 
-1. **GND → GND**
-2. **VCC → 5V**
-3. **AOUT → A0**
+1. **接地 → 接地**
+2. **VCC→5V**
+3. **输出 → A0**
 
-Then push the probe into the soil up to the line on its board — the electronics at the top must stay dry.
+然后将探针推入土壤中，直至其板上的线路 - 顶部的电子设备必须保持干燥。
 
-> **Warning:** Swap VCC and GND and the sensor burns — it does in our 3D lab. Check the labels; the pin order differs between makers.
+> **警告：** 交换 VCC 和 GND 会导致传感器烧毁——在我们的 3D 实验台中就是这样。检查标签；制造商之间的引脚顺序有所不同。
 
-::: 3d plant "Hold the watering can over the pot: the reading drops and the percentage rises"
+::: 3d plant "将喷壶放在锅上：读数下降，百分比上升"
 
-## Example code
+## 示例代码
 
-The short version from the component page:
+组件页面的简短版本：
 
 ```cpp
 void setup() {
@@ -77,57 +77,57 @@ void loop() {
 }
 ```
 
-- **`analogRead(A0)`** gives 0–1023 for 0–5 V: about 520 dry, 260 wet.
-- **`map(reading, 520, 260, 0, 100)`** stretches that range onto 0–100 %. The "from" range goes **downwards** (520 → 260) because wetter reads lower — `map()` handles that for you. For a reading of 455: (455 − 520) × 100 ÷ (260 − 520) = **25 %**.
-- **`constrain(percent, 0, 100)`** keeps the answer between 0 and 100, even if a reading lands a little outside the calibration.
+- **`analogRead(A0)`** 0-5 V 时为 0-1023：约 520 干，260 湿。
+- **`map(reading, 520, 260, 0, 100)`** 将该范围延伸至 0–100%。 “来自”范围是 **向下** (520 → 260) 因为越湿读数越低 — `map()` 为您处理。对于读数 455：(455 − 520) × 100 ÷ (260 − 520) = **25 %**.
+- **`constrain(percent, 0, 100)`** 即使读数稍微超出校准范围，也会将答案保持在 0 到 100 之间。
 
-The [plant monitor](/learn/plant-watering-monitor-soil-sensor-oled/) uses the same two lines and shows the result on an [OLED screen](/learn/ssd1306-oled-display-arduino/) with "Water me!" below 30 %.
+这 [工厂监控器](/learn/plant-watering-monitor-soil-sensor-oled/) 使用相同的两行并将结果显示在 [OLED屏幕](/learn/ssd1306-oled-display-arduino/) 和“给我浇水！”低于30%。
 
-## Calibrate your own sensor in 2 steps
+## 只需 2 步即可校准您自己的传感器
 
-Every sensor is a little different. Find your own two numbers:
+每个传感器都略有不同。找出你自己的两个数字：
 
-1. **Dry:** hold the probe in the air and note the reading on the Serial Monitor (with `Serial.println(analogRead(A0))`). That is your `DRY`.
-2. **Wet:** put it in a glass of water, up to the line. Note the reading. That is your `WET`.
+1. **干燥：** 将探头保持在空中并记下串口监视器上的读数（带有 `Serial.println(analogRead(A0))`）。那是你的 `DRY`.
+2. **湿的：** 将其放入一杯水中，直至达到刻度线。注意阅读。那是你的 `WET`.
 
-Put them in the code: `map(raw, DRY, WET, 0, 100)`. Done.
+将它们放入代码中： `map(raw, DRY, WET, 0, 100)`。完毕。
 
-## Common mistakes
+## 常见错误
 
-- **The percentage goes the wrong way.** `DRY` and `WET` are swapped in `map()`. Dry must come first.
-- **The reading never changes.** AOUT is on a digital pin, or not connected. Use A0–A5.- **Readings above 100 % or below 0 %.** Your sensor's range differs from 520–260. Calibrate it, and keep `constrain()`.
+- **百分比走错了。** `DRY` 和 `WET` 被交换 `map()`。必须先干燥。
+- **读数永远不会改变。** AOUT 位于数字引脚上，或未连接。使用 A0–A5。- **读数高于 100% 或低于 0%。** 您的传感器的范围在 520–260 之间。校准它并保存 `constrain()`.
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? What happens to the sensor's voltage when the soil gets wetter?
-- It goes down *
-- It goes up
-- It stays the same
-= Wetter soil gives a lower voltage: about 2.5 V dry, 1.3 V in water.
-? Why use map(raw, 520, 260, 0, 100)?
-- To turn the reading range into 0–100 % *
-- To make the sensor more accurate
-- To switch the sensor on
-= map() stretches 520…260 onto 0…100.
-? Why doesn't a capacitive sensor rust like the old two-fork kind?
-- No metal touches the soil — the copper is under a coating *
-- It is made of gold
-- It only switches on once a day
-= It measures capacitance through the coating instead of passing current through the soil.
+? 当土壤变湿时，传感器的电压会发生什么变化？
+- 它下降了 *
+- 它上升
+- 它保持不变
+= 较湿润的土壤产生的电压较低：干燥时约为 2.5 V，水中约为 1.3 V。
+? 为什么使用map(raw, 520, 260, 0, 100)？
+- 将读数范围变为 0–100% *
+- 为了让传感器更加准确
+- 打开传感器
+= map() 将 520…260 延伸到 0…100。
+? 为什么电容式传感器不像旧的两叉式传感器那样生锈？
+- 没有金属接触土壤——铜在涂层下面 *
+- 它是由金制成的
+- 每天只开启一次
+= 它通过涂层测量电容，而不是通过土壤传递电流。
 :::
 
-## Questions people ask
+## 常见问题
 
-### Capacitive vs resistive soil moisture sensor — which is better?
-Capacitive. A resistive sensor passes current through bare metal in wet soil, so it corrodes within weeks. A capacitive sensor's copper is sealed, so it lasts far longer.
+### 电容式土壤湿度传感器与电阻式土壤湿度传感器——哪个更好？
+电容式。电阻传感器通过潮湿土壤中的裸露金属传递电流，因此它会在几周内腐蚀。电容式传感器的铜是密封的，因此使用寿命更长。
 
-### Does the capacitive soil moisture sensor work with 3.3 V?
-Yes. It runs from 3.3 V or 5 V, but the readings change with the supply — calibrate it again if you switch.
+### 电容式土壤湿度传感器可以在 3.3 V 电压下工作吗？
+是的。它的运行电压为 3.3 V 或 5 V，但读数会随着电源的变化而变化——如果您切换，请再次校准。
 
-### How deep should I put the soil sensor?
-Up to the line printed on its board. The tip should be near the plant's roots; the components at the top must stay out of the soil and water.
+### 土壤传感器应该放置多深？
+直到板上印有的线。尖端应靠近植物的根部；顶部的组件必须远离土壤和水。
 
-## Where it is used
+## 使用地点
 
-It is the input of the [plant monitor](/learn/plant-watering-monitor-soil-sensor-oled/), with an [SSD1306 OLED](/learn/ssd1306-oled-display-arduino/) as its face.
+它的输入是 [工厂监控器](/learn/plant-watering-monitor-soil-sensor-oled/)，有一个 [SSD1306 OLED](/learn/ssd1306-oled-display-arduino/) 作为它的脸。

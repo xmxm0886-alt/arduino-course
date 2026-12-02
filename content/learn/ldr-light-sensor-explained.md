@@ -1,91 +1,91 @@
 ---
-title: LDR light sensor explained — how a photoresistor works with Arduino
-description: How an LDR (photoresistor) changes with light, why it needs a 10 kΩ resistor as a voltage divider, and the readings to expect on A0. Try it live in 3D.$
-lead: The light sensor is the cheapest sensor in any kit, and one of the most fun: wave your hand over it and the numbers jump. Here is what happens inside it, why it never works on its own, and how a single resistor turns light into a number your Arduino understands.
+title: LDR 光传感器解释——光敏电阻如何与 Arduino 配合使用
+description: LDR（光敏电阻）如何随光变化、为什么需要 10 kΩ 电阻器作为分压器，以及 A0 上的预期读数。尝试一下 3D 现场直播。$
+lead: 光传感器是所有套件中最便宜的传感器，也是最有趣的传感器之一：在它上面挥动你的手，数字就会跳跃。以下是它内部发生的情况、为什么它永远不能单独工作，以及单个电阻如何将光转换为 Arduino 可以理解的数字。
 kind: component
 level: Beginner
 order: 107
 image: ldr-3d.jpg
-imageAlt: A light-dependent resistor (LDR) in 3D with its wavy track on top and two legs
+imageAlt: 3D 光敏电阻 (LDR)，顶部有波浪形轨道，两条腿
 og: ldr-part-og.jpg
 date: 2026-10-29
 parts: [ldr, resistor-10k, uno, breadboard, jumpers]
 related: [night-light-ldr-arduino, digital-vs-analog-arduino, voltage-current-resistance-ohms-law, what-is-a-resistor]
 ---
-# The LDR light sensor
+# LDR光传感器
 
-## What it is
+## 它是什么
 
-An **LDR** (light-dependent resistor, also called a **photoresistor**) is a resistor whose value changes with light: **bright light lowers its resistance, darkness raises it**. It has two legs and, like any resistor, works **either way round**. [See it in 3D](/#/components/ldr).
+一个 **LDR** （光敏电阻，也称为 **光敏电阻**) 是一个电阻，其值随光变化： **明亮的光线会降低其电阻，黑暗会提高其电阻**。它有两条腿，像任何电阻器一样工作 **无论哪种方式**. [以 3D 方式观看](/#/components/ldr).
 
-## How it works inside
+## 内部如何运作
 
-The wavy orange line on top is a track of **cadmium sulphide**, a material that hardly conducts in the dark. Light knocks electrons loose inside it, and the more light, the more free electrons to carry current — so the resistance falls.
+顶部的橙色波浪线是一条轨迹 **硫化镉**，一种在黑暗中几乎不导电的材料。光将其内部的电子打松，光越多，携带电流的自由电子就越多，因此电阻下降。
 
-These are the values the 3D lab uses (a typical GL5528-type sensor):
+这些是 3D 实验台使用的值（典型的 GL5528 型传感器）：
 
-| Light | About | LDR resistance |
+| 光 | 关于 | 抗LDR |
 |---|---|---|
-| Dark room | 0 lux | 1 MΩ |
-| Candle-lit | 1 lux | 63 kΩ |
-| Dim room | 10 lux | 10 kΩ |
-| Bright room | 100 lux | 1.6 kΩ |
-| Desk lamp up close | 1000 lux | 250 Ω |
+| 暗室 | 0勒克斯 | 1 MΩ |
+| 烛光 | 1勒克斯 | 63 kΩ |
+| 昏暗的房间 | 10勒克斯 | 10 kΩ |
+| 明亮的房间 | 100勒克斯 | 1.6 kΩ |
+| 台灯近距离 | 1000勒克斯 | 250 Ω |
 
-**Lux** measures how much light falls on a surface. Ten times more light gives only about six times less resistance, so the LDR is great for "brighter or darker" but not a precise light meter.
+**勒克斯** 测量有多少光落在表面上。十倍的光线只会带来约六倍的阻力，因此 LDR 非常适合“更亮或更暗”，但不是精确的照度计。
 
-## Why it needs a 10 kΩ resistor
+## 为什么需要 10 kΩ 电阻
 
-An Arduino cannot measure resistance — it measures **voltage**. So the LDR is paired with a fixed **10 kΩ resistor** to make a **voltage divider**: two resistors in a line between 5V and GND, with the analog pin connected where they meet.
+Arduino 无法测量电阻——它可以测量 **电压**。所以LDR与固定的配对 **10kΩ电阻** 做一个 **分压器**：5V 和 GND 之间连线的两个电阻，模拟引脚连接在它们相遇的地方。
 
-The 5 V is shared between them in proportion to their resistance. With the LDR on top (5V side) and 10 kΩ below:
+5 V 按其电阻的比例在它们之间共享。 LDR 位于顶部（5V 侧），10 kΩ 位于下方：
 
-> **Reading on A0 ≈ 1023 × 10 kΩ ÷ (LDR + 10 kΩ)**
+> **A0 上的读数 ≈ 1023 × 10 kΩ ÷ (LDR + 10 kΩ)**
 
-| Light | LDR | Voltage on A0 | `analogRead(A0)` |
+| 光 | LDR | A0 上的电压 | `analogRead(A0)` |
 |---|---|---|---|
-| 0 lux | 1 MΩ | 0.05 V | about 10 |
-| 1 lux | 63 kΩ | 0.68 V | about 140 |
-| 10 lux | 10 kΩ | 2.5 V | about 511 |
-| 100 lux | 1.6 kΩ | 4.3 V | about 883 |
-| 1000 lux | 250 Ω | 4.9 V | about 998 |
+| 0勒克斯 | 1 MΩ | 0.05 V | 约10 |
+| 1勒克斯 | 63 kΩ | 0.68 V | 约140 |
+| 10勒克斯 | 10 kΩ | 2.5 V | 关于511 |
+| 100勒克斯 | 1.6 kΩ | 4.3 V | 约 883 |
+| 1000勒克斯 | 250 Ω | 4.9 V | 约998 |
 
-**Brighter = higher reading.** Swap the two parts and it flips round: brighter = lower. Why 10 kΩ? It matches the LDR in a dim room, so the reading sits in the middle of the range where it changes the most.
+**更亮=更高的读数。** 交换两个部分，它就会翻转过来：更亮=更低。为什么是10kΩ？它与昏暗房间中的 LDR 相匹配，因此读数位于变化最大的范围中间。
 
-## The pins
+## 引脚
 
-| Pin | What it does |
+| 别针 | 它的作用 |
 |---|---|
-| Leg 1, leg 2 | Either way round |
+| 腿1、腿2 | 无论哪种方式 |
 
-| Spec | Value |
+| 规格 | 数值 |
 |---|---|
-| Resistance | ≈ 10 kΩ at 10 lux, 1 MΩ in the dark |
+| 反抗 | 10 lux 时 ≈ 10 kΩ，黑暗中 1 MΩ |
 
-## How to wire it to an Arduino
+## 如何将其连接到 Arduino
 
-This is the wiring of the [night light project](/learn/night-light-ldr-arduino/):
+这是接线的 [夜灯工程](/learn/night-light-ldr-arduino/):
 
-1. Push the LDR into the breadboard, each leg in its own row.
-2. **5V** → one LDR leg.
-3. The other LDR leg → **A0**, and in the same row one leg of a **10 kΩ resistor**.
-4. The resistor's other leg → **GND**.
-5. For the light: **pin 9** → a white LED's long leg, its short leg → 220 Ω → GND.
+1. 将 LDR 推入面包板，每条腿各占一行。
+2. **5V** → 一条 LDR 腿。
+3. LDR 的另一条腿 → **A0**，并且在同一行中a的一条腿 **10kΩ电阻**.
+4. 电阻器的另一条腿 → **GND**.
+5. 对于光： **引脚 9** → 白光 LED 的长脚，短脚 → 220 Ω → GND。
 
-| Part pin | Goes to | What it does |
+| 零件销 | 前往 | 它的作用 |
 |---|---|---|
-| LDR leg 1 | 5V | Top of the divider |
-| LDR leg 2 + 10 kΩ | A0 | The middle: the voltage we read |
-| 10 kΩ other leg | GND | Bottom of the divider |
+| LDR 腿 1 | 5V | 分隔线顶部 |
+| LDR 桥臂 2 + 10 kΩ | A0 | 中间：我们读取到的电压 |
+| 10 kΩ 另一条腿 | GND | 分隔线的底部 |
 
-## Example code
+## 示例代码
 
-The exact code of the night light — it gets brighter as the room gets darker:
+夜灯的确切代码——房间变暗时它会变亮：
 
 ```cpp
 const int SENSOR = A0;
 const int LED = 9;
-const int DARK = 400;   // below this it counts as dark
+const int DARK = 400;   // 低于此阈值时视为黑暗
 
 void setup() {
   pinMode(LED, OUTPUT);
@@ -93,11 +93,11 @@ void setup() {
 }
 
 void loop() {
-  int light = analogRead(SENSOR);   // brighter = higher
+  int light = analogRead(SENSOR);   // 光线越亮，读数越大
   Serial.print("light ");
   Serial.println(light);
   if (light < DARK) {
-    // the darker it is, the brighter the night light
+    // 环境越暗，小夜灯越亮
     analogWrite(LED, map(light, 0, DARK, 255, 30));
   } else {
     analogWrite(LED, 0);
@@ -106,53 +106,53 @@ void loop() {
 }
 ```
 
-- **`analogRead(SENSOR)`** gives the divider's voltage as 0–1023.
-- **`DARK = 400`** is the threshold. A reading of 400 means the LDR is at about 15.6 kΩ — roughly 17 lux, a dim room.
-- **`map(light, 0, DARK, 255, 30)`** turns "darker" into "brighter LED".
+- **`analogRead(SENSOR)`** 给出分压器的电压为 0–1023。
+- **`DARK = 400`** 是阈值。读数为 400 意味着 LDR 约为 15.6 kΩ - 大约 17 勒克斯，昏暗的房间。
+- **`map(light, 0, DARK, 255, 30)`** 将“较暗”变为“较亮的 LED”。
 
-::: 3d night-light "Drag the desk lamp away from the sensor and watch the LED come on"
+::: 3d night-light "将台灯拖离传感器并观察 LED 亮起"
 
-## Common mistakes
+## 常见错误
 
-- **No 10 kΩ resistor.** A0 reads close to 1023 all the time, whatever the light. The divider needs both parts.
-- **Wired to a digital pin.** `analogRead()` only works on A0–A5.
-- **The LED shines on the sensor.** The night light switches itself off, then on, then off… Point them away from each other.
-- **The threshold does not suit your room.** Watch the serial monitor in the light and in the dark, and pick a number in between.
+- **无 10 kΩ 电阻。** 无论光线如何，A0 的读数始终接近 1023。分隔器需要这两个部分。
+- **连接到数字引脚。** `analogRead()` 仅适用于 A0–A5。
+- **LED 灯照射在传感器上。** 夜灯会自动关闭，然后打开，然后关闭……将它们彼此远离。
+- **门槛不适合您的房间。** 在光明和黑暗中观察串口监视器，并选择中间的一个数字。
 
-## Check yourself
+## 自测题
 
 ::: quiz
-? What happens to an LDR's resistance when more light falls on it?
-- It goes up
-- It goes down *
-- It stays the same
-= Light frees electrons in the material, so it conducts better.
-? Why does the LDR need a 10 kΩ resistor?
-- To protect it from burning
-- To make a voltage divider the analog pin can read *
-- To make it work faster
-= The Arduino measures voltage, not resistance; the divider turns one into the other.
-? With the LDR on the 5V side, what does a brighter room do to the reading?
-- Makes it higher *
-- Makes it lower
-- Makes it 0
-= Less LDR resistance leaves more of the 5 V across the 10 kΩ resistor, so A0 rises.
+? 当更多的光线照射到 LDR 上时，它的电阻会发生什么变化？
+- 它上升
+- 它下降了 *
+- 它保持不变
+= 光释放了材料中的电子，因此其导电性能更好。
+? 为什么 LDR 需要 10 kΩ 电阻？
+- 为了防止其燃烧
+- 为了制作分压器，模拟引脚可以读取 *
+- 为了让它工作得更快
+= Arduino 测量的是电压，而不是电阻；分隔线将一个变成另一个。
+? LDR 位于 5V 一侧，较亮的房间对读数有何影响？
+- 让它更高 *
+- 使其更低
+- 使其变为 0
+= LDR 电阻越小，10 kΩ 电阻上留下的 5 V 电压就越多，因此 A0 上升。
 :::
 
-## Questions people ask
+## 常见问题
 
-### What is an LDR used for?
-Anything that should react to light: night lights and street lamps that switch on at dusk, light-following robots, alarms that notice a shadow, and screens that dim in the dark.
+### LDR 有何用途？
+任何应该对光做出反应的东西：夜灯和黄昏时打开的路灯、追光机器人、注意到阴影的警报器以及在黑暗中变暗的屏幕。
 
-### Does an LDR have a positive and negative leg?
-No. It is a resistor, so it works either way round.
+### LDR 有正腿和负腿吗？
+不。它是一个电阻，所以它可以双向工作。
 
-### What value resistor do I use with an LDR?
-10 kΩ is the usual choice because it matches the LDR in normal indoor light. Use a bigger one (say 47 kΩ) to see more detail in the dark, or a smaller one for bright light.
+### LDR 应该使用什么阻值的电阻？
+10 kΩ 是通常的选择，因为它与正常室内光线下的 LDR 相匹配。使用较大的电阻（例如 47 kΩ）可以在黑暗中看到更多细节，或者使用较小的电阻可以在明亮的光线下看到更多细节。
 
-### Why are my LDR readings different from yours?
-Every LDR, room and lamp is a little different. The numbers are for comparing — "brighter than before" — so measure your own light and dark values first.
+### 为什么我的 LDR 读数与你的不同？
+每个 LDR、房间和灯都略有不同。这些数字用于比较——“比以前更亮”——所以首先测量你自己的明暗值。
 
-## Where it is used
+## 使用地点
 
-Build the [night light](/learn/night-light-ldr-arduino/). The same divider idea reads a knob in [the potentiometer project](/learn/potentiometer-arduino/) and a squeeze in the [force sensor guide](/learn/force-sensing-resistor-explained/).
+构建 [夜灯](/learn/night-light-ldr-arduino/)。相同的分频器想法读取旋钮 [电位器项目](/learn/potentiometer-arduino/) 和挤压 [力传感器指南](/learn/force-sensing-resistor-explained/).

@@ -9,6 +9,7 @@
 
 export const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const slugify = (s) => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const CALLOUTS = new Map([['提示', 'tip'], ['警告', 'warning'], ['说明', 'note'], ['试一试', 'try-it'], ['你知道吗', 'did-you-know'], ['安全提示', 'safety']]);
 
 // --- front matter ------------------------------------------------------------------------------------------------------
 // key: value lines between two --- lines; [a, b] is a list; numbers stay numbers
@@ -120,8 +121,8 @@ export function render(md, { figure = defaultFigure, lab = defaultLab } = {}) {
       const body = [];
       for (; i < lines.length && /^>/.test(lines[i]); i++) body.push(lines[i].replace(/^>\s?/, ''));
       const text = body.join(' ');
-      const kind = text.match(/^\*\*(Tip|Warning|Note|Try it|Did you know\?|Safety):?\*\*:?/i);
-      const cls = kind ? slugify(kind[1]) : 'note';
+      const kind = text.match(/^\*\*(Tip|Warning|Note|Try it|Did you know\?|Safety|提示|警告|说明|试一试|你知道吗|安全提示)[:：？]?\*\*[:：]?/i);
+      const cls = kind ? CALLOUTS.get(kind[1]) ?? slugify(kind[1]) : 'note';
       html.push(`<aside class="callout callout--${cls}">${inline(text)}</aside>`);
       continue;
     }
@@ -150,12 +151,17 @@ export function render(md, { figure = defaultFigure, lab = defaultLab } = {}) {
 }
 
 function defaultLab(project, caption) {
-  return `<figure class="lab3d"><div class="lab3d__frame" data-src="/?embed#/projects/${encodeURIComponent(project)}"><button type="button" class="lab3d__play">Play in 3D</button></div>${caption ? `<figcaption>${inline(caption)}</figcaption>` : ''}</figure>`;
+  return `<figure class="lab3d"><div class="lab3d__frame" data-src="/?embed#/projects/${encodeURIComponent(project)}"><button type="button" class="lab3d__play">打开 3D 实验</button></div>${caption ? `<figcaption>${inline(caption)}</figcaption>` : ''}</figure>`;
 }
 
 function defaultFigure(src, alt, caption) {
   return `<figure><img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async" />${caption ? `<figcaption>${inline(caption)}</figcaption>` : ''}</figure>`;
 }
 
-// about how long an article takes to read (words ÷ 200, at least 1 minute)
-export const readingMinutes = (md) => Math.max(1, Math.round(md.replace(/```[\s\S]*?```/g, ' ').split(/\s+/).filter(Boolean).length / 200));
+// Count Chinese characters separately because Chinese text has no spaces between words.
+export function readingMinutes(md) {
+  const text = md.replace(/```[\s\S]*?```/g, ' ');
+  const chinese = text.match(/\p{Script=Han}/gu)?.length ?? 0;
+  const words = text.replace(/\p{Script=Han}/gu, ' ').match(/[\p{L}\p{N}]+/gu)?.length ?? 0;
+  return Math.max(1, Math.round(chinese / 400 + words / 200));
+}
