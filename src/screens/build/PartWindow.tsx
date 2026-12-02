@@ -95,6 +95,7 @@ export function PartWindow({ fixed = false }: { fixed?: boolean } = {}) {
       onKeyDown={(e) => { if (e.key === 'Escape') select(null); }}>
       <header className="part-window__head">
         <b>{name}</b>
+        {!fixed && <button type="button" className="part-window__remove" onClick={() => removePart(part.id)}>{t('x' in part.at ? 'build.removeModule' : 'build.removePart')}</button>}
         <button type="button" className="part-window__close" aria-label={t('build.close')} onClick={() => select(null)}>×</button>
       </header>
       {!fixed && <div className="part-window__place">
@@ -113,7 +114,7 @@ export function PartWindow({ fixed = false }: { fixed?: boolean } = {}) {
       </div>}
       {!fixed && part.type !== 'breadboard' && (free || canTurn(part.type)) && (
         // turning: any angle on the table, quarter turns in the breadboard (Undo takes a turn back)
-        <div className="part-window__input">
+        <div className="part-window__input part-window__rotation">
           <label className="part-window__label">{t('build.turn')} <b>{Math.round((part.rot ?? 0) * 10) / 10}°</b></label>
           <input type="range" min={0} max={free ? 359 : 270} step={free ? 1 : 90} value={Math.round(part.rot ?? 0)} aria-label={t('build.turn.angle')}
             onChange={(e) => rotatePart(part.id, Number(e.target.value))} />
@@ -130,7 +131,6 @@ export function PartWindow({ fixed = false }: { fixed?: boolean } = {}) {
         </div>
       ))}
       {def.inputs.map((d) => (d.step >= 1 ? <PressInput key={d.key} partId={part.id} /> : <SliderInput key={d.key} partId={part.id} def={d} />))}
-      {!fixed && <button type="button" className="part-window__remove" onClick={() => removePart(part.id)}>{t('x' in part.at ? 'build.removeModule' : 'build.removePart')}</button>}
     </section>
   );
 }

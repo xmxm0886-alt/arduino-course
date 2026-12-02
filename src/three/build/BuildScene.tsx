@@ -99,8 +99,15 @@ function WireModel({ wire, route, parts, onPick, selected, slot }: { wire: Wire;
           <meshBasicMaterial />
         </mesh>
       )}
+      {!slot && selected && (['from', 'to'] as const).map((end, i) => (
+        <mesh key={end} name={`${wire.id}-handle-${end}`} position={route.curve.getPoint(i === 0 ? 0.035 : 0.965)}
+          userData={{ wireEnd: end, wireHandle: true }} renderOrder={22}>
+          <sphereGeometry args={[2.8, 12, 8]} />
+          <meshBasicMaterial color="#087957" depthTest={false} depthWrite={false} />
+        </mesh>
+      ))}
       {/* in the build-up every wire is drawn from the UNO's end */}
-      <Jumper a={a} b={b} color={selected ? '#10B981' : wire.color} route={route} step={slot} fromB={!!slot && wire.to.startsWith('uno.') && !wire.from.startsWith('uno.')} />
+      <Jumper a={a} b={b} color={selected ? '#10B981' : wire.color} route={route} markEnds={!slot} step={slot} fromB={!!slot && wire.to.startsWith('uno.') && !wire.from.startsWith('uno.')} />
     </group>
   );
   if (!slot) return jumper;

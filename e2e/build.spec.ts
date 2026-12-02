@@ -48,7 +48,7 @@ const partScreen = (page: Page, id: string) => page.evaluate((i) => (window as u
 async function runSketch(page: Page, code: string) {
   await page.getByRole('tab', { name: 'Code' }).click();
   await page.getByRole('textbox', { name: 'Sketch code' }).fill(code);
-  await page.getByTestId('code-card').getByRole('button', { name: 'Run' }).click();
+  await page.getByRole('toolbar', { name: '撤销与重做' }).getByRole('button', { name: '运行', exact: true }).click();
   await expect(page.getByTestId('status')).not.toHaveText(/Compiling|Uploading/, { timeout: 40_000 });
 }
 const lastReading = async (page: Page) => Number((await page.getByRole('log', { name: 'Serial monitor' }).innerText()).trim().split('\n').at(-1));
@@ -188,7 +188,7 @@ test.describe('Build: burns and warnings', () => {
     await runSketch(page, BLINK_CODE);
     const card = page.getByTestId('burn-card');
     await expect(card).toContainText('The LED burnt out', { timeout: 10_000 });
-    await page.getByTestId('code-card').getByRole('button', { name: 'Stop' }).click();
+    await page.getByRole('toolbar', { name: '撤销与重做' }).getByRole('button', { name: '停止', exact: true }).click();
     await card.getByRole('button', { name: 'Replace part' }).click();
     await expect(card).toBeHidden();
     const parts = await page.evaluate(() => (window as unknown as { __rq: { debug: { store(): { circuitState: { parts: Record<string, { burnt?: boolean }> } | null } } } }).__rq.debug.store().circuitState?.parts ?? {});
@@ -214,7 +214,7 @@ test('review fix: Home and Build each keep their own program; Current in Build o
   await page.getByRole('toolbar', { name: 'View options' }).getByRole('button', { name: /current/i }).click(); // off again
   await page.getByRole('tab', { name: 'Code' }).click();
   await page.getByRole('textbox', { name: 'Sketch code' }).fill('void setup() {\n  pinMode(13, OUTPUT)\n}\n\nvoid loop() {\n}\n'); // a mistake
-  await page.getByTestId('code-card').getByRole('button', { name: 'Run' }).click();
+  await page.getByRole('toolbar', { name: '撤销与重做' }).getByRole('button', { name: '运行', exact: true }).click();
   await expect(page.getByRole('list', { name: 'Compiler messages' })).toBeVisible({ timeout: 40_000 });
   await page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Home' }).click();
   const home = await page.evaluate(() => (window as unknown as { __rq: { debug: { store(): { code: string; diagnostics: unknown[]; program: { hex: string } } } } }).__rq.debug.store());

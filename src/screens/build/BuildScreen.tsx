@@ -18,7 +18,7 @@ import { WireDragger } from '../../three/build/WireDragger';
 import { GlErrorBoundary } from '../../three/workbench/GlErrorBoundary';
 import { GlGuardCard, useContextGuard } from '../../three/workbench/ContextGuard';
 import { Workbench } from '../../three/workbench/Workbench';
-import { CodeCard } from '../explorer/CodeCard';
+import { CodeCard, RunButton } from '../explorer/CodeCard';
 import { StatusPill, ViewerToolbar } from '../explorer/Dock';
 import type { Panel } from '../explorer/ExpandButton';
 import { NavBar, type Screen } from '../explorer/NavBar';
@@ -148,6 +148,7 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
           <button type="button" onClick={() => api.getState().redo()} disabled={!canRedo} title={t('build.redo.key')} aria-label={t('build.redo')}>
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m15 14 5-5-5-5" /><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" /></svg>
           </button>
+          <RunButton />
         </div>
         <BurnCard />
         {message && <p className="build-message" role="status">{message}</p>}
@@ -162,7 +163,7 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
           {tab === 'parts' && <PartsPanel gallery={!project} />}
           {tab === 'wiring' && <><WiringWarnings /><WiringTable /></>}
         </section>
-        {tab === 'code' && <><WiringWarnings /><CodeCard panel={panel} onPanel={setPanel} /></>}
+        {tab === 'code' && <><WiringWarnings /><CodeCard panel={panel} onPanel={setPanel} showRun={false} /></>}
       </div>
     </main>
   );
@@ -179,7 +180,7 @@ function SelectionTools() {
   const remove = () => { if (part) removePart(part.id); else if (wire) removeWire(wire.id); };
   return (
     <div className="viewer-selection">
-      <span title={name}>{name}{wire && <small>拖动线头换接</small>}</span>
+      <span title={name}>{name}{wire && <small>拖动绿色端点换接</small>}</span>
       <button type="button" aria-label={`删除所选${part ? '元件' : '跳线'}`} onClick={remove}>删除</button>
     </div>
   );

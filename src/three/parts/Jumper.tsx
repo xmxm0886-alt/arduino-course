@@ -21,7 +21,7 @@ const housingGeo = mergeGeometries([
 // the wire router; a 'flat' route is a pre-cut jumper lying on the breadboard (thin solid wire, bare bent ends).
 // With `step`, it draws itself during the circuit build: plug at the start end, the wire grows along its
 // path, then the far plug appears. `fromB` draws from b to a (so every wire starts at the board).
-export function Jumper({ a, b, color, lift = 22, step, fromB = false, route }: { a: THREE.Vector3; b: THREE.Vector3; color: string; lift?: number; step?: StepRef; fromB?: boolean; route?: Route }) {
+export function Jumper({ a, b, color, lift = 22, step, fromB = false, route, markEnds = false }: { a: THREE.Vector3; b: THREE.Vector3; color: string; lift?: number; step?: StepRef; fromB?: boolean; route?: Route; markEnds?: boolean }) {
   const clock = useAssemblyClock();
   const fx = useMemo(() => {
     const wire = route?.curve ?? jumperCurves(a, b, lift).wire;
@@ -33,23 +33,26 @@ export function Jumper({ a, b, color, lift = 22, step, fromB = false, route }: {
       const out = route?.outs?.[i];
       if (out) { // a part standing on the table: just the bare end of the wire touching the leg, no plug (it would look like a short)
         const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 4.6, 10), MATERIALS.metal); tip.position.y = 2.3;
-        const plug = new THREE.Group(); plug.add(tip);
+        const plug = new THREE.Group();
+        if (markEnds) plug.userData.wireEnd = i === 0 ? 'from' : 'to'; plug.add(tip);
         plug.position.copy(end); plug.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), out);
         g.add(plug);
         return plug;
       }
       if (flat) { // the bare tip going into the hole
         const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 3, 8), MATERIALS.metal); tip.position.copy(end).setY(end.y - 0.6);
-        const plug = new THREE.Group(); plug.add(tip); g.add(plug);
+        const plug = new THREE.Group();
+        if (markEnds) plug.userData.wireEnd = i === 0 ? 'from' : 'to'; plug.add(tip); g.add(plug);
         return plug;
       }
       const housing = new THREE.Mesh(housingGeo, MATERIALS.black); housing.position.copy(end).setY(end.y + 0.2);
       const pin = new THREE.Mesh(new THREE.BoxGeometry(0.64, 3.0, 0.64), MATERIALS.metal); pin.position.copy(end).setY(end.y - 1.2);
-      const plug = new THREE.Group(); plug.add(housing, pin); g.add(plug);
+      const plug = new THREE.Group();
+        if (markEnds) plug.userData.wireEnd = i === 0 ? 'from' : 'to'; plug.add(housing, pin); g.add(plug);
       return plug;
     });
     return { group: castAll(g), tube, start: ends[fromB ? 1 : 0], end: ends[fromB ? 0 : 1], total: tube.geometry.index!.count };
-  }, [a, b, color, lift, fromB, route]);
+  }, [a, b, color, lift, fromB, route, markEnds]);
 
   useEffect(() => () => disposeOwned(fx.group, new Set<object>([housingGeo, MATERIALS.black, MATERIALS.metal])), [fx]); // a rerouted wire frees its old tube
 

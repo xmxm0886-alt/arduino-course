@@ -84,14 +84,29 @@ export function WireDragger({ targets, parts, wires, selected, color, onSelect, 
       const r = el.getBoundingClientRect();
       ray.setFromCamera(new THREE.Vector2(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1), camera);
       const tagOf = (o: THREE.Object3D | null) => { for (; o; o = o.parent) { if (o.userData?.buildBoard) return 'board'; if (o.userData?.buildPart) return 'part'; if (o.userData?.buildWire) return 'wire'; } return null; };
-      // the first thing under the pointer, looking through wires (a wire arching in front of a knob doesn't take the knob's press)
-      const first = ray.intersectObjects(scene.children, true).find((h) => h.object.visible && h.object.type !== 'Line' && tagOf(h.object) !== 'wire');
-      if (first?.object.userData.buttonHousing) {
-        for (let object: THREE.Object3D | null = first.object; object; object = object.parent) {
-          if (object.userData.looseButton) return 'button-handle';
+      const hits = ray.intersectObjects(scene.children, true).filter(h => h.object.visible && h.object.type !== 'Line');
+      const first = hits[0];
+      // The selected handles are drawn above the circuit, so they take priority over obscuring geometry.
+      const handle = hits.find(hit => hit.object.userData.wireHandle);
+      let end: typeof ends[number] | undefined;
+      if (handle || first) {
+        let side: 'from' | 'to' | undefined;
+        for (let object: THREE.Object3D | null = (handle ?? first).object; object; object = object.parent) {
+          side ??= object.userData.wireEnd;
+          const id = object.userData.buildWire;
+          if (id && side) {
+            end = latest.current.ends.find(item => item.wire.id === id && item.ref === item.wire[side!]);
+            break;
+          }
         }
       }
-      return tagOf(first?.object ?? null);
+      const body = hits.find(h => tagOf(h.object) !== 'wire');
+      if (body?.object.userData.buttonHousing) {
+        for (let object: THREE.Object3D | null = body.object; object; object = object.parent) {
+          if (object.userData.looseButton) return { kind: 'button-handle', end };
+        }
+      }
+      return { kind: tagOf(body?.object ?? null), end };
     };
     // The wire follows one pointer only (its pointerId); another finger landing ends it, so pinch still works.
     let cancelGesture: (() => void) | undefined;
@@ -143,8 +158,8 @@ export function WireDragger({ targets, parts, wires, selected, color, onSelect, 
       if (ev.button !== 0 || cancelGesture) return;
       // A hole or pin of anything wins over carrying it: pressing a breadboard hole (or a module's pin) pulls a wire. On a part's
       // body only a press right on a pin does; elsewhere the part is carried.
-      const hitPart = onPart(ev.clientX, ev.clientY);
-      if (hitPart === 'button-handle') return; // loose button housing is a drag handle; its metal legs still start wires
+      const { kind: hitPart, end: visibleEnd } = onPart(ev.clientX, ev.clientY);
+      if (hitPart === 'button-handle' && !visibleEnd) return; // loose button housing is a drag handle; its metal legs still start wires
       const onBody = hitPart === 'part';
       const point = nearest(ev.clientX, ev.clientY, onBody ? PART_SNAP_PX : SNAP_PX, !onBody);
       const distance = (world: THREE.Vector3) => {
@@ -154,14 +169,17 @@ export function WireDragger({ targets, parts, wires, selected, color, onSelect, 
       const { ends, selected } = latest.current;
       const end = ends.filter(item => distance(item.world) <= PART_SNAP_PX)
         .sort((a, b) => distance(a.world) - distance(b.world) || Number(b.wire.id === selected) - Number(a.wire.id === selected))[0];
-      const reconnect = end && (!point || distance(end.world) <= distance(point.world)) ? end : undefined;
+      const reconnect = visibleEnd ?? (end && (!point || distance(end.world) <= distance(point.world)) ? end : undefined);
       const start = reconnect ? { ref: reconnect.fixed, world: pinWorld(reconnect.fixed, latest.current.parts) } : point;
       if (!start) return; // not near a point: let the camera orbit
-      if (ev.pointerType !== 'touch') { // mouse and pen: a press on a point starts the wire at once
+      if (ev.pointerType !== 'touch' || visibleEnd) { // mouse and pen: a press on a point starts the wire at once
         ev.stopImmediatePropagation();
         ev.preventDefault();
         if (reconnect) latest.current.onSelect(reconnect.wire.id);
-        drag(start, ev, () => {}, reconnect);
+        const c = controls();
+        const enabled = c?.enabled;
+        if (c) c.enabled = false;
+        drag(start, ev, () => { if (c && enabled !== undefined) c.enabled = enabled; }, reconnect);
         return;
       }
       // touch: the camera keeps the finger (orbit / pinch) unless it is held still on the point
