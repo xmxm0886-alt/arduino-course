@@ -45,18 +45,18 @@ export function ShowcaseScreen({ onNavigate }: { onNavigate(screen: Screen): voi
         <div className="showcase-content">
           <div className="showcase-intro">
             <h2 id="showcase-title">课程成果</h2>
-            <p>体验距离、敲击和心率如何控制游戏、声音与灯光。</p>
+            <p id="showcase-open-hint">所选作品会在新窗口或标签页打开。</p>
           </div>
           <ul className="showcase-cards">
             {works.map(work => (
               <li key={work.id}>
-                <a className="showcase-card" href={base + work.href} aria-labelledby={`showcase-${work.id}`}>
+                <a className="showcase-card" href={base + work.href} target="_blank" rel="noopener" aria-labelledby={`showcase-${work.id}`} aria-describedby="showcase-open-hint">
                   <img className="showcase-cover" src={work.cover} alt="" decoding="async" />
                   <div className="showcase-card__body">
                     <h3 id={`showcase-${work.id}`}>{work.title}</h3>
                     <p>{work.description}</p>
                     <p className="showcase-card__interaction">{work.interaction}</p>
-                    <span className="showcase-card__action">{work.action}<span aria-hidden="true">→</span></span>
+                    <span className="showcase-card__action">{work.action}<span aria-hidden="true">↗</span></span>
                   </div>
                 </a>
               </li>

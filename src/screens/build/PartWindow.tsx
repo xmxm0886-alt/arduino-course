@@ -82,7 +82,7 @@ export function PartWindow({ fixed = false }: { fixed?: boolean } = {}) {
   useBuild((s) => s.parts); // the arrows' state follows every part (another part may free or take a spot)
   const ref = useRef<HTMLElement>(null);
   // opening the window moves focus into it (keyboard and screen readers follow); Escape closes it
-  useEffect(() => { if (selected && part) ref.current?.focus(); }, [selected, !!part]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (selected && part) ref.current?.focus({ preventScroll: true }); }, [selected, !!part]); // eslint-disable-line react-hooks/exhaustive-deps
   const removePart = useBuild((s) => s.removePart);
   const select = useBuild((s) => s.select);
   if (!selected || !part) return null;

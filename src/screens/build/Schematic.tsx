@@ -136,9 +136,9 @@ export function Schematic() {
     const k = w / v.w;
     setView({ x: c[0] - (c[0] - v.x) * k, y: c[1] - (c[1] - v.y) * k, w });
   };
-  useEffect(() => { // the wheel zooms where the pointer is (not the page)
+  useEffect(() => { // Only full screen captures wheel scrolling for zoom.
     const svg = svgRef.current;
-    if (!svg) return;
+    if (!full || !svg) return;
     const onWheel = (e: WheelEvent) => { e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, toSheet(e.clientX, e.clientY)); };
     svg.addEventListener('wheel', onWheel, { passive: false });
     return () => svg.removeEventListener('wheel', onWheel);
@@ -289,8 +289,8 @@ export function Schematic() {
       {shown.length === 0 && <p className="build-note">{t('build.schem.empty')}</p>}
       <div className="schem__sheet" ref={boxRef} tabIndex={0} onKeyDown={onKey} aria-label={t('build.schem.title')}>
         <svg ref={svgRef} viewBox={`${v.x} ${v.y} ${v.w} ${vh}`} width={size.w} height={size.h} role="group" aria-label={t('build.schem.title')}
-          onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onContextMenu={(e) => { e.preventDefault(); setWiring(null); }}
-          style={{ touchAction: 'none', cursor: wiring ? CROSS : 'default' }} fontFamily="Arial, Helvetica, sans-serif">
+          onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={(e) => { pointers.current.delete(e.pointerId); act.current = null; }} onContextMenu={(e) => { e.preventDefault(); setWiring(null); }}
+          style={{ touchAction: full ? 'none' : 'pan-y', cursor: wiring ? CROSS : 'default' }} fontFamily="Arial, Helvetica, sans-serif">
           <defs>
             <pattern id="schem-grid" width={GRID} height={GRID} patternUnits="userSpaceOnUse"><circle cx={0} cy={0} r={0.7} fill={C.dot} /></pattern>
           </defs>
@@ -365,7 +365,7 @@ export function Schematic() {
           </g>
         </svg>
       </div>
-      <p className="build-note schem__keys">{t('build.schem.keys')}</p>
+      <p className="build-note schem__keys">{t(full ? 'build.schem.keys.full' : 'build.schem.keys')}</p>
     </div>
   );
 }

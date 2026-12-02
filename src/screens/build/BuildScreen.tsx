@@ -2,6 +2,8 @@ import { PART_CATEGORIES } from '../../content/partCatalog';
 import { anyCurrent } from '../../circuit/evaluate';
 import { useEffect, useMemo, useState } from 'react';
 import { BB_HOLES, UNO_PINS } from '../../circuit/board';
+import { pinLabel } from '../../circuit/pointLabel';
+import { componentThumb } from '../../content/projects/thumbs';
 import { partPoints } from '../../circuit/parts';
 import type { PartInstance, PartType } from '../../circuit/types';
 import { t, type StringKey } from '../../i18n/en';
@@ -34,7 +36,7 @@ type Tab = 'about' | 'parts' | 'wiring' | 'code';
 // the parts library, in the order a beginner meets them
 const CATEGORIES = PART_CATEGORIES;
 // where a part is, in words: its first leg's hole, or "On the bench"
-const placeLabel = (p: PartInstance) => ('x' in p.at ? t('build.onBench') : `${p.at.col}${p.at.row}${p.at.board && p.at.board !== 'bb' ? ` · board ${p.at.board.slice(10)}` : ''}`);
+const placeLabel = (p: PartInstance) => ('x' in p.at ? t('build.onBench') : `${p.at.col}${p.at.row}${p.at.board && p.at.board !== 'bb' ? ` · 面包板 ${p.at.board.slice(10)}` : ''}`);
 const partName = (type: PartType) => t(`build.part.${type}` as StringKey);
 const fill = (s: string, name: string) => s.replace('{name}', name);
 const label = (id: string, type: PartType) => `${partName(type)} ${id.slice(type.length)}`;
@@ -71,7 +73,6 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
   const [tab, setTab] = useState<Tab>(project ? 'about' : 'parts');
   const tabs: Tab[] = project ? ['about', 'parts', 'wiring', 'code'] : ['parts', 'wiring', 'code'];
   const [panel, setPanel] = useState<Panel>(null);
-  const [area, setArea] = useState<'small' | 'normal' | 'large'>('normal');
   const guard = useContextGuard(true);
   const circuit = useMemo(() => ({ parts, wires }), [parts, wires]); // sent to the simulator only when it changes
   // points a wire can be dragged from/to: every UNO pin, and the holes nothing sits in yet
@@ -100,22 +101,28 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
     };
   }, [api]);
 
-  // Ctrl+Z / Ctrl+Y (and Ctrl+Shift+Z, ⌘ on a Mac) undo and redo the circuit — not while typing (the code has its own undo)
+  // Shortcuts for circuit edits leave the code editor and other form fields alone.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
-      const el = e.target as HTMLElement | null;
-      if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.closest('.cm-editor'))) return;
-      const k = e.key.toLowerCase();
-      if (k === 'z' && !e.shiftKey) { e.preventDefault(); api.getState().undo(); }
-      else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); api.getState().redo(); }
+      const target = e.target;
+      if (e.defaultPrevented || e.altKey || (target instanceof HTMLElement && (target.isContentEditable || target.closest('input, textarea, select')))) return;
+      const state = api.getState();
+      const key = e.key.toLowerCase();
+      if (e.ctrlKey || e.metaKey) {
+        if (key === 'z' && !e.shiftKey) { e.preventDefault(); state.undo(); }
+        else if (key === 'y' || (key === 'z' && e.shiftKey)) { e.preventDefault(); state.redo(); }
+      } else if (key === 'delete' && state.selected) {
+        const id = state.selected;
+        if (state.parts.some(part => part.id === id)) { e.preventDefault(); state.removePart(id); }
+        else if (state.wires.some(wire => wire.id === id)) { e.preventDefault(); state.removeWire(id); }
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [api]);
 
   return (
-    <main className={project ? "app layout build-layout" : "app layout build-layout free-build"} data-area={area} data-testid="build-screen">
+    <main className={project ? "app layout build-layout" : "app layout build-layout free-build"} data-testid="build-screen">
       <NavBar current={project ? 'projects' : 'build'} onNavigate={onNavigate} />
       <Header />
       <section className="viewer" data-testid="viewer" aria-label={t('viewer.toolbar')}>
@@ -128,28 +135,18 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
         </GlErrorBoundary>
         {guard.state === 'ok' && <StatusPill pin13={false} />}
         <ViewerToolbar parts={parts} />
+        {guard.state === 'ok' && <SelectionTools />}
         <BuzzerSound />
         <GlGuardCard state={guard.state} onReload={guard.reload} />
       </section>
       <div className="side build-side" data-expand={panel ?? undefined}>
-        <div className="build-controls">
-          <div className="build-history" role="toolbar" aria-label={t('build.history')}>
-            <button type="button" onClick={() => api.getState().undo()} disabled={!canUndo} title={t('build.undo.key')}>
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" /></svg>
-              {t('build.undo')}
-            </button>
-            <button type="button" onClick={() => api.getState().redo()} disabled={!canRedo} title={t('build.redo.key')}>
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m15 14 5-5-5-5" /><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" /></svg>
-              {t('build.redo')}
-            </button>
-          </div>
-          <div className="build-area" role="group" aria-label="界面区域大小">
-            <span className="build-area__desktop">操作区大小</span>
-            <span className="build-area__mobile">3D 区域高度</span>
-            {([['small', '小'], ['normal', '默认'], ['large', '大']] as const).map(([size, label]) => (
-              <button type="button" key={size} aria-pressed={area === size} onClick={() => setArea(size)}>{label}</button>
-            ))}
-          </div>
+        <div className="build-history" role="toolbar" aria-label={t('build.history')}>
+          <button type="button" onClick={() => api.getState().undo()} disabled={!canUndo} title={t('build.undo.key')} aria-label={t('build.undo')}>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" /></svg>
+          </button>
+          <button type="button" onClick={() => api.getState().redo()} disabled={!canRedo} title={t('build.redo.key')} aria-label={t('build.redo')}>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m15 14 5-5-5-5" /><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" /></svg>
+          </button>
         </div>
         <BurnCard />
         {message && <p className="build-message" role="status">{message}</p>}
@@ -161,7 +158,7 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
             ))}
           </div>
           {tab === 'about' && project && <ProjectAbout project={project} onRun={() => setTab('code')} />}
-          {tab === 'parts' && <PartsPanel />}
+          {tab === 'parts' && <PartsPanel gallery={!project} />}
           {tab === 'wiring' && <><WiringWarnings /><WiringTable /></>}
         </section>
         {tab === 'code' && <><WiringWarnings /><CodeCard panel={panel} onPanel={setPanel} /></>}
@@ -170,7 +167,24 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
   );
 }
 
-function PartsPanel() {
+function SelectionTools() {
+  const part = useBuild(state => state.parts.find(item => item.id === state.selected));
+  const wire = useBuild(state => state.wires.find(item => item.id === state.selected));
+  const removePart = useBuild(state => state.removePart);
+  const removeWire = useBuild(state => state.removeWire);
+  if (!part && !wire) return null;
+
+  const name = wire ? `跳线 · ${pinLabel(wire.from)} → ${pinLabel(wire.to)}` : part && label(part.id, part.type);
+  const remove = () => { if (part) removePart(part.id); else if (wire) removeWire(wire.id); };
+  return (
+    <div className="viewer-selection">
+      <span title={name}>{name}</span>
+      <button type="button" aria-label={`删除所选${part ? '元件' : '跳线'}`} onClick={remove}>删除</button>
+    </div>
+  );
+}
+
+function PartsPanel({ gallery }: { gallery: boolean }) {
   const parts = useBuild((s) => s.parts);
   const addPart = useBuild((s) => s.addPart);
   const removePart = useBuild((s) => s.removePart);
@@ -185,7 +199,14 @@ function PartsPanel() {
           <ul className="part-library">
             {c.types.map((type) => (
               <li key={type} className="part-card">
-                <span><b>{partName(type)}</b><small>{t(`build.part.${type}.text` as StringKey)}</small></span>
+                {gallery ? (
+                  <>
+                    <img src={componentThumb(type)} alt="" width="56" height="48" loading="lazy" />
+                    <b title={t(`build.part.${type}.text` as StringKey)}>{partName(type)}</b>
+                  </>
+                ) : (
+                  <span><b>{partName(type)}</b><small>{t(`build.part.${type}.text` as StringKey)}</small></span>
+                )}
                 <button type="button" className="part-card__add" aria-label={fill(t('build.add'), partName(type))} onClick={() => { const id = addPart(type); if (id) select(id); }}>+</button>
               </li>
             ))}

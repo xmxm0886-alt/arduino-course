@@ -66,7 +66,6 @@ export function CodeCard({ panel, onPanel }: { panel: Panel; onPanel(p: Panel): 
       {codeView === 'comments' ? (
         <div className="teaching-blocks" aria-label="中文代码注释">
           <p>中文注释与当前 Arduino 代码逐行对照。注释不参与编译。</p>
-          <button type="button" onClick={() => setCodeView('code')}>查看 Arduino 代码</button>
           <pre className="code"><code>{explainCode(code).map(b => `// 第 ${b.line} 行：${b.text}\n${b.source}\n`).join('\n')}</code></pre>
         </div>
       ) : running ? (

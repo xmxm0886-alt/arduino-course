@@ -47,7 +47,10 @@ function ScreenProbe() {
     (window.__rq ??= { debug: {} }).debug.buildPartScreen = (id: string) => {
       const o = scene.getObjectByName(`${id}:knob`) ?? scene.getObjectByName(id);
       if (!o) return null;
-      const v = o.name.endsWith(':knob') ? o.getWorldPosition(new THREE.Vector3()) : new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());
+      const wireHit = o.userData.buildWire ? o.children.find(child => child instanceof THREE.Mesh && child.geometry instanceof THREE.TubeGeometry) as THREE.Mesh<THREE.TubeGeometry> | undefined : undefined;
+      const v = wireHit
+        ? wireHit.localToWorld(wireHit.geometry.parameters.path.getPoint(0.5))
+        : o.name.endsWith(':knob') ? o.getWorldPosition(new THREE.Vector3()) : new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());
       if (o.name.endsWith(':knob')) v.y += 6.5; // the knob's top face
       v.project(camera);
       const r = gl.domElement.getBoundingClientRect();
@@ -86,12 +89,18 @@ function plugOut(ref: string, parts: PartInstance[]): THREE.Vector3 | null {
 }
 
 // One jumper, along the path the router gave it.
-function WireModel({ wire, route, parts, onPick, slot }: { wire: Wire; route: Route; parts: PartInstance[]; onPick(id: string): void; slot?: Slot }) {
+function WireModel({ wire, route, parts, onPick, selected, slot }: { wire: Wire; route: Route; parts: PartInstance[]; onPick(id: string): void; selected: boolean; slot?: Slot }) {
   const [a, b] = useMemo(() => [pinWorld(wire.from, parts), pinWorld(wire.to, parts)], [wire.from, wire.to, parts]);
   const jumper = (
     <group name={wire.id} userData={{ buildWire: wire.id }} onClick={slot ? undefined : (e) => { e.stopPropagation(); onPick(wire.id); }}>
+      {!slot && (
+        <mesh visible={false}>
+          <tubeGeometry args={[route.curve, 48, 2.25, 6, false]} />
+          <meshBasicMaterial />
+        </mesh>
+      )}
       {/* in the build-up every wire is drawn from the UNO's end */}
-      <Jumper a={a} b={b} color={wire.color} route={route} step={slot} fromB={!!slot && wire.to.startsWith('uno.') && !wire.from.startsWith('uno.')} />
+      <Jumper a={a} b={b} color={selected ? '#10B981' : wire.color} route={route} step={slot} fromB={!!slot && wire.to.startsWith('uno.') && !wire.from.startsWith('uno.')} />
     </group>
   );
   if (!slot) return jumper;
@@ -167,7 +176,7 @@ export function BuildScene({ burns, parts, wires, inputs, partStates, wireVolts,
       ), [(p.at as { x: number }).x, 0, (p.at as { z: number }).z]))}
       <CurrentFlow wires={flowWires} active={!!flow?.active && flowWires.length > 0} />
       {wireVolts && <WireTags wires={wires} routes={routes} volts={wireVolts} />}
-      {!solo && wires.map((w, j) => <WireModel key={w.id} wire={w} route={routes.get(w.id)!} parts={parts} onPick={onPick} slot={plan?.wires[j]} />)}
+      {!solo && wires.map((w, j) => <WireModel key={w.id} wire={w} route={routes.get(w.id)!} parts={parts} onPick={onPick} selected={selected === w.id} slot={plan?.wires[j]} />)}
       {burns.map((b) => { const at = burnPosition(b.id, parts, b.supply); return at && <BurnEffect key={b.id} position={at} fresh={!shownAtStart.current.has(b.id)} />; })}
     </>
   );
