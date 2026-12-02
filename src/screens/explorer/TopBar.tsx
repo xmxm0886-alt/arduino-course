@@ -27,7 +27,6 @@ export function Header() {
         </div>
         <div><h1>{t('app.name')}</h1><p>{t('app.tagline')}</p></div>
       </div>
-      <a className="course-link" href={`${import.meta.env.BASE_URL}course.html`} target="_blank" rel="noopener">课程学习指南</a>
       {SHOW_FPS && <FpsChip />}
     </header>
   );

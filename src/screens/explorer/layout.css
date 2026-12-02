@@ -250,7 +250,6 @@ html.embed .viewer { order: 0; height: 100% !important; min-height: 0 !important
  .viewer { border-radius: 26px; }
  .card { border-radius: 14px; }
 }
-.course-link { margin-left:auto; color:var(--accent); font-size:14px; font-weight:800; text-decoration:none; border:1px solid var(--line); border-radius:9px; padding:7px 10px; background:var(--card); white-space:nowrap; }
 
 /* Code and its read-only Chinese annotations. */
 .code-view-switch { display: flex; gap: 6px; margin: 2px 0 10px; }
