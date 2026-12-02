@@ -40,13 +40,13 @@ test('tapping a label explains the part; tapping the bench closes it', async ({ 
   await expect(page.getByTestId('info-sheet')).toBeHidden();
 });
 
-test('the board credit links to the Chinese licence information', async ({ page, request }) => {
+test('the licence link opens the attribution page', async ({ page, request }) => {
   await page.goto('/?test');
-  const credit = page.getByRole('link', { name: '主板布局基于 Arduino UNO Rev3 设计文件（CC BY-SA 4.0）' });
+  const credit = page.getByRole('link', { name: '许可信息' });
   await expect(credit).toHaveAttribute('href', '/about.html');
   const about = await request.get('/about.html');
   expect(about.ok()).toBeTruthy();
-  expect(await about.text()).toContain('项目来源与许可');
+  expect(await about.text()).toContain('主板布局基于 Arduino UNO Rev3 设计文件');
 });
 
 test('current shows only in the circuit view while pin 13 is HIGH, even with rapid toggling', async ({ page }) => {

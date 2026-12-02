@@ -43,7 +43,7 @@ describe('the tutorials', () => {
     // The localized tutorials do not load external scripts.
     expect([...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map((m) => m[1])).toEqual([]);
     expect(html).toContain('<html lang="zh-CN">');
-    expect(html).toContain('主板布局基于 Arduino UNO Rev3 设计文件');
+    expect(html).toContain('<a href="/about.html">来源与许可</a>');
     expect(fs.readFileSync(path.join(out, 'sitemap.xml'), 'utf8')).toContain('https://learnarduino.tech/learn/what-is-a-breadboard/');
     expect(fs.readFileSync(path.join(out, 'robots.txt'), 'utf8')).toContain('Sitemap: https://learnarduino.tech/sitemap.xml');
     fs.rmSync(out, { recursive: true, force: true });

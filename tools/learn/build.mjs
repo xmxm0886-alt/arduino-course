@@ -200,9 +200,7 @@ ${ogImage ? `<meta property="og:image" content="${ogImage}" />\n<meta property="
 </header>
 ${body}
 <footer class="foot">
-  <p>3D 电子实验台，免费使用。教程译自 Ajeet Jain 的 <a href="https://learnarduino.tech/learn/">Learn Arduino</a>，经翻译改编，按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a> 发布。</p>
-  <p class="foot__small">本项目与 Arduino 无关联，也未获其背书。「Arduino」是 Arduino SA 的商标。主板布局基于 Arduino UNO Rev3 设计文件（CC BY-SA 4.0）。</p>
-  <p class="foot__small"><a href="/learn/">所有教程</a> · <a href="/">3D 实验台</a> · <a href="/about.html">关于</a> · <a href="/contact.html">联系</a> · <a href="/privacy.html">隐私政策</a> · <a href="/terms.html">使用条款</a> · <a href="/disclaimer.html">免责声明</a></p>
+  <p class="foot__small"><a href="/learn/">所有教程</a> · <a href="/">3D 实验台</a> · <a href="/about.html">来源与许可</a> · <a href="/contact.html">联系</a> · <a href="/privacy.html">隐私政策</a> · <a href="/terms.html">使用条款</a> · <a href="/disclaimer.html">免责声明</a></p>
 </footer>
 <script>
 document.querySelectorAll('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { navigator.clipboard && navigator.clipboard.writeText(b.dataset.copy).then(function () { var s = b.querySelector('span'); if (s) { var label = s.textContent; s.textContent = '已复制！'; setTimeout(function () { s.textContent = label; }, 1600); } }); }); });
@@ -341,44 +339,6 @@ function indexPage(all) {
   return page({ title: '免费 Arduino 3D 入门教程', description, canonical: `${SITE}/learn/`, ogImage: all[0]?.og ? SITE + imgUrl(all[0].og) : undefined, body, jsonLd, type: 'website' });
 }
 
-// The home page is the 3D lab (an app drawn by script), so on its own it has no words for a reader or a search engine until
-// the app has loaded. Put a real page in its place: what the lab is, what you can do in it, and every tutorial with a line
-// about it. The app replaces it as soon as it starts (inside a tutorial's 3D frame it is not shown at all).
-function homeText(out, all) {
-  const file = path.join(out, 'index.html');
-  if (!fs.existsSync(file)) return;
-  const html = fs.readFileSync(file, 'utf8');
-  if (!html.includes('<div id="root"></div>')) return;
-  const group = (kind) => all.filter((a) => a.kind === kind).map((a) => `<li><a href="${url(a.slug)}">${escapeHtml(a.title)}</a><br /><span>${escapeHtml(a.description)}</span></li>`).join('');
-  const section = (kind, intro) => `<h2>${KINDS[kind]}</h2><p>${intro}</p><ul>${group(kind)}</ul>`;
-  const text = `<div id="root"><main id="home-text">
-<h1>开源硬件与创意编程 · 3D 实验台</h1>
-<p>在浏览器中免费使用 3D 电子实验台。你可以用跳线连接 UNO 兼容开发板、面包板、LED、电阻、按键、传感器和电机等元件，编写并运行 Arduino 代码。程序通过 AVR 编译器编译，并在模拟的 ATmega328P 上运行。</p>
-<p>实验台会模拟 LED 因未接限流电阻而烧毁，也会展示 5 V 和 GND 直接相连时发生的短路。你可以先在浏览器中尝试各种接法，再决定是否购买实体元件。</p>
-<h2>在实验台上可以做什么</h2>
-<ul class="plain">
-<li>在 3D 视图中探索开发板。点击元件可了解用途及引脚功能。</li>
-<li>在面包板上搭建电路，观察导线中的电流。</li>
-<li>编写并运行 Arduino 代码，在串口监视器中查看输出。</li>
-<li>查看并编辑电路原理图。</li>
-<li>按教程完成 LED 闪烁、倒车雷达、植物监测等实验。</li>
-</ul>
-<p><a href="/learn/">阅读全部 ${all.length} 篇教程</a>. 每篇实验教程都可在页面内打开对应的 3D 电路。</p>
-${section('project', '逐步讲解所需元件、接线、每行代码以及后续练习。')}
-${section('component', '认识元件的工作原理、引脚和常见接线错误。')}
-${section('guide', '学习实验涉及的电压、电流、数字信号、模拟信号、PWM 和电路原理图。')}
-<p class="small">原项目由 Ajeet Jain 制作。 本项目与 Arduino 无关联，也未获其背书。「Arduino」是 Arduino SA 的商标。主板布局基于 Arduino UNO Rev3 设计文件（CC BY-SA 4.0）。</p>
-<p class="small"><a href="/about.html">关于</a> · <a href="/contact.html">联系</a> · <a href="/privacy.html">隐私政策</a> · <a href="/terms.html">使用条款</a> · <a href="/disclaimer.html">免责声明</a></p>
-</main></div>`;
-  const style = `<style>#home-text{max-width:760px;margin:0 auto;padding:32px 16px 64px;font:16px/1.6 system-ui,sans-serif;color:#12261E;background:#E9F5EF}
-#home-text h1{font-size:30px;line-height:1.2}#home-text h2{margin-top:32px;font-size:22px}#home-text a{color:#087957}
-#home-text ul{padding-left:20px}#home-text li{margin:10px 0}#home-text li span{color:#425F54;font-size:15px}#home-text .small{color:#425F54;font-size:14px}
-html,body{background:#E9F5EF}</style>
-<script>if(/[?&]embed/.test(location.search))document.documentElement.className+=' embed';</script>
-<style>html.embed #home-text{display:none}</style>`;
-  fs.writeFileSync(file, html.replace('<div id="root"></div>', text).replace('</head>', `${style}\n</head>`));
-}
-
 export function build(out = path.join(ROOT, 'dist')) {
   const all = loadArticles();
   const affiliate = (() => { try { return JSON.parse(fs.readFileSync(path.join(CONTENT, 'affiliate.json'), 'utf8')); } catch { return {}; } })();
@@ -390,7 +350,6 @@ export function build(out = path.join(ROOT, 'dist')) {
     fs.writeFileSync(path.join(dir, a.slug, 'index.html'), articlePage(a, all, affiliate));
   }
   fs.writeFileSync(path.join(dir, 'index.html'), indexPage(all));
-  homeText(out, all);
   fs.copyFileSync(path.join(ROOT, 'tools/learn/learn.css'), path.join(dir, 'learn.css'));
   fs.cpSync(path.join(CONTENT, 'img'), path.join(dir, 'img'), { recursive: true });
   fs.mkdirSync(path.join(dir, 'parts'), { recursive: true });
