@@ -13,7 +13,6 @@
 .navbar :is(button, a) { text-decoration: none; appearance: none; border: 0; background: transparent; color: var(--ink-2); font: inherit; font-weight: 700;
   min-height: 56px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; }
 .navbar :is(button, a) span { font-size: 12px; line-height: 1.2; display: inline; }
-.navbar .navbar__short { display: none !important; } /* (only in the phone's bottom bar) */
 .navbar button.is-on { color: var(--accent); background: var(--accent-soft); }
 .header { grid-area: header; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .header .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -169,8 +168,6 @@ html.embed .viewer { order: 0; height: 100% !important; min-height: 0 !important
   .navbar { order: 4; position: fixed; z-index: 4; left: 0; right: 0; bottom: 0; margin: 0; flex-direction: row; justify-content: space-around;
     border-right: 0; border-top: 1px solid var(--line); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
   .navbar :is(button, a) { flex: 1 1 0; min-width: 48px; }
-  .navbar .navbar__long { display: none !important; }
-  .navbar .navbar__short { display: inline !important; }
   .navbar :is(button, a) span { display: inline; }
   .toast { bottom: calc(96px + env(safe-area-inset-bottom)); }
 }

@@ -22,13 +22,13 @@ test('the 3D view lives in its own card and no content covers it', async ({ page
   expect(overlap(await box(viewer), await box(page.getByRole('navigation', { name: 'Main' })))).toBe(false);
 });
 
-test('main navigation: 首页, 课程实验, 元件图鉴, 自由搭建, 课程成果', async ({ page }) => {
+test('main navigation: 首页, 课程实验, 元件介绍, 自由搭建, 课程成果', async ({ page }) => {
   await page.goto('/?test');
   const nav = page.getByRole('navigation', { name: '主导航' });
-  for (const name of ['首页', '课程实验', '元件图鉴', '自由搭建', '课程成果']) await expect(nav.getByRole('button', { name })).toBeVisible();
-  await nav.getByRole('button', { name: '元件图鉴' }).click();
+  for (const name of ['首页', '课程实验', '元件介绍', '自由搭建', '课程成果']) await expect(nav.getByRole('button', { name })).toBeVisible();
+  await nav.getByRole('button', { name: '元件介绍' }).click();
   await expect(page.getByTestId('components-screen')).toBeVisible();
-  await expect(nav.getByRole('button', { name: '元件图鉴' })).toHaveAttribute('aria-current', 'page');
+  await expect(nav.getByRole('button', { name: '元件介绍' })).toHaveAttribute('aria-current', 'page');
   await nav.getByRole('button', { name: '课程实验' }).click();
   await expect(page.getByTestId('projects-screen')).toBeVisible();
   await page.goBack(); // every page has an address: Back works
@@ -115,7 +115,7 @@ test('the side rail keeps its labels and has no expand button', async ({ page },
   test.skip(info.project.name === 'phone-portrait', 'phone portrait uses the bottom bar');
   await page.goto('/?test');
   const nav = page.getByRole('navigation', { name: '主导航' });
-  await expect(nav.getByText('元件图鉴', { exact: true })).toBeVisible();
+  await expect(nav.getByText('元件介绍', { exact: true })).toBeVisible();
   await expect(nav.getByRole('button', { name: '展开导航栏' })).toHaveCount(0);
 });
 

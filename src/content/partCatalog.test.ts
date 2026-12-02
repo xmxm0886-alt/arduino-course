@@ -4,7 +4,7 @@ import { PART_DEFS } from '../circuit/parts';
 import { COMPONENT_ORDER, COMPONENTS } from './components';
 import { PART_CATEGORIES } from './partCatalog';
 
-describe('元件图鉴与自由搭建', () => {
+describe('元件介绍与自由搭建', () => {
   it('自由搭建的所有元件均有且只有一个图鉴条目', () => {
     const build = PART_CATEGORIES.flatMap((group) => group.types);
     const catalog = COMPONENT_ORDER.flatMap((group) => group.ids);

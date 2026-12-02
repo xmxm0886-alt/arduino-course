@@ -8,9 +8,6 @@ const ICONS: Record<string, string> = {
   showcase: 'M4 5h16v14H4zM4 15l4-4 4 4 3-3 5 5M16 8h.01',
 };
 
-// shorter names for the phone's bottom bar, where five items share the width (the full name stays for screen readers)
-const SHORT: Record<string, string | undefined> = { components: '元件' };
-
 export type Screen = 'home' | 'projects' | 'components' | 'build' | 'showcase';
 
 // Main navigation: a bottom bar on phones held upright, an icon rail on the left otherwise.
@@ -22,7 +19,7 @@ export function NavBar({ current = 'home', onNavigate }: { current?: Screen; onN
           className={id === current ? 'is-on' : ''}
           onClick={() => onNavigate?.(id)}>
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={ICONS[id]} /></svg>
-          <span className={SHORT[id] ? "navbar__long" : undefined}>{t(`nav.${id}` as StringKey)}</span>{SHORT[id] && <span className="navbar__short" aria-hidden>{SHORT[id]}</span>}
+          <span>{t(`nav.${id}` as StringKey)}</span>
         </button>
       ))}
     </nav>
