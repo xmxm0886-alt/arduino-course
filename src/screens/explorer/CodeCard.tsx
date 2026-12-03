@@ -64,7 +64,8 @@ export function CodeCard({ panel, onPanel, showRun = true }: { panel: Panel; onP
           </div>
         </div>
       )}
-      <p className="sketch-paste-tip">在汇编程的上传模式查看 Arduino C，复制完整代码，粘贴到下方编辑器。核对 3D 接线后点击「运行」。</p>
+      <a className="sketch-mblock-link" href="https://ide.makeblock.com/" target="_blank" rel="noopener">打开慧编程 <span aria-hidden="true">↗</span></a>
+      <p className="sketch-paste-tip">在慧编程的上传模式查看 Arduino C，复制完整代码，粘贴到下方编辑器。核对 3D 接线后点击「运行」。</p>
       <div className="code-view-switch" role="group" aria-label="代码显示方式">
         <button type="button" aria-pressed={codeView === 'code'} onClick={() => setCodeView('code')}>Arduino 代码</button>
         <button type="button" aria-pressed={codeView === 'comments'} onClick={() => setCodeView('comments')}>代码注释</button>

@@ -299,6 +299,13 @@ html.embed .mobile-lab-jumps { display: none; }
 }
 
 
+.sketch-mblock-link {
+  align-self: flex-start; flex: none; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 40px; padding: 0 12px; margin-bottom: 8px; border: 1px solid var(--line);
+  border-radius: 9px; background: var(--accent-soft); color: var(--ink);
+  font-size: 14px; font-weight: 750; text-decoration: none;
+}
+.sketch-mblock-link:hover { border-color: var(--accent); }
 .sketch-paste-tip { flex: none; margin: 0 0 8px; color: var(--ink-2); font-size: 14px; }
 
 .run-btn:disabled { opacity: .45; cursor: default; }
