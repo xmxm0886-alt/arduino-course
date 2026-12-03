@@ -66,6 +66,6 @@ export default function App() {
         nav('build');
       }} />;
     case 'build': return <BuildScreen key="free" onNavigate={nav} />;
-    default: return isEmbed() ? <ExplorerScreen /> : <HomeScreen onNavigate={nav} onOpenExperiment={() => openProject('blink')} />;
+    default: return isEmbed() ? <ExplorerScreen /> : <HomeScreen onNavigate={nav} />;
   }
 }
