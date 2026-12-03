@@ -42,22 +42,10 @@
   .cards { grid-template-columns: 1fr; }
 }
 .tile__pic { width: 100%; aspect-ratio: 480 / 336; object-fit: contain; border-radius: 12px; background: var(--paper); }
-.component-tile {
-  display: grid;
-  grid-template-columns: 80px minmax(0, 1fr);
-  grid-template-rows: auto 1fr auto;
-  gap: 6px 12px;
-  padding: 12px;
-}
 .component-tile .tile__pic {
-  grid-row: 1 / -1;
+  align-self: center;
   width: 80px;
   height: 80px;
   aspect-ratio: 1;
   border-radius: 10px;
-}
-.component-tile .tile__open {
-  justify-self: start;
-  min-height: 36px;
-  padding: 0 14px;
 }
