@@ -19,7 +19,6 @@ export function HomeScreen({ onNavigate }: { onNavigate(screen: Screen): void })
             </div>
           </section>
           <BoardStage />
-          <footer className="home-credit">Made By 郭晓敏，仅做教学使用，请勿用于商业用途</footer>
         </div>
       </div>
     </main>
