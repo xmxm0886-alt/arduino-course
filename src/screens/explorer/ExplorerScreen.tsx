@@ -139,7 +139,7 @@ export function ExplorerScreen({ onNavigate, projectId, onBackToCourses, onEditP
 
   return (
     <main className="app layout lesson-layout" data-testid="explorer-screen">
-      <Header current="projects" onNavigate={onNavigate} onBackToCourses={onBackToCourses} />
+      <Header current="projects" onNavigate={onNavigate} />
       <nav className="mobile-lab-jumps" aria-label="实验操作快捷入口">
         <button type="button" onClick={() => { setPanel(null); document.getElementById('lab-viewer')?.scrollIntoView({ block: 'start' }); }}>3D 电路</button>
         <button type="button" onClick={() => { setPanel(null); document.getElementById('lab-info')?.scrollIntoView({ block: 'start' }); }}>实验说明</button>
@@ -176,6 +176,7 @@ export function ExplorerScreen({ onNavigate, projectId, onBackToCourses, onEditP
       <div className="side" id="lab-info" data-expand={panel ?? undefined}>
         {generic && <BuildStoreContext.Provider value={store}><BurnCard /></BuildStoreContext.Provider>}
         <InfoCard info={info} infoKey={generic?.id ?? view} focus={focus} expanded={panel === 'info'} onExpand={() => setPanel(panel === 'info' ? null : 'info')}
+          onBackToCourses={onBackToCourses}
           footer={project && (
             <>
               {onNavigate && <button type="button" onClick={() => onNavigate('build')}>{t('project.edit')}</button>}

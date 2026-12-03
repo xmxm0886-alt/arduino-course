@@ -21,7 +21,7 @@ const stagger = (i: number) => ({ '--i': i }) as CSSProperties;
 // Tabbed explanation card in four formats (overview, wiring table, code steps, spec cards) for the open project.
 // Tapping a part or label shows that instead, in the Overview tab. `infoKey` names the project (the card re-plays its entrance
 // when it changes); `footer` is for an action under the tabs (Edit in Build).
-export function InfoCard({ info, infoKey, focus, expanded, onExpand, footer }: { info: ProjectInfo; infoKey: string; focus: { title: string; text: string } | null; expanded: boolean; onExpand(): void; footer?: ReactNode }) {
+export function InfoCard({ info, infoKey, focus, expanded, onExpand, onBackToCourses, footer }: { info: ProjectInfo; infoKey: string; focus: { title: string; text: string } | null; expanded: boolean; onExpand(): void; onBackToCourses?(): void; footer?: ReactNode }) {
   const [tab, setTab] = useState<Tab>('overview');
   const [height, setHeight] = useState<number>();
   const card = useRef<HTMLElement>(null);
@@ -45,6 +45,7 @@ export function InfoCard({ info, infoKey, focus, expanded, onExpand, footer }: {
             </button>
           ))}
         </div>
+        {onBackToCourses && <button type="button" className="course-back" onClick={onBackToCourses}><span aria-hidden="true">←</span> 返回课程列表</button>}
         <ExpandButton expanded={expanded} expandLabel={t('panel.expand')} shrinkLabel={t('panel.shrink')} onToggle={onExpand} />
       </div>
       {/* keyed so the entrance animation replays when the project, tab or focused part changes */}
