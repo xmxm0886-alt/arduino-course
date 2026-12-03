@@ -31,7 +31,7 @@ export function ComponentsScreen({ onNavigate, onOpen }: { onNavigate(s: Screen)
     <main className="app page" data-testid="components-screen">
       <Header current="components" onNavigate={onNavigate} />
       <div className="page__body">
-        <div className="page__intro"><h2>{t('components.title')}</h2><p>{t('components.text')}</p></div>
+        <div className="page__intro"><h2>{t('components.title')}</h2></div>
         {COMPONENT_ORDER.map((g) => (
           <section key={g.key} aria-label={t(`components.cat.${g.key}` as StringKey)}>
             <h3 className="page__group">{t(`components.cat.${g.key}` as StringKey)}</h3>

@@ -199,7 +199,6 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
         <GlGuardCard state={guard.state} onReload={guard.reload} />
       </section>
       <div className="side build-side" data-expand={panel ?? undefined}>
-        {project && <button type="button" className="course-back build-course-back" onClick={() => onNavigate('projects')}><span aria-hidden="true">←</span> 返回课程列表</button>}
         <div className="build-history" role="toolbar" aria-label={t('build.history')}>
           <button type="button" onClick={() => api.getState().undo()} disabled={!canUndo} title={t('build.undo.key')} aria-label={t('build.undo')}>
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" /></svg>
@@ -212,6 +211,7 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
           <button className="build-file-btn" type="button" onClick={() => fileInput.current?.click()}>导入实验</button>
           <input ref={fileInput} type="file" accept=".json,application/json" onChange={importExperiment} hidden />
           <button className="build-file-btn" type="button" onClick={clearWorkbench}>全部清空</button>
+          {project && <button type="button" className="build-file-btn build-course-back" onClick={() => onNavigate('projects')}><span aria-hidden="true">←</span> 返回课程列表</button>}
         </div>
         {fileMessage && <p className="build-message" role="status">{fileMessage}</p>}
         <BurnCard />

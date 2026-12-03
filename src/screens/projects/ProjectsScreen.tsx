@@ -23,7 +23,6 @@ export function ProjectsScreen({ onNavigate, onOpen }: { onNavigate(s: Screen): 
       <div className="page__body">
         <div className="page__intro">
           <h2>{t('projects.page.title')}</h2>
-          <p>{t('projects.page.text')}</p>
         </div>
         <ul className="cards" aria-label={t('projects.page.title')} style={{ listStyle: 'none', margin: 0, padding: 0 }}>
           {PROJECTS.map((p, i) => (

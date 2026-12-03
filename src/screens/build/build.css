@@ -222,3 +222,5 @@
   display: inline-flex; align-items: center; width: auto; padding: 0 8px;
   font: inherit; font-size: 13px; font-weight: 800; white-space: nowrap;
 }
+
+.build-history > .build-course-back { margin-inline-start: auto; }
