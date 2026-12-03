@@ -1,4 +1,4 @@
-import { NavBar, type Screen } from '../explorer/NavBar';
+import type { Screen } from '../explorer/NavBar';
 import { Header } from '../explorer/TopBar';
 import starshipCover from './covers/starship.webp';
 import drumCover from './covers/drum.webp';
@@ -39,8 +39,7 @@ const works = [
 export function ShowcaseScreen({ onNavigate }: { onNavigate(screen: Screen): void }) {
   return (
     <main className="app page">
-      <NavBar current="showcase" onNavigate={onNavigate} />
-      <Header />
+      <Header current="showcase" onNavigate={onNavigate} />
       <section className="page__body showcase-page" aria-labelledby="showcase-title">
         <div className="showcase-content">
           <div className="showcase-intro">

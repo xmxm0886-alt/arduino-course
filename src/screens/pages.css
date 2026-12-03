@@ -1,9 +1,8 @@
-/* List pages (Projects, Components): the rail, the header, and a scrolling body of cards.
-   Phones held upright: one scrolling page above the bottom nav bar (the bar's own rules are in explorer/layout.css). */
+/* List pages keep the header above a scrolling body of cards. */
 .page {
-  display: grid; gap: 10px 12px; padding: 12px; padding-left: 0; height: 100%; overflow: hidden;
-  grid-template-columns: 76px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr);
-  grid-template-areas: "nav header" "nav body";
+  display: grid; gap: 10px 12px; padding: 12px; height: 100%; overflow: hidden;
+  grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "header" "body";
 }
 .page__body { grid-area: body; min-height: 0; overflow-y: auto; padding: 2px 4px 24px 2px; }
 .page__intro { margin: 2px 0 16px; max-width: 70ch; }
@@ -26,19 +25,13 @@
 
 @media (orientation: portrait) and (max-width: 760px) {
   .app.page {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    grid-template-areas: "header" "body" "nav";
     height: auto;
     min-height: 0;
     overflow: hidden;
-    padding: 0;
+    padding: 0 12px;
     gap: 0;
   }
-  .page .header { order: 0; padding: max(12px, env(safe-area-inset-top)) 12px 10px; }
   .page .page__body { min-width: 0; overflow-y: auto; padding: 8px 12px 24px; }
-  .app.page .navbar { order: 0; position: static; }
-  .app.page .navbar button { min-width: 0; }
   .cards { grid-template-columns: 1fr; }
 }
 .tile__pic { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 12px; background: var(--paper); }

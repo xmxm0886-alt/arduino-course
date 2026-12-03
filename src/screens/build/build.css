@@ -176,18 +176,18 @@
 .free-build .code-card .code { min-height: 200px; }
 
 @media (min-width: 901px) and (orientation: landscape) {
-  .layout.build-layout { grid-template-columns: 76px minmax(300px, 52%) minmax(0, 1fr); }
+  .layout.build-layout { grid-template-columns: minmax(300px, 52%) minmax(0, 1fr); }
 }
 
 @media (max-width: 900px) and (orientation: landscape), (min-width: 761px) and (orientation: portrait) {
-  .layout.build-layout { grid-template-columns: 76px minmax(0, 1fr) minmax(280px, 52%); }
+  .layout.build-layout { grid-template-columns: minmax(0, 1fr) minmax(280px, 52%); }
 }
 
 @media (min-width: 761px) and (orientation: portrait), (orientation: landscape) {
   .layout.build-layout.free-build {
-    grid-template-columns: 76px minmax(0, 1fr) minmax(280px, 52%);
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 52%);
     grid-template-rows: auto minmax(0, 1fr);
-    grid-template-areas: "nav header header" "nav viewer side";
+    grid-template-areas: "header header" "viewer side";
   }
 }
 

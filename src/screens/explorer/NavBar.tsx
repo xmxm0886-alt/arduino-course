@@ -10,7 +10,7 @@ const ICONS: Record<string, string> = {
 
 export type Screen = 'home' | 'projects' | 'components' | 'build' | 'showcase';
 
-// Main navigation: a bottom bar on phones held upright, an icon rail on the left otherwise.
+// Main navigation shared by all screens.
 export function NavBar({ current = 'home', onNavigate }: { current?: Screen; onNavigate?(s: Screen): void }) {
   return (
     <nav className="navbar" aria-label={t('nav.main')}>

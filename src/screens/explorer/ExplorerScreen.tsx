@@ -31,7 +31,7 @@ import { EmbedBar } from './EmbedBar';
 import { isEmbed } from '../../app/embed';
 import { storage } from '../../lib/storage';
 import { InfoCard } from './InfoSheet';
-import { NavBar, type Screen } from './NavBar';
+import type { Screen } from './NavBar';
 import { ProjectsRow } from './ProjectsRow';
 import { FpsProbe, Header, SHOW_FPS } from './TopBar';
 import './explorer.css';
@@ -143,8 +143,7 @@ export function ExplorerScreen({ onNavigate, projectId, onOpenProject, onAllProj
 
   return (
     <main className="app layout" data-testid="explorer-screen">
-      <NavBar current="home" onNavigate={onNavigate} />
-      <Header />
+      <Header current="home" onNavigate={onNavigate} />
       <nav className="mobile-lab-jumps" aria-label="实验操作快捷入口">
         <button type="button" onClick={() => { setPanel(null); document.getElementById('lab-viewer')?.scrollIntoView({ block: 'start' }); }}>3D 电路</button>
         <button type="button" onClick={() => { setPanel(null); document.getElementById('lab-info')?.scrollIntoView({ block: 'start' }); }}>实验说明</button>

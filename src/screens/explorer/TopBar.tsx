@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { t } from '../../i18n/en';
+import { NavBar, type Screen } from './NavBar';
 import { useQualityStore } from '../../state/qualityStore';
 
 // Dev builds and the on-device test build (vite --mode device) show the fps chip; tapping it cycles the quality tier.
@@ -13,7 +14,7 @@ function FpsChip() {
   return <button type="button" className="fps" onClick={cycle} title="点击切换画质"><span id="fps">-- fps</span> · {QUALITY_LABEL[tier]}</button>;
 }
 
-export function Header() {
+export function Header({ current, onNavigate }: { current: Screen; onNavigate?(s: Screen): void }) {
   return (
     <header className="header">
       <div className="brand">
@@ -22,6 +23,7 @@ export function Header() {
         </div>
         <h1>{t('app.name')}</h1>
       </div>
+      <NavBar current={current} onNavigate={onNavigate} />
       {SHOW_FPS && <FpsChip />}
     </header>
   );

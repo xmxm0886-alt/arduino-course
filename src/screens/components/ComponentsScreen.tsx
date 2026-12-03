@@ -15,7 +15,7 @@ import { GlErrorBoundary } from '../../three/workbench/GlErrorBoundary';
 import { Workbench } from '../../three/workbench/Workbench';
 import { PartWindow } from '../build/PartWindow';
 import { ViewerToolbar } from '../explorer/Dock';
-import { NavBar, type Screen } from '../explorer/NavBar';
+import type { Screen } from '../explorer/NavBar';
 import { Header } from '../explorer/TopBar';
 import '../build/build.css';
 import '../explorer/explorer.css';
@@ -29,8 +29,7 @@ const usedIn = (id: ComponentId) => PROJECTS.filter((p) => (id === 'uno' ? true 
 export function ComponentsScreen({ onNavigate, onOpen }: { onNavigate(s: Screen): void; onOpen(id: string): void }) {
   return (
     <main className="app page" data-testid="components-screen">
-      <NavBar current="components" onNavigate={onNavigate} />
-      <Header />
+      <Header current="components" onNavigate={onNavigate} />
       <div className="page__body">
         <div className="page__intro"><h2>{t('components.title')}</h2><p>{t('components.text')}</p></div>
         {COMPONENT_ORDER.map((g) => (
@@ -90,8 +89,7 @@ export function ComponentScreen({ type, onNavigate, onOpen, onUse }: { type: str
   return (
     <BuildStoreContext.Provider value={store}>
       <main className="app layout component-page" data-testid="component-screen">
-        <NavBar current="components" onNavigate={onNavigate} />
-        <Header />
+        <Header current="components" onNavigate={onNavigate} />
         <section className="viewer" data-testid="viewer" aria-label={t('viewer.toolbar')}>
           <GlErrorBoundary onReload={guard.reload}>
             <Workbench key={guard.canvasKey} onCanvas={guard.onCanvas} onBackgroundTap={() => {}}>

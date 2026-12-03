@@ -22,7 +22,7 @@ import { Workbench } from '../../three/workbench/Workbench';
 import { CodeCard, RunButton } from '../explorer/CodeCard';
 import { StatusPill, ViewerToolbar } from '../explorer/Dock';
 import type { Panel } from '../explorer/ExpandButton';
-import { NavBar, type Screen } from '../explorer/NavBar';
+import type { Screen } from '../explorer/NavBar';
 import { Header } from '../explorer/TopBar';
 import '../explorer/explorer.css';
 import '../explorer/layout.css';
@@ -183,8 +183,7 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
 
   return (
     <main className={project ? "app layout build-layout" : "app layout build-layout free-build"} data-testid="build-screen">
-      <NavBar current={project ? 'projects' : 'build'} onNavigate={onNavigate} />
-      <Header />
+      <Header current={project ? 'projects' : 'build'} onNavigate={onNavigate} />
       <section className="viewer" data-testid="viewer" aria-label={t('viewer.toolbar')}>
         <GlErrorBoundary onReload={guard.reload}>
           <Workbench key={guard.canvasKey} recoveryMode={guard.canvasKey > 0} onCanvas={guard.onCanvas} onBackgroundTap={() => select(null)}>

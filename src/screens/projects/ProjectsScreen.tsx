@@ -2,7 +2,7 @@ import { PROJECTS } from '../../content/projects';
 import { projectThumb } from '../../content/projects/thumbs';
 import type { PartType } from '../../circuit/types';
 import { t, type StringKey } from '../../i18n/en';
-import { NavBar, type Screen } from '../explorer/NavBar';
+import type { Screen } from '../explorer/NavBar';
 import { Header } from '../explorer/TopBar';
 import '../explorer/explorer.css';
 import '../explorer/layout.css';
@@ -19,8 +19,7 @@ export function partsInWords(types: PartType[]): string[] {
 export function ProjectsScreen({ onNavigate, onOpen }: { onNavigate(s: Screen): void; onOpen(id: string): void }) {
   return (
     <main className="app page" data-testid="projects-screen">
-      <NavBar current="projects" onNavigate={onNavigate} />
-      <Header />
+      <Header current="projects" onNavigate={onNavigate} />
       <div className="page__body">
         <div className="page__intro">
           <h2>{t('projects.page.title')}</h2>
