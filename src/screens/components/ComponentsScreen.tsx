@@ -1,3 +1,4 @@
+import resistorColorBands from '../../assets/guides/resistor-color-bands.webp';
 import { useEffect, useMemo, useState } from 'react';
 import { footprintOf, PART_DEFS } from '../../circuit/parts';
 import type { PartInstance, PartType } from '../../circuit/types';
@@ -107,7 +108,20 @@ export function ComponentScreen({ type, onNavigate, onOpen, onUse }: { type: str
                 <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? 'is-on' : ''} onClick={() => setTab(k)}>{t(`components.tab.${k}` as StringKey)}</button>
               ))}
             </div>
-            {tab === 'overview' && <><p>{info.overview}</p><ul>{info.points.map((s) => <li key={s}>{s}</li>)}</ul></>}
+            {tab === 'overview' && (
+              <>
+                <p>{info.overview}</p>
+                <ul>{info.points.map((s) => <li key={s}>{s}</li>)}</ul>
+                {id === 'resistor' && (
+                  <figure className="component-info__guide">
+                    <a href={resistorColorBands} target="_blank" rel="noopener">
+                      <img src={resistorColorBands} width={1279} height={1706} alt="色环电阻图解，包含色环对照表及 1 kΩ 读数示例" loading="lazy" />
+                      <span>查看色环图大图 ↗</span>
+                    </a>
+                  </figure>
+                )}
+              </>
+            )}
             {tab === 'pins' && <table className="project-about__wiring"><tbody>{info.pins.map((p) => <tr key={p.pin}><th scope="row">{p.pin}</th><td>{p.does}</td></tr>)}</tbody></table>}
             {tab === 'specs' && <dl className="component-info__specs">{info.specs.map((s) => <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl>}
             {tab === 'example' && <pre className="component-info__code"><code>{info.example}</code></pre>}

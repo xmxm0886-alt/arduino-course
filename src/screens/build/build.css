@@ -114,6 +114,9 @@
 .component-info h2 { margin: 0; }
 .component-info p, .component-info li { font-size: 15px; line-height: 1.5; margin: 0; }
 .component-info ul { margin: 0; padding-left: 20px; }
+.component-info__guide { margin: 4px 0 0; width: min(100%, 440px); }
+.component-info__guide a { display: grid; gap: 6px; color: var(--ink); font-size: 14px; }
+.component-info__guide img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
 .component-info__specs { margin: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 .component-info__specs div { padding: 10px; border: 1px solid var(--line); border-radius: 12px; }
 .component-info__specs dt { font-size: 14px; color: var(--ink-2); }
