@@ -185,7 +185,7 @@
 
 @media (min-width: 761px) and (orientation: portrait), (orientation: landscape) {
   .layout.build-layout.free-build {
-    grid-template-columns: minmax(0, 1fr) minmax(280px, 52%);
+    grid-template-columns: minmax(0, 1fr) minmax(280px, var(--build-side-width, 52%));
     grid-template-rows: auto minmax(0, 1fr);
     grid-template-areas: "header header" "viewer side";
   }
@@ -224,3 +224,37 @@
 }
 
 .build-history > .build-course-back { margin-inline-start: auto; }
+
+.free-build[data-viewer-width="small"] { --build-side-width: 65%; }
+.free-build[data-viewer-width="large"] { --build-side-width: 36%; }
+.build-viewer-dock { display: contents; }
+.build-viewer-width { display: none; }
+
+@media (min-width: 761px) and (orientation: portrait), (orientation: landscape) {
+  html:not(.embed) .free-build > .viewer { container-type: inline-size; }
+  html:not(.embed) .build-viewer-dock {
+    position: absolute; inset: auto 8px 10px; z-index: 1;
+    display: flex; justify-content: center; align-items: center; gap: 6px;
+    pointer-events: none;
+  }
+  html:not(.embed) .build-viewer-dock .viewer-toolbar {
+    position: static; transform: none; min-width: 0; pointer-events: auto;
+  }
+  html:not(.embed) .build-viewer-width {
+    display: flex; flex: none; align-items: center; gap: 2px; padding: 3px;
+    border-radius: 12px; background: var(--card); border: 1px solid var(--line);
+    box-shadow: 0 6px 18px rgba(0,0,0,.1); pointer-events: auto;
+  }
+  .build-viewer-width button {
+    appearance: none; border: 0; border-radius: 8px; width: 32px; height: 36px;
+    background: transparent; color: var(--ink); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .build-viewer-width button[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); }
+  .build-viewer-width button:hover { background: var(--paper); }
+}
+@container (max-width: 450px) {
+  .build-viewer-dock .viewer-toolbar { gap: 0; padding: 2px; }
+  .build-viewer-dock .viewer-toolbar button { width: clamp(26px, 8cqi, 40px); height: 36px; }
+  .build-viewer-dock .viewer-toolbar__sep { display: none; }
+  .build-viewer-width button { width: 25px; }
+}

@@ -33,6 +33,10 @@ import { PartWindow } from './PartWindow';
 import { WiringTable } from './WiringTable';
 import './build.css';
 
+const VIEWER_WIDTH_KEY = 'rq-free-viewer-width-v1';
+const VIEWER_WIDTHS = { small: '小', medium: '中', large: '大' } as const;
+type ViewerWidth = keyof typeof VIEWER_WIDTHS;
+
 type Tab = 'about' | 'parts' | 'wiring' | 'code';
 // the parts library, in the order a beginner meets them
 const CATEGORIES = PART_CATEGORIES;
@@ -79,6 +83,14 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
     return tabs.find(item => item === saved) ?? tabs[0];
   });
   useEffect(() => storage.set(tabKey, tab), [tabKey, tab]);
+  const [viewerWidth, setViewerWidth] = useState<ViewerWidth>(() => {
+    const saved = storage.get(VIEWER_WIDTH_KEY);
+    return saved === 'small' || saved === 'large' ? saved : 'medium';
+  });
+  const changeViewerWidth = (width: ViewerWidth) => {
+    setViewerWidth(width);
+    storage.set(VIEWER_WIDTH_KEY, width);
+  };
   const [panel, setPanel] = useState<Panel>(null);
   const [simulationKey, setSimulationKey] = useState(0);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -182,7 +194,7 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
   }, [api]);
 
   return (
-    <main className={project ? "app layout build-layout lesson-layout" : "app layout build-layout free-build"} data-testid="build-screen">
+    <main className={project ? "app layout build-layout lesson-layout" : "app layout build-layout free-build"} data-viewer-width={project ? undefined : viewerWidth} data-testid="build-screen">
       <Header current={project ? 'projects' : 'build'} onNavigate={onNavigate} />
       <section className="viewer" data-testid="viewer" aria-label={t('viewer.toolbar')}>
         <GlErrorBoundary onReload={guard.reload}>
@@ -193,7 +205,18 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
           </Workbench>
         </GlErrorBoundary>
         {guard.state === 'ok' && <StatusPill pin13={false} />}
-        <ViewerToolbar parts={parts} />
+        {project ? <ViewerToolbar parts={parts} /> : (
+          <div className="build-viewer-dock">
+            <ViewerToolbar parts={parts} />
+            <div className="build-viewer-width" role="group" aria-label="3D 显示宽度">
+              {(Object.keys(VIEWER_WIDTHS) as ViewerWidth[]).map(width => (
+                <button key={width} type="button" aria-pressed={viewerWidth === width} onClick={() => changeViewerWidth(width)}>
+                  {VIEWER_WIDTHS[width]}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
         {guard.state === 'ok' && <SelectionTools />}
         <BuzzerSound />
         <GlGuardCard state={guard.state} onReload={guard.reload} />
