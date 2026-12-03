@@ -14,7 +14,7 @@ function FpsChip() {
   return <button type="button" className="fps" onClick={cycle} title="点击切换画质"><span id="fps">-- fps</span> · {QUALITY_LABEL[tier]}</button>;
 }
 
-export function Header({ current, onNavigate }: { current: Screen; onNavigate?(s: Screen): void }) {
+export function Header({ current, onNavigate, onBackToCourses }: { current: Screen; onNavigate?(s: Screen): void; onBackToCourses?(): void }) {
   return (
     <header className="header">
       <div className="brand">
@@ -25,6 +25,7 @@ export function Header({ current, onNavigate }: { current: Screen; onNavigate?(s
       </div>
       <NavBar current={current} onNavigate={onNavigate} />
       {SHOW_FPS && <FpsChip />}
+      {onBackToCourses && <button className="header__back" type="button" onClick={onBackToCourses}>← 返回课程列表</button>}
     </header>
   );
 }

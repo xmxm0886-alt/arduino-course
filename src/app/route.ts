@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from 'react';
 export type Route =
   | { page: 'home' }
   | { page: 'projects' }
-  | { page: 'project'; id: string }       // Home, with this project open
+  | { page: 'project'; id: string }       // course experiment detail
   | { page: 'project-build'; id: string } // the project's own Build page (change its parts and wires)
   | { page: 'components' }
   | { page: 'component'; type: string }

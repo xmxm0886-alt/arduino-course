@@ -1,4 +1,6 @@
 import { useEffect, useMemo } from 'react';
+import { isEmbed } from './app/embed';
+import { HomeScreen } from './screens/home/HomeScreen';
 import { routeHash, useRoute, type Route } from './app/route';
 import { COMPONENTS } from './content/components';
 import { projectById } from './content/projects';
@@ -15,10 +17,24 @@ applyTestParams();
 
 const PAGE_OF: Record<Screen, Route> = { home: { page: 'home' }, projects: { page: 'projects' }, components: { page: 'components' }, build: { page: 'build' }, showcase: { page: 'showcase' } };
 
-// The pages, chosen by the address: #/ (Home) · #/projects (all projects) · #/projects/<id> (Home with that project open)
+// The pages, chosen by the address: #/ (Home) · #/projects (all projects) · #/projects/<id> (course experiment detail)
 // · #/projects/<id>/build (its Build page) · #/components · #/components/<type> · #/build
 export default function App() {
   const [route, go] = useRoute();
+  useEffect(() => {
+    const stopWheelZoom = (event: WheelEvent) => {
+      if (event.ctrlKey || event.metaKey) event.preventDefault();
+    };
+    const stopKeyboardZoom = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && ['+', '=', '-', '0'].includes(event.key)) event.preventDefault();
+    };
+    window.addEventListener('wheel', stopWheelZoom, { passive: false, capture: true });
+    window.addEventListener('keydown', stopKeyboardZoom);
+    return () => {
+      window.removeEventListener('wheel', stopWheelZoom, true);
+      window.removeEventListener('keydown', stopKeyboardZoom);
+    };
+  }, []);
   const nav = (s: Screen) => go(PAGE_OF[s]);
   const projectId = route.page === 'project' || route.page === 'project-build' ? route.id : undefined;
   const project = projectId ? projectById(projectId) : undefined;
@@ -36,7 +52,7 @@ export default function App() {
     case 'showcase': return <ShowcaseScreen onNavigate={nav} />;
     case 'project':
       if (!project) return list;
-      return <ExplorerScreen onNavigate={nav} projectId={project.id} onOpenProject={openProject} onAllProjects={() => go({ page: 'projects' })} onEditProject={(id) => go({ page: 'project-build', id })} />;
+      return <ExplorerScreen onNavigate={nav} projectId={project.id} onBackToCourses={() => nav('projects')} onEditProject={(id) => go({ page: 'project-build', id })} />;
     case 'project-build':
       if (!project || !store) return list;
       return <BuildScreen key={project.id} onNavigate={nav} store={store} project={project} />;
@@ -50,6 +66,6 @@ export default function App() {
         nav('build');
       }} />;
     case 'build': return <BuildScreen key="free" onNavigate={nav} />;
-    default: return <ExplorerScreen onNavigate={nav} onOpenProject={openProject} onAllProjects={() => go({ page: 'projects' })} />;
+    default: return isEmbed() ? <ExplorerScreen /> : <HomeScreen onNavigate={nav} />;
   }
 }

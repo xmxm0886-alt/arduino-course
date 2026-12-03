@@ -32,7 +32,6 @@ import { isEmbed } from '../../app/embed';
 import { storage } from '../../lib/storage';
 import { InfoCard } from './InfoSheet';
 import type { Screen } from './NavBar';
-import { ProjectsRow } from './ProjectsRow';
 import { FpsProbe, Header, SHOW_FPS } from './TopBar';
 import './explorer.css';
 import './layout.css';
@@ -43,15 +42,12 @@ const HOME_VIEW = { board: 'board', blink: 'circuit' } as const;
 type Props = {
   onNavigate?(s: Screen): void;
   projectId?: string;               // the project the address asks for (#/projects/<id>)
-  onOpenProject?(id: string): void;
-  onAllProjects?(): void;
+  onBackToCourses?(): void;
   onEditProject?(id: string): void; // the project's own Build page, to change its parts and wires
 };
 
-// Home screen. The 3D view sits in its own card with its toolbar; projects, the explanation tabs and the
-// code sit beside it (landscape / desktop) or below it (phone held upright). Any project opens right here:
-// its circuit builds itself in the 3D card, parts show their name when pointed at, and the cards beside it are its own.
-export function ExplorerScreen({ onNavigate, projectId, onOpenProject, onAllProjects, onEditProject }: Props = {}) {
+// Course detail with its 3D circuit, explanation and code editor.
+export function ExplorerScreen({ onNavigate, projectId, onBackToCourses, onEditProject }: Props = {}) {
   const view = useWorkbenchStore((s) => s.view);
   const setView = useWorkbenchStore((s) => s.setView);
   const pinHigh = useWorkbenchStore((s) => s.pinHigh);
@@ -142,8 +138,8 @@ export function ExplorerScreen({ onNavigate, projectId, onOpenProject, onAllProj
   };
 
   return (
-    <main className="app layout" data-testid="explorer-screen">
-      <Header current="home" onNavigate={onNavigate} />
+    <main className="app layout lesson-layout" data-testid="explorer-screen">
+      <Header current="projects" onNavigate={onNavigate} onBackToCourses={onBackToCourses} />
       <nav className="mobile-lab-jumps" aria-label="实验操作快捷入口">
         <button type="button" onClick={() => { setPanel(null); document.getElementById('lab-viewer')?.scrollIntoView({ block: 'start' }); }}>3D 电路</button>
         <button type="button" onClick={() => { setPanel(null); document.getElementById('lab-info')?.scrollIntoView({ block: 'start' }); }}>实验说明</button>
@@ -191,7 +187,6 @@ export function ExplorerScreen({ onNavigate, projectId, onOpenProject, onAllProj
           )} />
         <CodeCard panel={panel} onPanel={setPanel} />
       </div>
-      <ProjectsRow current={projectId} onOpen={onOpenProject} onAll={onAllProjects} />
     </main>
   );
 }

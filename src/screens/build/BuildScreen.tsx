@@ -182,8 +182,8 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
   }, [api]);
 
   return (
-    <main className={project ? "app layout build-layout" : "app layout build-layout free-build"} data-testid="build-screen">
-      <Header current={project ? 'projects' : 'build'} onNavigate={onNavigate} />
+    <main className={project ? "app layout build-layout lesson-layout" : "app layout build-layout free-build"} data-testid="build-screen">
+      <Header current={project ? 'projects' : 'build'} onNavigate={onNavigate} onBackToCourses={project ? () => onNavigate('projects') : undefined} />
       <section className="viewer" data-testid="viewer" aria-label={t('viewer.toolbar')}>
         <GlErrorBoundary onReload={guard.reload}>
           <Workbench key={guard.canvasKey} recoveryMode={guard.canvasKey > 0} onCanvas={guard.onCanvas} onBackgroundTap={() => select(null)}>
