@@ -41,3 +41,5 @@
   .board-stage { height: clamp(258px, 43svh, 400px); border-radius: 18px; }
   .board-stage__caption { inset-inline: 10px; }
 }
+
+.home-credit { margin: 14px 0 0; text-align: center; color: var(--ink-2); font-size: 12px; line-height: 1.5; }
