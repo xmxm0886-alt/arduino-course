@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { projectThumb, componentThumb } from '../../content/projects/thumbs';
 import type { Screen } from '../explorer/NavBar';
 import { Header } from '../explorer/TopBar';
@@ -11,7 +12,8 @@ const sections = [
   { page: 'showcase', part: null, title: '课程成果', text: '浏览课程作品和实验成果。' },
 ] as const;
 
-export function HomeScreen({ onNavigate }: { onNavigate(screen: Screen): void }) {
+export function HomeScreen({ onNavigate, onOpenExperiment }: { onNavigate(screen: Screen): void; onOpenExperiment(): void }) {
+  const [powered, setPowered] = useState(false);
   return (
     <main className="app page home-page" data-testid="home-screen">
       <Header current="home" onNavigate={onNavigate} />
@@ -19,15 +21,27 @@ export function HomeScreen({ onNavigate }: { onNavigate(screen: Screen): void })
         <div className="home-content">
           <section className="home-intro" aria-labelledby="home-title">
             <div className="home-intro__copy">
-              <h2 id="home-title">在浏览器里<br />学习 <em>Arduino</em></h2>
-              <p>从点亮第一盏灯开始，在 3D 工作台上接线、编程，观察电路如何响应你的代码。</p>
+              <h2 id="home-title">用代码点亮<br /><em>你的第一块电路</em></h2>
+              <p>在浏览器里接线、编写 Arduino 程序，并在 3D 工作台上观察电路的变化。</p>
               <div className="home-intro__actions">
                 <button type="button" onClick={() => onNavigate('projects')}>浏览课程实验 <span aria-hidden="true">→</span></button>
                 <button type="button" onClick={() => onNavigate('build')}>进入自由搭建</button>
               </div>
             </div>
-            <div className="home-intro__board" aria-hidden="true">
-              <img src={projectThumb('board')} alt="" width={480} height={336} />
+            <div className="home-demo" data-powered={powered}>
+              <div className="home-demo__head">
+                <span>LED 电路预览</span>
+                <button type="button" aria-pressed={powered} onClick={() => setPowered(value => !value)}>电路电源</button>
+              </div>
+              <div className="home-demo__scene" aria-hidden="true">
+                <img className="home-demo__board" src={projectThumb('board')} alt="" width={480} height={336} />
+                <span className="home-demo__trace" />
+                <span className="home-demo__light"><img src={componentThumb('led')} alt="" width={96} height={96} /></span>
+              </div>
+              <div className="home-demo__foot">
+                <span role="status"><i aria-hidden="true" />{powered ? 'LED 已点亮' : 'LED 未点亮'}</span>
+                <button type="button" onClick={onOpenExperiment}>打开 LED 闪烁实验 <span aria-hidden="true">↗</span></button>
+              </div>
             </div>
           </section>
           <div className="home-links">

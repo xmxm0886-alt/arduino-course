@@ -40,11 +40,8 @@ export function ShowcaseScreen({ onNavigate }: { onNavigate(screen: Screen): voi
   return (
     <main className="app page">
       <Header current="showcase" onNavigate={onNavigate} />
-      <section className="page__body showcase-page" aria-labelledby="showcase-title">
+      <section className="page__body showcase-page" aria-label="课程成果">
         <div className="showcase-content">
-          <div className="showcase-intro">
-            <h2 id="showcase-title">课程成果</h2>
-          </div>
           <ul className="showcase-cards">
             {works.map(work => (
               <li key={work.id}>
