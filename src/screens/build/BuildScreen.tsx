@@ -205,18 +205,15 @@ function Workspace({ onNavigate, project }: { onNavigate(s: Screen): void; proje
           </Workbench>
         </GlErrorBoundary>
         {guard.state === 'ok' && <StatusPill pin13={false} />}
-        {project ? <ViewerToolbar parts={parts} /> : (
-          <div className="build-viewer-dock">
-            <ViewerToolbar parts={parts} />
-            <div className="build-viewer-width" role="group" aria-label="3D 显示宽度">
-              {(Object.keys(VIEWER_WIDTHS) as ViewerWidth[]).map(width => (
-                <button key={width} type="button" aria-pressed={viewerWidth === width} onClick={() => changeViewerWidth(width)}>
-                  {VIEWER_WIDTHS[width]}
-                </button>
-              ))}
-            </div>
+        <ViewerToolbar parts={parts} toolbarEnd={!project && (
+          <div className="build-viewer-width" role="group" aria-label="3D 显示宽度">
+            {(Object.keys(VIEWER_WIDTHS) as ViewerWidth[]).map(width => (
+              <button key={width} type="button" aria-pressed={viewerWidth === width} onClick={() => changeViewerWidth(width)}>
+                {VIEWER_WIDTHS[width]}
+              </button>
+            ))}
           </div>
-        )}
+        )} />
         {guard.state === 'ok' && <SelectionTools />}
         <BuzzerSound />
         <GlGuardCard state={guard.state} onReload={guard.reload} />

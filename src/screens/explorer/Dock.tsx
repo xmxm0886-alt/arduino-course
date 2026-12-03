@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { t } from '../../i18n/en';
 import { useWorkbenchStore } from '../../state/workbenchStore';
 import { useSound } from '../../sim/buzzerSound';
@@ -38,9 +39,20 @@ const STEP = Math.PI / 6; // 30° per rotate press
 // table map (tap a spot to look there) with the three switches for what the scene shows — Current, Labels, Sound. Run lives on
 // the code card. `parts`: what stands on the table, for the map (none: the Home views, the UNO and a breadboard).
 // home: Home's own Blink and board views, where Current also starts the lesson program.
-export function ViewerToolbar({ parts, home = false }: { parts?: readonly PartInstance[]; home?: boolean } = {}) {
+export function ViewerToolbar({ parts, home = false, toolbarEnd }: { parts?: readonly PartInstance[]; home?: boolean; toolbarEnd?: ReactNode } = {}) {
   const { showCurrent, labels, toggleCurrent, setShowCurrent, toggleLabels, resetView, nudgeCamera, fitCamera } = useWorkbenchStore();
   const sound = useSound();
+  const cameraToolbar = (
+    <div className="viewer-toolbar" role="toolbar" aria-label={t('viewer.toolbar')}>
+      <button type="button" aria-label={t('viewer.rotateLeft')} onClick={() => nudgeCamera('rotate', -STEP)}><Icon d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" /></button>
+      <button type="button" aria-label={t('viewer.rotateRight')} onClick={() => nudgeCamera('rotate', STEP)}><Icon d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5" /></button>
+      <span className="viewer-toolbar__sep" aria-hidden />
+      <button type="button" aria-label={t('viewer.zoomOut')} onClick={() => nudgeCamera('zoom', 1 / 1.25)}><Icon d="M5 12h14" /></button>
+      <button type="button" aria-label={t('viewer.zoomIn')} onClick={() => nudgeCamera('zoom', 1.25)}><Icon d="M12 5v14M5 12h14" /></button>
+      <button type="button" aria-label={t('dock.fit')} onClick={fitCamera}><Icon d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4M9 9h6v6H9z" /></button>
+      <button type="button" aria-label={t('dock.reset')} onClick={resetView}><Icon d="M12 3v3M12 18v3M3 12h3M18 12h3M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" /></button>
+    </div>
+  );
   return (
     <>
     <div className="viewer-corner">
@@ -53,15 +65,7 @@ export function ViewerToolbar({ parts, home = false }: { parts?: readonly PartIn
         </button>
       </div>
     </div>
-    <div className="viewer-toolbar" role="toolbar" aria-label={t('viewer.toolbar')}>
-      <button type="button" aria-label={t('viewer.rotateLeft')} onClick={() => nudgeCamera('rotate', -STEP)}><Icon d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" /></button>
-      <button type="button" aria-label={t('viewer.rotateRight')} onClick={() => nudgeCamera('rotate', STEP)}><Icon d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5" /></button>
-      <span className="viewer-toolbar__sep" aria-hidden />
-      <button type="button" aria-label={t('viewer.zoomOut')} onClick={() => nudgeCamera('zoom', 1 / 1.25)}><Icon d="M5 12h14" /></button>
-      <button type="button" aria-label={t('viewer.zoomIn')} onClick={() => nudgeCamera('zoom', 1.25)}><Icon d="M12 5v14M5 12h14" /></button>
-      <button type="button" aria-label={t('dock.fit')} onClick={fitCamera}><Icon d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4M9 9h6v6H9z" /></button>
-      <button type="button" aria-label={t('dock.reset')} onClick={resetView}><Icon d="M12 3v3M12 18v3M3 12h3M18 12h3M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" /></button>
-    </div>
+    {toolbarEnd ? <div className="build-viewer-dock">{cameraToolbar}{toolbarEnd}</div> : cameraToolbar}
     </>
   );
 }
