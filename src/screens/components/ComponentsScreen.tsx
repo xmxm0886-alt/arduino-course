@@ -40,8 +40,8 @@ export function ComponentsScreen({ onNavigate, onOpen }: { onNavigate(s: Screen)
               {g.ids.map((id) => {
                 const c = COMPONENTS[id];
                 return (
-                  <li key={id} className="tile component-tile">
-                    <img className="tile__pic" src={componentThumb(id)} alt="" width={80} height={80} loading="lazy" draggable={false} />
+                  <li key={id} className="tile">
+                    <img className="tile__pic" src={componentThumb(id)} alt="" width={480} height={336} loading="lazy" draggable={false} />
                     <div className="tile__top"><h3>{c.name}</h3></div>
                     <p>{c.overview}</p>
                     <button type="button" className="tile__open" aria-label={t('components.open').replace('{name}', c.name)} onClick={() => onOpen(id)}>{t('components.openShort')}</button>
