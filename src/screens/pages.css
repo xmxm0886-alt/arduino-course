@@ -41,7 +41,7 @@
   .app.page .navbar button { min-width: 0; }
   .cards { grid-template-columns: 1fr; }
 }
-.tile__pic { width: 100%; aspect-ratio: 480 / 336; object-fit: contain; border-radius: 12px; background: var(--paper); }
+.tile__pic { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 12px; background: var(--paper); }
 .component-tile .tile__pic {
   align-self: center;
   width: 80px;
