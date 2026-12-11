@@ -1,0 +1,2431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>绛鼓传响 · 新绛风物节奏志</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&display=swap">
+<style>
+:root{
+  --paper:#F3E7CE; --red:#E0432A; --red-d:#8E1B11; --red-l:#F15A3C;
+  --gold:#D9A24B; --gold-l:#F2CE8A; --gold-d:#9C6B22;
+  --jade:#4B7A63; --ink:#1B1613;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Noto Serif SC","Songti SC","SimSun",serif}
+html,body{height:100%}
+body{background:#171009;color:var(--paper);min-height:100vh;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+
+/* ============ 加载遮罩 ============ */
+#loader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#241A13,#0D0A08 70%);transition:opacity .6s ease}
+#loader.off{opacity:0;pointer-events:none}
+#loader .ld{text-align:center}
+#loader .ld .sk{width:54px;height:54px;margin:0 auto 18px;border:2px solid rgba(217,162,75,.25);border-top-color:var(--gold-l);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#loader .ld p{font-size:12px;letter-spacing:.4em;color:#8A7558}
+
+/* ============ 屏幕 ============ */
+.screen{display:none;position:relative;min-height:100vh;align-items:flex-start}
+.screen.on{display:flex;animation:screenIn .55s ease}
+@keyframes screenIn{from{opacity:0;transform:scale(1.012)}to{opacity:1;transform:none}}
+.bg{position:fixed;inset:0;background-color:#1A120D;background-size:cover;background-position:center;z-index:-2;opacity:0;transition:opacity .55s ease;will-change:opacity;background-repeat:no-repeat}
+.bg.ready{opacity:1}
+.bg-mask{position:fixed;inset:0;background:linear-gradient(180deg,rgba(20,14,10,.52),rgba(20,14,10,.3) 42%,rgba(20,14,10,.66));z-index:-1}
+.content{position:relative;z-index:1;width:100%;max-width:1000px;margin:0 auto;padding:88px 18px 46px}
+
+/* ============ 转场：竖向金光滑过 ============ */
+#veil{position:fixed;inset:0;z-index:150;pointer-events:none;opacity:0;transform:translateY(-105%);
+  background:linear-gradient(180deg,rgba(20,14,10,0) 0%,rgba(142,27,17,.7) 14%,rgba(242,206,138,.96) 42%,rgba(242,206,138,.96) 58%,rgba(142,27,17,.7) 86%,rgba(20,14,10,0) 100%)}
+#veil.run{animation:veilRun .52s cubic-bezier(.45,0,.55,1)}
+@keyframes veilRun{0%{opacity:0;transform:translateY(-105%)}14%{opacity:1}62%{opacity:1}100%{opacity:0;transform:translateY(105%)}}
+
+/* ============ 卷轴按钮 ============ */
+button{
+  position:relative;font-family:inherit;font-size:14px;letter-spacing:.2em;color:#F7E6C4;font-weight:700;
+  background:linear-gradient(180deg,#B83522,#8E1B11);border:1px solid var(--gold-l);border-radius:10px;
+  padding:13px 34px;cursor:pointer;transition:transform .16s,background .16s,box-shadow .16s;
+  box-shadow:0 4px 0 #5E140D,0 8px 16px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.22);
+}
+button::before,button::after{
+  content:"";position:absolute;top:50%;transform:translateY(-50%);width:13px;height:112%;border-radius:6px;
+  background:linear-gradient(180deg,#8A3018,#4E160C);border:1px solid var(--gold-d);
+  box-shadow:inset 0 1px 0 rgba(255,230,180,.3);
+}
+button::before{left:-7px}button::after{right:-7px}
+button:hover{background:linear-gradient(180deg,#F15A3C,#C8321F);transform:translateY(-2px);box-shadow:0 4px 0 #5E140D,0 0 24px rgba(242,206,138,.45),inset 0 1px 0 rgba(255,255,255,.3)}
+button:active{transform:translateY(1px);box-shadow:0 2px 0 #5E140D}
+button.ghost{background:linear-gradient(180deg,#5A4638,#3E3026);border-color:var(--gold)}
+button.ghost:hover{background:linear-gradient(180deg,#6E5745,#4A3A2E)}
+button.big{padding:16px 42px;font-size:16px;letter-spacing:.34em;border-radius:12px}
+
+.card{position:relative;background:linear-gradient(160deg,rgba(40,32,26,.88),rgba(24,19,16,.9));border:1px solid rgba(217,162,75,.5);border-radius:14px;padding:22px 18px;box-shadow:0 12px 34px rgba(0,0,0,.4),inset 0 0 0 4px #1B1613}
+.card::before{content:"";position:absolute;inset:6px;border:1px solid rgba(217,162,75,.22);border-radius:10px;pointer-events:none}
+.card > *{position:relative;z-index:1}
+.ruleGhost{position:absolute!important;left:14px;top:104px;bottom:92px;width:24px;z-index:0!important;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:.42;writing-mode:vertical-rl;text-orientation:upright;font-size:clamp(11px,1.15vw,13px);letter-spacing:.4em;line-height:1.85;color:#F2CE8A;text-shadow:0 0 6px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.8)}
+.ruleGhost .gTitle{display:none}
+.ruleGhost .gTxt{letter-spacing:.42em}
+#scPlay.paint-mode .ruleGhost{z-index:4!important;color:rgba(70,52,32,.6);text-shadow:0 0 6px rgba(255,255,255,.75),0 0 14px rgba(255,255,255,.5);opacity:1}
+#scPlay.ink-mode .ruleGhost{z-index:4!important;color:rgba(242,206,138,.5)}
+
+/* ============ 开场影片 ============ */
+#filmGate{position:fixed;inset:0;z-index:210;background:#080605;display:grid;place-items:center;overflow:hidden;transition:opacity .95s ease}
+#filmGate.out{opacity:0;pointer-events:none}
+#filmGate .filmWin{position:absolute;left:17.4%;top:20.1%;width:65.4%;height:59.7%;overflow:hidden;z-index:1;box-shadow:inset 0 0 26px rgba(70,36,12,.45)}
+#filmGate .filmWin video{width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block;background:#171310}
+#filmGate .filmBg{position:absolute;inset:0;background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QRd3bgeeRo5qOjxZUKVc2ZMFnec");background-size:cover;background-position:center;filter:blur(26px) brightness(.72) saturate(.95);transform:scale(1.15);display:none;z-index:0;pointer-events:none;opacity:.55}
+#filmGate #filmVideo{position:relative;z-index:1}
+@media (max-aspect-ratio:1/1){
+  #filmGate .filmBg{display:block}
+}
+#filmGate .film-frame{position:absolute;inset:0;z-index:2;pointer-events:none;background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AZ2XbR1xpos5bkxYwxwcoz5InLh");background-size:100% 100%;background-position:center;background-repeat:no-repeat}
+#filmGate .film-frame .fcor{display:none}
+@media (max-aspect-ratio:1/1){
+  #filmGate .film-frame{inset:auto 0 auto 0;top:50%;height:auto;aspect-ratio:16/9;transform:translateY(-50%)}
+}
+#filmGate .film-noise{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 52%,rgba(6,4,3,.55) 100%)}
+#filmGate .film-skip{position:absolute;right:20px;bottom:20px;z-index:3;padding:7px 16px;border-radius:999px;background:rgba(12,8,6,.55);border:1px solid rgba(242,206,138,.35);color:rgba(255,238,208,.8);font-size:12px;letter-spacing:.2em;cursor:pointer;backdrop-filter:blur(4px)}
+#filmGate .film-skip:hover{color:#FFF2D2;border-color:rgba(242,206,138,.75)}
+#filmGate .film-sound{position:absolute;right:20px;bottom:64px;z-index:3;padding:9px 18px;border-radius:999px;background:rgba(224,67,42,.72);border:1px solid rgba(255,226,170,.6);color:#FFF3DA;font-size:12.5px;letter-spacing:.14em;cursor:pointer;display:none;box-shadow:0 6px 20px rgba(0,0,0,.5);animation:sndPulse 1.8s ease-in-out infinite}
+#filmGate .film-sound.on{display:block}
+@keyframes sndPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+
+/* ============ 首页 ============ */
+#scHome{justify-content:center;text-align:center}
+#scHome .content{padding-top:11vh}
+#scHome .content::before{content:"";position:absolute;z-index:-1;inset:-10% -4% 0;background:radial-gradient(ellipse at 50% 44%,rgba(16,11,8,.8) 0%,rgba(16,11,8,.58) 42%,rgba(16,11,8,0) 74%);pointer-events:none}
+#scHome .home-seal{display:none}
+.home-title{font-size:clamp(40px,9vw,64px);letter-spacing:.22em;font-weight:900;color:var(--gold-l);text-shadow:0 4px 0 var(--red-d),0 0 34px rgba(224,67,42,.55);display:inline-block;padding:12px 28px;position:relative}
+.home-title::before,.home-title::after{content:"";position:absolute;left:10%;right:10%;height:2px;background:linear-gradient(90deg,transparent,var(--gold-l),transparent)}
+.home-title::before{top:0}.home-title::after{bottom:0}
+.home-sub{color:#FFF2D2;font-size:13px;letter-spacing:.56em;margin-top:22px;text-shadow:0 2px 8px rgba(0,0,0,.95)}
+.home-desc{font-size:14px;font-weight:500;color:#FFF6E4;text-shadow:0 1px 10px rgba(20,10,4,.55);line-height:2.3;max-width:430px;margin:26px auto 34px;text-shadow:0 2px 8px rgba(0,0,0,.95),0 0 22px rgba(0,0,0,.8)}
+.seal{display:none;place-items:center;width:56px;height:56px;border-radius:8px;background:linear-gradient(160deg,var(--red-l),var(--red-d));color:#fff;font-size:30px;font-weight:900;box-shadow:inset 0 0 0 2px rgba(255,255,255,.45),0 6px 16px rgba(224,67,42,.4);transform:rotate(-6deg);margin-bottom:16px}
+.home-acts{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;align-items:center}
+.home-note{font-size:12px;line-height:1.95;color:rgba(255,240,208,.66);letter-spacing:.06em;max-width:430px;margin:20px auto 0;text-shadow:0 2px 8px rgba(0,0,0,.9);border-top:1px solid rgba(242,206,138,.18);padding-top:14px}
+.home-note b{color:var(--gold-l);font-weight:600}
+.home-seal,.home-title,.home-sub,.home-desc,.home-acts,.home-note{opacity:0;filter:blur(10px)}
+.play-in .home-seal{animation:blurIn 1.1s cubic-bezier(.2,.8,.3,1) .35s forwards}
+.play-in .home-title{animation:blurIn 1.2s cubic-bezier(.2,.8,.3,1) .6s forwards}
+.play-in .home-sub{animation:blurIn 1.1s ease .95s forwards}
+.play-in .home-desc,.play-in .home-acts{animation:blurIn 1.1s ease 1.25s forwards}
+.play-in .home-note{animation:blurIn 1.1s ease 1.55s forwards}
+@keyframes blurIn{from{opacity:0;filter:blur(10px)}to{opacity:1;filter:blur(0)}}
+
+/* ============ 开场：金光渐显 → 展卷 ============ */
+#opening{position:fixed;inset:0;z-index:160;pointer-events:none;overflow:hidden}
+#opening .op-panel{position:absolute;top:0;bottom:0;width:50.3%;background:linear-gradient(180deg,#241A14,#0E0A08);transition:transform 1.5s cubic-bezier(.62,0,.2,1)}
+#opening .op-panel.l{left:0;border-right:1px solid rgba(242,206,138,.12);box-shadow:inset -18px 0 40px rgba(0,0,0,.75)}
+#opening .op-panel.r{right:0;border-left:1px solid rgba(242,206,138,.12);box-shadow:inset 18px 0 40px rgba(0,0,0,.75)}
+#opening .op-panel::after{content:"";position:absolute;top:0;bottom:0;width:26px;background:linear-gradient(90deg,transparent,rgba(242,206,138,.16),transparent)}
+#opening .op-panel.l::after{right:0}
+#opening .op-panel.r::after{left:0}
+#opening .glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 48%,rgba(255,240,205,.96) 0%,rgba(242,206,138,.72) 22%,rgba(142,27,17,.62) 48%,rgba(13,10,8,.99) 78%);opacity:0;transform:scale(.55);animation:glowUp 1.9s cubic-bezier(.3,.1,.3,1) forwards}
+@keyframes glowUp{0%{opacity:0;transform:scale(.55)}55%{opacity:1}100%{opacity:1;transform:scale(1.18)}}
+#opening .glow-sun{position:absolute;top:50%;left:50%;width:34vmin;height:34vmin;margin:-17vmin 0 0 -17vmin;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,246,224,1),rgba(242,206,138,.85) 42%,rgba(224,67,42,0) 72%);opacity:0;animation:sunUp 1.8s ease .1s forwards}
+@keyframes sunUp{0%{opacity:0;transform:scale(.2)}45%{opacity:1}100%{opacity:.9;transform:scale(1.5)}}
+#opening .op-verse{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.6vh,14px);pointer-events:none}
+#opening .op-verse .ch{font-size:clamp(34px,9.5vw,64px);font-weight:700;line-height:1.05;color:#FFF0CE;
+  text-shadow:0 0 26px rgba(242,206,138,.95),0 0 62px rgba(224,67,42,.5),0 2px 3px rgba(120,40,10,.55);
+  opacity:0;filter:blur(14px);transform:translateY(-14px) scale(1.18);
+  animation:verseIn .9s cubic-bezier(.2,.9,.25,1) forwards}
+@keyframes verseIn{to{opacity:1;filter:blur(0);transform:none}}
+#opening .op-verse .src{font-size:clamp(9px,2.4vw,11px);letter-spacing:.32em;color:rgba(255,235,200,.6);margin-top:8px;
+  writing-mode:horizontal-tb;opacity:0;animation:verseIn 1s ease forwards}
+#opening.open .op-panel.l{transform:translateX(-101%)}
+#opening.open .op-panel.r{transform:translateX(101%)}
+#opening.open .glow{animation:glowOut 1.3s ease .05s forwards}
+@keyframes glowOut{from{opacity:1;transform:scale(1.18)}to{opacity:0;transform:scale(1.55)}}
+#opening.open .glow-sun{animation:sunOut 1s ease forwards}
+@keyframes sunOut{from{opacity:.9;transform:scale(1.5)}to{opacity:0;transform:scale(2.2)}}
+#opening.open .op-verse{animation:verseOut .9s ease .1s forwards}
+@keyframes verseOut{from{opacity:1}to{opacity:0}}
+@keyframes sealOut{from{opacity:1}to{opacity:0}}
+
+/* ============ 锦囊 ============ */
+#pouch{position:fixed;top:10px;right:14px;z-index:95;display:none;flex-direction:column;align-items:center;cursor:pointer;user-select:none;transition:opacity .3s}
+#pouch.on{display:flex}
+#pouch .bag{position:relative;width:74px;height:74px;filter:drop-shadow(0 5px 10px rgba(0,0,0,.55));transition:transform .25s cubic-bezier(.2,1.4,.4,1)}
+#pouch .bag img{width:100%;height:100%;object-fit:contain;display:block}
+#pouch.pop .bag{animation:pouchPop .55s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pouchPop{0%{transform:scale(1)}35%{transform:scale(1.28) rotate(-5deg)}70%{transform:scale(.94) rotate(3deg)}100%{transform:scale(1)}}
+#pouch .cnt{font-size:12px;font-weight:700;letter-spacing:.08em;color:#F7DFA4;background:rgba(20,14,10,.86);border:1px solid rgba(217,162,75,.7);border-radius:11px;padding:2px 9px;margin-top:-2px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.45)}
+
+.pouch-panel{position:fixed;top:104px;right:14px;z-index:96;width:min(300px,86vw);display:none;padding:16px 14px 14px;
+  background:linear-gradient(160deg,#F6EBD3,#E7D5AE);border:3px solid #A8341F;border-radius:14px;color:var(--ink);
+  box-shadow:0 18px 44px rgba(0,0,0,.6),inset 0 0 0 3px #8E1B11;animation:popIn .34s cubic-bezier(.2,1.2,.4,1)}
+.pouch-panel.on{display:block}
+.pouch-panel::after{content:"";position:absolute;top:-9px;right:22px;width:16px;height:16px;background:#F6EBD3;border-left:3px solid #A8341F;border-top:3px solid #A8341F;transform:rotate(45deg)}
+.pouch-panel .pp-head{font-size:13px;letter-spacing:.2em;color:#7E2414;font-weight:900;text-align:center;margin-bottom:12px}
+.pouch-panel .pp-head span{color:#A8341F}
+.pp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.pp-cell{position:relative;aspect-ratio:1/1.08;display:grid;place-items:center}
+.pp-hex{width:100%;height:100%;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#C7B48E;background-size:cover;background-position:center;display:grid;place-items:center;font-size:10px;color:#8A7558;letter-spacing:.1em}
+.pp-cell.has .pp-hex{background-image:var(--im);box-shadow:inset 0 0 0 0 #000}
+.pp-cell.has::after{content:"";position:absolute;inset:0;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);border:2px solid var(--gold-l);pointer-events:none;opacity:.85}
+.pp-cell .pp-nm{position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);font-size:9px;color:#7E2414;letter-spacing:.05em;background:rgba(246,235,211,.9);padding:0 4px;border-radius:4px;white-space:nowrap;display:none}
+.pp-cell.has .pp-nm{display:block}
+.pp-tip{text-align:center;font-size:10px;color:#8A6B45;letter-spacing:.12em;margin-top:12px}
+
+/* 飞入碎片 */
+.frag-fly{position:fixed;width:86px;height:86px;z-index:130;pointer-events:none;background-size:cover;background-position:center;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  filter:drop-shadow(0 0 12px rgba(242,206,138,.95));
+  transition:transform .86s cubic-bezier(.4,0,.45,1),opacity .86s ease}
+
+/* ============ 选关 ============ */
+.select-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+.select-head h2{font-size:19px;letter-spacing:.24em;color:var(--gold-l)}
+.progress{font-size:11px;color:#C9B48A;letter-spacing:.12em;border:1px solid rgba(217,162,75,.3);padding:6px 13px;border-radius:16px;background:rgba(30,22,18,.6)}
+.lv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(min-width:620px){.lv-grid{grid-template-columns:repeat(3,1fr)}}
+.lv-card{position:relative;border-radius:12px;cursor:pointer;text-align:center;overflow:hidden;background:linear-gradient(170deg,#F3E7CE,#E7D5AE);border:2px solid #A8341F;box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 0 0 3px #8E1B11;transition:.25s;padding:8px 8px 12px}
+.lv-card:hover{transform:translateY(-5px);box-shadow:0 14px 26px rgba(0,0,0,.45),0 0 20px rgba(242,206,138,.35)}
+.lv-card .rod{position:absolute;left:6px;right:6px;height:7px;border-radius:4px;background:linear-gradient(180deg,#8A3018,#4E160C);border:1px solid var(--gold-d)}
+.lv-card .rod.top{top:0}.lv-card .rod.bot{bottom:0}
+.lv-card .thumb{height:120px;border-radius:8px;background-size:cover;background-position:center;border:1px solid rgba(156,107,34,.45);margin:6px 2px 8px;filter:grayscale(.35) brightness(.74)}
+.lv-card.done .thumb,.lv-card.cur .thumb{filter:none}
+.lv-card .nameplate{display:inline-block;background:linear-gradient(180deg,#A8341F,#7E1A10);color:#F7E6C4;font-size:13px;letter-spacing:.14em;padding:4px 16px;border-radius:7px;border:1px solid var(--gold-l);font-weight:700}
+.lv-card .stage{font-size:26px;font-weight:900;color:#6B2A18;letter-spacing:.08em;margin:8px 0 2px}
+.lv-card .mini-seal{width:22px;height:22px;font-size:13px;display:inline-grid;place-items:center;border-radius:4px;background:var(--red-d);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);margin:2px 0 6px;transform:rotate(-4deg)}
+.lv-card .foot{display:inline-block;background:linear-gradient(180deg,#A8341F,#7E1A10);color:#F7E6C4;font-size:11px;letter-spacing:.16em;padding:4px 14px;border-radius:7px;border:1px solid var(--gold-l)}
+.lv-card.lock{opacity:.62}
+.lv-card .stamp{position:absolute;right:10px;top:14px;border:1px solid var(--gold-l);color:var(--gold-l);font-size:10px;letter-spacing:.14em;padding:3px 9px;border-radius:6px;background:rgba(20,14,10,.75);transform:rotate(-6deg);display:none;z-index:3}
+.lv-card.done .stamp{display:block}
+
+/* ============ 过渡页 ============ */
+#scIntro{justify-content:center}
+.intro-inner{max-width:620px;width:100%;margin:6vh auto;text-align:center;padding:38px 26px;background:linear-gradient(160deg,rgba(36,29,24,.9),rgba(26,21,18,.9));border:1px solid rgba(217,162,75,.5);border-radius:16px;position:relative;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.intro-inner::before{content:"";position:absolute;inset:6px;border:1px solid rgba(217,162,75,.22);border-radius:11px;pointer-events:none}
+.badge{display:inline-block;font-size:12px;letter-spacing:.32em;color:var(--gold-l);border:1px solid rgba(217,162,75,.55);padding:7px 18px;border-radius:20px;background:rgba(30,22,18,.6);margin-bottom:20px}
+.intro-inner h2{font-size:clamp(28px,6vw,40px);letter-spacing:.26em;color:var(--gold-l);font-weight:900;text-shadow:0 3px 0 var(--red-d)}
+.intro-poet{font-size:13px;color:#C9B48A;line-height:2.3;letter-spacing:.12em;max-width:360px;margin:16px auto 26px}
+.intro-hint{font-size:11px;color:#9C8A70;letter-spacing:.14em;margin-top:16px}
+
+/* ============ 演奏页 ============ */
+.hud{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.14em;color:#E8D8B4;margin-bottom:16px;gap:10px;flex-wrap:wrap}
+.hud .lvname{color:var(--gold-l);letter-spacing:.2em;font-size:14px;font-weight:700;border:1px solid rgba(217,162,75,.4);padding:7px 15px;border-radius:18px;background:rgba(30,22,18,.6)}
+.hud .hud-item{border:1px solid rgba(217,162,75,.3);border-radius:18px;padding:7px 15px;background:rgba(30,22,18,.6)}
+.hud b{color:var(--gold-l);font-size:19px;font-weight:900;margin-left:6px}
+.beats{display:flex;gap:4px;margin-bottom:8px}
+.huntBox{display:none;position:absolute;inset:0;pointer-events:none;z-index:3}
+.mistBox{display:none;position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+#scPlay.paint-mode .card{position:absolute;inset:0;background:none;border:none;box-shadow:none;padding:0}
+#scPlay.paint-mode .content{position:fixed;inset:0;padding:0;display:block;max-width:none;width:100%;margin:0}
+#scPlay.paint-mode .hud{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:9;margin:0;background:rgba(20,15,11,.82);border:1px solid rgba(217,162,75,.42);border-radius:12px;padding:7px 16px}
+#scPlay.paint-mode .instruments{position:absolute;bottom:76px;left:0;right:0;z-index:9;margin:0}
+#scPlay.paint-mode .status{position:absolute;top:96px;left:0;right:0;z-index:9;margin:0;text-align:center}
+#scPlay.paint-mode .acts{position:absolute;bottom:10px;left:0;right:0;z-index:9;margin:0}
+#inkSheet{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(14,9,6,.62) 0%,rgba(8,5,4,.95) 72%);opacity:0;pointer-events:none;transition:opacity .55s ease}
+#inkSheet.on{opacity:1}
+#inkSheet .sheetWrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+#inkSheet .sheetImg{max-width:min(86vw,840px);max-height:70vh;box-shadow:0 26px 64px rgba(0,0,0,.6),0 4px 16px rgba(0,0,0,.45);border-radius:2px;transform:scale(.92) translateY(8px);transition:transform .85s cubic-bezier(.19,.82,.24,1)}
+#inkSheet.on .sheetImg{transform:scale(1) translateY(0)}
+#inkSheet .sheetCap{font-family:"Songti SC",serif;font-size:clamp(12px,1.25vw,16px);letter-spacing:.32em;color:#F4DFB0;text-shadow:0 2px 10px rgba(0,0,0,.7);padding-left:.32em}
+@media (max-width:620px){#inkSheet .sheetImg{max-width:93vw;max-height:64vh}#inkSheet .sheetCap{font-size:12px;letter-spacing:.26em}}
+#serialBadge{position:fixed;left:14px;bottom:14px;z-index:80;display:none;align-items:center;gap:8px;padding:7px 13px;border-radius:20px;background:rgba(18,12,8,.86);border:1px solid rgba(217,162,75,.5);color:#EBD9B4;font-size:12px;letter-spacing:.08em;font-family:"Noto Sans SC",sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+#serialBadge.on{display:flex}
+#serialBadge i{width:7px;height:7px;border-radius:50%;background:#7BD18E;box-shadow:0 0 8px rgba(123,209,142,.9);flex:none}
+#serialBadge t{color:#C9B48A;font-style:normal;max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.inkBox{display:none;position:absolute;inset:0;z-index:6;pointer-events:none}
+.inkArea::before{content:"";position:absolute;inset:-3px;border-radius:50%;border:1px dashed rgba(255,226,178,.55);transition:opacity .4s}
+.inkArea.done::before{opacity:0}
+.inkArea{position:absolute;left:var(--x);top:var(--y);width:clamp(64px,6.6vw,92px);height:clamp(64px,6.6vw,92px);transform:translate(-50%,-50%)}
+.inkShade{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(12,9,6,.86) 0%,rgba(14,10,7,.8) 52%,rgba(22,15,10,.55) 72%,rgba(30,21,14,0) 100%);mix-blend-mode:multiply;opacity:var(--ink,0);transition:opacity .45s ease,transform .45s ease}
+.inkArea.hot .inkShade{opacity:1;transition:opacity .25s}
+.inkArea.done .inkShade{transform:scale(1.06)}
+.inkWrap{position:absolute;left:50%;top:-30px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px}
+.inkTag{font-family:"Songti SC",serif;font-size:clamp(16px,1.7vw,22px);font-weight:700;letter-spacing:.14em;color:#FFF1D2;background:rgba(22,14,8,.86);border:2px solid rgba(255,206,124,.85);border-radius:999px;padding:6px 20px 6px 23px;white-space:nowrap;box-shadow:0 0 22px rgba(255,170,60,.4);text-shadow:0 0 12px rgba(255,180,70,.75)}
+.inkBar{display:flex;gap:4px}
+.inkBar b{width:clamp(9px,1.1vw,13px);height:clamp(4px,.55vw,6px);border-radius:2px;background:rgba(255,232,190,.26)}
+.inkBar b.on{background:rgba(255,196,96,.95);box-shadow:0 0 8px rgba(255,180,70,.7)}
+.inkArea.done .inkTag{border-color:rgba(255,206,120,.95);box-shadow:0 0 12px rgba(255,180,70,.55);color:#FFE7B8}
+.inkBrush{position:absolute;right:-30%;bottom:-22%;width:72%;height:auto;opacity:.52;transform:rotate(-14deg);transition:opacity .3s,transform .3s;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45));z-index:2}
+.inkArea.cue .inkBrush{opacity:1;animation:brushTap 1.05s ease-in-out infinite}
+.inkArea.done .inkBrush{opacity:.18;animation:none}
+.inkArea.stamp .inkBrush{animation:brushHit .36s ease-out}
+@keyframes brushTap{0%,100%{transform:rotate(-16deg) translateY(-7px)}50%{transform:rotate(-5deg) translateY(7px) scale(1.05)}}
+@keyframes brushHit{0%{transform:rotate(-14deg) translateY(0) scale(1)}55%{transform:rotate(3deg) translateY(15px) scale(1.18)}100%{transform:rotate(-14deg) translateY(0) scale(1)}}
+@media (max-width:620px){.inkBrush{width:68%;right:-22%;bottom:-16%}}
+.inkArea.done .inkWrap{opacity:.85}
+.inkArea.cue::before{border-style:solid;border-width:2px;border-color:rgba(255,214,130,.98);box-shadow:0 0 22px rgba(255,180,70,.75),inset 0 0 14px rgba(255,196,110,.35);animation:inkCue 1.05s ease-in-out infinite}
+.inkArea.cue .inkTag{background:rgba(126,44,12,.92);border-color:#FFD089;color:#FFF2D6;box-shadow:0 0 14px rgba(255,170,60,.6)}
+.inkArea.bad{animation:shake .32s}
+.inst.cue .fig::after{content:"";position:absolute;inset:-6%;border-radius:50%;border:2px solid rgba(255,214,130,.95);box-shadow:0 0 24px rgba(255,180,70,.75);pointer-events:none;animation:inkCue 1.05s ease-in-out infinite}
+.inst.cue{filter:drop-shadow(0 0 22px rgba(255,180,70,.85))}
+.inst.cue .lbl{color:#FFEBC0;text-shadow:0 0 14px rgba(255,180,70,.9)}
+.inst.cue .fig{animation:cueBob 1.15s ease-in-out infinite}
+@keyframes cueBob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.06)}}
+@keyframes inkCue{0%,100%{transform:scale(.94);opacity:.7}50%{transform:scale(1.14);opacity:1}}
+.inkArea.smudge .inkShade{opacity:1;transition:opacity .12s;filter:blur(3px)}
+.inkArea.done .inkShade{box-shadow:inset 0 0 0 2px rgba(255,204,116,.55),0 0 18px rgba(255,180,70,.45)}
+.paintBox{display:none;position:absolute;inset:0;z-index:2;overflow:hidden}
+.pGray{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.8s ease}
+.pLayer{position:absolute;inset:0;background-size:cover;background-position:center;
+ -webkit-mask-image:radial-gradient(circle,#000 40%,rgba(0,0,0,.88) 56%,rgba(0,0,0,.4) 70%,transparent 80%);
+ mask-image:radial-gradient(circle,#000 40%,rgba(0,0,0,.88) 56%,rgba(0,0,0,.4) 70%,transparent 80%);
+ -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+ -webkit-mask-size:0px 0px;mask-size:0px 0px;
+ transition:-webkit-mask-size 1.15s cubic-bezier(.25,.8,.3,1),mask-size 1.15s cubic-bezier(.25,.8,.3,1)}
+.pTagWrap{position:absolute;inset:0;pointer-events:none;z-index:6}
+.pLayer .pTag,.pTagWrap .pTag{position:absolute;left:var(--x);top:calc(var(--y) + 7%);transform:translate(-50%,0);font-family:"Songti SC",serif;font-size:clamp(19px,2vw,26px);font-weight:700;letter-spacing:.16em;color:#FFF1D2;background:rgba(22,14,8,.88);border:2px solid rgba(255,206,124,.92);border-radius:999px;padding:7px 22px 7px 26px;white-space:nowrap;box-shadow:0 0 28px rgba(255,170,60,.5),0 10px 22px rgba(0,0,0,.55);text-shadow:0 0 14px rgba(255,180,70,.8);animation:pTagPulse 2s ease-in-out infinite}
+@keyframes pTagPulse{0%,100%{box-shadow:0 0 22px rgba(255,170,60,.4),0 10px 22px rgba(0,0,0,.55)}50%{box-shadow:0 0 40px rgba(255,196,92,.85),0 10px 22px rgba(0,0,0,.55)}}
+.pLayer.on .pTag{opacity:0;transition:opacity .5s}
+.guideBox{display:none;position:absolute;inset:0;pointer-events:none;z-index:4}
+.gFlower{position:absolute;width:clamp(52px,5.6vw,78px);aspect-ratio:1;transform:translate(-50%,-50%) scale(.35) rotate(var(--rot,0deg));opacity:0;transition:opacity .45s ease,transform .45s ease,transform .62s cubic-bezier(.2,.9,.3,1.2)}
+.gFlower img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 10px rgba(255,186,86,.55))}
+.gFlower.bloom{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(var(--rot,0deg))}
+.gFlower.dead{opacity:0;transform:translate(-50%,-50%) scale(.5) rotate(var(--rot,0deg));transition:opacity .45s,transform .45s}
+.gSpirit{position:absolute;z-index:7;left:50%;top:56%;width:clamp(72px,7.6vw,102px);aspect-ratio:1;transform:translate(-50%,-50%);transition:left .62s cubic-bezier(.4,.9,.3,1),top .62s cubic-bezier(.4,.9,.3,1);filter:drop-shadow(0 0 26px rgba(255,178,72,.95)) drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+.gSpirit::before{content:"";position:absolute;inset:-24%;border-radius:50%;background:radial-gradient(circle,rgba(255,196,104,.5) 0%,rgba(255,160,50,.22) 45%,rgba(255,140,30,0) 72%);animation:spHalo 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes spHalo{0%,100%{transform:scale(.9);opacity:.75}50%{transform:scale(1.14);opacity:1}}
+.gSpirit img{width:100%;height:100%;object-fit:contain;animation:gFloat 2.6s ease-in-out infinite}
+@keyframes gFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.gNode{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center}
+.gNode.on::before{content:"";position:absolute;left:50%;top:50%;width:clamp(38px,3.8vw,50px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#FFF0D2 0%,#FFC46A 38%,rgba(255,150,40,.45) 62%,rgba(255,150,40,0) 82%);box-shadow:0 0 26px rgba(255,186,86,.95),0 0 60px rgba(255,160,50,.5);animation:nodeGlow 1.5s ease-in-out infinite;pointer-events:none}
+@keyframes nodeGlow{0%,100%{transform:translate(-50%,-50%) scale(.82);opacity:.75}50%{transform:translate(-50%,-50%) scale(1.12);opacity:1}}
+.gNode.on::after{content:"下一站";position:absolute;left:50%;top:-104px;transform:translateX(-50%);font-family:"Songti SC",serif;font-size:clamp(12px,1.2vw,15px);letter-spacing:.28em;color:#FFEFD2;background:rgba(30,14,6,.86);border:1px solid rgba(255,196,110,.75);border-radius:20px;padding:3px 12px 3px 15px;box-shadow:0 0 18px rgba(255,170,60,.55),0 4px 12px rgba(0,0,0,.6);animation:nodeBob 1.15s ease-in-out infinite;pointer-events:none;white-space:nowrap}
+@keyframes nodeBob{0%,100%{transform:translate(-50%,0);opacity:.65}50%{transform:translate(-50%,-7px);opacity:1}}
+.gTag{position:relative;font-family:"Songti SC",serif;font-size:clamp(17px,1.75vw,23px);font-weight:700;letter-spacing:.12em;color:#FFF1CE;background:rgba(18,11,6,.9);border:2px solid rgba(255,196,110,.9);border-radius:24px;padding:7px 20px 11px;opacity:0;transition:opacity .35s;white-space:nowrap;overflow:hidden;box-shadow:0 0 26px rgba(255,170,60,.55),0 8px 20px rgba(0,0,0,.6);text-shadow:0 0 12px rgba(255,180,70,.7)}
+.gNode.on .gTag{background:rgba(96,30,10,.94);transform:translateY(-54px)}
+.gNode.on .gTag::after{content:"▾";position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:1px;font-size:20px;line-height:1;color:#FFD98C;text-shadow:0 0 14px rgba(255,170,60,1);animation:tagArrow 1.1s ease-in-out infinite}
+@keyframes tagArrow{0%,100%{transform:translate(-50%,-3px);opacity:.65}50%{transform:translate(-50%,3px);opacity:1}}
+.gBar{position:absolute;left:10px;bottom:4px;height:4px;width:calc(100% - 20px);background:linear-gradient(90deg,#FFD98C,#FF9C3C);border-radius:3px;box-shadow:0 0 10px rgba(255,180,70,.95)}
+.gNode.on .gTag{opacity:1}
+.gNode.done .gTag{opacity:0}
+.gNode.no .gTag{animation:mstShake .3s ease}
+.mst{position:absolute;width:86vw;max-width:660px;aspect-ratio:1;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center}
+.mstFog{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(232,224,210,.84) 0%,rgba(220,212,197,.7) 42%,rgba(206,198,183,.4) 62%,rgba(198,190,175,0) 76%);filter:blur(7px);transition:opacity .7s ease,transform .7s ease;animation:mstDrift 9s ease-in-out infinite}
+@keyframes mstDrift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(1.5%,-1.2%) scale(1.04)}}
+.mst.open .mstFog{opacity:0;transform:scale(1.3)}
+.mstLamp{position:absolute;width:11%;height:auto;opacity:0;transform:translateY(8px) scale(.72);filter:drop-shadow(0 0 18px rgba(255,178,72,.55)) brightness(.5);transition:opacity .8s ease .15s,transform .9s cubic-bezier(.2,.8,.25,1) .15s,filter .8s ease .15s}
+.mst.open .mstLamp{opacity:1;transform:translateY(0) scale(1);filter:drop-shadow(0 0 22px rgba(255,186,90,.7)) brightness(1)}
+.mst.open .mstLamp{animation:lanFloat 4.6s ease-in-out infinite 1s}
+@keyframes lanFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.02)}}
+.mstHint{position:absolute;font-family:"Songti SC",serif;font-size:clamp(20px,2.2vw,28px);font-weight:700;letter-spacing:.16em;color:#FFF1D2;background:rgba(22,14,8,.88);border:2px solid rgba(255,206,124,.92);border-radius:999px;padding:8px 24px 8px 28px;box-shadow:0 0 30px rgba(255,170,60,.55),0 10px 24px rgba(0,0,0,.6);text-shadow:0 0 14px rgba(255,180,70,.8);transition:opacity .4s}
+.mstHint::after{content:"";position:absolute;inset:-12px;border-radius:999px;border:1.5px solid rgba(255,206,124,.5);animation:inkCue 1.6s ease-in-out infinite;pointer-events:none}
+.mst.open .mstHint{opacity:0}
+.mst.no .mstFog{animation:mstShake .3s ease}
+@keyframes mstShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-2%)}75%{transform:translateX(2%)}}
+#scPlay.hunt-mode .content{position:fixed;inset:0;padding:0;display:block;height:auto;max-width:none}
+#scPlay.hunt-mode .card{position:absolute;inset:0;background:none;border:none;box-shadow:none;padding:0;display:block;min-height:0}
+#scPlay.hunt-mode .hud{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:9;margin:0;background:rgba(20,15,11,.82);border:1px solid rgba(217,162,75,.42);border-radius:12px;padding:7px 16px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+#scPlay.hunt-mode .instruments{position:absolute;bottom:104px;left:0;right:0;z-index:9;margin:0}
+#scPlay.hunt-mode .hItem.show{opacity:1;filter:drop-shadow(0 0 16px rgba(255,198,104,.75)) drop-shadow(0 6px 10px rgba(0,0,0,.5)) brightness(1.22)}
+#scPlay.hunt-mode .status{position:absolute;top:102px;bottom:auto;left:0;right:0;z-index:9;margin:0;text-align:center}
+#scPlay.hunt-mode .acts{position:absolute;bottom:10px;left:0;right:0;z-index:9;margin:0;justify-content:center}
+#scPlay.hunt-mode::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 70% 55% at 50% 40%,rgba(8,5,2,.30) 0%,rgba(8,5,2,.12) 60%,rgba(8,5,2,.55) 100%)}
+.hItem{position:absolute;width:clamp(66px,7.6vw,92px);opacity:.5;filter:grayscale(.35) brightness(1.0) contrast(.95);transition:opacity .35s ease,transform .45s cubic-bezier(.2,1.3,.4,1),filter .35s}
+.hItem.show{opacity:1;filter:none;transform:scale(1.18);animation:glow 1.5s ease-in-out infinite}
+.hItem.show::after{content:"";position:absolute;inset:-22%;border-radius:50%;border:3px solid rgba(255,222,158,1);box-shadow:0 0 34px rgba(255,172,60,1),0 0 70px rgba(255,150,40,.6),inset 0 0 22px rgba(255,190,80,.45);animation:inkCue 1.4s ease-in-out infinite;pointer-events:none}
+.hItem.taken{opacity:0;transform:translateY(-46px) scale(.36)}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 10px rgba(242,206,138,.45))}50%{filter:drop-shadow(0 0 22px rgba(242,206,138,.9))}}
+.towerBox{display:none;position:relative;align-items:center;justify-content:center;gap:clamp(8px,2vw,26px);height:min(46vh,400px);margin:4px 0 8px}
+.twWrap{position:relative;height:100%;display:flex;align-items:flex-end}
+.tw{height:100%;width:auto;display:block;filter:drop-shadow(0 14px 26px rgba(0,0,0,.5))}
+.tw.lit{position:absolute;left:0;bottom:0;clip-path:inset(100% 0 0 0);transition:clip-path .9s cubic-bezier(.3,.8,.3,1)}
+.twSide{display:flex;flex-direction:column;align-items:center;gap:10px;position:relative}
+.twRow{display:flex;align-items:center;gap:12px}
+.twArrow{font-size:clamp(24px,2.6vw,34px);line-height:1;color:#FFD98C;text-shadow:0 0 16px rgba(255,170,60,.95);animation:twL 1.1s ease-in-out infinite}
+@keyframes twL{0%,100%{transform:translateX(0);opacity:.72}50%{transform:translateX(-8px);opacity:1}}
+.twNeed{position:relative;width:clamp(92px,9vw,118px);height:clamp(92px,9vw,118px);border-radius:50%;display:grid;place-items:center;font-size:clamp(38px,4vw,52px);font-weight:900;color:#FFF3D4;background:radial-gradient(circle at 50% 34%,rgba(242,102,52,.94),rgba(126,32,14,.96) 60%,rgba(38,18,10,.98));border:2.5px solid rgba(255,224,162,.96);box-shadow:0 0 0 7px rgba(255,190,90,.13),0 0 36px rgba(255,186,86,.72),0 12px 28px rgba(0,0,0,.55)}
+.twNeed::before{content:"";position:absolute;inset:-16px;border-radius:50%;border:2px solid rgba(255,206,124,.9);animation:needPulse 1.5s ease-out infinite;pointer-events:none}
+@keyframes needPulse{0%{transform:scale(.84);opacity:.95}70%{transform:scale(1.26);opacity:0}100%{transform:scale(1.26);opacity:0}}
+.twNeed.no{animation:shake .32s}
+.twHint{font-size:clamp(13.5px,1.35vw,17px);color:#FFE7C0;letter-spacing:.18em;text-shadow:0 2px 10px rgba(0,0,0,.75)}
+.twCount{font-size:clamp(13px,1.2vw,15px);color:#F6D79A;letter-spacing:.12em;background:rgba(20,14,9,.62);border:1px solid rgba(217,162,75,.5);border-radius:20px;padding:3px 14px}
+#scPlay.tower-mode::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 46% 62% at 50% 50%,rgba(8,5,2,.90) 0%,rgba(8,5,2,.70) 55%,rgba(10,6,3,0) 100%);z-index:1}
+#scPlay.tower-mode .content{position:relative;z-index:2}
+#scPlay.tower-mode .inst .fig{width:clamp(76px,16vw,104px);height:clamp(76px,16vw,104px)}
+#scPlay.tower-mode .instruments{margin:10px 0 4px}
+.lamp{width:190px;height:36px;border-radius:18px;border:1px solid rgba(242,206,138,.30);background:rgba(30,24,19,.92);display:grid;place-items:center;color:#9C8A6E;font-size:12.5px;letter-spacing:.14em;position:relative;transition:all .2s}
+.lamp.cur{border-color:#FFF0C8;color:#F6DDA6;box-shadow:0 0 0 1px rgba(255,240,200,.6),0 0 20px rgba(242,206,138,.42);transform:scale(1.04)}
+.lamp.on{background:linear-gradient(180deg,#F6D48C,#C08D3A);color:#43280A;border-color:#FFEBC0;box-shadow:0 0 22px rgba(242,206,138,.6);animation:stick .34s cubic-bezier(.18,1.5,.4,1)}
+.lamp.on::after{content:"";position:absolute;inset:-6px;border-radius:22px;box-shadow:0 0 24px rgba(242,206,138,.35)}
+.lamp.no{animation:shake .3s}
+.beat{flex:1;min-width:0;height:56px;border-radius:9px;background:rgba(46,38,32,.92);border:1px solid rgba(217,162,75,.14);position:relative;overflow:hidden;display:grid;place-items:center;transition:background .16s,border-color .16s,transform .1s}
+.beat span{font-size:clamp(9px,2.4vw,12px);font-weight:600}
+.beat.t-drum span{color:#FFA48C}
+.beat.t-gong span{color:#FFD89A}
+.beat.t-cymbal span{color:#CFC2F5}
+.beat.now{border-color:var(--gold-l);box-shadow:0 0 0 1px var(--gold-l),0 0 18px rgba(242,206,138,.45);transform:translateY(-3px)}
+.beat.empty{border:none;background:transparent;flex:.36}
+.beat.good{background:linear-gradient(180deg,#9A6522,#6B4210);border-color:#F2CE8A;box-shadow:0 0 14px rgba(242,206,138,.30);animation:stick .34s cubic-bezier(.18,1.5,.4,1)}
+.beat.good span{color:#FFE7B8}
+.beat.good::after{color:#FFD98A}
+@keyframes stick{0%{transform:scale(1.28)}55%{transform:scale(.94)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.beat.lead{border-color:rgba(242,206,138,.32)}
+.beat.lead::before{height:3px}
+.intro-story{margin:16px auto 4px;max-width:560px;font-size:15.5px;line-height:2;color:#FFF6E6;letter-spacing:.04em;text-shadow:0 2px 10px rgba(0,0,0,.85)}
+.intro-ruleBox{margin:20px auto 6px;max-width:580px;text-align:left;padding:16px 20px 17px;border-left:4px solid #F2CE8A;background:linear-gradient(90deg,rgba(46,32,20,.92),rgba(30,21,14,.42));border-radius:0 10px 10px 0;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.irLabel{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.42em;color:#FFE1A6;margin-bottom:8px}
+.intro-rule{margin:0;max-width:none;font-size:14.5px;color:#FFF0D6;line-height:2.05;letter-spacing:.03em}
+.beat.bad{background:#522018;border-color:#B8442F}
+.beat.good::after{content:"✓";position:absolute;right:3px;top:1px;font-size:10px;color:#8FE0AF}
+.beat::before{content:"";position:absolute;bottom:0;left:0;right:0;height:3px}
+.beat.t-drum::before{background:rgba(224,67,42,.55)}
+.beat.t-gong::before{background:rgba(217,162,75,.55)}
+.beat.t-cymbal::before{background:rgba(185,168,232,.55)}
+
+.instruments{display:flex;justify-content:center;gap:clamp(10px,4vw,38px);margin:22px 0 6px;position:relative}
+.tutor{position:absolute;top:-52px;transform:translateX(-50%);display:none;align-items:center;gap:4px;padding:8px 16px;border-radius:999px;background:#180F0A;border:1px solid rgba(242,206,138,.6);color:#FFEAC2;font-size:13px;letter-spacing:.06em;white-space:nowrap;box-shadow:0 8px 22px rgba(0,0,0,.55),0 0 24px rgba(242,206,138,.22);z-index:6;pointer-events:none}
+.tutor.on{display:flex;animation:tutorPop .36s cubic-bezier(.2,1.4,.4,1)}
+.tutor::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;width:9px;height:9px;background:#180F0A;border-right:1px solid rgba(242,206,138,.6);border-bottom:1px solid rgba(242,206,138,.6);transform:rotate(45deg)}
+.tutor b{color:var(--gold-l);font-weight:700}
+.tutor .tArrow{color:var(--gold-l);font-size:12px;animation:tArrowMove .9s ease-in-out infinite}
+@keyframes tArrowMove{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@keyframes tutorPop{0%{opacity:0;transform:translate(-50%,10px) scale(.85)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
+.inst.tip .lbl{color:var(--gold-l);text-shadow:0 0 14px rgba(242,206,138,.85)}
+.inst.tip .fig::before{content:"";position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(circle,rgba(242,206,138,.32),rgba(242,206,138,.10) 52%,rgba(242,206,138,0) 72%);animation:tipHalo 1.5s ease-in-out infinite;pointer-events:none}
+@keyframes tipHalo{0%,100%{opacity:.45;transform:scale(.94)}50%{opacity:1;transform:scale(1.04)}}
+.inst.tip .fig img{animation:tipBob 1.5s ease-in-out infinite}
+@keyframes tipBob{0%,100%{transform:scale(var(--sc,1)) translateY(0)}50%{transform:scale(var(--sc,1)) translateY(-3px)}}
+.inst{text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;position:relative}
+.inst .fig{width:clamp(96px,26vw,148px);height:clamp(96px,26vw,148px);position:relative;transition:transform .1s ease;margin:0 auto}
+.inst .fig img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 10px 16px rgba(0,0,0,.55));transform:scale(var(--sc,1))}
+#inst-drum .fig{--sc:1.1}
+#inst-gong .fig{--sc:1.06}
+#inst-cymbal .fig{--sc:1.02}
+.inst.go .fig{transform:scale(.9) translateY(6px)}
+.inst .ring{position:absolute;inset:6%;border-radius:50%;pointer-events:none;border:2px solid var(--gold-l);opacity:0;box-shadow:0 0 18px rgba(242,206,138,.8)}
+.inst.go .ring{animation:ringOut .48s ease}
+@keyframes ringOut{0%{opacity:.95;transform:scale(.7)}100%{opacity:0;transform:scale(1.65)}}
+.inst .lbl{margin-top:8px;font-size:16px;letter-spacing:.26em;color:#E8D8B4;font-weight:600}
+.inst .tag{display:inline-block;margin-top:4px;font-size:9px;padding:2px 9px;border-radius:20px;border:1px solid rgba(217,162,75,.35);color:#C9B48A;letter-spacing:.1em}
+.status{text-align:center;font-size:13px;color:var(--gold-l);margin-top:18px;min-height:18px;letter-spacing:.12em}
+.howStrip{display:none;position:absolute;left:50%;transform:translateX(-50%);z-index:9;max-width:min(94vw,1000px);padding:0 10px;text-align:center;pointer-events:none}
+.howStrip.on{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 14px}
+.howChip{display:inline-flex;align-items:center;gap:6px;font-family:"Songti SC",serif;font-size:clamp(15px,1.55vw,20px);letter-spacing:.12em;color:#FFF0D6;background:rgba(20,12,6,.86);border:1.5px solid rgba(242,206,138,.85);border-radius:999px;padding:8px 20px;box-shadow:0 0 26px rgba(255,170,60,.4),0 10px 22px rgba(0,0,0,.55);white-space:nowrap}
+.howChip b{font-size:1.3em;font-weight:900;color:#FFD98C;text-shadow:0 0 14px rgba(255,180,70,.95);margin:0 3px}
+.howArr{font-style:normal;color:#FFC46A;font-size:clamp(14px,1.4vw,18px);opacity:.9}
+.howStrip.hunt{top:140px}
+.howStrip.paint{top:134px}
+.acts{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+
+/* ============ 倒计时：单层玉盘 ============ */
+.countdown{position:fixed;inset:0;display:none;place-items:center;z-index:60;background:rgba(13,10,8,.86);backdrop-filter:blur(2px)}
+.countdown.on{display:grid}
+.cd-box{position:relative;display:grid;place-items:center;width:clamp(190px,48vw,260px);height:clamp(190px,48vw,260px)}
+.cd-svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.cd-track{fill:none;stroke:rgba(217,162,75,.18);stroke-width:5}
+.cd-progress{fill:none;stroke:var(--gold-l);stroke-width:5;stroke-linecap:round;stroke-dasharray:553;stroke-dashoffset:0;transition:stroke-dashoffset 0s}
+.cd-disc{position:absolute;inset:16px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#F6EBD3,#E4CFA4 68%,#CFB283);box-shadow:inset 0 0 24px rgba(156,107,34,.35),0 10px 30px rgba(0,0,0,.45)}
+.cd-disc::before{content:"";position:absolute;inset:9px;border-radius:50%;border:1px dashed rgba(156,107,34,.45)}
+.countdown .num{position:relative;font-size:clamp(76px,24vw,132px);font-weight:900;line-height:1;color:#A8341F;text-shadow:0 2px 0 #F2CE8A,0 5px 0 rgba(142,27,17,.35)}
+.countdown .num.tick{animation:tickIn .34s cubic-bezier(.2,1.3,.4,1)}
+@keyframes tickIn{0%{transform:scale(1.6);opacity:.2}100%{transform:scale(1);opacity:1}}
+.countdown .cap{position:absolute;bottom:-42px;font-size:12px;letter-spacing:.5em;color:#C9B48A;white-space:nowrap}
+.combo{position:fixed;right:6%;top:20%;transform:translate(0,0);font-size:26px;font-weight:900;color:var(--gold-l);pointer-events:none;text-shadow:0 0 26px rgba(242,206,138,.75);opacity:0;z-index:55}
+.combo.pop{animation:comboPop .75s ease}
+@keyframes comboPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}30%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-90%) scale(1)}}
+
+/* ============ 结算卷轴 ============ */
+/* ============ 过关：亮光 + 展示背景图 ============ */
+.revealFx{position:fixed;inset:0;z-index:30;pointer-events:none;display:none;overflow:hidden}
+.revealFx.on{display:block}
+.revealFx .rf-wash{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,252,238,.92),rgba(255,226,160,.55) 55%,rgba(255,200,110,.12) 100%);opacity:0;animation:rfWash .72s ease-out forwards}
+@keyframes rfWash{0%{opacity:0}10%{opacity:.9}40%{opacity:.5}100%{opacity:0}}
+.revealFx .rf-burst{position:absolute;left:50%;top:52%;width:min(120vmax,1800px);aspect-ratio:1;transform:translate(-50%,-50%) scale(.12);border-radius:50%;opacity:0;background:radial-gradient(circle,rgba(255,250,228,.95) 0%,rgba(255,226,152,.62) 26%,rgba(255,198,104,.26) 46%,rgba(255,190,90,0) 66%);animation:rfBurst 1.7s cubic-bezier(.16,.72,.24,1) forwards}
+.revealFx .rf-halo{position:absolute;left:50%;top:52%;width:min(92vmax,1500px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;opacity:0;background:radial-gradient(circle,rgba(255,214,120,0) 50%,rgba(255,214,120,.2) 60%,rgba(255,214,120,0) 72%);animation:rfHalo 2.9s ease-out forwards}
+@keyframes rfBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.06)}9%{opacity:.96}34%{opacity:.62}64%{opacity:.32}100%{opacity:0;transform:translate(-50%,-50%) scale(1.02)}}
+@keyframes rfHalo{0%{opacity:0;transform:translate(-50%,-50%) scale(.88)}20%{opacity:1}68%{opacity:.5}100%{opacity:0;transform:translate(-50%,-50%) scale(1.04)}}
+.revealFx .rf-glow{position:absolute;inset:0;opacity:0;transition:opacity 1s ease .1s;background:radial-gradient(ellipse 78% 74% at 50% 47%,rgba(255,244,214,.34),rgba(255,228,168,.16) 46%,rgba(255,214,150,0) 72%)}
+.revealFx.on .rf-glow{opacity:1}
+.revealFx .rf-cap{position:absolute;left:50%;bottom:8%;transform:translate(-50%,10px);padding:8px 26px 8px 30px;border-radius:999px;white-space:nowrap;font-size:clamp(13px,1.35vw,17px);letter-spacing:.42em;color:#FFE9B6;background:rgba(18,11,7,.66);border:1px solid rgba(242,206,138,.42);box-shadow:0 8px 26px rgba(0,0,0,.45);backdrop-filter:blur(4px);opacity:0}
+.revealFx .rf-cap.on{animation:rfCap 3.6s ease forwards}
+@keyframes rfCap{0%{opacity:0;transform:translate(-50%,12px)}16%{opacity:1;transform:translate(-50%,0)}80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-4px)}}
+#scPlay.reveal .hud,#scPlay.reveal .instruments,#scPlay.reveal .status,#scPlay.reveal #howStrip,#scPlay.reveal .acts,#scPlay.reveal .ruleGhost,#scPlay.reveal .tutor,#scPlay.reveal .beats,#scPlay.reveal #lamps,#scPlay.reveal #huntBox,#scPlay.reveal #mistBox,#scPlay.reveal #guideBox,#scPlay.reveal #inkBox,#scPlay.reveal #inkSheet{opacity:0!important;transition:opacity .45s ease;pointer-events:none}
+#scPlay.reveal .card{background:none!important;border-color:transparent!important;box-shadow:none!important;transition:background .5s ease,box-shadow .5s ease,border-color .5s ease}
+#scPlay.reveal .bg-mask{opacity:0;transition:opacity .6s ease}
+#scPlay.reveal #playBg{filter:brightness(1.12) saturate(1.06);transition:filter .6s ease}
+
+.popup{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,7,5,.7);z-index:40;padding:16px}
+.popup.on{display:flex}
+.pop-box{width:min(660px,94vw);padding:36px 30px 30px;position:relative;border-radius:18px;background:linear-gradient(160deg,#F6EBD3,#E7D5AE);border:3px solid #A8341F;color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.6),inset 0 0 0 3px #8E1B11;text-align:center;animation:popIn .42s cubic-bezier(.2,1.2,.4,1)}
+@keyframes popIn{from{opacity:0;transform:scale(.9) translateY(16px)}to{opacity:1;transform:none}}
+.pop-box::before{content:"";position:absolute;inset:9px;border:1px solid rgba(156,107,34,.45);border-radius:12px;pointer-events:none}
+.pop-rod{position:absolute;top:-3px;bottom:-3px;width:16px;border-radius:8px;background:linear-gradient(180deg,#8A3018,#4E160C);border:1px solid var(--gold-d)}
+.pop-rod.l{left:-9px}.pop-rod.r{right:-9px}
+.pop-title{display:inline-block;background:linear-gradient(180deg,#A8341F,#7E1A10);color:#F7E6C4;font-size:23px;font-weight:900;letter-spacing:.3em;padding:12px 32px;border-radius:12px;border:1px solid var(--gold-l);box-shadow:0 4px 0 #5E140D,inset 0 1px 0 rgba(255,255,255,.2);margin-bottom:26px}
+.pop-body{display:flex;justify-content:space-around;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.pop-col{text-align:center;min-width:96px}
+.pop-col .circle{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px;background:radial-gradient(circle at 50% 35%,#F8EFD9,#E2C892);border:1.5px solid var(--gold-d);box-shadow:inset 0 0 12px rgba(156,107,34,.3)}
+.pop-col .circle svg{width:30px;height:30px;stroke:#8E5A16;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pop-col .lab{font-size:12px;color:#6B4A2A;letter-spacing:.22em}
+.pop-col .val{font-size:26px;font-weight:900;color:#7E2414;margin-top:2px;letter-spacing:.02em}
+.pop-rank{text-align:center;min-width:140px}
+.pop-rank .rank-label{display:inline-block;background:#8E1B11;color:#F7E6C4;font-size:11px;letter-spacing:.24em;padding:5px 15px;border-radius:8px;border:1px solid var(--gold-l);margin-bottom:10px}
+.pop-rank .rank{font-size:40px;font-weight:900;color:#A8341F;letter-spacing:.1em;position:relative;display:inline-block}
+.pop-rank.fail .rank{color:#8E1B11}
+.pop-line{font-size:12px;color:#6B4A2A;letter-spacing:.1em;margin-bottom:8px;line-height:1.9}
+.pop-acts{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+
+/* ============ 结尾：六枚绕环 → 吸入光核 → 卷开 → 落款 ============ */
+#scEnd{justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 48%,#2A1A10 0%,#150D08 46%,#0A0604 100%)}
+#scEnd .content{position:relative;z-index:12;width:100%;max-width:100%;margin:0;min-height:100vh;height:100vh;padding:0;display:block;overflow:hidden}
+
+/* 长卷：从中间向两侧揭开 */
+#endScroll{position:absolute;inset:0;z-index:0;background-color:#1A120D;background-size:cover;background-position:center;
+  clip-path:inset(0 50.2% 0 50.2%);opacity:0;
+  transition:clip-path 1.9s cubic-bezier(.55,0,.25,1),opacity .5s ease}
+#endScroll.open{clip-path:inset(0 0 0 0);opacity:1}
+/* 揭开时的中线光 */
+#endEdge{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;z-index:12;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,transparent,#FFF3D2,#F2CE8A,transparent);box-shadow:0 0 26px 8px rgba(242,206,138,.85)}
+#endEdge.run{animation:edgeRun 1.9s ease forwards}
+@keyframes edgeRun{0%{opacity:1;transform:scaleY(.3)}18%{opacity:1;transform:scaleY(1)}55%{opacity:.9}100%{opacity:0}}
+
+/* 卷首卷尾的木杆 */
+.scroll-rod{position:absolute;top:0;bottom:0;width:clamp(16px,2.2vw,26px);z-index:3;opacity:0;transition:opacity .6s ease,transform 1.9s cubic-bezier(.55,0,.25,1);
+  background:linear-gradient(90deg,#3A100A,#6E2414 22%,#A9502E 48%,#7E1A10 74%,#3A100A);border-radius:2px;
+  box-shadow:inset 0 0 0 1px rgba(242,206,138,.35),0 0 18px rgba(0,0,0,.6)}
+.scroll-rod.l{left:0;transform:translateX(calc(50vw - 10px))}
+.scroll-rod.r{right:0;transform:translateX(calc(-50vw + 10px))}
+#scEnd.roll .scroll-rod{opacity:1}
+#scEnd.roll .scroll-rod.l{transform:translateX(0)}
+#scEnd.roll .scroll-rod.r{transform:translateX(0)}
+
+/* 暗角，让中间文字压得住 */
+.end-vignette{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(ellipse 52% 38% at 50% 50%,rgba(255,250,236,.34) 0%,rgba(255,249,232,.2) 42%,rgba(255,248,228,.06) 70%,rgba(255,248,228,0) 100%)}
+
+/* 六枚碎片环形 */
+#orbit{position:absolute;left:50%;top:50%;width:0;height:0;z-index:8}
+.seg{position:absolute;left:0;top:0;width:clamp(66px,8.4vw,112px);height:clamp(66px,8.4vw,112px);
+  margin:calc(clamp(66px,8.4vw,112px) / -2) 0 0 calc(clamp(66px,8.4vw,112px) / -2);
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  background-size:cover;background-position:center;opacity:0;
+  transform:translate(var(--x),var(--y)) scale(.2) rotate(-40deg);
+  transition:transform .85s cubic-bezier(.2,.9,.3,1),opacity .5s ease,filter .6s ease}
+.seg.on{opacity:1;transform:translate(var(--x),var(--y)) scale(1) rotate(0)}
+.seg::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2px rgba(242,206,138,.85),inset 0 0 16px rgba(0,0,0,.4)}
+.seg.in{opacity:0;transform:translate(0,0) scale(.15) rotate(160deg);transition:transform .78s cubic-bezier(.5,0,.85,0),opacity .6s ease .05s}
+
+/* 光核 */
+/* ===== 关卡之间：摄像头捏指过关 ===== */
+#gestGate{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 45%,rgba(28,16,9,.94),rgba(8,5,3,.97));opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s ease}
+#gestGate.on{opacity:1;visibility:visible}
+#gestGate .gg-inner{display:flex;flex-direction:column;align-items:center;gap:16px;padding:26px 30px 22px;border-radius:20px;background:rgba(24,15,9,.72);border:1px solid rgba(242,206,138,.34);box-shadow:0 24px 70px rgba(0,0,0,.6)}
+#gestGate .gg-title{font-family:"Songti SC",serif;color:#F6E3BE;font-size:clamp(17px,1.9vw,23px);letter-spacing:.16em}
+#gestGate .gg-title b{color:#FFCF7A}
+#gestGate .gg-stage{position:relative;width:min(64vw,560px);aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#0E0906;box-shadow:inset 0 0 0 1px rgba(242,206,138,.28),inset 0 0 40px rgba(0,0,0,.7)}
+#gestGate video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block;filter:saturate(.9) brightness(.92)}
+#gestGate canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#gestGate .gg-ring{position:absolute;left:50%;top:50%;width:62%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed rgba(242,206,138,.5);pointer-events:none}
+#gestGate .gg-ring.hot{border-color:#FFD27C;box-shadow:0 0 0 10px rgba(255,210,124,.12),0 0 40px rgba(255,190,90,.45);border-style:solid;animation:ggPop .5s ease}
+@keyframes ggPop{0%{transform:translate(-50%,-50%) scale(.9)}60%{transform:translate(-50%,-50%) scale(1.08)}100%{transform:translate(-50%,-50%) scale(1)}}
+#gestGate .gg-meter{position:absolute;left:9%;right:9%;bottom:10px;height:6px;border-radius:3px;background:rgba(0,0,0,.55);overflow:hidden;pointer-events:none}
+#gestGate .gg-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#C99A4E,#FFD27C);transition:width .12s linear}
+#gestGate .gg-state{color:#D9C4A0;font-size:clamp(13px,1.25vw,16px);letter-spacing:.1em;min-height:1.4em}
+#gestGate .gg-acts{display:flex;gap:12px}
+#gestGate button{font-family:"Songti SC",serif;cursor:pointer;border-radius:999px;padding:9px 22px;font-size:clamp(13px,1.3vw,16px);letter-spacing:.14em;transition:.2s}
+#gestGate #ggStart{color:#2C1808;background:linear-gradient(180deg,#FFE7B8,#E7BE72);border:1px solid rgba(255,246,222,.85);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#gestGate #ggStart:disabled{opacity:.7;cursor:default}
+#gestGate #ggSkip{color:#EBD9B4;background:rgba(255,255,255,.05);border:1px solid rgba(242,206,138,.4)}
+#gestGate #ggSkip:hover{color:#fff;border-color:rgba(242,206,138,.8)}
+#gestGate .gg-foot{color:#8E7B60;font-size:11.5px;letter-spacing:.1em}
+/* 过关后自动出现的角标模式：不遮住成绩界面 */
+#gestGate.mini{background:transparent;align-items:flex-end;justify-content:flex-end;padding:0 26px 26px 0;pointer-events:none}
+#gestGate.mini .gg-inner{pointer-events:auto;width:322px;padding:14px 16px 12px;gap:9px;background:rgba(20,13,8,.92);box-shadow:0 18px 48px rgba(0,0,0,.6)}
+#gestGate.mini .gg-title{font-size:15px;letter-spacing:.1em}
+#gestGate.mini .gg-stage{width:290px}
+#gestGate.mini .gg-state{font-size:12px;text-align:center}
+#gestGate.mini .gg-foot{display:none}
+#gestGate.mini button{padding:6px 16px;font-size:12.5px}
+
+/* 结尾影片：文创长卷之后、落款之前 */
+#endFilm{position:absolute;inset:0;z-index:14;pointer-events:auto;display:none;opacity:0;transition:opacity .8s ease;background:radial-gradient(ellipse at 50% 50%,#170E08 0%,#0B0603 60%,#000 100%);align-items:center;justify-content:center}
+#endFilm.show{display:flex;opacity:1}
+#endFilm .ef-frame{position:absolute;inset:0;width:auto;height:auto;background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AZ2XbR1xpos5bkxYwxwcoz5InLh");background-size:100% 100%;background-repeat:no-repeat;background-position:center}
+#endFilm .ef-win{position:absolute;left:17.4%;top:20.1%;width:65.4%;height:59.7%;overflow:hidden;background:#12100D;box-shadow:inset 0 0 26px rgba(70,36,12,.5)}
+#endFilm .ef-win video{width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block;background:#171310}
+#endFilm::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 74% 70% at 50% 50%,rgba(0,0,0,0) 46%,rgba(0,0,0,.34) 100%)}
+@media (max-aspect-ratio:1/1){
+  #endFilm .ef-frame{inset:auto 0 auto 0;top:50%;height:auto;aspect-ratio:16/9;transform:translateY(-50%)}
+}
+#endFilm .ef-btn{position:absolute;z-index:5;font-family:"Songti SC",serif;color:#F6E3BE;background:rgba(24,16,10,.82);border:1px solid rgba(242,206,138,.6);border-radius:999px;padding:7px 16px;font-size:12.5px;letter-spacing:.16em;cursor:pointer}
+#endFilm .ef-sound{right:20px;top:18px}
+#endFilm .ef-skip{right:20px;bottom:18px;opacity:.75}
+#endFilm .ef-skip:hover{opacity:1}
+#endFilm .ef-soundBig{position:absolute;left:50%;bottom:9%;z-index:6;transform:translateX(-50%);display:none;font-family:"Songti SC",serif;color:#2C1808;background:linear-gradient(180deg,#FFE7B8,#E7BE72);border:1px solid rgba(255,246,222,.9);border-radius:999px;padding:13px 32px;font-size:clamp(14px,1.5vw,19px);letter-spacing:.2em;cursor:pointer;box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 0 0 rgba(242,206,138,.55)}
+#endFilm .ef-soundBig.on{display:block;animation:sbPulse 1.9s ease-in-out infinite}
+@keyframes sbPulse{0%,100%{box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 0 0 rgba(255,214,140,.72)}70%{box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 0 16px rgba(255,214,140,0)}}
+#core{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;z-index:9;opacity:0;pointer-events:none;
+  background:radial-gradient(circle,#FFFDF6,#FFF0C8 34%,rgba(242,206,138,.65) 62%,rgba(224,67,42,0) 100%);
+  transform:scale(.1);transition:transform 1.2s cubic-bezier(.2,.9,.3,1),opacity .5s ease}
+#core.on{opacity:1;transform:scale(22);box-shadow:0 0 120px 40px rgba(242,206,138,.45),0 0 240px 90px rgba(224,67,42,.22)}
+#core.blast{opacity:0;transform:scale(64);transition:transform .9s cubic-bezier(.3,0,.7,0),opacity .9s ease}
+
+/* 落款 */
+.end-sign{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:10;text-align:center;pointer-events:none;padding:0 16px}
+.sign-word{display:flex;justify-content:center;gap:clamp(8px,2.2vw,26px);margin-bottom:clamp(16px,2.6vh,30px)}
+.sign-word span{display:inline-block;font-size:clamp(56px,13.5vw,124px);font-weight:900;line-height:1;color:#5E140D;
+  text-shadow:0 0 6px rgba(255,250,238,.98),0 0 16px rgba(255,248,228,.9),0 2px 0 rgba(255,246,220,.85);
+  opacity:0;filter:blur(18px);transform:scale(1.5)}
+.sign-word.show span{animation:grandIn 1.15s cubic-bezier(.18,.85,.25,1) forwards}
+@keyframes grandIn{to{opacity:1;filter:blur(0);transform:none}}
+
+.sign-line{font-size:clamp(12px,2.9vw,17px);line-height:2.1;letter-spacing:.16em;color:#331C0E;
+  text-shadow:0 0 5px rgba(255,251,240,.98),0 0 14px rgba(255,248,230,.92),0 1px 0 rgba(255,249,236,.9);
+  opacity:0;transform:translateY(14px);transition:opacity 1.2s ease,transform 1.2s ease;max-width:640px;margin:0 auto}
+.sign-line.show{opacity:1;transform:none}
+.sign-line span{display:block}
+
+.sign-seal{display:inline-grid;place-items:center;width:clamp(44px,6vw,58px);height:clamp(44px,6vw,58px);margin-top:clamp(16px,2.6vh,28px);
+  border-radius:7px;background:linear-gradient(160deg,#E0432A,#8E1B11);color:#FFF3DA;font-size:clamp(22px,3.4vw,30px);font-weight:900;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.45),0 0 30px rgba(224,67,42,.7);
+  opacity:0;transform:scale(2.8) rotate(-18deg);filter:blur(8px);transition:opacity .45s ease,transform .45s ease,transform .6s cubic-bezier(.2,1.5,.4,1),filter .5s ease}
+.sign-seal.stamp{opacity:1;transform:scale(1) rotate(-7deg);filter:blur(0)}
+
+#endActs{opacity:0;transition:opacity .9s ease;position:absolute;left:0;right:0;bottom:clamp(16px,3.2vh,40px);z-index:11;margin:0}
+#endActs.show{opacity:1}
+
+/* ============ 小屏适配 ============ */
+@media(max-width:560px){
+  #scPlay.hunt-mode .hud{left:6px;right:78px;transform:none;padding:5px 8px;gap:6px;font-size:10px;flex-wrap:nowrap;white-space:nowrap;justify-content:space-between}
+  #scPlay.hunt-mode .hud .hud-item{font-size:10.5px}
+  #scPlay.hunt-mode .status{top:74px;font-size:12px}
+  #scPlay.hunt-mode .hud>.hud-item:nth-of-type(3){display:none}
+  .mstLamp{width:16%}
+  #scPlay.paint-mode .hud{left:6px;right:86px;transform:none;justify-content:space-between;padding:5px 8px;font-size:10px;flex-wrap:nowrap;white-space:nowrap}
+  #scPlay.paint-mode .hud>.hud-item:nth-of-type(3){display:none}
+  #scPlay.paint-mode .status{top:64px;font-size:11px}
+  .howStrip.hunt{top:104px}
+  .howStrip.paint{top:96px}
+  .howChip{font-size:12.5px;padding:5px 12px;letter-spacing:.02em;gap:3px}
+  .howArr{display:none}
+  .mstHint{font-size:17px;padding:6px 16px 6px 19px;letter-spacing:.1em}
+  .pTagWrap .pTag{font-size:16px;padding:5px 14px 5px 16px}
+  .howStrip.on{gap:6px 8px}
+  #scPlay.paint-mode .instruments{bottom:66px}
+  #scPlay.hunt-mode #h-gavel{top:41%}
+
+  #scPlay.hunt-mode .instruments{bottom:88px}
+  .beats{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+  .beat{flex:none;min-width:0}
+  .beat.empty{flex:none}
+  .beat{height:42px}
+  .beat.empty{background:transparent}
+  .towerBox{height:min(40vh,330px)}
+  #scPlay.hunt-mode .card{min-height:auto}
+  #scPlay.hunt-mode .huntBox{height:auto;inset:0}
+  .hItem{width:72px}
+  .twNeed{width:84px;height:84px;font-size:36px}
+  .beat span{white-space:nowrap}
+  .home-acts{flex-direction:column;gap:13px}
+  .home-acts button{width:min(290px,82vw)}
+  .pop-body{display:grid;grid-template-columns:1fr 1fr;gap:14px 4px;justify-items:center}
+  .pop-rank{grid-column:1 / -1;order:-1}
+  .pop-rank .rank{font-size:32px}
+  .pop-rank .rank::before,.pop-rank .rank::after{display:none}
+  .end-sign{padding:0 20px}
+  .sign-line{font-size:12px;letter-spacing:.06em;line-height:2.05}
+  .pop-col .circle{width:54px;height:54px}
+  .pop-col .val{font-size:22px}
+  .pop-box{padding:28px 14px 22px}
+  .pop-acts button{padding:11px 20px;font-size:13px;letter-spacing:.14em}
+  .pouch-panel{width:min(300px,92vw);right:8px}
+  .instruments{gap:6px}
+  .inst .fig{width:clamp(88px,27vw,120px);height:clamp(88px,27vw,120px)}
+}
+@media(max-width:400px){
+  .pop-box{padding:26px 14px 20px}
+  .intro-inner{padding:30px 16px}
+}
+
+/* ============ 背景音乐开关 ============ */
+#musicBtn{position:fixed;right:14px;bottom:max(16px,env(safe-area-inset-bottom));z-index:98;width:44px;height:44px;padding:0;
+  display:grid;place-items:center;border-radius:50%;font-size:19px;letter-spacing:0;
+  background:linear-gradient(160deg,rgba(94,20,13,.95),rgba(46,14,10,.95));border:1.5px solid var(--gold-l);
+  box-shadow:0 4px 14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,235,190,.25);color:#F2CE8A;transition:.2s}
+#musicBtn::before,#musicBtn::after{display:none}
+#musicBtn:hover{background:linear-gradient(160deg,#B83522,#7E1A10);transform:translateY(-2px)}
+#musicBtn.off{opacity:.45;color:#C9B48A;border-color:rgba(217,162,75,.55)}
+#musicBtn .note{line-height:1;display:block;transform:translateY(-1px)}
+</style>
+</head>
+<body>
+
+<!-- 加载遮罩 -->
+<div id="loader"><div class="ld"><div class="sk"></div><p>展 卷 中</p></div></div>
+
+<!-- 开场影片：小鼓手入城，敲响古绛（放完即展卷进首页） -->
+<div id="filmGate">
+  <div class="filmBg"></div>
+  <div class="film-frame">
+    <div class="filmWin"><video id="filmVideo" playsinline webkit-playsinline preload="auto" poster="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QRd3bgeeRo5qOjxZUKVc2ZMFnec" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OYZJbpViLoNLiexgOfhcOjULnKc"></video></div>
+  </div>
+  <div class="film-noise"></div>
+  <button class="film-sound" id="filmSound">✦ 开启声音</button>
+  <button class="film-skip" id="filmSkip">跳过</button>
+</div>
+
+<!-- 开场：金光渐显 → 卷轴退开 -->
+<div id="opening">
+  <div class="op-panel l"></div>
+  <div class="op-panel r"></div>
+  <div class="glow"></div>
+  <div class="glow-sun"></div>
+  <div class="op-verse" id="opVerse"><span class="ch">擊</span><span class="ch">鼓</span><span class="ch">其</span><span class="ch">鏜</span><em class="src">《詩 經 · 邶 風》</em></div>
+</div>
+
+<!-- 转场幕 -->
+<div id="veil"></div>
+
+<!-- 锦囊 -->
+<div id="pouch" title="点开看看收了几片">
+  <div class="bag"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JZFabuVIHoN2t1xF31LcXMF3nBc" alt="锦囊"></div>
+  <div class="cnt" id="pouchCnt">0 / 6</div>
+</div>
+<div class="pouch-panel" id="pouchPanel">
+  <div class="pp-head">古绛锦囊 · <span id="ppCount">0 / 6</span></div>
+  <div class="pp-grid" id="ppGrid"></div>
+  <div class="pp-tip">每过一关，收一枚风物碎片</div>
+</div>
+
+  <!-- ============ 首页 ============ -->
+  <section class="screen on" id="scHome">
+    <div class="bg" id="homeBg"></div><div class="bg-mask"></div>
+    <div class="content">
+      <div class="seal home-seal">绛</div>
+      <div class="home-title">绛鼓传响</div>
+      <div class="home-sub">绛 州 鼓 乐 · 新 绛 风 物 志</div>
+      <p class="home-desc">
+        绛州鼓乐，始于初唐，声震三晋。<br>
+        以鼓、锣、镲三器为笔，循古谱敲击，<br>
+        一关一片，收齐新绛六片风物，拼成古绛长卷。
+      </p>
+      <div class="home-acts">
+        <button class="big" id="btnEnter">进 入 古 绛</button>
+        <button class="ghost" id="btnSerialHome">连接 Arduino</button>
+      </div>
+      <p class="home-note">背景音乐采用<b>国家级非物质文化遗产「绛州鼓乐」</b><br>经典曲目<b>《秦王点兵》</b>（山西 · 新绛）</p>
+    </div>
+  </section>
+
+  <!-- ============ 选关 ============ -->
+  <section class="screen" id="scSelect">
+    <div class="bg" id="selectBg"></div><div class="bg-mask"></div>
+    <div class="content">
+      <div class="card">
+        <div class="select-head">
+          <h2>选择关卡</h2>
+          <div class="progress" id="selProgress">已收 0 / 6 片</div>
+        </div>
+        <div class="lv-grid" id="lvGrid"></div>
+        <div class="acts">
+          <button class="ghost" id="btnBackHome">返回首页</button>
+          <button class="ghost" id="btnSerialSel">连接 Arduino</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 过渡页 ============ -->
+  <section class="screen" id="scIntro">
+    <div class="bg" id="introBg"></div><div class="bg-mask"></div>
+    <div class="content">
+      <div class="intro-inner">
+        <div class="badge" id="introBadge">第一关</div>
+        <h2 id="introName">龙兴塔</h2>
+        <p class="intro-poet" id="introPoet"></p>
+        <p class="intro-story" id="introStory"></p>
+        <div class="intro-ruleBox">
+          <span class="irLabel">击 法</span>
+          <p class="intro-rule" id="introRule"></p>
+        </div>
+        <button class="big" id="btnGo">开始演奏</button>
+        <div class="intro-hint">起鼓前有四拍前奏，数到一再敲</div>
+        <div class="acts"><button class="ghost" id="btnBackSel">返回选关</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 演奏页 ============ -->
+  <section class="screen" id="scPlay">
+    <div class="bg" id="playBg"></div><div class="bg-mask"></div>
+    <div class="revealFx" id="revealFx"><div class="rf-wash"></div><div class="rf-burst"></div><div class="rf-halo"></div><div class="rf-glow"></div><div class="rf-cap" id="revealCap"></div></div>
+    <div class="content">
+      <div class="card">
+        <div class="ruleGhost" id="ruleGhost"></div>
+        <div class="huntBox" id="huntBox">
+          <img class="hItem" id="h-seal" style="left:20%;top:43%" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IGEybX7fgoaO9WxGhmUcFMNcnBb" alt="官印">
+          <img class="hItem" id="h-gavel" style="left:49%;top:38%" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WKwmbeE9ToHVtgxx2drcEq3Inyf" alt="惊堂木">
+          <img class="hItem" id="h-mirror" style="left:78%;top:41.5%" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IcUTbr7n9onScWxYbJpcZuLCnjh" alt="铜镜">
+        </div>
+        <div class="hud">
+          <span class="lvname" id="playLvName">龙兴塔</span>
+          <span class="hud-item">得分<b id="hudScore">0</b></span>
+          <span class="hud-item">连击<b id="hudCombo">0</b></span>
+          <span class="hud-item"><span id="hudStuckLbl">已粘</span><b id="hudStuck">0</b></span>
+        </div>
+        <div class="inkBox" id="inkBox">
+          <div class="inkArea" data-i="0" style="--x:44.4%;--y:52.8%">
+            <div class="inkShade"></div>
+            <img class="inkBrush" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RkcbbJxdkoy7JpxosH1c5zaknac" alt="拓包">
+            <div class="inkWrap"><span class="inkTag"></span><i class="inkBar"><b></b><b></b><b></b><b></b></i></div>
+          </div>
+          <div class="inkArea" data-i="1" style="--x:54.9%;--y:43.9%">
+            <div class="inkShade"></div>
+            <img class="inkBrush" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RkcbbJxdkoy7JpxosH1c5zaknac" alt="拓包">
+            <div class="inkWrap"><span class="inkTag"></span><i class="inkBar"><b></b><b></b><b></b><b></b></i></div>
+          </div>
+          <div class="inkArea" data-i="2" style="--x:61.8%;--y:51.1%">
+            <div class="inkShade"></div>
+            <img class="inkBrush" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RkcbbJxdkoy7JpxosH1c5zaknac" alt="拓包">
+            <div class="inkWrap"><span class="inkTag"></span><i class="inkBar"><b></b><b></b><b></b><b></b></i></div>
+          </div>
+          <div class="inkArea" data-i="3" style="--x:57.6%;--y:65.5%">
+            <div class="inkShade"></div>
+            <img class="inkBrush" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RkcbbJxdkoy7JpxosH1c5zaknac" alt="拓包">
+            <div class="inkWrap"><span class="inkTag"></span><i class="inkBar"><b></b><b></b><b></b><b></b></i></div>
+          </div>
+        </div>
+        <div id="inkSheet">
+          <div class="sheetWrap">
+            <img class="sheetImg" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JGMiblRpRoI6ZBx8pFbcHVxHn1b" alt="澄泥砚鱼纹拓">
+            <div class="sheetCap">四尾鱼纹俱拓 · 墨色入纸</div>
+          </div>
+        </div>
+        <div class="paintBox" id="paintBox">
+          <img class="pGray" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/L1KzbYrDionUV9xy8YmcMZ3an8Q" alt="">
+          <div class="pLayer" data-i="0" style="--x:50%;--y:50%;--r:15%;background-image:url(https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Tqv4bJTq9o0c4JxwXwic3MFCn3d)"><span class="pTag"></span></div>
+          <div class="pLayer" data-i="1" style="--x:29%;--y:54%;--r:10.5%;background-image:url(https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Tqv4bJTq9o0c4JxwXwic3MFCn3d)"><span class="pTag"></span></div>
+          <div class="pLayer" data-i="2" style="--x:68%;--y:53%;--r:10.5%;background-image:url(https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Tqv4bJTq9o0c4JxwXwic3MFCn3d)"><span class="pTag"></span></div>
+          <div class="pLayer" data-i="3" style="--x:30%;--y:64%;--r:9%;background-image:url(https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Tqv4bJTq9o0c4JxwXwic3MFCn3d)"><span class="pTag"></span></div>
+          <div class="pLayer" data-i="4" style="--x:70%;--y:64%;--r:9%;background-image:url(https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Tqv4bJTq9o0c4JxwXwic3MFCn3d)"><span class="pTag"></span></div>
+          <div class="pTagWrap" id="paintTags"></div>
+        </div>
+        <div class="guideBox" id="guideBox">
+          <div class="gSpirit" id="gSpirit"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FrOAbG7HCosGWsxE2onczYzNnvg" alt="鼓灵"></div>
+        </div>
+        <div class="mistBox" id="mistBox">
+          <div class="mst" data-k="gong" style="left:12%;top:47%"><div class="mstFog"></div><img class="mstLamp" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SvxrbgL50oNae1xRdKkce15Nn0t" alt=""><div class="mstHint">锣</div></div>
+          <div class="mst" data-k="drum" style="left:30%;top:38%"><div class="mstFog"></div><img class="mstLamp" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XW8bbgh3ZoOJJ1xPVo8cZQdYnC6" alt=""><div class="mstHint">鼓</div></div>
+          <div class="mst" data-k="cymbal" style="left:50%;top:52%"><div class="mstFog"></div><img class="mstLamp" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SvxrbgL50oNae1xRdKkce15Nn0t" alt=""><div class="mstHint">镲</div></div>
+          <div class="mst" data-k="drum" style="left:68%;top:38%"><div class="mstFog"></div><img class="mstLamp" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XW8bbgh3ZoOJJ1xPVo8cZQdYnC6" alt=""><div class="mstHint">鼓</div></div>
+          <div class="mst" data-k="gong" style="left:86%;top:47%"><div class="mstFog"></div><img class="mstLamp" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SvxrbgL50oNae1xRdKkce15Nn0t" alt=""><div class="mstHint">锣</div></div>
+        </div>
+        <div class="beats" id="beats"></div>
+        <div class="towerBox" id="lamps">
+          <div class="twWrap">
+            <img class="tw" id="twDark" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Lm44b9i6rorYIdxNC3eck80Dnme" alt="">
+            <img class="tw lit" id="twLit" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FKS9bAIHWofmddxRHc0cTvrjnhg" alt="">
+          </div>
+          <div class="twSide">
+            <div class="twRow"><span class="twArrow">◀</span><div class="twNeed" id="twNeed">鼓</div></div>
+            <div class="twHint">此 层 要 敲</div>
+            <div class="twCount" id="twCount">0 / 9</div>
+          </div>
+        </div>
+
+        <div class="instruments">
+          <div class="tutor" id="tutorTip"><span class="tArrow">▼</span><span class="tTxt">敲一下 <b>鼓</b></span></div>
+          <div class="inst" id="inst-drum" data-t="drum">
+            <div class="fig">
+              <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FrOAbG7HCosGWsxE2onczYzNnvg" alt="鼓">
+              <div class="ring"></div>
+            </div>
+            <div class="lbl">鼓</div><div class="tag">超声波</div>
+          </div>
+          <div class="inst" id="inst-gong" data-t="gong">
+            <div class="fig">
+              <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QK3abOUXmo3GQcxE0lscANOpnqg" alt="锣">
+              <div class="ring"></div>
+            </div>
+            <div class="lbl">锣</div><div class="tag">触摸</div>
+          </div>
+          <div class="inst" id="inst-cymbal" data-t="cymbal">
+            <div class="fig">
+              <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LMIPbFe06oC42qxv7WQcJ9nenUh" alt="镲">
+              <div class="ring"></div>
+            </div>
+            <div class="lbl">镲</div><div class="tag">按键</div>
+          </div>
+        </div>
+
+        <div class="howStrip" id="howStrip"></div>
+        <div class="status" id="status">跟着金框拍子敲击</div>
+        <div class="acts"><button class="ghost" id="btnQuit">退出本关</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 结算弹窗 ============ -->
+  <div class="popup" id="popResult">
+    <div class="pop-box">
+      <div class="pop-rod l"></div><div class="pop-rod r"></div>
+      <div class="pop-title" id="resTitle">演 奏 完 成</div>
+      <div class="pop-body">
+        <div class="pop-col">
+          <div class="circle">
+            <svg viewBox="0 0 24 24"><ellipse cx="12" cy="7.5" rx="7.5" ry="3"/><path d="M4.5 7.5v9c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-9"/><path d="M4.5 12c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"/></svg>
+          </div>
+          <div class="lab">分数</div>
+          <div class="val" id="resScore">0</div>
+        </div>
+        <div class="pop-rank" id="resRankBox">
+          <div class="rank-label">评级</div>
+          <div class="rank" id="resVerdict">优秀</div>
+        </div>
+        <div class="pop-col">
+          <div class="circle">
+            <svg viewBox="0 0 24 24"><path d="M12 2.6c.6 3.2-2.1 4.4-2.1 6.9a2.2 2.2 0 0 0 4.4 0c0-.9-.4-1.5-.4-2.3 2.2 1.1 3.7 3.2 3.7 5.6a5.6 5.6 0 0 1-11.2 0c0-4.4 3.6-6.4 5.6-10.2z"/></svg>
+          </div>
+          <div class="lab">连击</div>
+          <div class="val" id="resMax">0</div>
+        </div>
+      </div>
+      <p class="pop-line" id="resLine1"></p>
+      <p class="pop-line" id="resLine2"></p>
+      <div class="pop-acts">
+        <button class="ghost" id="btnRetry">再来一次</button>
+        <button id="btnNext">或点此进入下一关</button>
+        <button class="ghost" id="btnToSelect">返回选关</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 结尾 ============ -->
+  <section class="screen" id="scEnd">
+    <div class="scroll-rod l"></div><div class="scroll-rod r"></div>
+    <div id="endScroll"></div>
+    <div class="end-vignette"></div>
+    <div id="orbit"></div>
+    <div id="core"></div>
+    <div id="endEdge"></div>
+    <div id="endFilm">
+      <div class="ef-frame">
+        <div class="ef-win">
+          <video id="endFilmVideo" playsinline webkit-playsinline preload="auto" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PQjLbxcYnoONobx075TcqRLxn3b"></video>
+        </div>
+      </div>
+      <button class="ef-btn ef-sound" id="endFilmSound">🔇 静音</button>
+      <button class="ef-soundBig" id="endFilmSoundBig">✦ 点这里开启声音</button>
+      <button class="ef-btn ef-skip" id="endFilmSkip">跳过</button>
+    </div>
+    <div class="content">
+      <div class="end-sign" id="endSign">
+        <div class="sign-word" id="signWord"><span>一</span><span>鼓</span><span>千</span><span>年</span></div>
+        <div class="sign-line" id="signLine"><span>鼓起初唐，声过塔、堂、园、楼、寺、砚，</span><span>越千年而至此——古绛未歇，新绛正鸣。</span></div>
+        <div class="sign-seal" id="signSeal">绛</div>
+      </div>
+      <div class="acts" id="endActs">
+        <button class="ghost" id="btnEndHome">回到首页</button>
+      </div>
+    </div>
+  </section>
+
+<div class="gold-sweep" id="goldSweep"></div>
+
+<div class="countdown" id="countdown">
+  <div class="cd-box">
+    <svg class="cd-svg" viewBox="0 0 200 200">
+      <circle class="cd-track" cx="100" cy="100" r="88"/>
+      <circle class="cd-progress" id="cdProg" cx="100" cy="100" r="88"/>
+    </svg>
+    <div class="cd-disc"></div>
+    <div class="num" id="cdNum">4</div>
+    <div class="cap">起 鼓</div>
+  </div>
+</div>
+<div class="combo" id="combo"></div>
+<audio id="bgm" loop preload="auto" playsinline src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BFq6bzNUeoiSpIxFWWKcKZTYndb"></audio>
+<button id="musicBtn" class="off" title="背景音乐"><span class="note">♪</span></button>
+
+<script>
+/* ==================== 素材 ==================== */
+var BASE = "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/";
+var IMG = {
+  home: BASE+"KYeUbcW4bojdZux6qm5ctikDnjg",
+  end:  BASE+"AbiibW6hKowucGx3zvmcoDwWnRo",
+  lv: [
+    BASE+"XbMcbDYLuoFu48x5Kbkc8UtpnNh",
+    BASE+"MjTbbNiASo4Kfbx88MOcPKl0nle",
+    BASE+"MlCjbfJbHo1253x2nDtc5OrQnHe",
+    BASE+"KIoWb1vMcoDXACxYxrDcg8wJn1b",
+    BASE+"Tqv4bJTq9o0c4JxwXwic3MFCn3d",
+    BASE+"GS7wb0ApsoiHbxxyow2cDR27noc"
+  ],
+  drum: BASE+"FrOAbG7HCosGWsxE2onczYzNnvg",
+  gong: BASE+"QK3abOUXmo3GQcxE0lscANOpnqg",
+  cymbal: BASE+"LMIPbFe06oC42qxv7WQcJ9nenUh",
+  pouch: BASE+"JZFabuVIHoN2t1xF31LcXMF3nBc"
+};
+
+var LEVELS = [
+  { name:"龙兴塔",
+    poet:"塔影入云，七级浮屠镇古绛。一灯亮起，塔铃皆应。",
+    story:"龙兴塔九层密檐，一层供着一种鼓乐的声音。灯未亮时，塔只是一块砖。",
+    rule:"自下而上，一层认一件乐器。底部提示写哪一件，就敲哪一件，那一层立刻亮起；敲错不亮，接着敲对为止。九层全亮，塔铃齐鸣。",
+    ghost:"塔有九层 · 由下而上 · 一层一击",
+    mode:"lights", lead:"mixed", leadName:"鼓 · 锣 · 镲", beatMs:0,
+    score:["drum","drum","gong","drum","cymbal","drum","gong","drum","cymbal"] },
+  { name:"绛州大堂",
+    poet:"元构大堂，梁架雄浑冠天下。三通鼓罢，衙署开门。",
+    story:"元代大堂，升堂先擂三通鼓。衙署的旧物散落在屋脊兽头上，被风吹得看不清。",
+    rule:"敲锣唤出一件旧物，只亮三秒；趁亮敲鼓，把它震落收下。敲镲一扫梁尘，三件旧物一起现形。收齐三件。",
+    ghost:"锣唤旧物 · 鼓震落 · 镲扫尘",
+    mode:"hunt", lead:"mixed", leadName:"锣 · 鼓", beatMs:0,
+    score:["drum","drum","drum"] },
+  { name:"绛守居园池",
+    poet:"隋代名园，池亭清幽柳拂水。锣声过水，惊起一池春。",
+    story:"隋代名园。夜雾漫上池面，五盏灯影沉在雾里，分不清哪一盏是哪一声。",
+    rule:"雾上浮着一个字，那个字就是这一声该用的乐器。敲对，雾散一片；敲错，雾不散，接着再敲。五盏全散。",
+    ghost:"雾上浮着哪个字 · 就敲哪一件",
+    mode:"mist", lead:"mixed", leadName:"鼓 · 锣 · 镲", beatMs:0,
+    score:["gong","drum","cymbal","drum","gong"] },
+  { name:"绛州三楼",
+    poet:"钟楼、鼓楼、乐楼，三楼并峙。一击一应，声声递远。",
+    story:"钟楼、鼓楼、乐楼，三楼并峙。鼓灵要一层层往上，才敲得响这三楼。",
+    rule:"鼓灵自己往上走，每到一站停下，标出该敲的乐器。三秒内敲对，它才继续往上；敲错或慢了，只在这一站重来。走完六站。",
+    ghost:"一站一件 · 三秒上下 · 敲错本站重来",
+    mode:"guide", lead:"mixed", leadName:"鼓 · 锣 · 镲", beatMs:0,
+    score:["drum","drum","gong","drum","cymbal","gong"] },
+  { name:"福胜寺悬塑",
+    poet:"悬塑满壁，彩塑渡海观音。梵音未落，镲声先起。",
+    story:"满壁彩塑被岁月褪成素坯，颜色要一处处敲回来。",
+    rule:"哪一处亮，就敲那一处标的乐器，颜色从那里晕开一片。五处上完，满壁复彩。",
+    ghost:"哪处亮 · 敲哪件 · 一处处上彩",
+    mode:"paint", lead:"mixed", leadName:"鼓 · 锣 · 镲", beatMs:0,
+    score:["gong","drum","cymbal","gong","drum"] },
+  { name:"澄泥砚",
+    poet:"汾河澄泥，千淘万漉成砚。一研墨色，写尽古绛。",
+    story:"汾河澄泥，千淘万漉成砚。砚上四尾鱼纹，要一记一记拓下来。",
+    rule:"四尾鱼轮流亮起，亮哪尾就敲哪一件。亮着不敲会等空一拍，敲错这一记作废。敲完十六记，浮出拓片。",
+    ghost:"亮哪尾 · 敲哪件 · 十六记",
+    mode:"ink", lead:"mixed", leadName:"鼓 · 锣 · 镲", beatMs:0,
+    score:["drum","gong","cymbal","gong"] }
+];var BEAT_MS = 520;
+var PREP_BEATS = 4;
+var PREP_MS = 1000;
+var BUFFER_MS = 800;
+var PASS_RATIO = 0.55;
+var CN = {drum:"鼓", gong:"锣", cymbal:"镲"};
+var ORDINAL = ["一","二","三","四","五","六"];
+var NUM_CN = ["壹","贰","叁","肆","伍","陆"];
+var CIRC = 2*Math.PI*88;
+
+var S = { lv:0, unlocked:[false,false,false,false,false,false], playing:false, beat:0, timer:null, prepTimer:null,
+  score:0, combo:0, maxCombo:0, hitFlags:[], good:0, total:0 };
+
+/* ==================== 音效 ==================== */
+var AC=null, NOISE=null;
+var MIST={n:0}, HUNT={shown:-1,timer:null}, PAINT={n:0};   // 提前占位，没进关卡也不会报错
+function ac(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; } } return AC; }
+function noiseBuf(){ var a=ac(); if(!a) return null; if(!NOISE){ NOISE=a.createBuffer(1,Math.floor(a.sampleRate*0.8),a.sampleRate); var d=NOISE.getChannelData(0); for(var i=0;i<d.length;i++) d[i]=Math.random()*2-1; } return NOISE; }
+function sfx(type){
+  var a=ac(); if(!a) return; if(a.state==="suspended"){ try{a.resume();}catch(e){} }
+  var t=a.currentTime;
+  if(type==="drum"){
+    var o=a.createOscillator(),g=a.createGain();
+    o.type="sine"; o.frequency.setValueAtTime(150,t); o.frequency.exponentialRampToValueAtTime(48,t+.22);
+    g.gain.setValueAtTime(.85,t); g.gain.exponentialRampToValueAtTime(.001,t+.34);
+    o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.36);
+    var n=a.createBufferSource(),ng=a.createGain(),lp=a.createBiquadFilter();
+    n.buffer=noiseBuf();lp.type="lowpass";lp.frequency.value=900;
+    ng.gain.setValueAtTime(.3,t);ng.gain.exponentialRampToValueAtTime(.001,t+.1);
+    n.connect(lp);lp.connect(ng);ng.connect(a.destination);n.start(t);n.stop(t+.12);
+  } else if(type==="gong"){
+    [196,262,392,523].forEach(function(f,i){
+      var o=a.createOscillator(),g=a.createGain();
+      o.type="triangle";o.frequency.setValueAtTime(f,t);
+      g.gain.setValueAtTime(.16/(i+1),t);g.gain.exponentialRampToValueAtTime(.001,t+1.1);
+      o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+1.15);
+    });
+  } else if(type==="cymbal"){
+    var n2=a.createBufferSource(),g2=a.createGain(),hp=a.createBiquadFilter();
+    n2.buffer=noiseBuf();hp.type="highpass";hp.frequency.value=3800;
+    g2.gain.setValueAtTime(.45,t);g2.gain.exponentialRampToValueAtTime(.001,t+.5);
+    n2.connect(hp);hp.connect(g2);g2.connect(a.destination);n2.start(t);n2.stop(t+.55);
+  } else {
+    var o3=a.createOscillator(),g3=a.createGain();
+    o3.type="square";o3.frequency.value=880;
+    g3.gain.setValueAtTime(.1,t);g3.gain.exponentialRampToValueAtTime(.001,t+.09);
+    o3.connect(g3);g3.connect(a.destination);o3.start(t);o3.stop(t+.1);
+  }
+}
+
+/* ==================== 背景音乐：绛州鼓乐《秦王点兵》 ==================== */
+var MUS={on:false, el:null, fadeTimer:null, volume:0.26};
+function bgmEl(){ if(!MUS.el) MUS.el=document.getElementById("bgm"); return MUS.el; }
+function musicFade(to, ms){
+  var el=bgmEl(); if(!el) return;
+  clearInterval(MUS.fadeTimer);
+  var from=el.volume, steps=Math.max(1,Math.round(ms/60)), i=0;
+  MUS.fadeTimer=setInterval(function(){
+    i++;
+    el.volume=Math.max(0,Math.min(1, from+(to-from)*(i/steps)));
+    if(i>=steps){ clearInterval(MUS.fadeTimer); MUS.fadeTimer=null; el.volume=to; }
+  },60);
+}
+function setMusicBtn(){
+  var b=document.getElementById("musicBtn"); if(!b) return;
+  b.classList.toggle("off", !MUS.on);
+  b.title = MUS.on?"关闭背景音乐":"开启背景音乐";
+}
+function musicStart(){
+  var el=bgmEl(); if(!el) return;
+  if(MUS.on && !el.paused) return;
+  MUS.on=true; el.volume=0;
+  var pr=el.play();
+  if(pr&&pr.catch) pr.catch(function(){ MUS.on=false; el.volume=0; setMusicBtn(); return; });
+  musicFade(MUS.volume, 2200);
+  setMusicBtn();
+}
+function musicStop(){
+  MUS.on=false;
+  musicFade(0, 700);
+  setTimeout(function(){ if(!MUS.on && bgmEl()) bgmEl().pause(); }, 780);
+  setMusicBtn();
+}
+function toggleMusic(){ if(MUS.on) musicStop(); else musicStart(); }
+
+/* ==================== 页面转场 ==================== */
+var busy=false;
+var POUCH_SCREENS = {scSelect:1, scPlay:1, scIntro:1};
+function show(id, cb){
+  if(busy) return;
+  var veil=document.getElementById("veil");
+  busy=true;
+  veil.classList.remove("run"); void veil.offsetWidth; veil.classList.add("run");
+  setTimeout(function(){
+    var all=document.querySelectorAll(".screen");
+    for(var i=0;i<all.length;i++) all[i].classList.remove("on");
+    document.getElementById(id).classList.add("on");
+    window.scrollTo({top:0});
+    document.getElementById("pouch").classList.toggle("on", !!POUCH_SCREENS[id]);
+    closePouch();
+  }, 300);
+  setTimeout(function(){ busy=false; if(cb) cb(); }, 560);
+}
+function setBg(elId,url){ var e=document.getElementById(elId); if(!e) return; if(e.getAttribute("data-src")===url) return; e.setAttribute("data-src",url); e.style.backgroundImage="url('"+url+"')"; e.classList.add("ready"); }
+
+/* ==================== 预加载 ==================== */
+function preloadAll(cb){
+  var list=[IMG.home,IMG.end].concat(IMG.lv).concat([IMG.drum,IMG.gong,IMG.cymbal,IMG.pouch]);
+  var done=0, total=list.length, fired=false;
+  function step(){ done++; if(done>=total && !fired){ fired=true; cb(); } }
+  list.forEach(function(u){ var im=new Image(); im.onload=step; im.onerror=step; im.src=u; });
+  setTimeout(function(){ if(!fired){ fired=true; cb(); } }, 8000);
+}
+
+/* ==================== 锦囊 ==================== */
+function collectedCount(){ return S.unlocked.filter(function(v){return v;}).length; }
+function syncPouch(){
+  var n=collectedCount(), t=n+" / 6";
+  document.getElementById("pouchCnt").textContent=t;
+  document.getElementById("ppCount").textContent=t;
+  var g=document.getElementById("ppGrid");
+  g.innerHTML="";
+  LEVELS.forEach(function(lv,i){
+    var d=document.createElement("div");
+    d.className="pp-cell"+(S.unlocked[i]?" has":"");
+    d.innerHTML='<div class="pp-hex" style="--im:url(\''+IMG.lv[i]+'\')">'+(S.unlocked[i]?"":"未收")+'</div>'+
+                '<div class="pp-nm">'+lv.name+'</div>';
+    if(S.unlocked[i]) d.querySelector(".pp-hex").style.backgroundImage="url('"+IMG.lv[i]+"')";
+    g.appendChild(d);
+  });
+}
+function openPouch(){
+  syncPouch();
+  document.getElementById("pouchPanel").classList.add("on");
+}
+function closePouch(){ document.getElementById("pouchPanel").classList.remove("on"); }
+function togglePouch(){
+  var p=document.getElementById("pouchPanel");
+  if(p.classList.contains("on")) closePouch(); else openPouch();
+}
+document.getElementById("pouch").addEventListener("click", function(e){ e.stopPropagation(); togglePouch(); });
+document.getElementById("pouchPanel").addEventListener("click", function(e){ e.stopPropagation(); });
+document.addEventListener("click", closePouch);
+
+/* 碎片飞入锦囊 */
+function flyFragment(i){
+  var bag=document.querySelector("#pouch .bag");
+  var r=bag.getBoundingClientRect();
+  var cx=window.innerWidth/2, cy=window.innerHeight/2;
+  var el=document.createElement("div");
+  el.className="frag-fly";
+  el.style.backgroundImage="url('"+IMG.lv[i]+"')";
+  el.style.left=(cx-43)+"px"; el.style.top=(cy-43)+"px";
+  el.style.transform="scale(1) rotate(0deg)";
+  el.style.opacity="1";
+  document.body.appendChild(el);
+  var dx=(r.left+r.width/2)-cx, dy=(r.top+r.height/2)-cy;
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      el.style.transform="translate("+dx+"px,"+dy+"px) scale(.14) rotate(320deg)";
+      el.style.opacity=".25";
+    });
+  });
+  setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); pouchPop(); }, 880);
+}
+function pouchPop(){
+  var p=document.getElementById("pouch");
+  p.classList.remove("pop"); void p.offsetWidth; p.classList.add("pop");
+  syncPouch();
+}
+
+/* ==================== 选关 ==================== */
+function renderSelect(){
+  var box=document.getElementById("lvGrid"); box.innerHTML="";
+  LEVELS.forEach(function(lv,i){
+    var d=document.createElement("div");
+    var cls=S.unlocked[i]?"lv-card done":"lv-card lock";
+    if(i===S.lv) cls+=" cur";
+    d.className=cls;
+    d.innerHTML=
+      '<div class="rod top"></div><div class="rod bot"></div>'+
+      '<div class="stamp">已收</div>'+
+      '<div class="thumb" style="background-image:url(\''+IMG.lv[i]+'\')"></div>'+
+      '<div class="nameplate">'+lv.name+'</div>'+
+      '<div class="stage">第'+ORDINAL[i]+'关</div>'+
+      '<div class="mini-seal">绛</div>'+
+      '<div class="foot">'+NUM_CN[i]+' · '+(S.unlocked[i]?"风物已收":"待解锁")+'</div>';
+    d.onclick=function(){ openIntro(i); };
+    box.appendChild(d);
+  });
+  document.getElementById("selProgress").textContent="已收 "+collectedCount()+" / 6 片";
+  syncPouch();
+}
+
+function renderBeats(){
+  var box=document.getElementById("beats"); box.innerHTML="";
+  var lv=LEVELS[S.lv];
+  lv.score.forEach(function(t,i){
+    var isLead = t && (lv.lead==="mixed" ? true : t===lv.lead);
+    var d=document.createElement("div");
+    d.className="beat"+(t?" t-"+t:"")+(isLead?" lead":"")+(t?"":" empty");
+    d.id="b"+i;
+    d.innerHTML=t?'<span>'+CN[t]+'</span>':'';
+    box.appendChild(d);
+  });
+}
+function renderLamps(){
+  var lv=LEVELS[S.lv];
+  var lit=document.getElementById("twLit");
+  if(lit){ lit.style.transition="none"; lit.style.clipPath="inset(100% 0 0 0)"; void lit.offsetWidth; lit.style.transition=""; }
+  var need=document.getElementById("twNeed"); if(need) need.textContent=CN[lv.score[0]]||"";
+  cueInst(lv.score[0]);
+  var cnt=document.getElementById("twCount"); if(cnt) cnt.textContent="0 / "+lv.score.length;
+  tutorShow(lv.score[0]);
+}
+
+/* 第一关引导：把该敲的乐器指出来 */
+function cueInst(t){
+  var ins=document.querySelectorAll("#scPlay .inst");
+  for(var i=0;i<ins.length;i++) ins[i].classList.remove("cue");
+  if(S.lv!==0) return;
+  if(!t) return;
+  var el=document.getElementById("inst-"+t);
+  if(el) el.classList.add("cue");
+}
+function setHow(md){
+  var el=document.getElementById("howStrip"); if(!el) return;
+  var html="";
+  if(md==="hunt"){
+    html='<span class="howChip"><b>锣</b>敲亮旧物</span><i class="howArr">→</i><span class="howChip"><b>鼓</b>击落收下</span><i class="howArr">→</i><span class="howChip"><b>镲</b>一刮全显</span>';
+  }else if(md==="mist"){
+    html='<span class="howChip">雾上写着 <b>锣／鼓／镲</b>，敲那一件</span>';
+  }else if(md==="paint"){
+    html='<span class="howChip">试着敲一下 · 敲对了，那一处就开一片彩</span>';
+  }else if(md==="ink"){
+    html='<span class="howChip">哪一处亮起来，就敲那一件</span>';
+  }
+  el.innerHTML=html;
+  var pos=(md==="hunt"||md==="mist")?" hunt":((md==="paint"||md==="ink")?" paint":"");
+  el.className="howStrip"+pos+(html?" on":"");
+}
+function tutorShow(need, retry){
+  var tip=document.getElementById("tutorTip");
+  if(!tip) return;
+  var lv=LEVELS[S.lv];
+  var on = (S.lv===0 && lv && lv.mode==="lights" && need);
+  var insts=document.querySelectorAll("#scPlay .inst");
+  var i; for(i=0;i<insts.length;i++) insts[i].classList.remove("tip");
+  if(!on){ tip.classList.remove("on"); return; }
+  var el=document.getElementById("inst-"+need);
+  var wrap=document.querySelector("#scPlay .instruments");
+  if(!el||!wrap){ tip.classList.remove("on"); return; }
+  if(!wrap.offsetWidth && (retry||0)<10){ setTimeout(function(){ tutorShow(need,(retry||0)+1); },120); return; }
+  el.classList.add("tip");
+  var r=el.getBoundingClientRect(), w=wrap.getBoundingClientRect();
+  tip.style.left=(r.left-w.left+r.width/2)+"px";
+  var t=tip.querySelector(".tTxt");
+  if(t) t.innerHTML='敲一下 <b>'+CN[need]+'</b>';
+  tip.classList.remove("on"); void tip.offsetWidth; tip.classList.add("on");
+}
+window.addEventListener("resize", function(){
+  if(S.lv===0){ var n=LEVELS[0].score[S.lit||0]; if(n) tutorShow(n); }
+});
+
+/* 该拍应敲的乐器 */
+function needType(i){ return LEVELS[S.lv].score[i] || null; }
+function updateHud(){
+  document.getElementById("hudScore").textContent=S.score;
+  document.getElementById("hudCombo").textContent=S.combo;
+  var hs=document.getElementById("hudStuck"); if(hs) hs.textContent=(S.stuck||0)+" / "+(S.totalNotes||0);
+}
+
+/* ==================== 流程 ==================== */
+function openSelect(){ tutorShow(null); clearReveal(); renderSelect(); show("scSelect"); }
+function openIntro(i){ clearReveal();
+  S.lv=i; var lv=LEVELS[i];
+  setBg("introBg",IMG.lv[i]);
+  document.getElementById("introBadge").textContent="第 "+ORDINAL[i]+" 关";
+  document.getElementById("introName").textContent=lv.name;
+  document.getElementById("introPoet").textContent=lv.poet;
+  var rul=document.getElementById("introRule"); if(rul) rul.textContent=lv.rule||"";
+  var sty=document.getElementById("introStory"); if(sty) sty.textContent=lv.story||"";
+  show("scIntro");
+}
+function startLevel(){
+  tutorShow(null); clearReveal(); cueInst(null);
+  S.score=0; S.combo=0; S.maxCombo=0; S.beat=0; S.stuck=0;
+  S.totalNotes=LEVELS[S.lv].score.filter(Boolean).length;
+  S.hitFlags=new Array(LEVELS[S.lv].score.length).fill(false); S.playing=false;
+  setBg("playBg",IMG.lv[S.lv]);
+  document.getElementById("playLvName").textContent=LEVELS[S.lv].name;
+  var gr=document.getElementById("ruleGhost");
+  if(gr) gr.innerHTML='<div class="gTxt">'+(LEVELS[S.lv].ghost||"")+'</div>';
+  var md = LEVELS[S.lv].mode || "beats";
+  var isLight = md==="lights", isHunt = md==="hunt", isMist = md==="mist", isGuide = md==="guide", isPaint = md==="paint", isInk = md==="ink";
+  document.getElementById("beats").style.display = md==="beats"?"flex":"none";
+  document.getElementById("lamps").style.display = isLight?"flex":"none";
+  document.getElementById("huntBox").style.display = isHunt?"flex":"none";
+  document.getElementById("mistBox").style.display = isMist?"block":"none";
+  document.getElementById("guideBox").style.display = isGuide?"block":"none";
+  document.getElementById("scPlay").classList.toggle("paint-mode", isPaint||isInk);
+  if(!isPaint) document.getElementById("paintBox").style.display="none";
+  if(!isInk) document.getElementById("inkBox").style.display="none";
+  document.getElementById("scPlay").classList.toggle("ink-mode", isInk);
+  document.getElementById("scPlay").classList.toggle("hunt-mode", isHunt||isMist||isGuide);
+  document.getElementById("scPlay").classList.toggle("tower-mode", isLight);
+  setHow(md);
+  if(isLight){ S.lit=0; renderLamps(); }
+  else if(isHunt){ S.huntFound=0; renderHunt(); }
+  else if(isMist){ renderMist(); }
+  else if(isGuide){ renderGuide(); }
+  else if(isPaint){ renderPaint(); }
+  else if(isInk){ renderInk(); }
+  else { renderBeats(); }
+  var lbl=document.getElementById("hudStuckLbl"); if(lbl) lbl.textContent = isLight?"已亮":(isHunt?"已收":(isMist?"已拨":(isGuide?"已引":(isPaint?"已彩":(isInk?"已拓":"已粘")))));
+  updateHud();
+  document.getElementById("status").textContent="前奏起，数到一即开敲";
+  // 后台悄悄预热手势识别，等关卡过渡时就能秒开
+  if(!GEST.ready && !GEST.loading){ setTimeout(function(){ try{ loadHands(function(){}); }catch(e){} }, 1200); }
+  var md=LEVELS[S.lv].mode;
+  if(md==="lights"){
+    document.getElementById("status").textContent=(S.lv===0)?("先敲一下「"+CN[LEVELS[0].score[0]]+"」，点亮第一层"):"塔灯未明 · 敲对即亮一层";
+    show("scPlay", function(){ S.playing=true; });
+  } else if(md==="hunt"){
+    document.getElementById("status").textContent="旧物沉在暗里 · 先敲锣显形，再敲鼓收下";
+    show("scPlay", function(){ S.playing=true; });
+  } else if(md==="ink"){
+    document.getElementById("status").textContent="砚上四尾鱼纹 · 看哪一件亮，就敲哪一件";
+    show("scPlay", function(){ S.playing=true; armInk(); });
+  } else if(md==="paint"){
+    document.getElementById("status").textContent="满壁素坯 · 敲对那一处，彩晕开一片";
+    show("scPlay", function(){ S.playing=true; });
+  } else if(md==="guide"){
+    document.getElementById("status").textContent="鼓灵在阶下候着 · 跟着它前头那个铜牌敲";
+    show("scPlay", function(){ S.playing=true; });
+  } else if(md==="mist"){
+    document.getElementById("status").textContent="园池起雾 · 五处灯影，雾上标着该敲的那一声";
+    show("scPlay", function(){ S.playing=true; });
+  } else {
+    show("scPlay", function(){ runPrep(PREP_BEATS); });
+  }
+}
+
+function runPrep(n){
+  var cd=document.getElementById("countdown"), num=document.getElementById("cdNum"), prog=document.getElementById("cdProg");
+  cd.classList.add("on"); countStep(n);
+  function countStep(k){
+    if(k<=0){
+      cd.classList.remove("on");
+      prog.style.transition="none"; prog.style.strokeDashoffset=0;
+      document.getElementById("status").textContent="预备 …";
+      S.prepTimer=setTimeout(function(){ beginBeats(); },BUFFER_MS); return;
+    }
+    num.textContent=k; num.classList.remove("tick"); void num.offsetWidth; num.classList.add("tick");
+    sfx("tick");
+    prog.style.transition="none"; prog.style.strokeDashoffset=0;
+    void prog.getBoundingClientRect();
+    prog.style.transition="stroke-dashoffset "+PREP_MS+"ms linear";
+    prog.style.strokeDashoffset=CIRC;
+    S.prepTimer=setTimeout(function(){ countStep(k-1); },PREP_MS);
+  }
+}
+function beginBeats(){
+  S.playing=true; S.beat=0;
+  document.getElementById("status").textContent="开始 · 跟着金框这一拍敲";
+  tick();
+}
+
+function tick(){
+  if(!S.playing) return;
+  var lv=LEVELS[S.lv];
+  var bs=document.querySelectorAll(".beat");
+  for(var i=0;i<bs.length;i++) bs[i].classList.remove("now");
+  var cur=document.getElementById("b"+S.beat); if(cur) cur.classList.add("now");
+  var ms = lv.ramp ? Math.max(440, (lv.beatMs||BEAT_MS) - Math.floor(S.beat/4)*30) : (lv.beatMs||BEAT_MS);
+  S.timer=setTimeout(function(){
+    if(!S.playing) return;
+    var exp=needType(S.beat);
+    if(exp && !S.hitFlags[S.beat]){ var el=document.getElementById("b"+S.beat); if(el) el.classList.add("bad"); S.combo=0; updateHud(); }
+    S.beat++;
+    if(S.beat>=LEVELS[S.lv].score.length) finish(); else tick();
+  },ms);
+}
+
+/* ============ 过关亮光展示 ============ */
+function revealScene(){
+  var sc=document.getElementById("scPlay");
+  var fx=document.getElementById("revealFx");
+  var cap=document.getElementById("revealCap");
+  if(!sc||!fx||!cap) return;
+  sc.classList.add("reveal");
+  var b=fx.querySelector(".rf-burst"), h=fx.querySelector(".rf-halo"), w=fx.querySelector(".rf-wash");
+  [b,h,w].forEach(function(el){ if(el){ el.style.animation="none"; void el.offsetWidth; el.style.animation=""; } });
+  fx.classList.add("on");
+  var idx="一二三四五六"[S.lv]||"";
+  cap.textContent=(idx?"第"+idx+"关 · ":"")+LEVELS[S.lv].name;
+  cap.classList.remove("on"); void cap.offsetWidth; cap.classList.add("on");
+}
+function clearReveal(){
+  var sc=document.getElementById("scPlay"), fx=document.getElementById("revealFx"), cap=document.getElementById("revealCap");
+  if(sc) sc.classList.remove("reveal");
+  if(fx){ fx.classList.remove("on"); fx.querySelectorAll(".rf-wash,.rf-burst,.rf-halo").forEach(function(el){ el.style.animation="none"; }); }
+  if(cap){ cap.classList.remove("on"); cap.textContent=""; }
+}
+
+function finish(){
+  S.playing=false; clearTimeout(S.timer);
+  var bs=document.querySelectorAll(".beat");
+  for(var i=0;i<bs.length;i++) bs[i].classList.remove("now");
+  var score=LEVELS[S.lv].score,total=0,good=0;
+  for(var j=0;j<score.length;j++){ if(score[j]) total++; if(S.hitFlags[j]) good++; }
+  S.good=good; S.total=total;
+  var pass=good>=Math.ceil(total*PASS_RATIO);
+  var ratio=total?good/total:0;
+  var newly=false;
+  if(pass && !S.unlocked[S.lv]){ S.unlocked[S.lv]=true; newly=true; S.score+=120; }
+  else if(pass){ S.score+=80; }
+
+  var rankBox=document.getElementById("resRankBox");
+  var v=document.getElementById("resVerdict");
+  if(!pass){
+    v.textContent="未 过"; rankBox.classList.add("fail");
+    document.getElementById("resTitle").textContent="鼓 点 未 合";
+  } else {
+    rankBox.classList.remove("fail");
+    v.textContent = ratio>=0.85?"优秀" : ratio>=0.7?"良好" : "尚可";
+    document.getElementById("resTitle").textContent=(LEVELS[S.lv].mode==="ink"?"墨 拓 已 成":"演 奏 完 成");
+  }
+  document.getElementById("resLine1").textContent=pass
+    ? (newly?"得《"+LEVELS[S.lv].name+"》一片，收入古绛锦囊":"《"+LEVELS[S.lv].name+"》此片已收，温故知新")
+    : "命中不足五成半，鼓点未合";
+  document.getElementById("resLine2").textContent=pass?LEVELS[S.lv].poet:(LEVELS[S.lv].mode==="ink"?"按铜牌所示，四尾各拓四记":"按金框拍点，再来一遍");
+  document.getElementById("resScore").textContent=S.score;
+  document.getElementById("resMax").textContent=S.maxCombo;
+
+  var nextBtn=document.getElementById("btnNext");
+  nextBtn.style.display=(pass && S.lv<LEVELS.length-1)?"":"none";
+
+  if(pass && newly) setTimeout(function(){ flyFragment(S.lv); }, 520);
+
+  var allDone = pass && S.unlocked.every(Boolean);
+  if(pass){
+    revealScene();
+    if(allDone){
+      // 亮光留着当转场，别再闪回本关画面
+      setTimeout(function(){
+        showEnd();
+        setTimeout(clearReveal, 900);
+      }, 3300);
+    } else {
+      setTimeout(function(){ document.getElementById("popResult").classList.add("on"); }, 3100);
+      // 成绩界面出来后自动开手势小窗，捏一下即进下一关，全程不用鼠标
+      setTimeout(function(){ if(!GEST.open) requestAdvance(S.lv+1, true); }, 4600);
+    }
+  } else {
+    document.getElementById("popResult").classList.add("on");
+  }
+}
+
+/* ==================== 敲击 ==================== */
+function hit(type){
+  // 手势小窗开着的时候，敲一下任意乐器也能过关（摄像头不可用时的保底）
+  if(GEST.open && !GEST.done){ triggerAdvance(); return; }
+  if(!LEVELS[S.lv]) return;
+  var scPlayEl=document.getElementById("scPlay");
+  if(!scPlayEl||!scPlayEl.classList.contains("on")) return;   // 不在演奏页，忽略
+  try{ hitCore(type); }catch(e){ if(window.console) console.warn("hit",e); }
+}
+function hitCore(type){
+  sfx(type);
+  var el=document.getElementById("inst-"+type);
+  if(el){ el.classList.remove("go"); void el.offsetWidth; el.classList.add("go"); setTimeout(function(){ el.classList.remove("go"); },180); }
+  var md=LEVELS[S.lv].mode;
+  if(md==="lights"){ hitLight(type); return; }
+  if(md==="hunt"){ hitHunt(type); return; }
+  if(md==="mist"){ hitMist(type); return; }
+  if(md==="guide"){ hitGuide(type); return; }
+  if(md==="paint"){ hitPaint(type); return; }
+  if(md==="ink"){ hitInk(type); return; }
+  if(!S.playing) return;
+  var exp=needType(S.beat), target=-1;
+  if(exp===type && !S.hitFlags[S.beat]) target=S.beat;
+  else{ for(var i=Math.max(0,S.beat-1);i>=0;i--){ if(needType(i)===type && !S.hitFlags[i]){ target=i; break; } } }
+  if(target>=0){
+    S.hitFlags[target]=true; S.stuck=(S.stuck||0)+1;
+    var cell=document.getElementById("b"+target);
+    if(cell){ cell.classList.add("good"); cell.classList.remove("bad"); }
+    S.combo++; if(S.combo>S.maxCombo) S.maxCombo=S.combo;
+    S.score+=10+Math.min(S.combo,10);
+    if(S.combo%5===0) popCombo(S.combo);
+    updateHud();
+  }
+}
+function hitLight(type){
+  var lv=LEVELS[S.lv], idx=S.lit||0, n=lv.score.length;
+  if(idx>=n) return;
+  var need=lv.score[idx];
+  if(type===need){
+    S.hitFlags[idx]=true; S.lit=idx+1; S.stuck=S.lit;
+    var lit=document.getElementById("twLit");
+    if(lit) lit.style.clipPath="inset("+(100-(S.lit/n)*100).toFixed(2)+"% 0 0 0)";
+    var need2=document.getElementById("twNeed"); if(need2) need2.textContent=CN[lv.score[S.lit]]||"完";
+    cueInst(lv.score[S.lit]);
+    var cnt=document.getElementById("twCount"); if(cnt) cnt.textContent=S.lit+" / "+n;
+    tutorShow(lv.score[S.lit]);
+    S.combo++; if(S.combo>S.maxCombo) S.maxCombo=S.combo;
+    S.score+=20+Math.min(S.combo,6)*2;
+    if(S.combo%3===0) popCombo(S.combo);
+    updateHud();
+    if(S.lit>=n){
+      document.getElementById("status").textContent="九层皆明，塔铃齐响";
+      tutorShow(null);
+      var nd=document.getElementById("twNeed"); if(nd) nd.textContent="明";
+      cueInst(null);
+      setTimeout(finish,1100);
+    }
+  } else {
+    S.combo=0;
+    sfx("tick");
+    var side=document.getElementById("twNeed");
+    if(side){ side.classList.remove("no"); void side.offsetWidth; side.classList.add("no"); }
+    updateHud();
+  }
+}
+
+var GPOS=[[50,56],[50,50],[50,43],[50,35],[50,23],[22,23],[77,32]];
+var GNEED=["drum","drum","gong","drum","cymbal","gong","cymbal"];
+var G={i:0, nodes:[]};
+var GPOS_M=[[50,56],[50,50],[50,43],[50,35],[50,23],[34,24],[66,33]];
+var G={i:0, dur:1800, to:null, nodes:[]};
+function gpos(i){ return (window.innerWidth<640?GPOS_M:GPOS)[i]; }
+
+function renderGuide(){
+  clearTimeout(G.to);
+  G.i=0; G.dur=3000;
+  var box=document.getElementById("guideBox");
+  box.querySelectorAll(".gNode").forEach(function(n){ n.remove(); });
+  G.nodes=[];
+  GPOS.forEach(function(p0,idx){
+    var p=gpos(idx);
+    var d=document.createElement("div");
+    d.className="gNode"; d.style.left=p[0]+"%"; d.style.top=p[1]+"%";
+    if(idx>0){
+      var t=document.createElement("div"); t.className="gTag";
+      t.innerHTML='<span>'+(CN[GNEED[idx]]||"")+'</span><i class="gBar"></i>';
+      d.appendChild(t);
+    }
+    box.appendChild(d); G.nodes.push(d);
+  });
+  var sp=document.getElementById("gSpirit");
+  var p0=gpos(0); sp.style.left=p0[0]+"%"; sp.style.top=p0[1]+"%";
+  var fs=box.querySelectorAll(".gFlower"); for(var i=0;i<fs.length;i++) fs[i].remove();
+  GPOS.forEach(function(p0,idx){
+    var q=gpos(idx);
+    var f=document.createElement("div");
+    f.className="gFlower"; f.style.left=q[0]+"%"; f.style.top=q[1]+"%";
+    f.style.setProperty("--rot",(idx*24-20)+"deg");
+    f.innerHTML='<img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ANA4blt8pogeCFxCreecHTdwnRb" alt="">';
+    box.appendChild(f);
+  });
+  var fs2=box.querySelectorAll(".gFlower");
+  if(fs2[0]) fs2[0].classList.add("bloom");
+  G.nodes.forEach(function(n){ n.classList.remove("on","done"); });
+  armNode();
+  cueInst(GNEED[1]);
+}
+function armNode(){
+  clearTimeout(G.to);
+  if(G.i+1>=G.nodes.length) return;
+  var n=G.nodes[G.i+1];
+  n.classList.add("on"); n.classList.remove("done");
+  cueInst(GNEED[G.i+1]);
+  var bar=n.querySelector(".gBar");
+  if(bar){ bar.style.transition="none"; bar.style.width="100%"; void bar.offsetWidth;
+    bar.style.transition="width "+G.dur+"ms linear"; bar.style.width="0%"; }
+  G.to=setTimeout(function(){
+    softRetry("鼓灵多等了一会儿 · 这一站再敲一次");
+  }, G.dur);
+}
+function softRetry(msg){
+  clearTimeout(G.to);
+  S.combo=0;
+  document.getElementById("status").textContent=msg;
+  var n=G.nodes[G.i+1];
+  if(n){ n.classList.remove("no"); void n.offsetWidth; n.classList.add("no"); }
+  armNode();
+  updateHud();
+}
+function knockBack(msg){
+  clearTimeout(G.to);
+  var sp=document.getElementById("gSpirit");
+  sp.classList.add("faint");
+  setTimeout(function(){ sp.classList.remove("faint"); }, 260);
+  document.getElementById("status").textContent=msg;
+  S.combo=0;
+  var fs=document.querySelectorAll("#guideBox .gFlower");
+  for(var i=0;i<fs.length;i++){ if(i>0) fs[i].classList.remove("bloom"); }
+  G.nodes.forEach(function(n){ n.classList.remove("on","done"); });
+  G.i=0; G.dur=3000; S.stuck=0;
+  var p0=gpos(0); sp.style.left=p0[0]+"%"; sp.style.top=p0[1]+"%";
+  cueInst(GNEED[1]);
+  armNode();
+  updateHud();
+}
+function hitGuide(type){
+  if(G.i>=GNEED.length-1) return;
+  var need=GNEED[G.i+1];
+  if(type===need){
+    clearTimeout(G.to);
+    S.score+=55+Math.min(S.combo||0,6)*3; S.combo++; if(S.combo>S.maxCombo) S.maxCombo=S.combo;
+    if(S.combo%2===0) popCombo(S.combo);
+    G.i++; S.hitFlags[G.i]=true; S.stuck=G.i;
+    var fl=document.querySelectorAll("#guideBox .gFlower")[G.i]; if(fl){ fl.classList.remove("dead"); fl.classList.add("bloom"); }
+    var sp0=document.getElementById("gSpirit"); var pp=gpos(G.i);
+    sp0.style.left=pp[0]+"%"; sp0.style.top=pp[1]+"%";
+    G.nodes.forEach(function(n,k){ if(k<=G.i){ n.classList.remove("on"); n.classList.add("done"); } });
+    updateHud();
+    if(G.i>=GNEED.length-1){
+      document.getElementById("status").textContent="三楼俱醒 · 钟鼓乐齐鸣";
+      cueInst(null);
+      setTimeout(finish, 1100); return;
+    }
+    G.dur=Math.max(2000, Math.round(G.dur*0.95));
+    document.getElementById("status").textContent="鼓灵越走越快 · 下一处，接着敲";
+    armNode();
+  } else {
+    softRetry("敲错了 · 这一站再敲一次");
+  }
+}
+var INK={n:0, lv:[]};
+function showInkSheet(){
+  var sh=document.getElementById("inkSheet");
+  sh.classList.add("on");
+  setTimeout(function(){
+    sh.classList.remove("on");
+    setTimeout(finish, 750);
+  }, 2800);
+}
+
+var INK={queue:[],ptr:0,lv:[0,0,0,0],n:0,timer:null,dur:1900};
+
+function inkQueue(){
+  var pool=[0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3];
+  for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=pool[i];pool[i]=pool[j];pool[j]=t;}
+  for(var i=2;i<pool.length;i++){
+    if(pool[i]===pool[i-1]&&pool[i-1]===pool[i-2]){
+      for(var k=i+1;k<pool.length;k++){ if(pool[k]!==pool[i]){var tt=pool[i];pool[i]=pool[k];pool[k]=tt;break;} }
+    }
+  }
+  return pool;
+}
+
+function clearInkCue(){
+  var as=document.querySelectorAll("#inkBox .inkArea");
+  for(var i=0;i<as.length;i++) as[i].classList.remove("cue");
+  var ins=document.querySelectorAll("#scPlay .inst");
+  for(var i=0;i<ins.length;i++) ins[i].classList.remove("cue");
+  clearTimeout(INK.timer);
+}
+
+function armInk(){
+  clearInkCue();
+  if(INK.ptr>=INK.queue.length) return;
+  var t=INK.queue[INK.ptr];
+  var as=document.querySelectorAll("#inkBox .inkArea");
+  if(as[t]) as[t].classList.add("cue");
+  INK.dur=Math.max(1150, 1900-INK.ptr*46);
+  INK.timer=setTimeout(inkMiss,INK.dur);
+  document.getElementById("status").textContent="看哪一件亮起来，就敲那件 · 还余 "+(16-INK.ptr)+" 记";
+}
+
+function inkMiss(){
+  if(!S.playing) return;
+  clearInkCue();
+  S.combo=0; S.score=Math.max(0,S.score-30); updateHud();
+  document.getElementById("status").textContent="慢了半拍 · 灯亮着时会等你一记";
+  armInk();
+}
+
+function renderInk(){
+  INK={queue:inkQueue(),ptr:0,lv:[0,0,0,0],n:0,timer:null,dur:1900};
+  var as=document.querySelectorAll("#inkBox .inkArea"), PM=[[15,54.5],[49,47.5],[78.5,48.5],[78,64.5]];
+  for(var i=0;i<as.length;i++){
+    as[i].classList.remove("done","hot","smudge","cue","bad");
+    as[i].style.setProperty("--ink","0");
+    as[i].querySelector(".inkTag").textContent=CN[LEVELS[S.lv].score[i]];
+    var bs=as[i].querySelectorAll(".inkBar b"); for(var j=0;j<bs.length;j++) bs[j].classList.remove("on");
+    if(window.innerWidth<620){ as[i].style.setProperty("--x",PM[i][0]+"%"); as[i].style.setProperty("--y",PM[i][1]+"%"); }
+  }
+  var _sh=document.getElementById("inkSheet"); if(_sh) _sh.classList.remove("on");
+  document.getElementById("inkBox").style.display="block";
+}
+
+function hitInk(type){
+  var as=document.querySelectorAll("#inkBox .inkArea");
+  var t=INK.queue[INK.ptr];
+  if(t===undefined || !S.playing) return;
+  var want=LEVELS[S.lv].score[t];
+  if(type!==want){
+    clearInkCue();
+    S.combo=0; S.score=Math.max(0,S.score-40); updateHud();
+    if(as[t]){ as[t].classList.add("bad"); setTimeout(function(){ if(as[t]) as[t].classList.remove("bad"); },340); }
+    document.getElementById("status").textContent="这一声落偏了 · 该敲「"+(CN[want]||want)+"」";
+    armInk();
+    return;
+  }
+  clearInkCue();
+  INK.lv[t]++;
+  if(as[t]){
+    var bs=as[t].querySelectorAll(".inkBar b");
+    if(bs[INK.lv[t]-1]) bs[INK.lv[t]-1].classList.add("on");
+    as[t].style.setProperty("--ink",(INK.lv[t]/4*0.88).toFixed(2));
+  }
+  if(as[t]){ as[t].classList.add("stamp"); setTimeout(function(){ if(as[t]) as[t].classList.remove("stamp"); },380); }
+  S.score+=20; S.combo++; if(S.combo>S.maxCombo) S.maxCombo=S.combo;
+  if(S.combo%3===0) popCombo(S.combo);
+  if(INK.lv[t]>=4){
+    if(as[t]) as[t].classList.add("done");
+    S.hitFlags[t]=true; INK.n++; S.stuck=INK.n; S.score+=60;
+    if(INK.n>=4){
+      updateHud();
+      document.getElementById("status").textContent="四尾鱼纹俱拓 · 墨色入纸";
+      setTimeout(showInkSheet,700);
+      return;
+    }
+  }
+  INK.ptr++;
+  updateHud();
+  if(INK.ptr<INK.queue.length) armInk();
+}
+
+var PAINT={n:0};
+function renderPaint(){
+  PAINT={n:0};
+  var w=window.innerWidth, h=window.innerHeight;
+  var ls=document.querySelectorAll("#paintBox .pLayer");
+  for(var i=0;i<ls.length;i++){
+    var x=parseFloat(ls[i].style.getPropertyValue("--x"))/100*w;
+    var y=parseFloat(ls[i].style.getPropertyValue("--y"))/100*h;
+    var r=parseFloat(ls[i].style.getPropertyValue("--r"))/100*w*2.35;
+    ls[i].dataset.cx=x; ls[i].dataset.cy=y; ls[i].dataset.dw=r;
+    ls[i].style.webkitMaskSize="0px 0px"; ls[i].style.maskSize="0px 0px";
+    ls[i].style.webkitMaskPosition=(x-r/2)+"px "+(y-r/2)+"px";
+    ls[i].style.maskPosition=(x-r/2)+"px "+(y-r/2)+"px";
+    ls[i].classList.remove("on");
+    ls[i].querySelector(".pTag").textContent=CN[LEVELS[S.lv].score[i]]||"";
+  }
+  document.querySelector("#paintBox .pGray").style.opacity="1";
+  document.getElementById("paintBox").style.display="block";
+  var wrap=document.getElementById("paintTags");
+  if(wrap){ wrap.innerHTML=""; wrap.style.display="none"; }
+  cueInst(LEVELS[S.lv].score[0]);
+}
+function hitPaint(type){
+  var ls=document.querySelectorAll("#paintBox .pLayer");
+  for(var i=0;i<ls.length;i++){
+    if(ls[i].classList.contains("on")) continue;
+    if(LEVELS[S.lv].score[i]!==type) continue;
+    ls[i].classList.add("on");
+    var tg=document.querySelectorAll("#paintTags .pTag")[i]; if(tg) tg.style.opacity="0";
+    var dw=ls[i].dataset.dw;
+    ls[i].style.webkitMaskSize=dw+"px "+dw+"px";
+    ls[i].style.maskSize=dw+"px "+dw+"px";
+    S.hitFlags[i]=true; PAINT.n++; S.stuck=PAINT.n;
+    S.score+=60; S.combo++; if(S.combo>S.maxCombo) S.maxCombo=S.combo;
+    if(S.combo%2===0) popCombo(S.combo);
+    document.getElementById("status").textContent = PAINT.n>=5 ? "满壁生彩 · 梵音一时齐响" : ("彩开一处 · 还余 "+(5-PAINT.n)+" 处素坯");
+    var nx=null;
+    for(var q=0;q<ls.length;q++){ if(!ls[q].classList.contains("on")){ nx=LEVELS[S.lv].score[q]; break; } }
+    cueInst(nx);
+    updateHud();
+    if(PAINT.n>=5){ setTimeout(function(){ var g=document.querySelector("#paintBox .pGray"); if(g) g.style.opacity="0"; }, 700); setTimeout(finish, 2600); }
+    return;
+  }
+  S.combo=0; updateHud();
+  document.getElementById("status").textContent="这一声不应 · 别处还欠着彩";
+}
+function renderMist(){
+  MIST={n:0};
+  var ms=document.querySelectorAll("#mistBox .mst");
+  for(var i=0;i<ms.length;i++) ms[i].classList.remove("open","no");
+  if(ms[0]) cueInst(ms[0].getAttribute("data-k"));
+}
+function hitMist(type){
+  var ms=document.querySelectorAll("#mistBox .mst");
+  for(var i=0;i<ms.length;i++){
+    if(ms[i].classList.contains("open")) continue;
+    if(ms[i].getAttribute("data-k")!==type) continue;
+    ms[i].classList.add("open");
+    S.hitFlags[i]=true; MIST.n++; S.stuck=MIST.n;
+    S.score+=50; S.combo++; if(S.combo>S.maxCombo) S.maxCombo=S.combo;
+    if(S.combo%2===0) popCombo(S.combo);
+    document.getElementById("status").textContent = MIST.n>=5 ? "五灯俱明 · 池上雾散" : ("拨开一处 · 还有 "+(5-MIST.n)+" 处雾");
+    var nk=null;
+    for(var q=0;q<ms.length;q++){ if(!ms[q].classList.contains("open")){ nk=ms[q].getAttribute("data-k"); break; } }
+    cueInst(nk);
+    updateHud();
+    if(MIST.n>=5) setTimeout(finish, 1000);
+    return;
+  }
+  S.combo=0; updateHud();
+  var t=null;
+  for(var k=0;k<ms.length;k++){ if(!ms[k].classList.contains("open")){ t=ms[k]; break; } }
+  if(t){ t.classList.remove("no"); void t.offsetWidth; t.classList.add("no"); }
+  document.getElementById("status").textContent="这一声不应 · 换一件乐器试试";
+}
+var HUNT_IDS=["seal","gavel","mirror"];
+function renderHunt(){
+  HUNT={shown:-1, timer:null};
+  HUNT_IDS.forEach(function(k){ var e=document.getElementById("h-"+k); if(e) e.classList.remove("show","taken"); });
+  cueInst("gong");
+}
+function hitHunt(type){
+  if(type==="gong"){
+    if(HUNT.shown>=0) return;
+    for(var i=0;i<3;i++){ if(!S.hitFlags[i]){ HUNT.shown=i; break; } }
+    if(HUNT.shown<0) return;
+    var el=document.getElementById("h-"+HUNT_IDS[HUNT.shown]);
+    if(el) el.classList.add("show");
+    cueInst("drum");
+    document.getElementById("status").textContent="旧物显形 · 敲鼓震它下来";
+    clearTimeout(HUNT.timer);
+    HUNT.timer=setTimeout(function(){ var e2=document.getElementById("h-"+HUNT_IDS[HUNT.shown]); if(e2) e2.classList.remove("show"); HUNT.shown=-1; },3600);
+  } else if(type==="drum"){
+    if(HUNT.shown<0) return;
+    var i2=HUNT.shown, e3=document.getElementById("h-"+HUNT_IDS[i2]);
+    if(e3){ e3.classList.remove("show"); e3.classList.add("taken"); }
+    S.hitFlags[i2]=true; S.huntFound=(S.huntFound||0)+1; S.stuck=S.huntFound;
+    S.score+=60; S.combo++; if(S.combo>S.maxCombo) S.maxCombo=S.combo;
+    if(S.combo%2===0) popCombo(S.combo);
+    HUNT.shown=-1; clearTimeout(HUNT.timer);
+    document.getElementById("status").textContent = S.huntFound>=3 ? "三件旧物俱得" : ("得一件 · 再敲锣，找下一件");
+    cueInst(S.huntFound>=3?null:"gong");
+    updateHud();
+    if(S.huntFound>=3) setTimeout(finish, 1000);
+  } else {
+    clearTimeout(HUNT.timer);
+    HUNT_IDS.forEach(function(k,i){
+      if(S.hitFlags[i]) return;
+      var e4=document.getElementById("h-"+k);
+      if(e4){ e4.classList.add("show"); setTimeout(function(){ if(HUNT.shown<0) e4.classList.remove("show"); }, 1400); }
+    });
+    cueInst("drum");
+    document.getElementById("status").textContent="镲扫浮尘 · 都露了一下";
+  }
+}
+
+function popCombo(n){ var el=document.getElementById("combo"); el.textContent=n+" 连击"; el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+
+document.querySelectorAll(".inst").forEach(function(el){ el.addEventListener("pointerdown",function(e){ e.preventDefault(); hit(el.dataset.t); }); });
+
+/* ==================== 结尾：绕环 → 吸入 → 光核 → 卷开 → 影片 → 落款 ==================== */
+var EF={on:false,done:false,el:null,vid:null,cb:null,wasMusic:false};
+
+/* 首次点击时先“预热”影片音轨，绕开手机浏览器的自动播放音量限制 */
+var EFWARM=false;
+function filmWarm(){
+  if(EFWARM||EF.on) return; EFWARM=true;
+  var v=document.getElementById("endFilmVideo");
+  if(!v) return;
+  try{
+    v.muted=false; v.volume=0.02;
+    var p=v.play();
+    var stop=function(){ try{ v.pause(); v.currentTime=0; v.volume=0.9; }catch(e){} };
+    if(p&&p.then) p.then(stop).catch(function(){});
+    else stop();
+  }catch(e){}
+}
+["pointerdown","touchstart","keydown","click"].forEach(function(ev){
+  document.addEventListener(ev,filmWarm,{once:true,capture:true});
+});
+
+function endFilmPlay(cb){
+  EF.on=true; EF.done=false; EF.cb=cb; EF.wasMusic=MUS.on;
+  var box=document.getElementById("endFilm");
+  var v=document.getElementById("endFilmVideo");
+  if(!box||!v){ cb(); return; }
+  EF.el=box; EF.vid=v;
+  box.style.display="flex"; void box.offsetWidth; box.classList.add("show");
+  // 影片自带鼓乐，先把秦王点兵压下去
+  if(MUS.on){ musicFade(0,700); setTimeout(function(){ if(EF.on&&bgmEl()) bgmEl().pause(); },760); }
+  try{ v.currentTime=0; }catch(e){}
+  v.muted=false; v.volume=0.9;
+  var sb=document.getElementById("endFilmSound");
+  var big=document.getElementById("endFilmSoundBig");
+  function sndUI(){
+    var on = EF.on && !v.muted;
+    if(big) big.classList.toggle("on", !on);
+    if(sb) sb.textContent = on ? "🔊 声音" : "🔇 静音";
+  }
+  function unmute(){
+    try{ v.muted=false; v.volume=0.9; }catch(e){}
+    var pp=v.play(); if(pp&&pp.catch) pp.catch(function(){});
+    sndUI(); setTimeout(sndUI,260);
+  }
+  var p=v.play();
+  if(p&&p.catch){
+    p.catch(function(){
+      v.muted=true;
+      var p2=v.play();
+      if(p2&&p2.catch) p2.catch(function(){ endFilmDone(); });
+      sndUI();
+    });
+  }
+  try{ v.removeEventListener("volumechange", sndUI); v.addEventListener("volumechange", sndUI); }catch(e){}
+  try{ v.removeEventListener("playing", sndUI); v.addEventListener("playing", sndUI); }catch(e){}
+  sndUI(); setTimeout(sndUI,320); setTimeout(sndUI,1200);
+  if(sb) sb.onclick=function(e){ e.stopPropagation(); if(v.muted) unmute(); else { v.muted=true; sndUI(); } };
+  if(big) big.onclick=function(e){ e.stopPropagation(); unmute(); };
+  box.onclick=function(){ if(v.muted) unmute(); };
+  var sk=document.getElementById("endFilmSkip");
+  if(sk) sk.onclick=function(e){ e.stopPropagation(); endFilmDone(); };
+  v.onended=function(){ endFilmDone(); };
+}
+function endFilmDone(){
+  if(!EF.on||EF.done) return;
+  EF.done=true; EF.on=false;
+  var box=EF.el||document.getElementById("endFilm");
+  var v=EF.vid||document.getElementById("endFilmVideo");
+  try{ if(v){ v.pause(); v.onended=null; } }catch(e){}
+  if(box){ box.classList.remove("show"); setTimeout(function(){ box.style.display="none"; },760); }
+  // 落款时把秦王点兵轻轻带回来（原本关着音乐就不放）
+  if(EF.wasMusic){
+    try{
+      var el=bgmEl();
+      if(el){ el.volume=0; var pp=el.play(); if(pp&&pp.catch) pp.catch(function(){});
+        MUS.on=true; musicFade(Math.min(MUS.volume,0.17),1600); setMusicBtn(); }
+    }catch(e){}
+  }
+  if(EF.cb) EF.cb();
+}
+function resetEnd(){
+  document.getElementById("orbit").innerHTML="";
+  document.getElementById("endScroll").classList.remove("open");
+  document.getElementById("endEdge").classList.remove("run");
+  document.getElementById("core").classList.remove("on","blast");
+  document.getElementById("scEnd").classList.remove("roll");
+  document.getElementById("endActs").classList.remove("show");
+  document.getElementById("signWord").classList.remove("show");
+  document.getElementById("signLine").classList.remove("show");
+  document.getElementById("signSeal").classList.remove("stamp");
+  EF.on=false; EF.done=false; EF.cb=null;
+  var ef=document.getElementById("endFilm"), efv=document.getElementById("endFilmVideo");
+  if(ef){ ef.classList.remove("show"); ef.style.display="none"; }
+  if(efv){ try{ efv.pause(); efv.currentTime=0; efv.onended=null; }catch(e){} }
+  var efs=document.getElementById("endFilmSound"); if(efs) efs.textContent="🔇 静音";
+  var efb=document.getElementById("endFilmSoundBig"); if(efb) efb.classList.remove("on");
+  var gs=document.getElementById("goldSweep"); gs.classList.remove("run");
+}
+
+function showEnd(){
+  if(busy){ setTimeout(showEnd, 420); return; }
+  document.getElementById("popResult").classList.remove("on");
+  closePouch();
+  resetEnd();
+  document.getElementById("endScroll").style.backgroundImage="url('"+IMG.end+"')";
+
+  var orbit=document.getElementById("orbit");
+  var R=Math.min(window.innerWidth*0.3, window.innerHeight*0.26, 250);
+  var segs=[];
+  LEVELS.forEach(function(lv,i){
+    var ang=(-90 + i*60)*Math.PI/180;
+    var x=Math.cos(ang)*R, y=Math.sin(ang)*R*0.78;
+    var d=document.createElement("div");
+    d.className="seg";
+    d.style.setProperty("--x", x.toFixed(1)+"px");
+    d.style.setProperty("--y", y.toFixed(1)+"px");
+    d.style.backgroundImage="url('"+IMG.lv[i]+"')";
+    orbit.appendChild(d);
+    segs.push(d);
+  });
+
+  show("scEnd", function(){
+    var T0=260;
+
+    // ① 六枚碎片自锦囊方向散开，绕成一环
+    segs.forEach(function(d,i){ setTimeout(function(){ d.classList.add("on"); }, T0+i*150); });
+
+    var T1=T0+6*150+900;          // ≈ 2060
+
+    // ② 依次被吸入中心
+    setTimeout(function(){
+      segs.forEach(function(d,i){ setTimeout(function(){ d.classList.add("in"); }, i*140); });
+    }, T1);
+
+    var T2=T1+6*140+700;          // ≈ 3600
+
+    // ③ 中心光核点燃
+    setTimeout(function(){
+      orbit.innerHTML="";
+      document.getElementById("core").classList.add("on");
+      sfx("gong");
+    }, T2);
+
+    // ④ 光核炸开 → 长卷从中缝展开
+    setTimeout(function(){
+      document.getElementById("core").classList.add("blast");
+      document.getElementById("endScroll").classList.add("open");
+      document.getElementById("endEdge").classList.add("run");
+      document.getElementById("scEnd").classList.add("roll");
+    }, T2+900);
+
+    var T3=T2+900+2600;           // 卷展开、文创长卷停一会儿
+
+    // ⑤ 文创长卷看完 → 结尾影片（影片自带鼓乐）→ 再落款
+    function runSign(){
+      // 大字：一鼓千年
+      var w=document.getElementById("signWord");
+      w.classList.add("show");
+      var sp=w.querySelectorAll("span");
+      for(var i=0;i<sp.length;i++){ sp[i].style.animationDelay=(i*0.22)+"s"; }
+      sfx("drum");
+      // 长句
+      setTimeout(function(){ document.getElementById("signLine").classList.add("show"); }, 1200);
+      // 盖章
+      setTimeout(function(){
+        document.getElementById("signSeal").classList.add("stamp");
+        sfx("drum");
+      }, 2400);
+      setTimeout(function(){ document.getElementById("endActs").classList.add("show"); }, 2850);
+    }
+    setTimeout(function(){ endFilmPlay(runSign); }, T3);
+  });
+}
+
+/* ==================== 按钮 ==================== */
+document.getElementById("btnEnter").onclick=function(){ openSelect(); };
+document.getElementById("btnBackHome").onclick=function(){ show("scHome"); };
+document.getElementById("btnBackSel").onclick=function(){ openSelect(); };
+document.getElementById("btnGo").onclick=function(){ startLevel(); };
+document.getElementById("btnQuit").onclick=function(){ S.playing=false; clearTimeout(S.timer); clearTimeout(S.prepTimer); document.getElementById("countdown").classList.remove("on"); openSelect(); };
+document.getElementById("btnRetry").onclick=function(){ document.getElementById("popResult").classList.remove("on"); startLevel(); };
+document.getElementById("btnNext").onclick=function(){ document.getElementById("popResult").classList.remove("on"); requestAdvance(S.lv+1, true); };
+/* ==================== 关卡之间：摄像头捏指过关 ==================== */
+var GEST={open:false,next:0,stream:null,hands:null,ready:false,loading:false,pending:null,raf:0,pinchFrames:0,done:false};
+var HANDS_CDN="https://fastly.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/";
+var HAND_LINES=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+
+function gg(id){ return document.getElementById(id); }
+function ggNextLabel(i){ return i<LEVELS.length ? ("第"+"一二三四五六"[i]+"关") : "结尾"; }
+
+function requestAdvance(i, mini){
+  if(i>=LEVELS.length){ showEnd(); return; }
+  openGestureGate(i, mini);
+}
+function openGestureGate(i, mini){
+  GEST.next=i; GEST.open=true; GEST.done=false; GEST.pinchFrames=0;
+  gg("ggNextName").textContent=ggNextLabel(i);
+  gg("gestGate").classList.toggle("mini", !!mini);
+  gg("gestGate").classList.add("on");
+  gg("ggState").textContent=GEST.stream ? "把手掌伸进圆圈里，拇指与食指捏一下" : "点下面按钮打开摄像头，拇指和食指捏合即过关";
+  gg("ggStart").style.display=GEST.stream?"none":"inline-block";
+  gg("ggStart").disabled=false; gg("ggStart").textContent="启用摄像头";
+  if(GEST.stream){
+    var vv=gg("ggVideo");
+    if(vv){ var pp=vv.play(); if(pp&&pp.catch) pp.catch(function(){}); }
+    startGestureLoop();
+  }
+}
+function closeGestureGate(){ GEST.open=false; gg("gestGate").classList.remove("on","mini"); stopGestureLoop(); }
+function goNextLevel(){
+  closeGestureGate();
+  var pr=document.getElementById("popResult"); if(pr) pr.classList.remove("on");
+  openIntro(GEST.next);
+}
+
+var GG_CAMS=[], GG_CAM_I=-1, GG_DARK=0;
+function ggOpenCam(i){
+  var btn=gg("ggStart");
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ btn.textContent="此浏览器不支持摄像头"; return Promise.reject(new Error("no api")); }
+  btn.disabled=true; btn.textContent="正在打开摄像头…";
+  var cons={width:{ideal:640},height:{ideal:480},audio:false};
+  if(i>=0 && GG_CAMS[i]) cons.deviceId={exact:GG_CAMS[i].deviceId};
+  else cons.facingMode="user";
+
+  return navigator.mediaDevices.getUserMedia({video:cons,audio:false}).then(function(st){
+    if(GEST.stream){ try{ GEST.stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){} }
+    GEST.stream=st;
+    var v=gg("ggVideo"); v.muted=true; v.autoplay=true;
+    v.srcObject=st;
+    var play=function(){ var pp=v.play(); if(pp&&pp.catch) pp.catch(function(){}); };
+    play();
+    v.onloadedmetadata=play;
+    setTimeout(play,400);
+    GG_DARK=0;
+    return loadHands();
+  }).then(function(ok){
+    if(!ok){ btn.disabled=false; btn.textContent="识别组件加载失败，点「直接进入」"; return; }
+    btn.style.display="none";
+    gg("ggState").textContent="把手掌伸进圆圈里，拇指与食指捏一下";
+    ggListCams();
+    startGestureLoop();
+  }).catch(function(err){
+    btn.disabled=false; btn.textContent="摄像头打不开";
+    gg("ggState").textContent="没拿到摄像头权限，可以先点「直接进入」";
+    ggListCams();
+  });
+}
+function ggEnableCamera(){ ggOpenCam(GG_CAM_I); }
+var GG_AUTO=false;
+function ggIsVirtual(label){ return /virtual|虚拟|vcam|obs|manycam|snap camera/i.test(label||""); }
+function ggListCams(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.enumerateDevices) return;
+  navigator.mediaDevices.enumerateDevices().then(function(list){
+    GG_CAMS=list.filter(function(d){ return d.kind==="videoinput"; });
+    var b=gg("ggCams");
+    if(b) b.style.display = GG_CAMS.length>1 ? "inline-block" : "none";
+    ggAutoReal();
+  }).catch(function(){});
+}
+/* 系统里常装“虚拟摄像头”，默认选中它就会是黑屏/占位图，这里自动换成真实摄像头 */
+function ggAutoReal(){
+  if(GG_AUTO || !GEST.stream) return;
+  var cur=GEST.stream.getVideoTracks()[0];
+  var name=cur ? (cur.label||"") : "";
+  if(!ggIsVirtual(name)) { GG_AUTO=true; return; }
+  GG_AUTO=true;
+  for(var i=0;i<GG_CAMS.length;i++){
+    if(!ggIsVirtual(GG_CAMS[i].label)){ GG_CAM_I=i; ggOpenCam(i); return; }
+  }
+}
+function ggNextCam(){
+  if(!GG_CAMS.length){ ggListCams(); return; }
+  var n=GG_CAMS.length, start=GG_CAM_I;
+  do{ GG_CAM_I=(GG_CAM_I+1)%n; } while(GG_CAM_I!==start && ggIsVirtual(GG_CAMS[GG_CAM_I].label) && n>1);
+  gg("ggState").textContent="正在切换到「"+(GG_CAMS[GG_CAM_I].label||("摄像头"+(GG_CAM_I+1)))+"」";
+  ggOpenCam(GG_CAM_I);
+}
+/* 画面全黑检测：摄像头被占用 / 系统禁用 / 遮罩没开 */
+function ggCheckBrightness(){
+  var v=gg("ggVideo");
+  if(!v||v.readyState<2||!v.videoWidth) return;
+  var c=GG_CAMS._c||(GG_CAMS._c=document.createElement("canvas"));
+  c.width=64; c.height=48;
+  var ctx=c.getContext("2d");
+  try{ ctx.drawImage(v,0,0,64,48); }catch(e){ return; }
+  var d=ctx.getImageData(0,0,64,48).data, sum=0;
+  for(var i=0;i<d.length;i+=4) sum+=d[i]+d[i+1]+d[i+2];
+  var avg=sum/(d.length/4)/3;
+  if(avg<10){ GG_DARK++; } else { GG_DARK=0; }
+  if(GG_DARK>=4){
+    gg("ggState").textContent="画面是黑的：摄像头可能被别的软件占用，或在系统设置里被禁用";
+    var b=gg("ggCams"); if(b) b.style.display="inline-block";
+  }
+}
+function loadHands(){
+  return new Promise(function(res){
+    if(GEST.ready){ res(true); return; }
+    if(GEST.loading){ GEST.pending=res; return; }
+    GEST.loading=true; GEST.pending=res;
+    var sc=document.createElement("script");
+    sc.src=HANDS_CDN+"hands.js";
+    sc.onload=function(){ initHands(); };
+    sc.onerror=function(){ GEST.loading=false; var c=GEST.pending; GEST.pending=null; if(c) c(false); };
+    document.head.appendChild(sc);
+  });
+}
+function initHands(){
+  var c=GEST.pending; GEST.pending=null;
+  if(GEST.ready){ GEST.loading=false; if(c) c(true); return; }   // 只建一个实例，重复加载直接返回
+  if(!window.Hands){ GEST.loading=false; if(c) c(false); return; }
+  try{
+    var h=new Hands({locateFile:function(f){ return HANDS_CDN+f; }});
+    h.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:0.6,minTrackingConfidence:0.55});
+    h.onResults(onHands);
+    GEST.hands=h; GEST.ready=true; GEST.loading=false;
+    if(c) c(true);
+  }catch(e){ GEST.loading=false; if(c) c(false); }
+}
+function startGestureLoop(){
+  if(GEST.raf) return;
+  var last=0, last2=0;
+  function tick(t){
+    GEST.raf=requestAnimationFrame(tick);
+    if(!GEST.open||!GEST.hands) return;
+    var v=gg("ggVideo");
+    if(!v||v.readyState<2) return;
+    if(t-last<70) return; last=t;
+    try{ GEST.hands.send({image:v}); }catch(e){}
+    if(t-last2>500){ last2=t; try{ ggCheckBrightness(); }catch(e){} }
+  }
+  GEST.raf=requestAnimationFrame(tick);
+}
+function stopGestureLoop(){ if(GEST.raf){ cancelAnimationFrame(GEST.raf); GEST.raf=0; } }
+
+function onHands(res){
+  var cv=gg("ggCanvas"); if(!cv) return;
+  var w=cv.width, h=cv.height, ctx=cv.getContext("2d");
+  ctx.clearRect(0,0,w,h);
+  var lms=res.multiHandLandmarks&&res.multiHandLandmarks[0];
+  if(!lms){
+    GEST.pinchFrames=0;
+    var bar0=gg("ggMeter"); if(bar0) bar0.style.width="0%";
+    gg("ggRing").classList.remove("hot");
+    if(GEST.open) gg("ggState").textContent="没看到手 · 把手掌放进中间圆圈";
+    return;
+  }
+  // 骨架（x 镜像，和视频一致）
+  ctx.lineWidth=3; ctx.strokeStyle="rgba(255,206,138,.85)"; ctx.fillStyle="rgba(255,236,196,.95)";
+  for(var i=0;i<HAND_LINES.length;i++){
+    var a=lms[HAND_LINES[i][0]], b=lms[HAND_LINES[i][1]];
+    ctx.beginPath(); ctx.moveTo((1-a.x)*w,a.y*h); ctx.lineTo((1-b.x)*w,b.y*h); ctx.stroke();
+  }
+  for(var k=0;k<lms.length;k++){
+    ctx.beginPath(); ctx.arc((1-lms[k].x)*w, lms[k].y*h, 3.2, 0, 6.283); ctx.fill();
+  }
+  // 捏合判断：拇指尖(4) 与 食指尖(8) 的距离 / 手掌尺寸
+  var d=Math.hypot(lms[4].x-lms[8].x, lms[4].y-lms[8].y);
+  var palm=Math.hypot(lms[0].x-lms[9].x, lms[0].y-lms[9].y)||0.12;
+  var ratio=d/Math.max(palm,0.05);
+  var pct=Math.max(0, Math.min(100, Math.round((1-ratio/1.05)*100)));
+  var bar=gg("ggMeter"); if(bar) bar.style.width=pct+"%";
+
+  // 备选手势：握拳（四指都蜷起来）也算过关，捏不拢的时候用
+  var curl=0, F=[[8,6],[12,10],[16,14],[20,18]];
+  for(var fi=0; fi<4; fi++){
+    var tp=lms[F[fi][0]], pj=lms[F[fi][1]];
+    var dw=Math.hypot(tp.x-lms[0].x, tp.y-lms[0].y);
+    var dp=Math.hypot(pj.x-lms[0].x, pj.y-lms[0].y);
+    if(dw < dp*1.05) curl++;
+  }
+  if(curl>=4){
+    GEST.fistFrames=(GEST.fistFrames||0)+1;
+    gg("ggState").textContent="握拳了 保持一下";
+    gg("ggRing").classList.add("hot");
+    if(GEST.fistFrames>=5 && !GEST.done){ triggerAdvance(); return; }
+  }else{
+    GEST.fistFrames=0;
+  }
+
+  var NEAR=0.78;         // 捏合阈值：指尖距离接近手掌内部就算捏上
+  if(ratio<NEAR){
+    GEST.pinchFrames++;
+    gg("ggRing").classList.add("hot");
+    gg("ggState").textContent="捏住了 保持一下（"+pct+"%）";
+    ctx.beginPath(); ctx.arc((1-lms[8].x)*w, lms[8].y*h, 14, 0, 6.283);
+    ctx.strokeStyle="rgba(255,214,120,.95)"; ctx.lineWidth=3; ctx.stroke();
+    if(GEST.pinchFrames>=3 && !GEST.done) triggerAdvance();
+  }else{
+    GEST.pinchFrames=Math.max(0,GEST.pinchFrames-1);
+    gg("ggRing").classList.remove("hot");
+    gg("ggState").textContent = pct>55 ? ("再捏拢一点（"+pct+"%）") : ("把手掌伸进圆圈，拇指食指捏合（"+pct+"%）");
+  }
+}
+function triggerAdvance(){
+  GEST.done=true;
+  gg("ggState").textContent="过关 · 正在进入"+ggNextLabel(GEST.next);
+  sfx("cymbal");
+  setTimeout(function(){ if(GEST.open) goNextLevel(); }, 520);
+}
+
+function ggBind(){
+  var a=gg("ggStart"), b=gg("ggSkip"), c=gg("ggCams");
+  if(a) a.onclick=ggEnableCamera;
+  if(b) b.onclick=function(){ GEST.done=true; goNextLevel(); };
+  if(c) c.onclick=ggNextCam;
+}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", ggBind);
+else ggBind();
+document.addEventListener("keydown", function(e){
+  if(!GEST.open) return;
+  if(e.key===" "||e.key==="Enter"){ e.preventDefault(); goNextLevel(); }
+});
+
+
+document.getElementById("btnToSelect").onclick=function(){ document.getElementById("popResult").classList.remove("on"); openSelect(); };
+document.getElementById("btnEndHome").onclick=function(){
+  if(EF.on){ EF.on=false; EF.done=true; var _v=document.getElementById("endFilmVideo"); if(_v){ try{_v.pause();}catch(e){} } var _b=document.getElementById("endFilm"); if(_b){ _b.classList.remove("show"); _b.style.display="none"; } }
+  S.lv=0; show("scHome");
+};
+
+document.addEventListener("keydown",function(e){
+  if(e.repeat) return; var k=e.key.toLowerCase();
+  if(k==="j"||k==="1") hit("drum");
+  if(k==="k"||k==="2") hit("gong");
+  if(k==="l"||k==="3") hit("cymbal");
+});
+
+/* ==================== Arduino Web Serial ==================== */
+var port=null, reader=null, reading=false, sbCount=0, sbKnown=0;
+function setSerialUI(on){
+  var a=document.getElementById("btnSerialHome"), b=document.getElementById("btnSerialSel");
+  if(a) a.textContent=on?"已连接 Arduino":"连接 Arduino";
+  if(b) b.textContent=on?"已连接 Arduino":"连接 Arduino";
+  var bd=document.getElementById("serialBadge");
+  if(bd){
+    if(on){ sbCount=0; sbKnown=0; bd.classList.add("on"); document.getElementById("sbTxt").textContent="串口已连接 · 收到 0 条"; document.getElementById("sbRaw").textContent=""; }
+    else bd.classList.remove("on");
+  }
+}
+function serialGot(line){
+  sbCount++;
+  var known = (line==="DRUM"||line==="GONG"||line==="CYMBAL");
+  if(known) sbKnown++;
+  var t=document.getElementById("sbTxt"), r=document.getElementById("sbRaw");
+  if(t) t.textContent="串口已连接 · 收到 "+sbCount+" 条 · 识别 "+sbKnown+" 条";
+  if(r) r.textContent = known ? line : ("未识别："+(line.length>18?line.slice(0,18)+"…":line));
+}
+async function toggleSerial(){
+  if(port){ await closeSerial(); return; }
+  if(!("serial" in navigator)){ alert("当前浏览器不支持串口，请用 Chrome 打开本页，再点「连接 Arduino」。"); return; }
+  try{ port=await navigator.serial.requestPort(); await port.open({baudRate:9600}); setSerialUI(true); readLoop(); }
+  catch(err){ alert("连接失败："+err.message); }
+}
+async function closeSerial(){
+  reading=false;
+  try{ if(reader) await reader.cancel(); }catch(e){}
+  try{ if(port) await port.close(); }catch(e){}
+  reader=null; port=null; setSerialUI(false);
+}
+async function readLoop(){
+  reading=true;
+  var dec=new TextDecoderStream();
+  var pipe=port.readable.pipeTo(dec.writable).catch(function(){});
+  var rd=dec.readable.getReader(); reader=rd; var buf="";
+  while(reading){
+    try{ var r=await rd.read(); if(r.done) break; buf+=r.value; var i;
+      while((i=buf.indexOf("\n"))>=0){ var line=buf.slice(0,i).trim(); buf=buf.slice(i+1);
+        if(!line) continue;
+        try{ serialGot(line); }catch(e){}
+        try{
+          if(line==="DRUM") hit("drum"); else if(line==="GONG") hit("gong"); else if(line==="CYMBAL") hit("cymbal");
+        }catch(e){}
+      }
+    }catch(e){ break; }
+  }
+  await pipe;
+  if(!reading){ setSerialUI(false); }
+  else{ reading=false; var bd=document.getElementById("serialBadge");
+    if(bd){ bd.classList.add("on"); var t2=document.getElementById("sbTxt");
+      if(t2) t2.textContent="串口已断开 · 点这里重连"; } }
+}
+document.getElementById("btnSerialHome").onclick=toggleSerial;
+document.getElementById("btnSerialSel").onclick=toggleSerial;
+var _sb=document.getElementById("serialBadge");
+if(_sb) _sb.onclick=function(){ if(!reading) toggleSerial(); };
+
+/* ==================== 启动 ==================== */
+renderSelect();
+setBg("selectBg",IMG.home);
+syncPouch();
+
+/* ---------- 开场影片 → 展卷 ---------- */
+var PRE_READY=false, FILM_DONE=false, OPENED=false;
+function beginOpening(){
+  if(OPENED) return; OPENED=true;
+  setBg("homeBg",IMG.home);
+  document.getElementById("loader").classList.add("off");
+  var op=document.getElementById("opening");
+  // 金光渐显 0~1.9s → 1.9s 起展卷
+  setTimeout(function(){ op.classList.add("open"); sfx("drum"); }, 1450);
+  setTimeout(function(){ document.getElementById("scHome").classList.add("play-in"); }, 1750);
+  setTimeout(function(){ op.style.display="none"; }, 3100);
+  setTimeout(function(){ if(!MUS.on) musicStart(); }, 260);
+}
+function filmEnd(){
+  if(FILM_DONE) return; FILM_DONE=true;
+  var g=document.getElementById("filmGate");
+  var v=document.getElementById("filmVideo");
+  if(g){ g.classList.add("out"); setTimeout(function(){ g.style.display="none"; }, 1000); }
+  if(v){ try{ v.pause(); }catch(e){} }
+  if(PRE_READY) beginOpening();
+}
+(function runFilm(){
+  var g=document.getElementById("filmGate"), v=document.getElementById("filmVideo");
+  if(!g||!v){ beginOpening(); return; }
+  document.getElementById("loader").classList.add("off");
+  v.volume=0.85;
+  // 先尝试带声音自动播放；被拦截就静音先播，并给出「开启声音」
+  var p=v.play();
+  if(p&&p.catch){
+    p.catch(function(){
+      v.muted=true;
+      var p2=v.play();
+      if(p2&&p2.catch) p2.catch(function(){ beginOpening(); });
+      var sb=document.getElementById("filmSound"); if(sb) sb.classList.add("on");
+    });
+  }
+  var sb=document.getElementById("filmSound");
+  if(sb) sb.onclick=function(e){
+    e.stopPropagation();
+    v.muted=false; v.volume=0.85;
+    var pp=v.play(); if(pp&&pp.catch) pp.catch(function(){});
+    sb.classList.remove("on");
+  };
+  var sk=document.getElementById("filmSkip");
+  if(sk) sk.onclick=function(e){ e.stopPropagation(); filmEnd(); };
+  // 结尾 0.85s 起开始淡出，接上展卷
+  v.addEventListener("timeupdate", function(){
+    if(v.duration && v.duration-v.currentTime<0.85) g.classList.add("out");
+  });
+  v.addEventListener("ended", filmEnd);
+  v.addEventListener("error", function(){ filmEnd(); });
+  setTimeout(function(){
+    if(!FILM_DONE && v.readyState===0 && v.networkState===3){ filmEnd(); }
+  }, 6000);
+  document.addEventListener("pointerdown", function once(){ ac(); document.removeEventListener("pointerdown", once); }, true);
+})();
+
+preloadAll(function(){
+  PRE_READY=true;
+  if(FILM_DONE) beginOpening();
+});
+
+document.getElementById("musicBtn").onclick=function(e){ e.stopPropagation(); toggleMusic(); };
+document.addEventListener("pointerdown", function once2(){
+  document.removeEventListener("pointerdown", once2);
+  setTimeout(function(){ if(FILM_DONE && !MUS.on) musicStart(); }, 900);
+});
+</script>
+<div id="gestGate">
+  <div class="gg-inner">
+    <div class="gg-title">捏一下手指，进入<b id="ggNextName">下一关</b></div>
+    <div class="gg-stage">
+      <video id="ggVideo" playsinline muted autoplay></video>
+      <canvas id="ggCanvas" width="480" height="360"></canvas>
+      <div class="gg-ring" id="ggRing"></div>
+      <div class="gg-meter"><i id="ggMeter"></i></div>
+    </div>
+    <div class="gg-state" id="ggState">点下面按钮打开摄像头，拇指和食指捏合即过关</div>
+    <div class="gg-acts">
+      <button id="ggStart">启用摄像头</button>
+      <button id="ggSkip">直接进入</button>
+      <button id="ggCams" style="display:none">换一个摄像头</button>
+    </div>
+    <div class="gg-foot">手离镜头 30–50cm，手掌放在虚线圆圈里；敲一下鼓或镲也能过关</div>
+  </div>
+</div>
+
+<div id="serialBadge"><i></i><span id="sbTxt">串口已连接 · 收到 0 条</span><t id="sbRaw"></t></div>
+<a href="poster.jpg" target="_blank" rel="noopener" style="position:fixed;right:12px;bottom:12px;z-index:9999;padding:8px 12px;border-radius:8px;background:#fff4dc;color:#772516;font-weight:700">查看作品展板</a>
+</body>
+</html>
