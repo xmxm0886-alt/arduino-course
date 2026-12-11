@@ -39,14 +39,14 @@ function Sculpture({ moving }: { moving: boolean }) {
       <group rotation={[-Math.PI / 2, 0, 0]} position={[0, -11, 0]}>
         <mesh>
           <ringGeometry args={[43, 43.3, 96]} />
-          <meshBasicMaterial color="#70ebca" transparent opacity={.48} />
+          <meshBasicMaterial color="#71f4ef" transparent opacity={.65} />
         </mesh>
         <mesh>
-          <ringGeometry args={[48, 48.18, 96]} />
-          <meshBasicMaterial color="#88eac9" transparent opacity={.24} />
+          <ringGeometry args={[48, 48.3, 96]} />
+          <meshBasicMaterial color="#4ab9ed" transparent opacity={.45} />
         </mesh>
         <mesh>
-          <ringGeometry args={[39, 39.25, 96, 1, -.25, 1.35]} />
+          <ringGeometry args={[39, 39.5, 96, 1, -.25, 1.35]} />
           <meshBasicMaterial color="#c9ffeb" transparent opacity={.8} />
         </mesh>
       </group>
@@ -79,7 +79,7 @@ export function BoardStage() {
           >
             <hemisphereLight args={['#eafff9', '#49675d', 1.55]} />
             <directionalLight color="#ffffff" position={[-45, 85, 65]} intensity={2.35} />
-            <directionalLight color="#60f6d4" position={[45, 20, -45]} intensity={1.55} />
+            <directionalLight color="#59dfff" position={[45, 24, -45]} intensity={2.1} />
             <Sculpture moving={moving} />
             <OrbitControls target={[0, 3, 0]} autoRotate={moving} autoRotateSpeed={.78} enableZoom={false} enablePan={false}
               minPolarAngle={.42} maxPolarAngle={Math.PI / 2.15} />
