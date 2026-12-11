@@ -8,6 +8,15 @@ import './showcase.css';
 const base = import.meta.env.BASE_URL;
 const works = [
   {
+    id: 'music-dream',
+    title: '奇趣音乐乐园',
+    cover: base + 'showcase/music-dream/1.jpg',
+    interaction: '网页琴键或 Arduino USB 串口',
+    description: '弹奏彩色琴键，体验旋律跟弹、试听和演奏回放，并查看课程展板与硬件实物。',
+    href: 'showcase/music-dream/index.html',
+    action: '体验音乐乐园',
+  },
+  {
     id: 'dongdong',
     title: '咚咚心跳乐园',
     cover: base + 'showcase/dongdong/2.jpg',
