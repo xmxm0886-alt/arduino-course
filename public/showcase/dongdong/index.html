@@ -1,0 +1,234 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>咚咚心跳乐园</title><style>
+:root{--blue:#3f9fc9;--blue-d:#2f7fb8;--pink:#ef5f86;--pink2:#ff91ad;--mint:#5cc9a7;--ink:#315875;--muted:#87a4b4;--line:#e7f1f6;--shadow:0 14px 34px #579fbd26}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;background:linear-gradient(160deg,#cfeeff 0%,#eaf7ff 46%,#dff3e8 100%);min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+
+/* 背景装饰 */
+.scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.rainbow{position:absolute;left:-120px;top:120px;width:340px;height:340px;border-radius:50%;background:conic-gradient(from 200deg,#ffd1a6,#ff9db4,#c9a7ef,#9fd8f5,#fff2a8,#ffd1a6);opacity:.5;filter:blur(2px)}
+.rainbow::after{content:"";position:absolute;inset:42px;border-radius:50%;background:linear-gradient(160deg,#cfeeff,#eaf7ff)}
+.cloud{position:absolute;background:#fff;border-radius:50px;opacity:.9;filter:drop-shadow(0 6px 10px #9fc9dd33)}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.c1{width:150px;height:46px;left:120px;top:26px}.c1::before{width:60px;height:60px;left:24px;top:-28px}.c1::after{width:44px;height:44px;right:24px;top:-16px}
+.c2{width:120px;height:38px;right:150px;top:60px}.c2::before{width:48px;height:48px;left:20px;top:-22px}.c2::after{width:36px;height:36px;right:18px;top:-12px}
+.c3{width:180px;height:52px;left:-40px;bottom:60px;opacity:.8}.c3::before{width:70px;height:70px;left:30px;top:-30px}
+.grass{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,#dff3e8,#bfe6cd)}
+
+/* ===== 顶部 ===== */
+.top{position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px max(4vw,22px)}
+.brand{display:flex;align-items:center;gap:14px;z-index:2}
+.brandLogo{height:56px;width:56px;flex:none;filter:drop-shadow(0 8px 16px #ef719255)}
+.brand h1{margin:0;font-family:"ZCOOL KuaiLe","Microsoft YaHei",sans-serif;font-size:clamp(28px,3.4vw,36px);font-weight:400;color:#2f7fb8;letter-spacing:2px;line-height:1.1}
+.brand small{display:block;font-size:12px;letter-spacing:2px;color:#8fb6c9;font-weight:700;margin-top:5px}
+.nav{display:flex;gap:12px;flex-wrap:wrap;z-index:2}
+.nav button{background:#fff;color:#607f91;padding:12px 22px;border-radius:26px;font-weight:800;box-shadow:0 4px 12px #8bc9df22;font-size:15px}
+.nav button.active{background:linear-gradient(100deg,#ff91aa,#ef5f86);color:#fff;box-shadow:0 8px 18px #ec789544}
+.nav button:hover{transform:translateY(-2px)}
+.boy{width:110px;flex:none;z-index:2;filter:drop-shadow(0 6px 10px #8fc3d933)}
+
+main{position:relative;z-index:1;max-width:1460px;margin:22px auto;padding:0 26px 40px}
+
+/* ===== 主区两栏 ===== */
+.layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);gap:22px}
+.card{background:#ffffffed;border:1px solid #e6f1f6;border-radius:28px;box-shadow:var(--shadow);overflow:hidden}
+
+.monitor{padding:26px 28px;background:linear-gradient(150deg,#ffe9ef,#fff7f0)}
+.heading{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-family:"ZCOOL KuaiLe","Microsoft YaHei",sans-serif;font-size:23px;font-weight:400;color:#e5496f}
+.wave .heading{color:var(--blue-d)}
+.headingIcon{height:38px;width:38px;border-radius:13px;background:#fff;display:grid;place-items:center;box-shadow:0 4px 12px #e99bb133;font-size:19px}
+.monitorMain{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:18px;min-height:280px}
+.mascot{display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:260px}
+.heart{width:min(250px,72%);filter:drop-shadow(0 14px 14px #ee789044);transform-origin:center;animation:beat 1s infinite}
+.heart.paused{animation-play-state:paused;opacity:.85}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.13)}23%{transform:scale(1)}34%{transform:scale(1.07)}48%{transform:scale(1)}}
+.mascotText{margin-top:12px;color:#c18a9a;font-weight:900;font-size:15px}
+.bpmBox{background:#fff;border:1px solid #ffe0e8;border-radius:25px;padding:24px 16px;text-align:center;box-shadow:0 8px 20px #f2b7c622}
+.bpmTag{display:inline-flex;align-items:center;gap:7px;background:#ffe9ef;color:#e5607f;font-weight:900;font-size:14px;border-radius:20px;padding:8px 15px}
+.bpm{font-size:clamp(58px,7vw,86px);line-height:1.2;font-weight:1000;color:var(--pink);margin:10px 0 4px}
+.bpm .unit{font-size:18px;color:#b88798;font-weight:900;margin-left:6px}
+.range{display:inline-flex;align-items:center;gap:7px;background:#fff0f3;color:#d87f95;border-radius:20px;padding:8px 14px;font-size:13px;font-weight:900;margin-top:10px}
+.status{display:inline-flex;align-items:center;gap:7px;background:#f1f8fb;border-radius:30px;padding:9px 13px;color:#7d9cac;font-size:12px;font-weight:900;margin-top:14px}
+.dot{width:8px;height:8px;border-radius:50%;background:#efbd65}
+.hint{margin:18px 0 4px;padding:15px 16px;background:#ffdfe8;border-radius:19px;text-align:center;color:#d85f7e;font-weight:900;line-height:1.6;font-size:15px}
+.buttons{display:flex;justify-content:center;gap:11px;flex-wrap:wrap;margin-top:16px}
+.primary,.secondary{border-radius:30px;padding:14px 23px;font-weight:1000;transition:.18s}
+.primary{background:linear-gradient(100deg,#ff91aa,#ef5f86);color:#fff;box-shadow:0 8px 18px #ec789533}
+.primary:hover{transform:translateY(-2px)}
+.secondary{background:#fff;color:#6398b1;border:1px solid #dceef5}
+
+.wave{padding:22px 24px;background:linear-gradient(150deg,#eaf5ff,#f3faff);min-height:300px}
+.headrow{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.headrow .heading{margin:0}
+.live{font-size:13px;background:#e7f8f0;color:#48b98c;border-radius:20px;padding:8px 13px;font-weight:900;white-space:nowrap}
+.live.wait{background:#f1f6f8;color:#79a6b9}
+canvas{display:block;width:100%;height:230px;margin-top:14px}
+.subnote{font-size:12px;color:#9ab0bd;margin:8px 2px 0;line-height:1.6}
+
+/* ===== 底部三卡 ===== */
+.bottom{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:18px;margin-top:22px}
+.mini{padding:20px 22px;min-height:150px}
+.mini.yellow{background:linear-gradient(150deg,#fff4d6,#fffaf0)}
+.mini.green{background:linear-gradient(150deg,#e3f7ee,#f2fbf7)}
+.mini.purple{background:linear-gradient(150deg,#eee9fb,#f7f4ff)}
+.minihead{display:flex;justify-content:space-between;align-items:center;font-family:"ZCOOL KuaiLe","Microsoft YaHei",sans-serif;font-weight:400;font-size:20px;color:var(--blue-d)}
+.minihead.yellow{color:#c98a2e}
+.minihead.green{color:#3fae86}
+.minihead.purple{color:#8a76c9}
+.mini p{margin:10px 0 0;font-size:13px;line-height:1.7;color:#83a0af}
+.deviceState{font-size:15px;font-weight:900;color:#48b99c;margin-top:12px}
+.deviceState.off{color:#dfa94d}
+.miniRow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.uno{width:120px;flex:none}
+.smallheart{width:110px;flex:none}
+.recordLine{margin:10px 0 0;font-size:14px;color:#6f8da0;font-weight:700}
+.recordLine b{color:#ed6b8c}
+.linkbtn{background:linear-gradient(100deg,#ff91aa,#ef5f86);color:#fff;border-radius:22px;padding:10px 18px;font-weight:900;font-size:13px}
+
+/* ===== 记录 / 调试 ===== */
+.records,.debug{padding:22px 24px;margin-top:22px}
+.rowbetween{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rowbetween h2{font-size:19px;margin:0}
+.smallbtn{background:#f2f8fb;color:#83a3b3;padding:9px 13px;border-radius:18px;font-size:12px;font-weight:900}
+table{width:100%;border-collapse:collapse;margin-top:13px;font-size:14px}
+th,td{text-align:left;padding:12px 9px;border-bottom:1px solid #edf3f6}
+th{color:#91aab7;font-size:12px}
+.empty{text-align:center;color:#a1b5c0;padding:23px}
+.debug{background:#fafdff}
+.debug p{font-size:13px;color:#88a4b4;line-height:1.6}
+.settings{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.settings label{font-size:13px;color:#7797a9;font-weight:800}
+.settings select{border:1px solid #dcecf3;border-radius:12px;padding:9px 11px;background:#fff;color:#416b84}
+.console{background:#20394a;color:#bfe8f7;border-radius:14px;padding:13px;min-height:86px;max-height:160px;overflow:auto;font:12px/1.7 Consolas,monospace;white-space:pre-wrap;word-break:break-all;margin-top:13px}
+.foot{text-align:center;color:#a4bbc7;font-size:12px;padding:24px 10px;line-height:1.8}
+
+/* ===== 弹窗 ===== */
+.modalbg{position:fixed;inset:0;background:#29485b66;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+.modalbg.show{display:flex}
+.modal{background:#fff;border-radius:24px;padding:25px;max-width:500px;width:100%;box-shadow:0 20px 60px #24475b44}
+.modal h3{margin:0 0 10px}
+.modal p{color:#7896a7;line-height:1.75;font-size:14px}
+.modalfoot{display:flex;justify-content:flex-end;gap:9px;margin-top:17px}
+
+@media(max-width:900px){.layout{grid-template-columns:1fr}.bottom{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){
+ .top{padding:12px 15px;flex-wrap:wrap}.nav{width:100%;overflow:auto}.nav button{white-space:nowrap;padding:9px 13px;font-size:13px}
+ .boy{display:none}main{padding:0 12px 25px;margin-top:18px}
+ .monitor{padding:19px 15px}.monitorMain{grid-template-columns:1fr;gap:4px}.mascot{min-height:170px}.heart{font-size:125px}
+ .bpmBox{padding:14px}.bottom{grid-template-columns:1fr}.wave,.records,.debug{padding:18px 14px}
+}
+</style><style>.work-gallery{padding:20px;margin-top:20px}.work-gallery>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}.work-gallery figure{margin:0}.work-gallery img{width:100%;height:280px;object-fit:contain;background:#eef7ff;border-radius:12px}.work-gallery figcaption{margin-top:6px}.heart,.boy,.uno,.smallheart{display:inline-grid;place-items:center}.heart{font-size:clamp(70px,12vw,140px)}.boy,.uno,.smallheart{font-size:24px}</style></head><body>
+<div class="scene" aria-hidden="true"><div class="rainbow"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="grass"></div></div>
+
+<header class="top">
+ <div class="brand">
+  <svg class="brandLogo" viewBox="0 0 64 64" aria-hidden="true">
+   <path d="M32 56 C13 43 7 29 15 19 C22 11 32 17 32 25 C32 17 42 11 49 19 C57 29 51 43 32 56Z" fill="#ef5f86" stroke="#fff" stroke-width="3"></path>
+   <polyline points="18,33 26,33 30,25 36,41 40,33 46,33" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline>
+  </svg>
+  <div><h1>咚咚心跳乐园</h1><small>儿童智能心率监测互动系统</small></div>
+ </div>
+ <nav class="nav">
+  <button class="active" data-go="monitor">🏠 首页</button>
+  <button data-go="device">🔌 连接设备</button>
+  <button data-go="records">📖 我的记录</button>
+ </nav>
+ <span class="boy" aria-hidden="true">🧒</span>
+</header>
+
+<main>
+ <section class="layout" id="monitor">
+  <div class="card monitor">
+   <h2 class="heading"><span class="headingIcon">⭐</span>我的心跳实验室</h2>
+   <div class="monitorMain">
+    <div class="mascot"><span class="heart paused" id="heart" aria-hidden="true">💗</span><div class="mascotText" id="mascotText">咚咚正在等你</div></div>
+    <div class="bpmBox">
+     <div class="bpmTag">💗 实时心率</div>
+     <div class="bpm"><span id="bpm">--</span><span class="unit">BPM</span></div>
+     <div class="range">💗 正常范围：60-100 BPM</div>
+     <div><span class="status"><i class="dot" id="statusDot"></i><span id="status">等待连接设备</span></span></div>
+    </div>
+   </div>
+   <div class="hint" id="hint">🔌 先连接 Arduino UNO，再把手指轻轻放在心率传感器上。</div>
+   <div class="buttons"><button class="primary" id="connect">🔌 连接我的设备</button><button class="secondary" id="save" disabled="">⭐ 保存本次记录</button></div>
+  </div>
+  <div class="card wave">
+   <div class="headrow"><h2 class="heading"><span class="headingIcon">📈</span>心跳波形</h2><span class="live wait" id="waveStatus">等待心率</span></div>
+   <canvas id="chart" width="588" height="230"></canvas>
+   <div class="subnote" id="waveNote">波形会跟着心跳的快慢和强弱一起变化。</div>
+  </div>
+ </section>
+
+ <section class="bottom" id="device">
+  <div class="card mini yellow">
+   <div class="minihead yellow">🏆 设备连接 <span class="uno" aria-hidden="true">🔌</span></div>
+   <div class="deviceState off" id="deviceState">● 尚未连接 Arduino UNO</div>
+   <p>使用支持数据传输的 USB 线连接开发板，然后点击连接设备，正在读取心率数据…</p>
+  </div>
+  <div class="card mini green">
+   <div class="minihead green">📖 健康小知识 <span class="smallheart" aria-hidden="true">💗</span></div>
+   <p>心脏是我们身体的“小马达”，每天跳动，让我们充满活力哦！</p>
+  </div>
+  <div class="card mini purple">
+   <div class="minihead purple">⭐ 我的记录 <button class="linkbtn" id="goRecords">查看全部记录 ›</button></div>
+   <div class="recordLine">💗 最新一次：<b id="latestBpm">81</b> BPM</div>
+   <div class="recordLine">🕐 测量时间：<b id="latestTime">2026/12/10 22:12:49</b></div>
+  </div>
+ </section>
+
+ <section class="card records" id="records"><div class="rowbetween"><h2>📒 我的心跳记录</h2><button class="smallbtn" id="clear">清空记录</button></div><table><thead><tr><th>测量时间</th><th>心率</th><th>单位</th></tr></thead><tbody id="tbody"><tr><td>2026/12/10 22:12:49</td><td><b style="color:#ed6b8c">81</b></td><td>次/分钟</td></tr><tr><td>2026/12/10 22:12:43</td><td><b style="color:#ed6b8c">79</b></td><td>次/分钟</td></tr></tbody></table></section>
+
+ <section class="card debug"><div class="rowbetween"><h2>🛠 设备调试小窗口</h2><span class="live wait" id="serialState">串口未连接</span></div>
+  <p>这里会显示 Arduino 实际发来的文字。若连接成功但 BPM 不更新，请看这里的数据格式，再按下方说明调整 Arduino 程序或告诉我数据内容。</p>
+  <div class="settings"><label for="baud">串口波特率</label><select id="baud"><option>9600</option><option>115200</option><option>57600</option><option>38400</option><option>19200</option><option>4800</option></select><label for="format">数据解析方式</label><select id="format"><option value="auto">自动识别（推荐）</option><option value="number">每行一个 BPM 数字</option><option value="bpm">BPM:数字 / BPM=数字</option><option value="csv">CSV：BPM,原始值</option></select><button class="smallbtn" id="demo">🧪 模拟数据</button><button class="smallbtn" id="clearConsole">清空接收窗口</button></div>
+  <div class="console" id="console">等待串口数据……</div>
+ </section>
+<section class="card work-gallery"><h2>作品展板与实物</h2><div><figure><a href="1.jpg" target="_blank" rel="noopener"><img src="1.jpg" alt="课程设计展板" loading="lazy"></a><figcaption>课程设计展板</figcaption></figure><figure><a href="2.jpg" target="_blank" rel="noopener"><img src="2.jpg" alt="产品外观效果图" loading="lazy"></a><figcaption>产品外观效果图</figcaption></figure><figure><a href="3.jpg" target="_blank" rel="noopener"><img src="3.jpg" alt="装置实物" loading="lazy"></a><figcaption>装置实物</figcaption></figure><figure><a href="4.jpg" target="_blank" rel="noopener"><img src="4.jpg" alt="硬件搭建过程" loading="lazy"></a><figcaption>硬件搭建过程</figcaption></figure></div></section>
+ <div class="foot">咚咚心跳乐园 · 让健康知识变成有趣的探索 ✨<br>本网页用于互动学习与数据记录，不用于医疗诊断；儿童测量应由家长或老师陪同。</div>
+</main>
+<div class="modalbg" id="modal"><div class="modal"><h3>🔌 连接 Arduino UNO</h3><p>1. 使用支持数据传输的 USB 线连接 UNO。<br>2. 关闭 Arduino IDE 的串口监视器和其他占用串口的软件。<br>3. 选择正确波特率后，点击「开始选择串口」。<br>4. 在浏览器弹窗中选择 Arduino 对应端口并授权。<br><br>建议使用最新版 Chrome 或 Edge，并通过 localhost 或 HTTPS 访问。网页默认波特率为 9600，请与 Arduino 程序保持一致。</p><div class="modalfoot"><button class="secondary" id="cancel">取消</button><button class="primary" id="choose">开始选择串口</button></div></div></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let port=null,reader=null,reading=false,lastBpm=null,raw=[],records=[];let demoTimer=null,lastDataAt=0,noDataTimer=null,waveBuf=[],waveTimer=null;
+try{records=JSON.parse(localStorage.getItem('dongdong_records_v2')||'[]')}catch(e){records=[]}
+const log=(s)=>{const el=$('console');el.textContent+=(el.textContent?'\n':'')+s;el.scrollTop=el.scrollHeight; if(el.textContent.length>9000)el.textContent=el.textContent.slice(-6000)};
+function status(t,c='#efbd65'){$('status').textContent=t;$('statusDot').style.background=c}
+function clearBpm(){lastBpm=null;$('bpm').textContent='--';status('等待手指放在传感器上','#eeb85a');$('mascotText').textContent='咚咚正在等你';$('heart').classList.add('paused');const w=$('waveStatus');w.textContent='等待心率';w.classList.add('wait');$('save').disabled=true}
+function bpm(v){let n=Number(v);if(!Number.isFinite(n)||n<25||n>240){clearBpm();return false}lastBpm=Math.round(n);$('bpm').textContent=lastBpm;status('正在接收心率数据','#65c9a6');$('mascotText').textContent='咚咚正在认真跳动！';$('heart').classList.remove('paused');$('heart').style.animationDuration=Math.max(.38,Math.min(1.5,60/lastBpm))+'s';$('hint').textContent='💗 已收到心率数据！保持手指稳定，等待数值平稳。';const w=$('waveStatus');w.textContent='随心跳跳动';w.classList.remove('wait');$('save').disabled=false;return true}
+function addRaw(v){v=Number(v);if(!Number.isFinite(v))return;raw.push(v);if(raw.length>700)raw.shift()}
+function parse(s){let line=s.trim();if(!line)return;let mode=$('format').value,m;
+ if(mode==='number'){let num=parseFloat(line.replace(/[^0-9.\-]/g,""));if(num>=25&&num<=240){bpm(num)}return}
+ if(mode==='bpm'){m=line.match(/(?:BPM|HR|HEART_RATE|心跳|心率)\s*[:=,，]?\s*(\d{1,3}(?:\.\d+)?)/i);if(m)bpm(m[1]);return}
+ if(mode==='csv'){m=line.match(/^(\d{1,3}(?:\.\d+)?)\s*[,;\t ]\s*(-?\d+(?:\.\d+)?)$/);if(m){bpm(m[1]);addRaw(m[2])}return}
+ try{let j=JSON.parse(line);if(j&&typeof j==='object'){if(j.bpm!==undefined)bpm(j.bpm);if(j.raw!==undefined)addRaw(j.raw);if(j.pulse!==undefined)addRaw(j.pulse);return}}catch(e){}
+ m=line.match(/(?:BPM|HR|HEART_RATE|心跳|心率)\s*[:=,，]?\s*(\d{1,3}(?:\.\d+)?)/i);if(m){bpm(m[1]);return}
+ m=line.match(/(?:RAW|PULSE|ADC|原始|脉搏)\s*[:=,，]?\s*(-?\d+(?:\.\d+)?)/i);if(m){addRaw(m[1]);return}
+ m=line.match(/^(\d{1,3}(?:\.\d+)?)\s*[,;\t ]\s*(-?\d+(?:\.\d+)?)$/);if(m){bpm(m[1]);addRaw(m[2]);return}
+ {let num=parseFloat(line.replace(/[^0-9.\-]/g,""));if(num>=25&&num<=240){bpm(num)}else if(!isNaN(num)){clearBpm()}return}
+}
+async function connect(){if(!('serial'in navigator)){$('modal').classList.add('show');return}try{if(port){await disconnect();return}port=await navigator.serial.requestPort();await port.open({baudRate:Number($('baud').value)});$('connect').textContent='断开设备';const ds=$('deviceState');ds.textContent='● Arduino UNO 已连接';ds.classList.remove('off');$('serialState').textContent='串口已连接';status('设备已连接，等待心率','#eeb85a');$('hint').textContent='🖐️ 请把手指轻轻放在传感器上，等待心率数据传来。';log('串口已打开，波特率：'+$('baud').value);lastDataAt=Date.now();clearTimeout(noDataTimer);noDataTimer=setTimeout(()=>{if(reading&&Date.now()-lastDataAt>5000){clearBpm();status('已连接但没收到数据：检查监视器/波特率/板子代码','#d87988');log('⚠ 5 秒未收到串口数据')}},5000);readLoop()}catch(e){log('连接错误：'+e.message);if(e.name!=='NotFoundError')alert('连接失败：'+e.message+'。请确认端口未被其他程序占用，且波特率正确。');port=null}}
+async function readLoop(){reading=true;let stream=new TextDecoderStream();port.readable.pipeTo(stream.writable).catch(()=>{});reader=stream.readable.getReader();let buffer='';while(reading){let chunk;try{chunk=await reader.read()}catch(e){break}if(chunk.done)break;buffer+=chunk.value;lastDataAt=Date.now();clearTimeout(noDataTimer);noDataTimer=setTimeout(()=>{if(reading&&Date.now()-lastDataAt>5000){clearBpm();status('已连接但没收到数据：检查监视器/波特率/板子代码','#d87988');log('⚠ 5 秒未收到串口数据')}},5000);let lines=buffer.split(/\r?\n/);buffer=lines.pop()||'';for(let line of lines){if(line.trim()){log('← '+line);parse(line)}}}}
+async function disconnect(){reading=false;clearTimeout(noDataTimer);clearBpm();try{if(reader)await reader.cancel()}catch(e){}try{if(port)await port.close()}catch(e){}port=null;reader=null;$('connect').textContent='🔌 连接我的设备';const ds=$('deviceState');ds.textContent='● 尚未连接 Arduino UNO';ds.classList.add('off');$('serialState').textContent='串口未连接';status('等待连接设备');log('串口已断开')}
+function render(){let body=$('tbody');if(!records.length){body.innerHTML='<tr><td colspan="3" class="empty">还没有记录，完成第一次测量吧！</td></tr>';$('latestBpm').textContent='--';$('latestTime').textContent='还没有测量';return}body.innerHTML=records.slice().reverse().map(r=>'<tr><td>'+esc(r.time)+'</td><td><b style="color:#ed6b8c">'+r.bpm+'</b></td><td>次/分钟</td></tr>').join('');const last=records[records.length-1];$('latestBpm').textContent=last.bpm;$('latestTime').textContent=last.time}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('connect').onclick=connect;$('choose').onclick=()=>{$('modal').classList.remove('show');connect()};$('cancel').onclick=()=>$('modal').classList.remove('show');
+$('save').onclick=()=>{if(lastBpm===null)return;records.push({time:new Date().toLocaleString('zh-CN',{hour12:false}),bpm:lastBpm});localStorage.setItem('dongdong_records_v2',JSON.stringify(records));render();$('hint').textContent='🌟 保存成功！这次心跳已加入你的健康日记。'};
+$('clear').onclick=()=>{if(records.length&&confirm('确定清空所有心跳记录吗？')){records=[];localStorage.removeItem('dongdong_records_v2');render()}};
+$('clearConsole').onclick=()=>$('console').textContent='接收窗口已清空。';
+$('goRecords').onclick=()=>$('records').scrollIntoView({behavior:'smooth',block:'start'});
+$('demo').onclick=()=>{if(demoTimer){clearInterval(demoTimer);demoTimer=null;$('demo').textContent='🧪 模拟数据';return}$('demo').textContent='⏹ 停止模拟';demoTimer=setInterval(()=>{bpm(75+Math.round(Math.random()*25))},1000);};
+// 根据当前心率生成脉搏波形：快慢由 BPM 决定，强弱（振幅）随心率变大
+function pulseWave(ph){const g=(c,w)=>Math.exp(-((ph-c)*(ph-c))/w);return g(0.16,0.0035)+0.35*g(0.42,0.008)}
+function tickWave(){let v;
+ if(lastBpm===null){const t=Date.now()/1000;v=Math.sin(t*1.6)*18}
+ else{const safe=Math.max(60,Math.min(120,lastBpm));const ph=(Date.now()/1000*safe/60)%1;const amp=Math.min(52,26+(safe-60)*0.35);v=(pulseWave(ph)-0.35)*amp}
+ waveBuf.push(v);if(waveBuf.length>120)waveBuf.shift();drawWave()}
+function drawWave(){const c=$('chart'),dpr=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;c.width=Math.max(1,w*dpr);c.height=Math.max(1,h*dpr);const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);x.strokeStyle='#e6f1f6';x.lineWidth=1;for(let a=0;a<w;a+=26){x.beginPath();x.moveTo(a,0);x.lineTo(a,h);x.stroke()}for(let a=0;a<h;a+=25){x.beginPath();x.moveTo(0,a);x.lineTo(w,a);x.stroke()}if(waveBuf.length<2){x.fillStyle='#a8bdc9';x.font='13px Microsoft YaHei';x.textAlign='center';x.fillText('等待心率数据…',w/2,h/2+5);return}const base=h/2;x.beginPath();waveBuf.forEach((v,i)=>{const px=i/(waveBuf.length-1)*w,py=base-v;i?x.lineTo(px,py):x.moveTo(px,py)});x.strokeStyle='#58b8df';x.lineWidth=3;x.lineJoin='round';x.lineCap='round';x.stroke()}
+function startWave(){if(waveTimer)return;waveTimer=setInterval(tickWave,90)}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.go).scrollIntoView({behavior:'smooth',block:'start'})});
+if('serial'in navigator)navigator.serial.addEventListener('disconnect',()=>{if(port)disconnect()});
+render();startWave();
+window.addEventListener('beforeunload',()=>{clearInterval(waveTimer);clearInterval(demoTimer);clearTimeout(noDataTimer)});
+})();
+</script></body></html>

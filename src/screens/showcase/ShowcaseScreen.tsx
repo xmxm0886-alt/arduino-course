@@ -8,6 +8,15 @@ import './showcase.css';
 const base = import.meta.env.BASE_URL;
 const works = [
   {
+    id: 'dongdong',
+    title: '咚咚心跳乐园',
+    cover: base + 'showcase/dongdong/2.jpg',
+    interaction: '模拟数据或 Arduino UNO 串口',
+    description: '儿童心跳互动作品。体验心率与脉搏波形展示，浏览设计展板、产品效果图和实物搭建照片。',
+    href: 'showcase/dongdong/index.html',
+    action: '体验心跳乐园',
+  },
+  {
     id: 'starship',
     title: '隔空飞船',
     cover: starshipCover,
