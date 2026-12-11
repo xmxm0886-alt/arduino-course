@@ -23,7 +23,7 @@ export function Header({ current, onNavigate }: { current: Screen; onNavigate?(s
         </div>
         <div className="brand__text">
           <h1>{t('app.name')}</h1>
-          <div className="brand__maintenance">网站持续维护，交流请联系郭xm老师</div>
+          <div className="brand__maintenance">平台持续维护中，交流请联系郭xm老师</div>
         </div>
       </div>
       <NavBar current={current} onNavigate={onNavigate} />
