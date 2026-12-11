@@ -47,6 +47,7 @@ const works = [
   },
   {
     id: 'heartbeat',
+    authors: '23级数媒4班武笑宇、23级数媒4班耿琪雯',
     title: '心率律动展板',
     cover: base + 'showcase/assets/hero.jpg',
     interaction: '互动模拟与实物演示',
