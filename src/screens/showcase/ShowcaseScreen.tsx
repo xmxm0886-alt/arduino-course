@@ -11,7 +11,7 @@ const works = [
     id: 'jianggu',
     authors: '24级数媒交互设计郭慧玲、24级数媒交互设计王瑜梓',
     title: '绛鼓传响',
-    cover: base + 'showcase/jianggu/poster.jpg',
+    cover: base + 'showcase/jianggu/cover.jpg',
     interaction: '网页敲击或 Arduino UNO 串口',
     description: '用鼓、锣、镲探索新绛六处风物，逐关收集古绛长卷。',
     href: 'showcase/jianggu/index.html',
