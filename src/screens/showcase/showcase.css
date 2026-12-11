@@ -39,8 +39,8 @@
   gap: 10px;
   padding: clamp(16px, 2vw, 24px);
 }
-.showcase-card h3 { margin: 0; font-size: clamp(21px, 2.2vw, 28px); line-height: 1.25; }
-.showcase-card p { margin: 0; color: var(--ink-2); line-height: 1.55; }
+.showcase-card h3 { margin: 0; font-size: 17px; line-height: 1.25; }
+.showcase-card p { margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.55; }
 .showcase-card .showcase-card__interaction {
   align-self: flex-start;
   margin-top: auto;
@@ -58,6 +58,7 @@
   border-radius: 10px;
   background: var(--accent-soft);
   color: #124733;
+  font-size: 14px;
   font-weight: 800;
 }
 .showcase-card:is(:hover, :focus-visible) .showcase-card__action {
@@ -65,5 +66,6 @@
   color: var(--primary-fg);
 }
 
+.showcase-card .showcase-card__author { font-size: 13px; line-height: 1.45; }
 @media (max-width: 960px) { .showcase-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .showcase-cards { grid-template-columns: minmax(0, 1fr); } }

@@ -9,6 +9,7 @@ const base = import.meta.env.BASE_URL;
 const works = [
   {
     id: 'music-dream',
+    authors: '24级数媒交互设计 史俐伟、24级数媒2班 白兆祥',
     title: '奇趣音乐乐园',
     cover: base + 'showcase/music-dream/1.jpg',
     interaction: '网页琴键或 Arduino USB 串口',
@@ -18,6 +19,7 @@ const works = [
   },
   {
     id: 'dongdong',
+    authors: '24数媒交互设计 杨泓景、24数媒交互设计 胡毅',
     title: '咚咚心跳乐园',
     cover: base + 'showcase/dongdong/2.jpg',
     interaction: '模拟数据或 Arduino UNO 串口',
@@ -67,6 +69,7 @@ export function ShowcaseScreen({ onNavigate }: { onNavigate(screen: Screen): voi
                   <img className="showcase-cover" src={work.cover} alt="" decoding="async" />
                   <div className="showcase-card__body">
                     <h3 id={`showcase-${work.id}`}>{work.title}</h3>
+                    <p className="showcase-card__author">作者 · {'authors' in work ? work.authors : '待补充'}</p>
                     <p>{work.description}</p>
                     <p className="showcase-card__interaction">{work.interaction}</p>
                     <span className="showcase-card__action">{work.action}<span aria-hidden="true">↗</span></span>
