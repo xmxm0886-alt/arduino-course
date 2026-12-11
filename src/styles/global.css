@@ -10,3 +10,12 @@ body {
 .app { position: fixed; inset: 0; }
 .workbench { position: absolute !important; inset: 0; touch-action: none; }
 .overlay { position: absolute; inset: 0; pointer-events: none; }
+
+html[data-theme="mint"] { color-scheme: only light; background-color: var(--paper); }
+.app { background-color: var(--paper); }
+@media (max-width: 760px) {
+  .app { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .app .header { background-color: #fff; }
+  .app .header .brand__text { min-width: 0; }
+  .app .header .brand__maintenance { overflow-wrap: anywhere; }
+}
