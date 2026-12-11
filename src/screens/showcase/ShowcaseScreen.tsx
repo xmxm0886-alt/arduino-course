@@ -69,7 +69,7 @@ export function ShowcaseScreen({ onNavigate }: { onNavigate(screen: Screen): voi
                   <img className="showcase-cover" src={work.cover} alt="" decoding="async" />
                   <div className="showcase-card__body">
                     <h3 id={`showcase-${work.id}`}>{work.title}</h3>
-                    <p className="showcase-card__author">作者 · {'authors' in work ? work.authors : '待补充'}</p>
+                    <p className="showcase-card__author">作者：{'authors' in work ? work.authors : '待补充'}</p>
                     <p>{work.description}</p>
                     <p className="showcase-card__interaction">{work.interaction}</p>
                     <span className="showcase-card__action">{work.action}<span aria-hidden="true">↗</span></span>

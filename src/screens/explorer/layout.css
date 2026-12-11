@@ -316,3 +316,6 @@ html.embed .mobile-lab-jumps { display: none; }
 @media (orientation: landscape) and (min-width: 901px) {
   .layout.lesson-layout { grid-template-areas: "header header" "side viewer"; }
 }
+
+.header .brand__text { min-width: 0; }
+.header .brand__maintenance { margin-top: 2px; font-size: 12px; line-height: 1.35; color: var(--ink-2); }

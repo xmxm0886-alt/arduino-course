@@ -1,5 +1,5 @@
 .showcase-content {
-  width: min(100%, 1320px);
+  width: min(100%, 1440px);
   margin: 0 auto;
   padding: clamp(8px, 3vw, 44px) clamp(4px, 2vw, 24px) 12px;
 }
@@ -28,7 +28,7 @@
 .showcase-cover {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   background: var(--primary-bg);
 }

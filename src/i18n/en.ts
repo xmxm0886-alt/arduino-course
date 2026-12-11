@@ -1,6 +1,6 @@
 // Every user-facing string lives here so the app can be translated later.
 export const en = {
-  'app.name': '开源硬件与创意编程 · 3D 实验台',
+  'app.name': 'Arduino 3D教学实验平台',
   'credits.boardLayout': '主板布局基于 Arduino UNO Rev3 设计文件（CC BY-SA 4.0）',
   'credits.avr8js': '芯片仿真：avr8js，版权 © 2019–2025 Uri Shaked（MIT 许可证，版权声明见 licenses/avr8js.txt）',
   'credits.source': '随附编译器的源代码（GPL）：github.com/ajeetjain94608/avr-toolchain-wasm',

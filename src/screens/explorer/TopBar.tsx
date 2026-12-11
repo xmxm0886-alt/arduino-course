@@ -21,7 +21,10 @@ export function Header({ current, onNavigate }: { current: Screen; onNavigate?(s
         <div className="brand__logo" aria-hidden>
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="5" y="7" width="14" height="11" rx="3" /><path d="M12 7V4M9 12h.01M15 12h.01M9.5 15.5h5" /></svg>
         </div>
-        <h1>{t('app.name')}</h1>
+        <div className="brand__text">
+          <h1>{t('app.name')}</h1>
+          <div className="brand__maintenance">网站持续维护，交流请联系郭xm老师</div>
+        </div>
       </div>
       <NavBar current={current} onNavigate={onNavigate} />
       {SHOW_FPS && <FpsChip />}
