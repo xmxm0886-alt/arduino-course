@@ -171,12 +171,12 @@ th{color:#91aab7;font-size:12px}
   </div>
   <div class="card mini purple">
    <div class="minihead purple">⭐ 我的记录 <button class="linkbtn" id="goRecords">查看全部记录 ›</button></div>
-   <div class="recordLine">💗 最新一次：<b id="latestBpm">81</b> BPM</div>
-   <div class="recordLine">🕐 测量时间：<b id="latestTime">2026/12/10 22:12:49</b></div>
+   <div class="recordLine">💗 最新一次：<b id="latestBpm">--</b> BPM</div>
+   <div class="recordLine">🕐 测量时间：<b id="latestTime">--</b></div>
   </div>
  </section>
 
- <section class="card records" id="records"><div class="rowbetween"><h2>📒 我的心跳记录</h2><button class="smallbtn" id="clear">清空记录</button></div><table><thead><tr><th>测量时间</th><th>心率</th><th>单位</th></tr></thead><tbody id="tbody"><tr><td>2026/12/10 22:12:49</td><td><b style="color:#ed6b8c">81</b></td><td>次/分钟</td></tr><tr><td>2026/12/10 22:12:43</td><td><b style="color:#ed6b8c">79</b></td><td>次/分钟</td></tr></tbody></table></section>
+ <section class="card records" id="records"><div class="rowbetween"><h2>📒 我的心跳记录</h2><button class="smallbtn" id="clear">清空记录</button></div><table><thead><tr><th>测量时间</th><th>心率</th><th>单位</th></tr></thead><tbody id="tbody"></tbody></table></section>
 
  <section class="card debug"><div class="rowbetween"><h2>🛠 设备调试小窗口</h2><span class="live wait" id="serialState">串口未连接</span></div>
   <p>这里会显示 Arduino 实际发来的文字。若连接成功但 BPM 不更新，请看这里的数据格式，再按下方说明调整 Arduino 程序或告诉我数据内容。</p>
