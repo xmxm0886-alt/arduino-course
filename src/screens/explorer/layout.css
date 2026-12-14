@@ -319,3 +319,43 @@ html.embed .mobile-lab-jumps { display: none; }
 
 .header .brand__text { min-width: 0; }
 .header .brand__maintenance { margin-top: 2px; font-size: 12px; line-height: 1.35; color: var(--ink-2); }
+
+/* Keep the five primary destinations within reach on phones. */
+@media (max-width: 760px) and (orientation: portrait),
+       (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
+  html:not(.embed) .app:has(> .header .navbar) {
+    --phone-nav-height: calc(60px + env(safe-area-inset-bottom, 0px));
+    bottom: var(--phone-nav-height);
+    height: auto;
+    min-height: 0;
+  }
+
+  html:not(.embed) .header .navbar {
+    position: fixed;
+    z-index: 5;
+    inset: auto 0 0;
+    box-sizing: border-box;
+    height: var(--phone-nav-height);
+    gap: 3px;
+    padding: 5px max(8px, env(safe-area-inset-right, 0px))
+      calc(5px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
+    border-top: 1px solid var(--line);
+    background: var(--card);
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+  }
+
+  html:not(.embed) .header .navbar button {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding-inline: 2px;
+    border-radius: 10px;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 11px;
+  }
+
+  html:not(.embed) .app:has(> .header .navbar) .toast {
+    bottom: calc(12px + var(--phone-nav-height));
+  }
+}
