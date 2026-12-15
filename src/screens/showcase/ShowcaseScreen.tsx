@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Screen } from '../explorer/NavBar';
 import { Header } from '../explorer/TopBar';
 import starshipCover from './covers/starship.webp';
@@ -75,12 +75,33 @@ export function ShowcaseScreen({ onNavigate }: { onNavigate(screen: Screen): voi
   const exampleMode = new URLSearchParams(window.location.search).get('feedback') === 'example';
   const [counts, setCounts] = useState<Record<string, Summary>>({});
   const [countError, setCountError] = useState('');
-  const refreshCounts = async () => {
-    setCountError('');
-    try { setCounts(await feedback.counts()); }
-    catch { setCountError('互动数据暂时无法加载。'); }
+  const countVersion = useRef(0);
+  const refreshCounts = useCallback(async () => {
+    const version = ++countVersion.current;
+    try {
+      const next = await feedback.counts();
+      if (version !== countVersion.current) return;
+      setCounts(next);
+      setCountError('');
+    } catch {
+      if (version === countVersion.current) setCountError('互动数据暂时无法加载。');
+    }
+  }, []);
+  const updateCount = (id: string, value: Summary) => {
+    countVersion.current++;
+    setCounts((previous) => ({ ...previous, [id]: value }));
   };
-  useEffect(() => { if (!exampleMode) void refreshCounts(); }, [exampleMode]);
+  useEffect(() => {
+    if (exampleMode) return;
+    void refreshCounts();
+    const refreshWhenVisible = () => { if (!document.hidden) void refreshCounts(); };
+    window.addEventListener('focus', refreshWhenVisible);
+    const timer = window.setInterval(refreshWhenVisible, 30000);
+    return () => {
+      window.removeEventListener('focus', refreshWhenVisible);
+      window.clearInterval(timer);
+    };
+  }, [exampleMode, refreshCounts]);
 
   return (
     <main className="app page">
@@ -100,19 +121,20 @@ export function ShowcaseScreen({ onNavigate }: { onNavigate(screen: Screen): voi
             {works.map(work => (
               <li key={work.id}>
                 <article className="showcase-card">
-                  <a className="showcase-card__work" href={base + work.href} target="_blank" rel="noopener" aria-labelledby={`showcase-${work.id}`}>
+                  <a className="showcase-card__cover-link" href={base + work.href} target="_blank" rel="noopener" aria-labelledby={`showcase-${work.id}`}>
                     <img className="showcase-cover" src={work.cover} alt="" decoding="async" />
-                    <div className="showcase-card__body">
-                      <h3 id={`showcase-${work.id}`}>{work.title}</h3>
-                      <p className="showcase-card__author">作者：{'authors' in work ? work.authors : '待补充'}</p>
-                      <p>{work.description}</p>
-                      <p className="showcase-card__interaction">{work.interaction}</p>
-                      <span className="showcase-card__action">{work.action}<span aria-hidden="true">↗</span></span>
-                    </div>
                   </a>
-                  <WorkFeedback work={work} summary={counts[work.id]}
-                    example={exampleMode ? feedbackExample(work.id) : undefined}
-                    onChange={(value) => setCounts((previous) => ({ ...previous, [work.id]: value }))} />
+                  <div className="showcase-card__body">
+                    <h3 id={`showcase-${work.id}`}>{work.title}</h3>
+                    <WorkFeedback work={work} summary={counts[work.id]} example={feedbackExample(work.id)} exampleOnly={exampleMode}
+                      onChange={(value) => updateCount(work.id, value)} />
+                    <p className="showcase-card__author">作者：{'authors' in work ? work.authors : '待补充'}</p>
+                    <p>{work.description}</p>
+                    <p className="showcase-card__interaction">{work.interaction}</p>
+                    <a className="showcase-card__action" href={base + work.href} target="_blank" rel="noopener">
+                      {work.action}<span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
                 </article>
               </li>
             ))}
