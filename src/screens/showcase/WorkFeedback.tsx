@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { CATEGORIES, feedback, type Category, type Comment, type Summary } from './feedbackApi';
 
 const errorMessage = (error: unknown) => error instanceof Error ? error.message : '操作暂时无法完成。';
+type FeedbackExample = { likes: number; comments: Comment[] };
 const commentDate = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium', timeStyle: 'short' });
 
 function Icon({ name }: { name: 'like' | 'comment' }) {
@@ -13,9 +14,10 @@ function Icon({ name }: { name: 'like' | 'comment' }) {
   );
 }
 
-export function WorkFeedback({ work, summary, onChange }: {
+export function WorkFeedback({ work, summary, example, onChange }: {
   work: { id: string; title: string };
   summary?: Summary;
+  example?: FeedbackExample;
   onChange(value: Summary): void;
 }) {
   const [open, setOpen] = useState(false);
@@ -33,21 +35,22 @@ export function WorkFeedback({ work, summary, onChange }: {
     <div className="work-feedback">
       <div className="work-feedback__actions" role="group" aria-label={`${work.title}互动`}>
         <button type="button" className="work-feedback__button work-feedback__like" aria-pressed={summary?.liked ?? false}
-          disabled={saving || !summary} onClick={() => void toggleLike()}>
-          <Icon name="like" /> <span>点赞</span> <b>{summary?.likes ?? '—'}</b>
+          disabled={!!example || saving || !summary} onClick={() => void toggleLike()}>
+          <Icon name="like" /> <span>{example ? '示例赞' : '点赞'}</span> <b>{example?.likes ?? summary?.likes ?? '—'}</b>
         </button>
         <button type="button" className="work-feedback__button" aria-haspopup="dialog" onClick={() => setOpen(true)}>
-          <Icon name="comment" /> <span>评论</span> <b>{summary?.comments ?? '—'}</b>
+          <Icon name="comment" /> <span>{example ? '示例评论' : '评论'}</span> <b>{example?.comments.length ?? summary?.comments ?? '—'}</b>
         </button>
       </div>
       {error && <p className="work-feedback__error" role="alert">{error}</p>}
-      {open && <FeedbackDialog work={work} onClose={() => setOpen(false)} onChange={onChange} />}
+      {open && <FeedbackDialog work={work} examples={example?.comments} onClose={() => setOpen(false)} onChange={onChange} />}
     </div>
   );
 }
 
-function FeedbackDialog({ work, onClose, onChange }: {
+function FeedbackDialog({ work, examples, onClose, onChange }: {
   work: { id: string; title: string };
+  examples?: Comment[];
   onClose(): void;
   onChange(value: Summary): void;
 }) {
@@ -55,9 +58,9 @@ function FeedbackDialog({ work, onClose, onChange }: {
   const textBox = useRef<HTMLTextAreaElement>(null);
   const attempt = useRef<{ key: string; draft: string } | null>(null);
   const initialRequest = useRef<AbortController | null>(null);
-  const [entries, setEntries] = useState<Comment[]>([]);
+  const [entries, setEntries] = useState<Comment[]>(examples ?? []);
   const [before, setBefore] = useState<number | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!examples);
   const [loadError, setLoadError] = useState('');
   const [formError, setFormError] = useState('');
   const [message, setMessage] = useState('');
@@ -83,11 +86,12 @@ function FeedbackDialog({ work, onClose, onChange }: {
   };
 
   useEffect(() => {
+    if (examples) return;
     const controller = new AbortController();
     initialRequest.current = controller;
     void loadPage(null, controller.signal);
     return () => controller.abort();
-  }, [work.id]); // The dialog is mounted for one work.
+  }, [work.id, examples]); // The dialog is mounted for one work.
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -139,11 +143,11 @@ function FeedbackDialog({ work, onClose, onChange }: {
         <header className="work-feedback-dialog__head">
           <div>
             <h2 id={`feedback-title-${work.id}`}>{work.title}</h2>
-            <p>作品评论</p>
+            <p>{examples ? '互评示例' : '作品评论'}</p>
           </div>
           <button type="button" className="work-feedback-dialog__close" aria-label="关闭评论" onClick={() => dialog.current?.close()}>×</button>
         </header>
-        <form className="work-feedback-form" onSubmit={(e) => void submit(e)}>
+        {!examples && <form className="work-feedback-form" onSubmit={(e) => void submit(e)}>
           <div className="work-feedback-form__fields">
             <label>评价角度
               <select value={category} onChange={(e) => setCategory(e.target.value as Category)} disabled={posting}>
@@ -165,7 +169,7 @@ function FeedbackDialog({ work, onClose, onChange }: {
           </div>
           {formError && <p role="alert" className="work-feedback__error">{formError}</p>}
           {message && <p role="status" className="work-feedback__message">{message}</p>}
-        </form>
+        </form>}
 
         <section className="work-feedback-comments" aria-label="评论列表" aria-busy={loading}>
           {loading && entries.length === 0 && <p role="status">正在加载评论…</p>}
@@ -177,12 +181,12 @@ function FeedbackDialog({ work, onClose, onChange }: {
                 <div className="work-feedback-comment__meta">
                   <strong>{entry.name}</strong>
                   <span className="work-feedback-comment__category">{CATEGORIES[entry.category]}</span>
-                  <time dateTime={new Date(entry.createdAt).toISOString()}>{commentDate.format(entry.createdAt)}</time>
+                  {!examples && <time dateTime={new Date(entry.createdAt).toISOString()}>{commentDate.format(entry.createdAt)}</time>}
                 </div>
                 {entry.parentId && <p className="work-feedback-comment__reply">回复 {entry.parentName ?? '已删除的评论'}</p>}
                 <p className="work-feedback-comment__body">{entry.body}</p>
                 <div className="work-feedback-comment__actions">
-                  {!entry.parentId && <button type="button" disabled={posting} onClick={() => startReply(entry)}>回复</button>}
+                  {!examples && !entry.parentId && <button type="button" disabled={posting} onClick={() => startReply(entry)}>回复</button>}
                   {entry.mine && <button type="button" disabled={deleting !== null} onClick={() => void remove(entry)}>{deleting === entry.id ? '删除中…' : '删除'}</button>}
                 </div>
               </li>

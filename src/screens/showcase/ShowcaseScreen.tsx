@@ -5,6 +5,7 @@ import starshipCover from './covers/starship.webp';
 import drumCover from './covers/drum.webp';
 import { feedback, type Summary } from './feedbackApi';
 import { WorkFeedback } from './WorkFeedback';
+import { feedbackExample } from './feedbackExamples';
 import '../pages.css';
 import './showcase.css';
 
@@ -71,6 +72,7 @@ const works = [
 ];
 
 export function ShowcaseScreen({ onNavigate }: { onNavigate(screen: Screen): void }) {
+  const exampleMode = new URLSearchParams(window.location.search).get('feedback') === 'example';
   const [counts, setCounts] = useState<Record<string, Summary>>({});
   const [countError, setCountError] = useState('');
   const refreshCounts = async () => {
@@ -78,13 +80,19 @@ export function ShowcaseScreen({ onNavigate }: { onNavigate(screen: Screen): voi
     try { setCounts(await feedback.counts()); }
     catch { setCountError('互动数据暂时无法加载。'); }
   };
-  useEffect(() => { void refreshCounts(); }, []);
+  useEffect(() => { if (!exampleMode) void refreshCounts(); }, [exampleMode]);
 
   return (
     <main className="app page">
       <Header current="showcase" onNavigate={onNavigate} />
       <section className="page__body showcase-page" aria-label="课程成果">
         <div className="showcase-content">
+          <div className="showcase-feedback-mode">
+            {exampleMode && <strong>互评演示 · 示例数据</strong>}
+            <a href={base + (exampleMode ? '#/showcase' : '?feedback=example#/showcase')}>
+              {exampleMode ? '返回课程成果' : '查看互评示例'}
+            </a>
+          </div>
           {countError && <p className="work-feedback__error" role="alert">
             {countError} <button type="button" onClick={() => void refreshCounts()}>重试</button>
           </p>}
@@ -103,6 +111,7 @@ export function ShowcaseScreen({ onNavigate }: { onNavigate(screen: Screen): voi
                     </div>
                   </a>
                   <WorkFeedback work={work} summary={counts[work.id]}
+                    example={exampleMode ? feedbackExample(work.id) : undefined}
                     onChange={(value) => setCounts((previous) => ({ ...previous, [work.id]: value }))} />
                 </article>
               </li>
