@@ -13,6 +13,8 @@ const SHOWN: Record<string, { label: StringKey; scale: number }> = {
   grams: { label: 'build.input.grams', scale: 1 },
   moisture: { label: 'build.input.moisture', scale: 1 },
   cm: { label: 'build.input.cm', scale: 1 },
+  soundLevel: { label: 'build.input.soundLevel', scale: 1 },
+  soundThreshold: { label: 'build.input.soundThreshold', scale: 1 },
 };
 const ohmsLabel = (v: number) => (v >= 1000 ? `${v / 1000} kΩ` : `${v} Ω`);
 const ROWS: Row[] = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'];

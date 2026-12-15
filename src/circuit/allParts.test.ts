@@ -126,6 +126,20 @@ describe('motors and modules on the bench', () => {
     expect(run({ parts: [hc], wires: [w('uno.3V3', 'hc1.VCC'), w('hc1.GND', 'uno.GND')] }).parts.hc1.powered).toBe(false);
   });
 
+  it('sound detector drives DO only when powered, using its configured threshold', () => {
+    const sound = part('sound1', 'sound', { x: 53, z: -48 });
+    const doWire = w('sound1.DO', 'uno.D3');
+    const powered: CircuitSpec = { parts: [sound], wires: [w('uno.5V', 'sound1.VCC'), w('sound1.GND', 'uno.GND'), doWire] };
+    const read = (soundLevel: number, soundThreshold = 50, spec = powered) =>
+      run(spec, pins(), { sound1: { soundLevel, soundThreshold } });
+    expect(read(49).pinVolts[3]).toBeCloseTo(0);
+    expect(read(50).pinVolts[3]).toBeCloseTo(5);
+    expect(read(50, 60).pinVolts[3]).toBeCloseTo(0);
+    const unpowered = read(100, 50, { ...powered, wires: [doWire] });
+    expect(unpowered.parts.sound1.powered).toBe(false);
+    expect(unpowered.pinVolts[3]).toBeCloseTo(0);
+  });
+
   it('soil sensor: about 520 when dry and 260 in water', () => {
     const soil = part('s1', 'soil', { x: 120, z: 60 });
     const spec: CircuitSpec = { parts: [soil], wires: [w('uno.5V', 's1.VCC'), w('s1.GND', 'uno.GND'), w('s1.AOUT', 'uno.A0')] };

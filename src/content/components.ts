@@ -175,6 +175,22 @@ const ORIGINAL_COMPONENTS: Record<ComponentId, ComponentInfo> = {
     specs: [{ label: '范围', value: '2 cm – 4 m' }, { label: '频率', value: '40 kHz' }],
     example: 'void setup() {\n  pinMode(9, OUTPUT);\n  pinMode(10, INPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  digitalWrite(9, HIGH); delayMicroseconds(10); digitalWrite(9, LOW);\n  Serial.println(pulseIn(10, HIGH) / 58);\n  delay(200);\n}\n',
   },
+  sound: {
+    name: '声音传感器', category: 'sensor',
+    overview: '三针数字声音检测模块。麦克风把声音变成电信号，比较电路判断信号是否达到设定阈值，并通过 DO 引脚输出高、低电平。',
+    points: [
+      '蓝色电位器用于调节触发阈值。阈值越低，越容易被较轻的声音触发。',
+      '仿真中可调节「模拟声强」和「触发阈值」。声强达到阈值时，DO 输出 HIGH，低于阈值时回到 LOW。百分比为仿真刻度。',
+      '接实物时先观察安静和拍手时的电平，再调整电位器。不同模块的有效电平可能不同。',
+    ],
+    pins: [
+      { pin: 'VCC', does: '电源，按本实验接线图接 UNO 5 V。' },
+      { pin: 'GND', does: '地线，与 UNO 共地。' },
+      { pin: 'DO（OUT）', does: '数字输出，声控灯实验接 UNO D3，用 digitalRead(3) 读取。' },
+    ],
+    specs: [{ label: '课程接线电压', value: '5 V' }, { label: '信号', value: '数字输出（HIGH / LOW）' }, { label: '灵敏度', value: '阈值可调' }],
+    example: 'void setup() {\n  pinMode(3, INPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  Serial.println(digitalRead(3));\n  delay(100);\n}\n',
+  },
   soil: {
     name: '土壤湿度传感器', category: 'sensor',
     overview: '可检测土壤湿度变化，实际读数需要根据传感器和环境进行校准。',
@@ -186,7 +202,7 @@ const ORIGINAL_COMPONENTS: Record<ComponentId, ComponentInfo> = {
 };
 
 // 面向课堂的中文说明；程序关键字和引脚代号保持原样。
-const CHINESE_DETAILS: Record<ComponentId, { points: string[]; pins: { pin: string; does: string }[] }> = {
+const CHINESE_DETAILS: Partial<Record<ComponentId, Pick<ComponentInfo, 'points' | 'pins'>>> = {
   "uno": {
     "points": [
       "14 个数字引脚，其中带 ~ 的 6 个支持 PWM",

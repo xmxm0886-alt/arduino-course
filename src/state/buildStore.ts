@@ -12,7 +12,7 @@ import { COLUMNS } from '../three/breadboard/breadboardGeometry';
 export const FRESH_CODE = 'void setup() {\n\n}\n\nvoid loop() {\n\n}\n';
 const KEY = 'rq-build-v1';
 // A ready-made build (a project): what a project's own copy starts from, and what "Reset project" brings back.
-export type BuildStart = { parts: PartInstance[]; wires: Wire[]; inputs?: InputValues; code: string };
+export type BuildStart = { parts: PartInstance[]; wires: Wire[]; inputs?: InputValues; code: string; revision?: number };
 const WIRE_COLORS = ['#F28C16', '#2563EB', '#10B981', '#E2483D', '#8B5CF6', '#2B2F38'];
 
 // counters: the highest number each part type has used, so an id is never given out twice (a new LED must never
@@ -415,6 +415,6 @@ export const useBuildStore = createBuildStore(deviceStorage);
 const projectStores = new Map<string, BuildStore>();
 export function projectStore(id: string, start: BuildStart): BuildStore {
   let s = projectStores.get(id);
-  if (!s) { s = createBuildStore(deviceStorage, `rq-project-${id}-v1`, start); projectStores.set(id, s); }
+  if (!s) { s = createBuildStore(deviceStorage, `rq-project-${id}-v${start.revision ?? 1}`, start); projectStores.set(id, s); }
   return s;
 }

@@ -2,7 +2,7 @@ import { anyCurrent } from '../../circuit/evaluate';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { PROJECT_INFO } from '../../content/en/projects';
 import { projectById } from '../../content/projects';
-import { SOUND_LIGHT } from '../../content/projects/soundLight';
+import { SOUND_LIGHT, SOUND_LIGHT_SENSOR_ID } from '../../content/projects/soundLight';
 import { buildProjectInfo } from '../../content/projectInfo';
 import { t, type StringKey } from '../../i18n/en';
 import { BuzzerSound } from '../../sim/buzzerSound';
@@ -78,7 +78,7 @@ export function ExplorerScreen({ onNavigate, projectId, onBackToCourses, onEditP
   const burns = store((s) => s.burns);
   const setBurns = store((s) => s.setBurns);
   const setInput = store((s) => s.setInput);
-  const setSoundSignal = useCallback((high: boolean) => setInput('button1', 'pressed', high ? 1 : 0), [setInput]);
+  const setSoundSignal = useCallback((high: boolean) => setInput(SOUND_LIGHT_SENSOR_ID, 'soundLevel', high ? 100 : 0), [setInput]);
   const hasSoundControls = generic?.id === SOUND_LIGHT.id && !isEmbed();
   const circuit = useMemo(() => ({ parts, wires }), [parts, wires]);
   const projectView = generic?.build.parts.some((p) => 'x' in p.at) ? 'bench' : 'circuit';

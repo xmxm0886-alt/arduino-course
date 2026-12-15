@@ -4,5 +4,5 @@ import type { PartType } from '../circuit/types';
 export const PART_CATEGORIES: { key: 'basic' | 'output' | 'sensor'; types: PartType[] }[] = [
   { key: 'basic', types: ['breadboard', 'led', 'resistor', 'button', 'pot', 'diode', 'npn'] },
   { key: 'output', types: ['rgb', 'buzzer', 'traffic', 'motor', 'servo', 'stepper', 'oled'] },
-  { key: 'sensor', types: ['ldr', 'tmp36', 'fsr', 'hcsr04', 'soil'] },
+  { key: 'sensor', types: ['ldr', 'tmp36', 'fsr', 'hcsr04', 'sound', 'soil'] },
 ];

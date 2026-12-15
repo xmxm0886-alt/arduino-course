@@ -1,6 +1,6 @@
 import { buildNets } from './nets';
 import {
-  boardOf, DEFAULT_BOARD, footprintOf, fsrOhms, isPlaced, ldrOhms, LED_VF, MOTOR_FULL_A, MOTOR_OHMS, PART_DEFS, paramsOf, POT_OHMS, RGB_VF, soilVolts,
+  boardOf, DEFAULT_BOARD, footprintOf, fsrOhms, isPlaced, ldrOhms, LED_VF, MOTOR_FULL_A, MOTOR_OHMS, PART_DEFS, paramsOf, POT_OHMS, RGB_VF, soilVolts, soundDetected,
   tmp36Volts, TRAFFIC_OHMS, TRAFFIC_VF,
 } from './parts';
 import { solve, type Element } from './solver';
@@ -39,6 +39,7 @@ const POWER: Partial<Record<PartType, { vcc: string; gnd: string; ohms: number; 
   hcsr04: { vcc: 'VCC', gnd: 'GND', ohms: 333, min: 4.5 },
   stepper: { vcc: '+', gnd: '-', ohms: 200, min: 4.5 },
   oled: { vcc: 'VCC', gnd: 'GND', ohms: 250, min: 3 },
+  sound: { vcc: 'VCC', gnd: 'GND', ohms: 1000, min: 4.5 },
   soil: { vcc: 'VCC', gnd: 'GND', ohms: 1000, min: 3.0 }, // runs from 3.3 V too (the pin's supply droops to ~3.298 V under load)
 };
 const REVERSED_V = 2.5; // how far below its ground a module's supply pin may be before it burns
@@ -135,6 +136,9 @@ export function evaluate(spec: CircuitSpec, pins: PinDrive[], inputs: InputValue
         case 'motor': R(`m:${p.id}`, pin('+'), pin('-'), MOTOR_OHMS); break;
         case 'tmp36': if (powered.has(p.id)) add(`src:${p.id}`, { kind: 'V', node: pin('OUT'), volts: tmp36Volts(input(p.id, 'celsius', 22)), ohms: 50 }); break;
         case 'soil': if (powered.has(p.id)) add(`src:${p.id}`, { kind: 'V', node: pin('AOUT'), volts: soilVolts(input(p.id, 'moisture', 50)), ohms: 1000 }); break;
+        case 'sound':
+          if (powered.has(p.id)) R(`src:${p.id}`, pin('DO'), pin(soundDetected(inputs[p.id]) ? 'VCC' : 'GND'), 220);
+          break;
         case 'stepper': for (const i of ['IN1', 'IN2', 'IN3', 'IN4']) R(`in:${p.id}`, pin(i), pin('-'), 5000); break;
         default: break; // servo, HC-SR04, OLED: their signals are handled by the simulator, cycle by cycle
       }

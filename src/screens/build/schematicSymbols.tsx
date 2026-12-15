@@ -82,7 +82,7 @@ export function designators(parts: PartInstance[]): Map<string, string> {
   for (const p of parts) { const pre = PREFIX[p.type] ?? 'U'; const k = (n.get(pre) ?? 0) + 1; n.set(pre, k); out.set(p.id, `${pre}${k}`); }
   return out;
 }
-const VALUE: Partial<Record<PartType, string>> = { pot: '10kΩ', diode: '1N4007', npn: 'TIP120', rgb: 'RGB', buzzer: 'Buzzer', ldr: 'LDR', tmp36: 'TMP36', fsr: 'FSR', traffic: 'Traffic light', motor: 'DC motor', servo: 'SG90 servo', stepper: '28BYJ-48', oled: 'SSD1306 OLED', hcsr04: 'HC-SR04', soil: 'Soil sensor', button: 'Push button' };
+const VALUE: Partial<Record<PartType, string>> = { pot: '10kΩ', diode: '1N4007', npn: 'TIP120', rgb: 'RGB', buzzer: 'Buzzer', ldr: 'LDR', tmp36: 'TMP36', fsr: 'FSR', traffic: 'Traffic light', motor: 'DC motor', servo: 'SG90 servo', stepper: '28BYJ-48', oled: 'SSD1306 OLED', hcsr04: 'HC-SR04', soil: 'Soil sensor', sound: '声音传感器', button: 'Push button' };
 export function valueOf(p: PartInstance): string {
   const params = paramsOf(p.type, p.params);
   if (p.type === 'resistor') { const o = Number(params.ohms); return o >= 1000 ? `${o / 1000}kΩ` : `${o}Ω`; }

@@ -1,6 +1,7 @@
 import { COMPONENTS } from './components';
 import type { Icon, ProjectInfo, Rich } from './en/projects';
 import type { Project } from './projects';
+import { GND_SOCKETS } from '../circuit/board';
 import { pinLabel } from '../circuit/pointLabel';
 import type { PinRef } from '../circuit/types';
 
@@ -11,7 +12,7 @@ export function wireMeaning(from: PinRef, to: PinRef): string {
   const pins = [from, to].filter((r) => r.startsWith('uno.')).map((r) => r.slice(4));
   const bus = [from, to].find((r) => /\.(SDA|SCL)$/.test(r));
   if (bus) return bus.endsWith('SDA') ? 'I²C 数据线：在显示屏与开发板之间传输数据。' : 'I²C 时钟线：协调通信时序。';
-  if (pins.includes('GND')) return '接地线：为电流提供返回路径。';
+  if (pins.some((pin) => pin === 'GND' || GND_SOCKETS.includes(pin))) return '接地线：为电流提供返回路径。';
   if (pins.includes('5V')) return '电源线：由开发板提供 5 V。';
   if (pins.includes('3V3')) return '电源线：由开发板提供 3.3 V。';
   const analog = pins.find((p) => /^A[0-5]$/.test(p));

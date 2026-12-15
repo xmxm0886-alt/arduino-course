@@ -31,6 +31,8 @@ export const ldrOhms = (lux: number) => Math.min(1e6, 10_000 * (10 / Math.max(lu
 // FSR (402-like): open when not pressed; about 10 kΩ at 100 g, 1 kΩ at 1 kg.
 export const fsrOhms = (grams: number) => (grams <= 0.5 ? 1e7 : Math.min(1e7, 1e6 / grams));
 // TMP36: 0.5 V at 0 °C, +10 mV per °C.
+export const SOUND_THRESHOLD = 50;
+export const soundDetected = (inputs?: Record<string, number>) => (inputs?.soundLevel ?? 0) >= (inputs?.soundThreshold ?? SOUND_THRESHOLD);
 export const tmp36Volts = (celsius: number) => 0.5 + 0.01 * celsius;
 // Capacitive soil-moisture sensor: about 2.54 V in dry air (reading 520), 1.27 V in water (260).
 export const soilVolts = (percent: number) => 2.54 - 0.0127 * Math.min(100, Math.max(0, percent));
@@ -118,6 +120,15 @@ export const PART_DEFS: Record<PartType, PartDef> = {
   servo: { ...module({ w: 34, d: 20, h: 30, pins: header(['GND', 'V+', 'SIG'], 0, 6, 16) }), params: [], inputs: [] },
   // HC-SR04 ultrasonic distance sensor, eyes facing away from the UNO and its pin header on the back; `cm` is how far the obstacle is
   hcsr04: { ...module({ w: 46, d: 22, h: 16, pins: header(['VCC', 'TRIG', 'ECHO', 'GND'], 0, 12, -18.6) }), params: [], inputs: [{ key: 'cm', min: 2, max: 400, step: 1, unit: 'cm', default: 30 }] },
+  // Three-pin sound detector: the board compares the microphone signal with its adjustable threshold.
+  sound: {
+    ...module({ w: 17, d: 42, h: 11, pins: header(['VCC', 'GND', 'DO'], 0, 8, -15) }),
+    params: [],
+    inputs: [
+      { key: 'soundLevel', min: 0, max: 100, step: 0.5, unit: '%', default: 0 },
+      { key: 'soundThreshold', min: 1, max: 100, step: 0.5, unit: '%', default: SOUND_THRESHOLD },
+    ],
+  },
   // 28BYJ-48 stepper on its ULN2003 driver board: IN1–IN4, + and −
   stepper: { ...module({ w: 76, d: 40, h: 22, pins: { ...header(['IN1', 'IN2', 'IN3', 'IN4'], 14, 6, 16), '+': [26, 6, 10], '-': [26, 6, 7.46] } }), params: [{ key: 'load', options: ['wheel', 'none'], default: 'wheel' }], inputs: [] },
   // 0.96" SSD1306 OLED, 128 × 64, I²C: GND, VCC, SCL, SDA

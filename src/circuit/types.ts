@@ -12,7 +12,7 @@ export type PinRef = string;
 export type PartType =
   | 'led' | 'resistor' | 'button' | 'pot'                                         // basics
   | 'rgb' | 'buzzer' | 'ldr' | 'tmp36' | 'fsr' | 'diode' | 'npn' | 'traffic'      // on the breadboard
-  | 'motor' | 'servo' | 'hcsr04' | 'stepper' | 'oled' | 'soil'                   // modules on the bench
+  | 'motor' | 'servo' | 'hcsr04' | 'stepper' | 'oled' | 'soil' | 'sound'                   // modules on the bench
   | 'breadboard';                                                                  // a breadboard is a part too: holes are "<its id>.<hole>"
 export type BoardPlacement = { col: number; row: Row; board?: string };  // the breadboard hole of the part's first leg (on this breadboard: 'bb', the first, when not said)
 export type BenchPlacement = { x: number; z: number };   // a module's centre on the bench (world mm)

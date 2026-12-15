@@ -1,10 +1,12 @@
 import { wire, type Project } from './types';
 
+export const SOUND_LIGHT_SENSOR_ID = 'sound1';
+
 export const SOUND_LIGHT: Project = {
   id: 'lesson-sound-light',
   title: '声控灯实验',
   summary: '拍手一次开灯，再拍一次关灯，体验数字输入与状态切换。',
-  about: '声音传感器的数字输出接入 D3，Arduino 每检测到一次新的高电平，就切换 D2 上的 LED。3D 电路用按钮代替传感器的数字输出，「模拟拍手」和麦克风都可驱动这个输入。',
+  about: '声音传感器的数字输出接入 D3，Arduino 每检测到一次新的高电平，就切换 D2 上的 LED。点击「模拟拍手」或开启麦克风，声音传感器检测到声音后会改变 DO 电平。',
   learn: [
     '用 digitalRead() 读取声音传感器的数字输出。',
     '只在低电平变为高电平时切换灯光，并用 500 毫秒的间隔防止重复触发。',
@@ -16,16 +18,16 @@ export const SOUND_LIGHT: Project = {
     '也可以点击「开启麦克风」，授权后在安静环境中拍手。观察灯光和串口中的 LED ON / LED OFF。',
   ],
   build: {
+    revision: 2,
     parts: [
-      { id: 'button1', type: 'button', params: {}, at: { col: 10, row: 'e' } },
-      { id: 'resistor1', type: 'resistor', params: { ohms: 10000 }, at: { col: 12, row: 'c' } },
+      { id: SOUND_LIGHT_SENSOR_ID, type: 'sound', params: {}, at: { x: 17, z: 60 } },
       { id: 'led1', type: 'led', params: { color: 'green' }, at: { col: 20, row: 'd' } },
-      { id: 'resistor2', type: 'resistor', params: { ohms: 220 }, at: { col: 21, row: 'b' } },
+      { id: 'resistor1', type: 'resistor', params: { ohms: 220 }, at: { col: 21, row: 'b' } },
     ],
     wires: [
-      wire('uno.5V', 'bb.10a', 'power'),
-      wire('uno.D3', 'bb.12a', 'data'),
-      wire('bb.16a', 'uno.GND', 'ground'),
+      wire('uno.5V', `${SOUND_LIGHT_SENSOR_ID}.VCC`, 'power'),
+      wire(`${SOUND_LIGHT_SENSOR_ID}.GND`, 'uno.GND_P1', 'ground'),
+      wire(`${SOUND_LIGHT_SENSOR_ID}.DO`, 'uno.D3', 'data'),
       wire('uno.D2', 'bb.20a'),
       wire('bb.25a', 'uno.GND', 'ground'),
     ],
