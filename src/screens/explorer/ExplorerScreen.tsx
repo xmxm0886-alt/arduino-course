@@ -1,7 +1,8 @@
 import { anyCurrent } from '../../circuit/evaluate';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { PROJECT_INFO } from '../../content/en/projects';
 import { projectById } from '../../content/projects';
+import { SOUND_LIGHT } from '../../content/projects/soundLight';
 import { buildProjectInfo } from '../../content/projectInfo';
 import { t, type StringKey } from '../../i18n/en';
 import { BuzzerSound } from '../../sim/buzzerSound';
@@ -25,6 +26,7 @@ import { HOTSPOTS, hotName, hotText } from '../../ui/callouts/hotspots';
 import { projectHotspots } from '../../ui/callouts/projectHotspots';
 import { BurnCard } from '../build/BurnCard';
 import { CodeCard } from './CodeCard';
+import { SoundLightControls } from './SoundLightControls';
 import type { Panel } from './ExpandButton';
 import { StatusPill, ViewerToolbar } from './Dock';
 import { EmbedBar } from './EmbedBar';
@@ -76,6 +78,8 @@ export function ExplorerScreen({ onNavigate, projectId, onBackToCourses, onEditP
   const burns = store((s) => s.burns);
   const setBurns = store((s) => s.setBurns);
   const setInput = store((s) => s.setInput);
+  const setSoundSignal = useCallback((high: boolean) => setInput('button1', 'pressed', high ? 1 : 0), [setInput]);
+  const hasSoundControls = generic?.id === SOUND_LIGHT.id && !isEmbed();
   const circuit = useMemo(() => ({ parts, wires }), [parts, wires]);
   const projectView = generic?.build.parts.some((p) => 'x' in p.at) ? 'bench' : 'circuit';
 
@@ -168,6 +172,7 @@ export function ExplorerScreen({ onNavigate, projectId, onBackToCourses, onEditP
           <PartTooltip />
         </div>
         <StatusPill pin13={!generic} />
+        {hasSoundControls && <SoundLightControls setSignal={setSoundSignal} />}
         <ViewerToolbar parts={generic ? parts : undefined} home={!generic} />
         {isEmbed() && <EmbedBar projectId={projectId} />}
         {generic && <BuzzerSound />}
@@ -186,7 +191,7 @@ export function ExplorerScreen({ onNavigate, projectId, onBackToCourses, onEditP
                 : <button type="button" onClick={() => setConfirmReset(true)}>{t('project.reset')}</button>)}
             </>
           )} />
-        <CodeCard panel={panel} onPanel={setPanel} />
+        <CodeCard panel={panel} onPanel={setPanel} showRun={!hasSoundControls} />
       </div>
     </main>
   );

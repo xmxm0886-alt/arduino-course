@@ -2,6 +2,7 @@ import { LED_LESSON } from './ledLesson';
 import { BASICS } from './basics';
 import { MORE } from './more';
 import { COURSE_EXTRAS } from './courseExtras';
+import { SOUND_LIGHT } from './soundLight';
 import type { Project } from './types';
 export type { Project } from './types';
 const zh: Record<string,[string,string,string]> = {
@@ -23,11 +24,11 @@ const zh: Record<string,[string,string,string]> = {
  parking:['超声波停车提醒','将距离检测与交通灯组合。','根据测得的距离区间切换提示灯。']};
 // 从基础输入输出逐步进入传感器和综合项目。
 const order = [
- 'board','course-heartbeat','blink','lesson-led-flow','lesson-led-blink','lesson-led-button','course-sos','course-breathe',
+ 'board','course-heartbeat','blink','lesson-led-flow','lesson-led-blink','lesson-led-button','lesson-sound-light','course-sos','course-breathe',
  'button','course-button-toggle','course-counter','knob','course-knob-speed','course-five-bright',
  'rgb','course-rgb-moods','tune','course-music','piano','night-light','course-light-alarm',
  'distance','course-distance-zones','servo','course-servo-positions','motor','course-fan-levels',
  'thermostat','course-temp-alarm','parking','course-parking','wheel','plant','strength'
 ];
-export const PROJECTS: Project[] = [...BASICS, ...MORE, ...COURSE_EXTRAS, ...LED_LESSON].sort((a,b) => order.indexOf(a.id) - order.indexOf(b.id)).map(p => { const t=zh[p.id]; return t ? {...p,title:t[0],summary:t[1],about:t[2]} : p; });
+export const PROJECTS: Project[] = [...BASICS, ...MORE, ...COURSE_EXTRAS, ...LED_LESSON, SOUND_LIGHT].sort((a,b) => order.indexOf(a.id) - order.indexOf(b.id)).map(p => { const t=zh[p.id]; return t ? {...p,title:t[0],summary:t[1],about:t[2]} : p; });
 export const projectById = (id: string) => PROJECTS.find((p) => p.id === id);

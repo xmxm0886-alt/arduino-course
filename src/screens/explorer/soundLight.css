@@ -1,0 +1,42 @@
+.sound-light-controls {
+  position: absolute;
+  z-index: 2;
+  top: 54px;
+  left: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  max-width: calc(100% - 20px);
+}
+.sound-light-controls .run-btn,
+.sound-light-controls__input {
+  min-height: 44px;
+  padding-inline: 9px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.sound-light-controls__input {
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-family: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.sound-light-controls__input:disabled { opacity: .6; cursor: default; }
+.sound-light-controls__message {
+  flex-basis: 100%;
+  width: max-content;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 12px;
+}
+.sound-light-controls__message:empty { display: none; }
+
+@media (max-width: 370px) {
+  .sound-light-controls { top: auto; bottom: 70px; }
+}
