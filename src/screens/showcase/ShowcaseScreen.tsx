@@ -1,7 +1,10 @@
+import { useEffect, useState } from 'react';
 import type { Screen } from '../explorer/NavBar';
 import { Header } from '../explorer/TopBar';
 import starshipCover from './covers/starship.webp';
 import drumCover from './covers/drum.webp';
+import { feedback, type Summary } from './feedbackApi';
+import { WorkFeedback } from './WorkFeedback';
 import '../pages.css';
 import './showcase.css';
 
@@ -68,24 +71,40 @@ const works = [
 ];
 
 export function ShowcaseScreen({ onNavigate }: { onNavigate(screen: Screen): void }) {
+  const [counts, setCounts] = useState<Record<string, Summary>>({});
+  const [countError, setCountError] = useState('');
+  const refreshCounts = async () => {
+    setCountError('');
+    try { setCounts(await feedback.counts()); }
+    catch { setCountError('互动数据暂时无法加载。'); }
+  };
+  useEffect(() => { void refreshCounts(); }, []);
+
   return (
     <main className="app page">
       <Header current="showcase" onNavigate={onNavigate} />
       <section className="page__body showcase-page" aria-label="课程成果">
         <div className="showcase-content">
+          {countError && <p className="work-feedback__error" role="alert">
+            {countError} <button type="button" onClick={() => void refreshCounts()}>重试</button>
+          </p>}
           <ul className="showcase-cards">
             {works.map(work => (
               <li key={work.id}>
-                <a className="showcase-card" href={base + work.href} target="_blank" rel="noopener" aria-labelledby={`showcase-${work.id}`}>
-                  <img className="showcase-cover" src={work.cover} alt="" decoding="async" />
-                  <div className="showcase-card__body">
-                    <h3 id={`showcase-${work.id}`}>{work.title}</h3>
-                    <p className="showcase-card__author">作者：{'authors' in work ? work.authors : '待补充'}</p>
-                    <p>{work.description}</p>
-                    <p className="showcase-card__interaction">{work.interaction}</p>
-                    <span className="showcase-card__action">{work.action}<span aria-hidden="true">↗</span></span>
-                  </div>
-                </a>
+                <article className="showcase-card">
+                  <a className="showcase-card__work" href={base + work.href} target="_blank" rel="noopener" aria-labelledby={`showcase-${work.id}`}>
+                    <img className="showcase-cover" src={work.cover} alt="" decoding="async" />
+                    <div className="showcase-card__body">
+                      <h3 id={`showcase-${work.id}`}>{work.title}</h3>
+                      <p className="showcase-card__author">作者：{'authors' in work ? work.authors : '待补充'}</p>
+                      <p>{work.description}</p>
+                      <p className="showcase-card__interaction">{work.interaction}</p>
+                      <span className="showcase-card__action">{work.action}<span aria-hidden="true">↗</span></span>
+                    </div>
+                  </a>
+                  <WorkFeedback work={work} summary={counts[work.id]}
+                    onChange={(value) => setCounts((previous) => ({ ...previous, [work.id]: value }))} />
+                </article>
               </li>
             ))}
           </ul>
