@@ -14,15 +14,13 @@ function Icon({ name }: { name: 'like' | 'comment' }) {
   );
 }
 
-export function WorkFeedback({ work, summary, example, exampleOnly = false, onChange }: {
+export function WorkFeedback({ work, summary, example, onChange }: {
   work: { id: string; title: string };
   summary?: Summary;
   example?: FeedbackExample;
-  exampleOnly?: boolean;
   onChange(value: Summary): void;
 }) {
-  const [open, setOpen] = useState<'comments' | 'example' | null>(null);
-  const preview = exampleOnly ? example : undefined;
+  const [open, setOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const toggleLike = async () => {
@@ -36,26 +34,23 @@ export function WorkFeedback({ work, summary, example, exampleOnly = false, onCh
   return (
     <div className="work-feedback">
       <div className="work-feedback__actions" role="group" aria-label={`${work.title}互动`}>
-        <button type="button" className="work-feedback__button work-feedback__like" aria-pressed={summary?.liked ?? false}
-          disabled={exampleOnly || saving || !summary} onClick={() => void toggleLike()}>
-          <Icon name="like" /> <span>{exampleOnly ? '示例赞' : '点赞'}</span> <b>{preview?.likes ?? summary?.likes ?? '—'}</b>
-        </button>
-        <button type="button" className="work-feedback__button" aria-haspopup="dialog" onClick={() => setOpen(exampleOnly ? 'example' : 'comments')}>
-          <Icon name="comment" /> <span>{exampleOnly ? '示例评论' : '评论'}</span> <b>{preview?.comments.length ?? summary?.comments ?? '—'}</b>
+        {example ? (
+          <span className="work-feedback__button work-feedback__example-likes">
+            <Icon name="like" /> <span>示例赞</span> <b>{example.likes}</b>
+          </span>
+        ) : (
+          <button type="button" className="work-feedback__button work-feedback__like" aria-pressed={summary?.liked ?? false}
+            disabled={saving || !summary} onClick={() => void toggleLike()}>
+            <Icon name="like" /> <span>点赞</span> <b>{summary?.likes ?? '—'}</b>
+          </button>
+        )}
+        <button type="button" className="work-feedback__button" aria-haspopup="dialog" onClick={() => setOpen(true)}>
+          <Icon name="comment" /> <span>{example ? '示例评论' : '评论'}</span> <b>{example?.comments.length ?? summary?.comments ?? '—'}</b>
         </button>
       </div>
       {error && <p className="work-feedback__error" role="alert">{error}</p>}
-      {!exampleOnly && example && (
-        <button type="button" className="work-feedback-example" aria-haspopup="dialog" onClick={() => setOpen('example')}>
-          <span className="work-feedback-example__meta">
-            <strong>互评示例</strong>
-            <span>{example.likes} 个示例赞 · {example.comments.length} 条示例评论</span>
-          </span>
-          <span className="work-feedback-example__excerpt">{example.comments[0]?.body}</span>
-        </button>
-      )}
-      {open && <FeedbackDialog work={work} examples={open === 'example' ? example?.comments : undefined}
-        onClose={() => setOpen(null)} onChange={onChange} />}
+      {example?.comments[0] && <p className="work-feedback__excerpt">{example.comments[0].body}</p>}
+      {open && <FeedbackDialog work={work} examples={example?.comments} onClose={() => setOpen(false)} onChange={onChange} />}
     </div>
   );
 }
@@ -186,7 +181,7 @@ function FeedbackDialog({ work, examples, onClose, onChange }: {
         <section className="work-feedback-comments" aria-label="评论列表" aria-busy={loading}>
           {loading && entries.length === 0 && <p role="status">正在加载评论…</p>}
           {loadError && <p className="work-feedback__error" role="alert">{loadError} <button type="button" onClick={() => void loadPage()}>重试</button></p>}
-          {!loading && !loadError && entries.length === 0 && <p>还没有评论。体验作品后，欢迎留下你的观察和建议。</p>}
+          {!loading && !loadError && entries.length === 0 && <p>{examples ? '暂无互评示例。' : '还没有评论。体验作品后，欢迎留下你的观察和建议。'}</p>}
           <ul>
             {entries.map((entry) => (
               <li key={entry.id} className="work-feedback-comment">

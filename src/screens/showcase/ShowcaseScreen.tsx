@@ -72,7 +72,13 @@ const works = [
 ];
 
 export function ShowcaseScreen({ onNavigate }: { onNavigate(screen: Screen): void }) {
-  const exampleMode = new URLSearchParams(window.location.search).get('feedback') === 'example';
+  const params = new URLSearchParams(window.location.search);
+  const exampleMode = params.get('feedback') !== 'live';
+  const feedbackHref = (mode: 'example' | 'live') => {
+    const next = new URLSearchParams(params);
+    next.set('feedback', mode);
+    return `${base}?${next}#/showcase`;
+  };
   const [counts, setCounts] = useState<Record<string, Summary>>({});
   const [countError, setCountError] = useState('');
   const countVersion = useRef(0);
@@ -108,12 +114,10 @@ export function ShowcaseScreen({ onNavigate }: { onNavigate(screen: Screen): voi
       <Header current="showcase" onNavigate={onNavigate} />
       <section className="page__body showcase-page" aria-label="课程成果">
         <div className="showcase-content">
-          <div className="showcase-feedback-mode">
-            {exampleMode && <strong>互评演示 · 示例数据</strong>}
-            <a href={base + (exampleMode ? '#/showcase' : '?feedback=example#/showcase')}>
-              {exampleMode ? '返回课程成果' : '查看互评示例'}
-            </a>
-          </div>
+          <nav className="showcase-feedback-mode" aria-label="作品评价视图">
+            <a href={feedbackHref('example')} aria-current={exampleMode ? 'page' : undefined}>互评演示</a>
+            <a href={feedbackHref('live')} aria-current={exampleMode ? undefined : 'page'}>实际互动</a>
+          </nav>
           {countError && <p className="work-feedback__error" role="alert">
             {countError} <button type="button" onClick={() => void refreshCounts()}>重试</button>
           </p>}
@@ -126,7 +130,7 @@ export function ShowcaseScreen({ onNavigate }: { onNavigate(screen: Screen): voi
                   </a>
                   <div className="showcase-card__body">
                     <h3 id={`showcase-${work.id}`}>{work.title}</h3>
-                    <WorkFeedback work={work} summary={counts[work.id]} example={feedbackExample(work.id)} exampleOnly={exampleMode}
+                    <WorkFeedback work={work} summary={counts[work.id]} example={exampleMode ? feedbackExample(work.id) ?? { likes: 0, comments: [] } : undefined}
                       onChange={(value) => updateCount(work.id, value)} />
                     <p className="showcase-card__author">作者：{'authors' in work ? work.authors : '待补充'}</p>
                     <p>{work.description}</p>
