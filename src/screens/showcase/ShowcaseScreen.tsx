@@ -17,9 +17,8 @@ const works = [
     title: '绛鼓传响',
     cover: base + 'showcase/jianggu/cover.jpg',
     interaction: '网页敲击或 Arduino UNO 串口',
-    description: '敲鼓、锣和镲，逐关探索新绛的六处风物。每完成一关，就为古绛长卷收集一段内容。',
+    description: '敲响鼓、锣和镲，逐关探索新绛的六处风物，收集古绛长卷。可以直接在网页试敲，也可连接 Arduino 实物操作。',
     href: 'showcase/jianggu/index.html',
-    action: '体验绛鼓传响',
   },
   {
     id: 'music-dream',
@@ -27,9 +26,8 @@ const works = [
     title: '奇趣音乐乐园',
     cover: base + 'showcase/music-dream/1.jpg',
     interaction: '网页琴键或 Arduino USB 串口',
-    description: '弹奏彩色琴键，试听并跟弹旋律。演奏后可以回放，也可查看课程展板和硬件实物。',
+    description: '使用彩色琴键试听旋律，再跟着发光的提示逐键演奏。页面可以回放演奏过程，也能查看课程展板和硬件实物。',
     href: 'showcase/music-dream/index.html',
-    action: '体验音乐乐园',
   },
   {
     id: 'dongdong',
@@ -37,27 +35,24 @@ const works = [
     title: '咚咚心跳乐园',
     cover: base + 'showcase/dongdong/2.jpg',
     interaction: '模拟数据或 Arduino UNO 串口',
-    description: '体验儿童心跳装置，观察心率与脉搏波形。页面也展示设计展板、效果图和搭建照片。',
+    description: '体验面向儿童的心跳互动装置，观察心率数值和脉搏波形。页面还可查看设计展板、产品效果图和实物搭建照片。',
     href: 'showcase/dongdong/index.html',
-    action: '体验心跳乐园',
   },
   {
     id: 'starship',
     title: '隔空飞船',
     cover: starshipCover,
     interaction: '触屏、键盘或 Arduino 串口',
-    description: '驾驶飞船穿过三个星域，躲避陨石。接入超声波传感器后，可以用手势控制方向。',
+    description: '驾驶飞船穿过三个星域，转向躲避前方陨石。可以用触屏或键盘操控，连接超声波传感器后还可以换成手势控制。',
     href: 'showcase/starship/index.html',
-    action: '开始飞行',
   },
   {
     id: 'drum',
     title: '一鼓千年',
     cover: drumCover,
     interaction: '点击鼓面或按空格键',
-    description: '敲击鼓面的不同位置，听绛州鼓乐的不同音色。鼓点响起时，古城地标随之点亮。',
+    description: '点击鼓心、鼓边等位置，聆听不同的绛州鼓乐音色。敲击时古城地标随鼓点亮起，按下空格键也可以体验。',
     href: 'showcase/drum.html',
-    action: '体验敲鼓',
   },
   {
     id: 'heartbeat',
@@ -65,9 +60,8 @@ const works = [
     title: '心率律动展板',
     cover: base + 'showcase/assets/hero.jpg',
     interaction: '互动模拟与实物演示',
-    description: '调节模拟心率，观察灯光和节奏的变化。页面还展示仿生心脏装置的设计稿与实物。',
+    description: '调节模拟心率，观察仿生心脏装置的灯光与节奏如何随之变化。结合设计稿和实物演示，可以看清装置各部分的作用。',
     href: 'showcase/heartbeat.html',
-    action: '查看互动展板',
   },
 ];
 
@@ -122,12 +116,10 @@ export function ShowcaseScreen({ onNavigate }: { onNavigate(screen: Screen): voi
                     <h3 id={`showcase-${work.id}`}>{work.title}</h3>
                     <p className="showcase-card__author">作者：{'authors' in work ? work.authors : '待补充'}</p>
                     <p className="showcase-card__description">{work.description}</p>
-                    <WorkFeedback work={work} summary={counts[work.id]} example={exampleMode ? feedbackExample(work.id) ?? { likes: 0, comments: [] } : undefined}
-                      onChange={(value) => updateCount(work.id, value)} />
                     <p className="showcase-card__interaction">{work.interaction}</p>
-                    <a className="showcase-card__action" href={base + work.href} target="_blank" rel="noopener">
-                      {work.action}<span aria-hidden="true">↗</span>
-                    </a>
+                    <WorkFeedback work={work} experienceHref={base + work.href} summary={counts[work.id]}
+                      example={exampleMode ? feedbackExample(work.id) ?? { likes: 0, comments: [] } : undefined}
+                      onChange={(value) => updateCount(work.id, value)} />
                   </div>
                 </article>
               </li>

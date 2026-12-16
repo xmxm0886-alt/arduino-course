@@ -14,8 +14,9 @@ function Icon({ name }: { name: 'like' | 'comment' }) {
   );
 }
 
-export function WorkFeedback({ work, summary, example, onChange }: {
+export function WorkFeedback({ work, experienceHref, summary, example, onChange }: {
   work: { id: string; title: string };
+  experienceHref: string;
   summary?: Summary;
   example?: FeedbackExample;
   onChange(value: Summary): void;
@@ -47,9 +48,10 @@ export function WorkFeedback({ work, summary, example, onChange }: {
         <button type="button" className="work-feedback__button" aria-haspopup="dialog" onClick={() => setOpen(true)}>
           <Icon name="comment" /> <span>评论</span> <b>{example?.comments.length ?? summary?.comments ?? '—'}</b>
         </button>
+        <a className="work-feedback__button work-feedback__experience" href={experienceHref}
+          target="_blank" rel="noopener" aria-label={`体验${work.title}`}>体验</a>
       </div>
       {error && <p className="work-feedback__error" role="alert">{error}</p>}
-      {example?.comments[0] && <p className="work-feedback__excerpt">{example.comments[0].body}</p>}
       {open && <FeedbackDialog work={work} examples={example?.comments} onClose={() => setOpen(false)} onChange={onChange} />}
     </div>
   );
