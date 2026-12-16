@@ -188,31 +188,6 @@
 .work-feedback-dialog :is(button, select, input, textarea):focus-visible,
 .work-feedback__button:focus-visible { outline: 2px solid #087957; outline-offset: 2px; }
 
-.showcase-feedback-mode {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-.showcase-feedback-mode a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 6px 16px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  color: var(--ink);
-  background: var(--card);
-  font-size: 14px;
-  font-weight: 750;
-  text-decoration: none;
-}
-.showcase-feedback-mode a[aria-current="page"] {
-  color: #086849;
-  background: var(--accent-soft);
-  border-color: #2c896d;
-}
-.showcase-feedback-mode a:focus-visible { outline: 2px solid #087957; outline-offset: 2px; }
 .work-feedback__example-likes { cursor: default; }
 .work-feedback__example-likes:hover { border-color: var(--line); }
 .work-feedback__excerpt {

@@ -72,13 +72,7 @@ const works = [
 ];
 
 export function ShowcaseScreen({ onNavigate }: { onNavigate(screen: Screen): void }) {
-  const params = new URLSearchParams(window.location.search);
-  const exampleMode = params.get('feedback') !== 'live';
-  const feedbackHref = (mode: 'example' | 'live') => {
-    const next = new URLSearchParams(params);
-    next.set('feedback', mode);
-    return `${base}?${next}#/showcase`;
-  };
+  const exampleMode = new URLSearchParams(window.location.search).get('feedback') !== 'live';
   const [counts, setCounts] = useState<Record<string, Summary>>({});
   const [countError, setCountError] = useState('');
   const countVersion = useRef(0);
@@ -114,10 +108,6 @@ export function ShowcaseScreen({ onNavigate }: { onNavigate(screen: Screen): voi
       <Header current="showcase" onNavigate={onNavigate} />
       <section className="page__body showcase-page" aria-label="课程成果">
         <div className="showcase-content">
-          <nav className="showcase-feedback-mode" aria-label="作品评价视图">
-            <a href={feedbackHref('example')} aria-current={exampleMode ? 'page' : undefined}>互评演示</a>
-            <a href={feedbackHref('live')} aria-current={exampleMode ? undefined : 'page'}>实际互动</a>
-          </nav>
           {countError && <p className="work-feedback__error" role="alert">
             {countError} <button type="button" onClick={() => void refreshCounts()}>重试</button>
           </p>}
