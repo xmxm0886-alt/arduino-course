@@ -36,7 +36,7 @@ export function WorkFeedback({ work, summary, example, onChange }: {
       <div className="work-feedback__actions" role="group" aria-label={`${work.title}互动`}>
         {example ? (
           <span className="work-feedback__button work-feedback__example-likes">
-            <Icon name="like" /> <span>示例赞</span> <b>{example.likes}</b>
+            <Icon name="like" /> <span>点赞</span> <b>{example.likes}</b>
           </span>
         ) : (
           <button type="button" className="work-feedback__button work-feedback__like" aria-pressed={summary?.liked ?? false}
@@ -45,7 +45,7 @@ export function WorkFeedback({ work, summary, example, onChange }: {
           </button>
         )}
         <button type="button" className="work-feedback__button" aria-haspopup="dialog" onClick={() => setOpen(true)}>
-          <Icon name="comment" /> <span>{example ? '示例评论' : '评论'}</span> <b>{example?.comments.length ?? summary?.comments ?? '—'}</b>
+          <Icon name="comment" /> <span>评论</span> <b>{example?.comments.length ?? summary?.comments ?? '—'}</b>
         </button>
       </div>
       {error && <p className="work-feedback__error" role="alert">{error}</p>}
