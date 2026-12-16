@@ -17,7 +17,7 @@ const works = [
     title: '绛鼓传响',
     cover: base + 'showcase/jianggu/cover.jpg',
     interaction: '网页敲击或 Arduino UNO 串口',
-    description: '用鼓、锣、镲探索新绛六处风物，逐关收集古绛长卷。',
+    description: '敲鼓、锣和镲，逐关探索新绛的六处风物。每完成一关，就为古绛长卷收集一段内容。',
     href: 'showcase/jianggu/index.html',
     action: '体验绛鼓传响',
   },
@@ -27,7 +27,7 @@ const works = [
     title: '奇趣音乐乐园',
     cover: base + 'showcase/music-dream/1.jpg',
     interaction: '网页琴键或 Arduino USB 串口',
-    description: '弹奏彩色琴键，体验旋律跟弹、试听和演奏回放，并查看课程展板与硬件实物。',
+    description: '弹奏彩色琴键，试听并跟弹旋律。演奏后可以回放，也可查看课程展板和硬件实物。',
     href: 'showcase/music-dream/index.html',
     action: '体验音乐乐园',
   },
@@ -37,7 +37,7 @@ const works = [
     title: '咚咚心跳乐园',
     cover: base + 'showcase/dongdong/2.jpg',
     interaction: '模拟数据或 Arduino UNO 串口',
-    description: '儿童心跳互动作品。体验心率与脉搏波形展示，浏览设计展板、产品效果图和实物搭建照片。',
+    description: '体验儿童心跳装置，观察心率与脉搏波形。页面也展示设计展板、效果图和搭建照片。',
     href: 'showcase/dongdong/index.html',
     action: '体验心跳乐园',
   },
@@ -46,7 +46,7 @@ const works = [
     title: '隔空飞船',
     cover: starshipCover,
     interaction: '触屏、键盘或 Arduino 串口',
-    description: '驾驶飞船穿过三个星域、躲避陨石。连接超声波传感器后，可用手势控制方向。',
+    description: '驾驶飞船穿过三个星域，躲避陨石。接入超声波传感器后，可以用手势控制方向。',
     href: 'showcase/starship/index.html',
     action: '开始飞行',
   },
@@ -55,7 +55,7 @@ const works = [
     title: '一鼓千年',
     cover: drumCover,
     interaction: '点击鼓面或按空格键',
-    description: '敲击鼓面的不同位置，听绛州鼓乐的不同音色，看古城地标随鼓点亮起。',
+    description: '敲击鼓面的不同位置，听绛州鼓乐的不同音色。鼓点响起时，古城地标随之点亮。',
     href: 'showcase/drum.html',
     action: '体验敲鼓',
   },
@@ -65,7 +65,7 @@ const works = [
     title: '心率律动展板',
     cover: base + 'showcase/assets/hero.jpg',
     interaction: '互动模拟与实物演示',
-    description: '观察模拟心率如何改变灯光和节奏，浏览仿生心脏装置的设计稿与实物演示。',
+    description: '调节模拟心率，观察灯光和节奏的变化。页面还展示仿生心脏装置的设计稿与实物。',
     href: 'showcase/heartbeat.html',
     action: '查看互动展板',
   },
@@ -120,10 +120,10 @@ export function ShowcaseScreen({ onNavigate }: { onNavigate(screen: Screen): voi
                   </a>
                   <div className="showcase-card__body">
                     <h3 id={`showcase-${work.id}`}>{work.title}</h3>
+                    <p className="showcase-card__author">作者：{'authors' in work ? work.authors : '待补充'}</p>
+                    <p className="showcase-card__description">{work.description}</p>
                     <WorkFeedback work={work} summary={counts[work.id]} example={exampleMode ? feedbackExample(work.id) ?? { likes: 0, comments: [] } : undefined}
                       onChange={(value) => updateCount(work.id, value)} />
-                    <p className="showcase-card__author">作者：{'authors' in work ? work.authors : '待补充'}</p>
-                    <p>{work.description}</p>
                     <p className="showcase-card__interaction">{work.interaction}</p>
                     <a className="showcase-card__action" href={base + work.href} target="_blank" rel="noopener">
                       {work.action}<span aria-hidden="true">↗</span>
