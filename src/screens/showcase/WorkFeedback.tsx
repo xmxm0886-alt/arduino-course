@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { CATEGORIES, feedback, type Category, type Comment, type Summary } from './feedbackApi';
+import { WorkMediaDialog, type WorkMedia } from './WorkMediaDialog';
 
 const errorMessage = (error: unknown) => error instanceof Error ? error.message : '操作暂时无法完成。';
 type FeedbackExample = { likes: number; comments: Comment[] };
@@ -14,14 +15,16 @@ function Icon({ name }: { name: 'like' | 'comment' }) {
   );
 }
 
-export function WorkFeedback({ work, experienceHref, summary, example, onChange }: {
+export function WorkFeedback({ work, experienceHref, media, summary, example, onChange }: {
   work: { id: string; title: string };
   experienceHref: string;
+  media: WorkMedia;
   summary?: Summary;
   example?: FeedbackExample;
   onChange(value: Summary): void;
 }) {
   const [open, setOpen] = useState(false);
+  const [mediaOpen, setMediaOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const toggleLike = async () => {
@@ -50,9 +53,12 @@ export function WorkFeedback({ work, experienceHref, summary, example, onChange 
         </button>
         <a className="work-feedback__button work-feedback__experience" href={experienceHref}
           target="_blank" rel="noopener" aria-label={`体验${work.title}`}>体验</a>
+        <button type="button" className="work-feedback__button" aria-haspopup="dialog"
+          onClick={() => setMediaOpen(true)}>演示视频</button>
       </div>
       {error && <p className="work-feedback__error" role="alert">{error}</p>}
       {open && <FeedbackDialog work={work} examples={example?.comments} onClose={() => setOpen(false)} onChange={onChange} />}
+      {mediaOpen && <WorkMediaDialog title={work.title} media={media} onClose={() => setMediaOpen(false)} />}
     </div>
   );
 }

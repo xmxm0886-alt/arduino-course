@@ -12,15 +12,6 @@ import './showcase.css';
 const base = import.meta.env.BASE_URL;
 const works = [
   {
-    id: 'jiangzhou-four-arts',
-    title: '绛州四艺，砚鼓面塑',
-    authors: '24级数字媒体艺术2班张育森、24级数字媒体艺术2班刘安涛',
-    cover: base + 'showcase/jiangzhou-four-arts/cover.jpg',
-    interaction: '网页模拟或 Arduino UNO 串口',
-    description: '把澄泥砚、木版年画、绛州鼓乐和新绛面塑做成四关互动。研墨、晒色、击节和赋彩后，叠加色层完成一幅绛州年画。',
-    href: 'showcase/jiangzhou-four-arts/index.html',
-  },
-  {
     id: 'jianggu',
     authors: '24级数媒交互设计郭慧玲、24级数媒交互设计王瑜梓',
     title: '绛鼓传响',
@@ -28,6 +19,7 @@ const works = [
     interaction: '网页敲击或 Arduino UNO 串口',
     description: '敲响鼓、锣和镲，逐关探索新绛的六处风物，收集古绛长卷。可以直接在网页试敲，也可连接 Arduino 实物操作。',
     href: 'showcase/jianggu/index.html',
+    media: { video: base + 'showcase/jianggu/demo.mp4', board: base + 'showcase/jianggu/poster.jpg' },
   },
   {
     id: 'music-dream',
@@ -37,6 +29,7 @@ const works = [
     interaction: '网页琴键或 Arduino USB 串口',
     description: '使用彩色琴键试听旋律，再跟着发光的提示逐键演奏。页面可以回放演奏过程，也能查看课程展板和硬件实物。',
     href: 'showcase/music-dream/index.html',
+    media: { video: base + 'showcase/music-dream/demo.mp4', board: base + 'showcase/music-dream/2.jpg', recording: true },
   },
   {
     id: 'dongdong',
@@ -46,6 +39,17 @@ const works = [
     interaction: '模拟数据或 Arduino UNO 串口',
     description: '体验面向儿童的心跳互动装置，观察心率数值和脉搏波形。页面还可查看设计展板、产品效果图和实物搭建照片。',
     href: 'showcase/dongdong/index.html',
+    media: { video: base + 'showcase/dongdong/demo.mp4', board: base + 'showcase/dongdong/1.jpg', recording: true },
+  },
+  {
+    id: 'xinjiang-lantern',
+    title: '灯映新绛',
+    authors: '24级数字媒体艺术2班范琳雁、24级数字媒体艺术2班郑斌倩',
+    cover: base + 'showcase/xinjiang-lantern/cover.jpg',
+    interaction: '摄像头手势、鼠标或触屏',
+    description: '用手势聚拢光粒子，点亮并转动新绛花灯。还可以切换灯会场景、猜灯谜，或为点亮的花灯写下一句心愿。',
+    href: 'showcase/xinjiang-lantern/index.html',
+    media: { video: base + 'showcase/xinjiang-lantern/demo.mp4', board: base + 'showcase/xinjiang-lantern/board.jpg' },
   },
   {
     id: 'starship',
@@ -54,6 +58,7 @@ const works = [
     interaction: '触屏、键盘或 Arduino 串口',
     description: '驾驶飞船穿过三个星域，转向躲避前方陨石。可以用触屏或键盘操控，连接超声波传感器后还可以换成手势控制。',
     href: 'showcase/starship/index.html',
+    media: { video: base + 'showcase/starship/demo.mp4', preview: starshipCover, recording: true },
   },
   {
     id: 'drum',
@@ -62,6 +67,7 @@ const works = [
     interaction: '点击鼓面或按空格键',
     description: '点击鼓心、鼓边等位置，聆听不同的绛州鼓乐音色。敲击时古城地标随鼓点亮起，按下空格键也可以体验。',
     href: 'showcase/drum.html',
+    media: { video: base + 'showcase/assets/drum-demo.mp4', preview: drumCover, recording: true },
   },
   {
     id: 'heartbeat',
@@ -71,6 +77,17 @@ const works = [
     interaction: '互动模拟与实物演示',
     description: '调节模拟心率，观察仿生心脏装置的灯光与节奏如何随之变化。结合设计稿和实物演示，可以看清装置各部分的作用。',
     href: 'showcase/heartbeat.html',
+    media: { video: base + 'showcase/assets/demo.mp4', board: base + 'showcase/assets/heartbeat-board.jpg' },
+  },
+  {
+    id: 'jiangzhou-four-arts',
+    title: '绛州四艺，砚鼓面塑',
+    authors: '24级数字媒体艺术2班张育森、24级数字媒体艺术2班刘安涛',
+    cover: base + 'showcase/jiangzhou-four-arts/cover.jpg',
+    interaction: '网页模拟或 Arduino UNO 串口',
+    description: '把澄泥砚、木版年画、绛州鼓乐和新绛面塑做成四关互动。研墨、晒色、击节和赋彩后，叠加色层完成一幅绛州年画。',
+    href: 'showcase/jiangzhou-four-arts/index.html',
+    media: { video: base + 'showcase/jiangzhou-four-arts/demo.mp4', board: base + 'showcase/jiangzhou-four-arts/board.jpg' },
   },
 ];
 
@@ -126,7 +143,7 @@ export function ShowcaseScreen({ onNavigate }: { onNavigate(screen: Screen): voi
                     <p className="showcase-card__author">作者：{'authors' in work ? work.authors : '待补充'}</p>
                     <p className="showcase-card__description">{work.description}</p>
                     <p className="showcase-card__interaction">{work.interaction}</p>
-                    <WorkFeedback work={work} experienceHref={base + work.href} summary={counts[work.id]}
+                    <WorkFeedback work={work} experienceHref={base + work.href} media={work.media} summary={counts[work.id]}
                       example={exampleMode ? feedbackExample(work.id) ?? { likes: 0, comments: [] } : undefined}
                       onChange={(value) => updateCount(work.id, value)} />
                   </div>
