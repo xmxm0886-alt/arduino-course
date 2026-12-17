@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>绛州四艺 · 砚鼓画塑 | 新绛非遗交互装置</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- ============ 开场影像 ============ -->
+<div class="cine" id="cine">
+  <video id="cineVideo" muted playsinline preload="auto" poster="assets/poster.jpg">
+    <source src="assets/intro.mp4" type="video/mp4">
+  </video>
+  <div class="cine-shade"></div>
+  <button class="cine-skip" id="cineSkip">跳过 <em>›</em></button>
+</div>
+
+<div id="app">
+
+  <!-- ============ 背景 ============ -->
+  <div class="bg-layer bg-paper"></div>
+  <div class="bg-layer bg-ink" aria-hidden="true">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <filter id="inkEdge" x="-40%" y="-40%" width="180%" height="180%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.007 0.011" numOctaves="4" seed="17" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="110" xChannelSelector="R" yChannelSelector="G"/>
+          <feGaussianBlur stdDeviation="16"/>
+        </filter>
+        <radialGradient id="inkCold" cx="50%" cy="50%">
+          <stop offset="0%" stop-color="#39404a" stop-opacity=".52"/>
+          <stop offset="55%" stop-color="#2a3038" stop-opacity=".26"/>
+          <stop offset="100%" stop-color="#2a3038" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="inkWarm" cx="50%" cy="50%">
+          <stop offset="0%" stop-color="#8a6a3c" stop-opacity=".36"/>
+          <stop offset="100%" stop-color="#8a6a3c" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g filter="url(#inkEdge)">
+        <ellipse cx="150" cy="120" rx="430" ry="200" fill="url(#inkCold)"/>
+        <ellipse cx="1480" cy="200" rx="380" ry="170" fill="url(#inkWarm)"/>
+        <ellipse cx="1330" cy="830" rx="460" ry="210" fill="url(#inkCold)"/>
+        <ellipse cx="300" cy="880" rx="420" ry="180" fill="url(#inkWarm)"/>
+      </g>
+    </svg>
+  </div>
+  <canvas class="bg-layer bg-dust" id="dust"></canvas>
+  <div class="bg-layer bg-wash"></div>
+  <div class="bg-layer bg-ornament"></div>
+  <div class="bg-layer bg-vignette"></div>
+
+  <!-- ============ 顶栏 ============ -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-seal">绛</div>
+      <div class="brand-text">
+        <h1>绛州四艺<span class="dot">·</span>砚鼓画塑</h1>
+        <p>新绛非物质文化遗产 · 数字转译交互装置</p>
+      </div>
+    </div>
+
+    <nav class="stepper" id="stepper">
+      <div class="step is-idle" data-step="1">
+        <span class="step-ico">砚</span>
+        <span class="step-meta"><b>澄泥研墨</b><i>第一艺</i></span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step is-idle" data-step="2">
+        <span class="step-ico">画</span>
+        <span class="step-meta"><b>木版晒色</b><i>第二艺</i></span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step is-idle" data-step="3">
+        <span class="step-ico">鼓</span>
+        <span class="step-meta"><b>鼓乐击节</b><i>第三艺</i></span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step is-idle" data-step="4">
+        <span class="step-ico">面</span>
+        <span class="step-meta"><b>面塑赋彩</b><i>第四艺</i></span>
+      </div>
+    </nav>
+
+    <div class="hud-right">
+      <div class="hw-chip" id="hwChip" title="Arduino 连接状态">
+        <i class="hw-dot"></i><span id="hwText">未连接</span>
+      </div>
+      <div class="score-chip">
+        <span>匠心</span><b id="scoreVal">0</b>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ 主舞台 ============ -->
+  <main class="stage">
+    <div class="frame">
+      <i class="fc tl"></i><i class="fc tr"></i><i class="fc bl"></i><i class="fc br"></i>
+      <div class="frame-inner" id="frameInner">
+        <div class="frame-atmos" aria-hidden="true"></div>
+
+        <!-- ---------- 入场 ---------- -->
+        <section class="view view-intro is-active" id="viewIntro">
+          <div class="intro-grid">
+            <div class="intro-main">
+              <div class="intro-kicker"><i></i>山西省新绛县 · 非遗文化创意设计</div>
+              <h2 class="intro-title">砚<span>·</span>鼓<span>·</span>画<span>·</span>塑</h2>
+              <p class="intro-desc">
+                一块 Arduino UNO 为骨，三种传感为脉。<br>
+                手触澄泥、掌遮天光、指叩鼓面——让绛州鼓乐、澄泥砚、<br>
+                木版年画与面塑，在同一方年画里苏醒。
+              </p>
+
+              <ul class="intro-list">
+                <li><b>壹</b><span>澄泥研墨<i>土壤湿度 · A0</i></span></li>
+                <li><b>贰</b><span>木版晒色<i>光敏电阻 · A1</i></span></li>
+                <li><b>叁</b><span>鼓乐击节<i>蜂鸣器 · D8</i></span></li>
+                <li><b>肆</b><span>面塑赋彩<i>RGB 灯 · D9-11</i></span></li>
+              </ul>
+
+              <div class="intro-actions">
+                <button class="btn btn-primary" id="btnConnect">
+                  <i class="btn-ico"></i>连接装置并启封
+                </button>
+                <button class="btn btn-ghost" id="btnSim">模拟模式体验</button>
+                <button class="btn btn-link" id="btnSelfTest">硬件自检</button>
+                <a class="btn btn-ghost work-materials-link" href="materials.html">展板与视频</a>
+              </div>
+              <p class="intro-note" id="introNote">正在检测浏览器串口能力…</p>
+            </div>
+
+            <div class="intro-side">
+              <div class="scroll-hang">
+                <div class="seal-hero">
+                  <div class="seal-grid">
+                    <span>绛</span><span>州</span><span>四</span><span>艺</span>
+                  </div>
+                  <em>非遗传薪</em>
+                </div>
+              </div>
+              <div class="intro-caption">
+                <span class="cap-line"></span>
+                一方年画 · 四艺同辉
+                <span class="cap-line"></span>
+              </div>
+              <p class="side-inscription">砚以载墨　鼓以动山川</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- 第一艺：澄泥研墨 ---------- -->
+        <section class="view" id="viewS1" data-mark="砚">
+          <div class="stage-bg" style="--bg:url('assets/bg-1.jpg')"></div>
+          <div class="view-head">
+            <div class="vh-left">
+              <span class="vh-kicker">第一艺 · 澄泥砚</span>
+              <h2>澄泥研墨</h2>
+            </div>
+            <p class="vh-sub">汾河澄泥，淘洗千遍，火烧成砚。<br>墨锭在砚堂上画圈，水润则墨活，水枯则墨涩。</p>
+          </div>
+
+          <div class="view-body">
+            <div class="art art-s1" id="artS1">
+              <svg class="inkstone" viewBox="0 0 520 520" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                  <radialGradient id="gStone" cx="38%" cy="30%" r="78%">
+                    <stop offset="0%" stop-color="#918779"/>
+                    <stop offset="55%" stop-color="#655c4f"/>
+                    <stop offset="100%" stop-color="#3a342b"/>
+                  </radialGradient>
+                  <radialGradient id="gBasin" cx="46%" cy="38%" r="70%">
+                    <stop offset="0%" stop-color="#4a443a"/>
+                    <stop offset="70%" stop-color="#332e26"/>
+                    <stop offset="100%" stop-color="#1b1813"/>
+                  </radialGradient>
+                  <linearGradient id="gInk" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#171a1d"/>
+                    <stop offset="100%" stop-color="#020202"/>
+                  </linearGradient>
+                  <radialGradient id="gFeltSheen" cx="34%" cy="26%" r="76%">
+                    <stop offset="0%" stop-color="#7f97a8" stop-opacity=".22"/>
+                    <stop offset="45%" stop-color="#7f97a8" stop-opacity=".05"/>
+                    <stop offset="100%" stop-color="#000" stop-opacity=".28"/>
+                  </radialGradient>
+                  <linearGradient id="gStick" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#3d3a33"/>
+                    <stop offset="45%" stop-color="#1d1b17"/>
+                    <stop offset="100%" stop-color="#4a463c"/>
+                  </linearGradient>
+                  <filter id="fSoft"><feGaussianBlur stdDeviation="10"/></filter>
+                  <filter id="fInkBlur"><feGaussianBlur stdDeviation="2.4"/></filter>
+                  <filter id="fStone" x="-8%" y="-8%" width="116%" height="116%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="4" seed="12" result="n"/>
+                    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+                    <feComponentTransfer in="g" result="t">
+                      <feFuncR type="linear" slope="0.42" intercept="0.60"/>
+                      <feFuncG type="linear" slope="0.42" intercept="0.60"/>
+                      <feFuncB type="linear" slope="0.42" intercept="0.58"/>
+                      <feFuncA type="linear" slope="0.30"/>
+                    </feComponentTransfer>
+                    <feComposite in="t" in2="SourceGraphic" operator="in" result="tex"/>
+                    <feBlend in="SourceGraphic" in2="tex" mode="multiply"/>
+                  </filter>
+                  <clipPath id="cpBasin"><ellipse cx="260" cy="292" rx="150" ry="104"/></clipPath>
+                </defs>
+
+                <!-- 毛毡垫 -->
+                <ellipse cx="260" cy="304" rx="236" ry="136" fill="#2c3a44" fill-opacity=".92"/>
+                <ellipse cx="260" cy="304" rx="236" ry="136" fill="none" stroke="#c8a250" stroke-opacity=".26" stroke-width="2"/>
+                <ellipse cx="260" cy="304" rx="222" ry="125" fill="none" stroke="#c8a250" stroke-opacity=".10" stroke-width="1"/>
+                <ellipse cx="260" cy="304" rx="236" ry="136" fill="url(#gFeltSheen)"/>
+
+                <ellipse cx="262" cy="330" rx="206" ry="112" fill="#0d0a07" opacity=".45" filter="url(#fSoft)"/>
+
+                <!-- 砚体 -->
+                <path d="M46,292 C46,214 142,158 260,158 C378,158 474,214 474,292 C474,370 378,426 260,426 C142,426 46,370 46,292 Z"
+                      fill="url(#gStone)" stroke="#191510" stroke-width="2" filter="url(#fStone)"/>
+                <path d="M52,282 C60,214 148,166 260,166" fill="none" stroke="#d8c9a8" stroke-opacity=".30" stroke-width="3" stroke-linecap="round"/>
+                <path d="M468,302 C460,370 374,418 260,418" fill="none" stroke="#050403" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+                <path d="M70,286 C70,220 156,172 260,172 C364,172 450,220 450,286 C450,352 364,400 260,400 C156,400 70,352 70,286 Z"
+                      fill="none" stroke="#8e8272" stroke-opacity=".35" stroke-width="1.5"/>
+
+                <!-- 砚堂（墨池） -->
+                <ellipse cx="260" cy="292" rx="160" ry="112" fill="#14110d"/>
+                <ellipse cx="260" cy="292" rx="150" ry="104" fill="url(#gBasin)"/>
+                <ellipse cx="260" cy="292" rx="150" ry="104" fill="none" stroke="#0a0906" stroke-width="2" opacity=".7"/>
+
+                <!-- 墨液 -->
+                <g clip-path="url(#cpBasin)">
+                  <g id="inkLiquid" transform="translate(0,110)">
+                    <rect x="100" y="286" width="320" height="340" fill="url(#gInk)"/>
+                    <path class="ink-wave" d="M100,290 q38,-9 76,0 t76,0 t76,0 t76,0 v20 h-304 z" fill="#23262a" opacity=".9"/>
+                    <path class="ink-wave ink-wave2" d="M100,296 q46,8 92,0 t92,0 t92,0 t92,0 v18 h-368 z" fill="#0e0f10" opacity=".9"/>
+                    <ellipse id="inkSurface" cx="260" cy="287" rx="90" ry="5" fill="#ffffff" opacity=".10"/>
+                  </g>
+                </g>
+
+                <!-- 砚堂高光 -->
+                <ellipse cx="212" cy="248" rx="64" ry="26" fill="#cfe3ef" opacity=".07"/>
+                <ellipse cx="260" cy="292" rx="150" ry="104" fill="none" stroke="#0b0a08" stroke-width="3"/>
+                <ellipse cx="260" cy="292" rx="157" ry="110" fill="none" stroke="#b6a68d" stroke-opacity=".2" stroke-width="1.4"/>
+                <ellipse cx="260" cy="292" rx="150" ry="104" fill="none" stroke="#a2937c" stroke-opacity=".22" stroke-width="1"/>
+
+                <!-- 墨锭 -->
+                <g id="inkStick" class="ink-stick" transform="translate(298,246)">
+                  <ellipse cx="0" cy="26" rx="46" ry="14" fill="#000" opacity=".35" filter="url(#fInkBlur)"/>
+                  <g transform="rotate(-18)">
+                    <rect x="-22" y="-64" width="44" height="94" rx="7" fill="url(#gStick)" stroke="#0d0c0a" stroke-width="1.5"/>
+                    <rect x="-14" y="-58" width="28" height="12" rx="3" fill="#c8a250" opacity=".55"/>
+                    <text x="0" y="-14" text-anchor="middle" font-size="15" fill="#c8a250" opacity=".8"
+                          font-family="KaiTi,STKaiti,serif">墨</text>
+                  </g>
+                </g>
+
+                <!-- 涟漪容器 -->
+                <g id="rippleLayer"></g>
+              </svg>
+
+              <div class="grind-hint" id="grindHint">按住并画圈</div>
+              <div class="art-inscription">
+                <span class="ai-text">汾河澄泥　千淘万漉</span>
+                <i class="ai-seal">砚</i>
+              </div>
+            </div>
+
+            <aside class="rail">
+              <div class="meter-card">
+                <div class="mc-head"><span>砚堂水份</span><b id="mPct">0%</b></div>
+                <div class="meter-tube">
+                  <div class="band" id="mBand"></div>
+                  <div class="fill" id="mFill"></div>
+                  <div class="tick t100"></div><div class="tick t75"></div>
+                  <div class="tick t50"></div><div class="tick t25"></div>
+                </div>
+                <div class="mc-foot">
+                  <span class="tag tag-src" id="mSrc">传感器 A0</span>
+                  <span class="band-lbl">宜 58–82%</span>
+                </div>
+              </div>
+
+              <div class="progress-card">
+                <div class="pc-label">墨成</div>
+                <div class="pc-ring">
+                  <svg viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="52" class="ring-bg"/>
+                    <circle cx="60" cy="60" r="52" class="ring-fg" id="inkRing"/>
+                  </svg>
+                  <span id="inkPct">0<em>%</em></span>
+                </div>
+              </div>
+
+              <button class="btn btn-water" id="btnWater">
+                <i></i><span id="waterLabel">蘸水润砚</span><kbd>S</kbd>
+              </button>
+              <p class="rail-tip" id="railTip">墨锭画圈研磨，越接近宜湿区，出墨越快。</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ---------- 第二艺：木版晒色 ---------- -->
+        <section class="view" id="viewS2" data-mark="画">
+          <div class="stage-bg" style="--bg:url('assets/bg-2.jpg')"></div>
+          <div class="view-head">
+            <div class="vh-left">
+              <span class="vh-kicker">第二艺 · 绛州木版年画</span>
+              <h2>木版晒色</h2>
+            </div>
+            <p class="vh-sub">一版一色，层层套印。<br>以手掌遮光，控制曝光深浅，四色归位则画成。</p>
+          </div>
+
+          <div class="view-body">
+            <div class="art art-s2">
+              <div class="print-wrap" id="printWrap">
+                <div class="print-paper" id="printPaper">
+                  <img class="print-ghost" src="assets/print-phoenix.png" alt="" aria-hidden="true">
+                  <img id="printArt" src="assets/print-phoenix.png" alt="百鸟朝凤 · 绛州木版年画纹样">
+                </div><div class="print-glow" id="printGlow"></div>
+                <div class="print-hand" id="printHand"></div>
+              </div>
+
+              <div class="layer-strip" id="layerStrip">
+                <div class="ls-item" data-l="1"><i style="--c:#1c1a17"></i>墨线</div>
+                <div class="ls-item" data-l="2"><i style="--c:#b7352a"></i>朱砂</div>
+                <div class="ls-item" data-l="3"><i style="--c:#d9942f"></i>藤黄</div>
+                <div class="ls-item" data-l="4"><i style="--c:#2b5f7d"></i>石青</div>
+              </div>
+            </div>
+
+            <aside class="rail">
+              <div class="meter-card">
+                <div class="mc-head"><span>进光量</span><b id="lPct">0%</b></div>
+                <div class="meter-h">
+                  <div class="mh-track">
+                    <div class="mh-band" id="lBand"></div>
+                    <div class="mh-fill" id="lFill"></div>
+                    <div class="mh-needle" id="lNeedle"></div>
+                  </div>
+                  <div class="mh-scale"><span>暗</span><span>亮</span></div>
+                </div>
+                <div class="mc-foot">
+                  <span class="tag tag-src" id="lSrc">传感器 A1</span>
+                  <span class="band-lbl" id="lNeed">目标 0–20%</span>
+                </div>
+              </div>
+
+              <div class="progress-card">
+                <div class="pc-label" id="expLabel">曝光</div>
+                <div class="pc-ring">
+                  <svg viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="52" class="ring-bg"/>
+                    <circle cx="60" cy="60" r="52" class="ring-fg" id="expRing"/>
+                  </svg>
+                  <span id="expPct">0<em>%</em></span>
+                </div>
+              </div>
+
+              <div class="rail-note" id="expNote">
+                <b>墨线版</b> 需在「暗」中落版
+              </div>
+              <button class="btn btn-wave" id="btnManualLight">鼠标控光 <em id="manualState">关</em></button>
+              <p class="rail-tip" id="railTip2">手掌靠近/离开光敏电阻即可调节曝光。停留至色层满格。</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ---------- 第三艺：鼓乐击节 ---------- -->
+        <section class="view" id="viewS3" data-mark="鼓">
+          <div class="stage-bg" style="--bg:url('assets/bg-3.jpg')"></div>
+          <div class="view-head">
+            <div class="vh-left">
+              <span class="vh-kicker">第三艺 · 绛州鼓乐</span>
+              <h2>鼓乐击节</h2>
+            </div>
+            <p class="vh-sub">地动山摇，花敲干打。<br>鼓点落至判线时击中，鼓声由你亲手敲响。</p>
+          </div>
+
+          <div class="view-body body-s3">
+            <div class="art art-s3">
+              <div class="lanes" id="lanes">
+                <div class="lane" data-lane="0">
+                  <div class="lane-hit" id="laneHit0"></div>
+                  <div class="lane-key"><kbd>空格</kbd><span>鼓心</span></div>
+                </div>
+                <div class="lane" data-lane="1">
+                  <div class="lane-hit" id="laneHit1"></div>
+                  <div class="lane-key"><kbd>J</kbd><span>鼓边</span></div>
+                </div>
+              </div>
+              <div class="judge-line" id="judgeLine">
+                <span class="jl-bar"></span>
+                <div class="jl-feedback" id="judgeFb"></div>
+              </div>
+              <div class="drum-wrap">
+                <svg class="drum" viewBox="0 0 360 210">
+                  <defs>
+                    <linearGradient id="gDrumSkin" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#f2e4c6"/>
+                      <stop offset="55%" stop-color="#e3d0aa"/>
+                      <stop offset="100%" stop-color="#c9b188"/>
+                    </linearGradient>
+                    <radialGradient id="gSkinShade" cx="42%" cy="34%" r="70%">
+                      <stop offset="0%" stop-color="#fffaf0" stop-opacity=".85"/>
+                      <stop offset="60%" stop-color="#fffaf0" stop-opacity="0"/>
+                      <stop offset="100%" stop-color="#6b573a" stop-opacity=".38"/>
+                    </radialGradient>
+                    <linearGradient id="gBody" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#4a110c"/>
+                      <stop offset="14%" stop-color="#7d241a"/>
+                      <stop offset="34%" stop-color="#b7352a"/>
+                      <stop offset="48%" stop-color="#d8564a"/>
+                      <stop offset="62%" stop-color="#b7352a"/>
+                      <stop offset="84%" stop-color="#7a2118"/>
+                      <stop offset="100%" stop-color="#3d0d09"/>
+                    </linearGradient>
+                    <linearGradient id="gGoldBand" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#6b4a12"/>
+                      <stop offset="22%" stop-color="#c8a250"/>
+                      <stop offset="48%" stop-color="#f0d9a0"/>
+                      <stop offset="72%" stop-color="#c8a250"/>
+                      <stop offset="100%" stop-color="#6b4a12"/>
+                    </linearGradient>
+                    <radialGradient id="gFeltSheen" cx="34%" cy="26%" r="76%">
+                    <stop offset="0%" stop-color="#7f97a8" stop-opacity=".22"/>
+                    <stop offset="45%" stop-color="#7f97a8" stop-opacity=".05"/>
+                    <stop offset="100%" stop-color="#000" stop-opacity=".28"/>
+                  </radialGradient>
+                  <linearGradient id="gStick" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#d9c39b"/>
+                      <stop offset="45%" stop-color="#b08e5e"/>
+                      <stop offset="100%" stop-color="#6d5232"/>
+                    </linearGradient>
+                    <radialGradient id="gStud" cx="34%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#f6e3b6"/>
+                      <stop offset="55%" stop-color="#c8a250"/>
+                      <stop offset="100%" stop-color="#6b4a12"/>
+                    </radialGradient>
+                    <filter id="fDrumBlur"><feGaussianBlur stdDeviation="9"/></filter>
+                    <filter id="fSkinGrain" x="-10%" y="-10%" width="120%" height="120%">
+                      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="9" result="n"/>
+                      <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+                      <feComponentTransfer in="g" result="t">
+                        <feFuncA type="linear" slope="0.10" intercept="0"/>
+                      </feComponentTransfer>
+                      <feComposite in="t" in2="SourceGraphic" operator="in" result="grain"/>
+                      <feBlend in="SourceGraphic" in2="grain" mode="multiply"/>
+                    </filter>
+                  </defs>
+
+                  <!-- 地面投影 -->
+                  <ellipse cx="182" cy="190" rx="118" ry="17" fill="#2a1608" opacity=".26" filter="url(#fDrumBlur)"/>
+
+                  <!-- 鼓身 -->
+                  <path d="M80,62 C66,104 66,146 86,168 A92,27 0 0 0 274,168 C294,146 294,104 280,62 A100,30 0 0 1 80,62 Z"
+                        fill="url(#gBody)"/>
+                  <!-- 鼓身竖纹（木/皮条） -->
+                  <g stroke="#000" stroke-opacity=".16" stroke-width="1.2">
+                    <path d="M118,64 C110,110 110,145 120,170"/>
+                    <path d="M146,66 C142,112 142,148 148,174"/>
+                    <path d="M214,66 C218,112 218,148 212,174"/>
+                    <path d="M242,64 C250,110 250,145 240,170"/>
+                  </g>
+                  <!-- 上下金箍 -->
+                  <path d="M80,62 A100,30 0 0 0 280,62" fill="none" stroke="url(#gGoldBand)" stroke-width="9" stroke-linecap="round" opacity=".95"/>
+                  <path d="M86,168 A92,27 0 0 0 274,168" fill="none" stroke="url(#gGoldBand)" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+                  <!-- 鼓身云纹 -->
+                  <g fill="none" stroke="#e8c27a" stroke-opacity=".55" stroke-width="2">
+                    <path d="M128,108 q16,-12 32,0 q16,12 32,0 q16,-12 32,0"/>
+                    <path d="M126,124 q18,10 36,0 q18,-10 36,0 q18,10 36,0"/>
+                  </g>
+
+                  <!-- 鼓面 -->
+                  <ellipse cx="180" cy="62" rx="100" ry="30" fill="url(#gDrumSkin)" filter="url(#fSkinGrain)"/>
+                  <ellipse cx="180" cy="62" rx="100" ry="30" fill="url(#gSkinShade)"/>
+                  <ellipse cx="180" cy="62" rx="100" ry="30" fill="none" stroke="#3d1a08" stroke-width="2.4"/>
+                  <ellipse cx="180" cy="62" rx="82" ry="23" fill="none" stroke="#8a6a42" stroke-opacity=".45" stroke-width="1.2"/>
+
+                  <!-- 鼓钉 -->
+                  <g>
+                    <circle cx="94" cy="74" r="3.4" fill="url(#gStud)"/>
+                    <circle cx="114" cy="86" r="3.4" fill="url(#gStud)"/>
+                    <circle cx="140" cy="92" r="3.4" fill="url(#gStud)"/>
+                    <circle cx="180" cy="94" r="3.4" fill="url(#gStud)"/>
+                    <circle cx="220" cy="92" r="3.4" fill="url(#gStud)"/>
+                    <circle cx="246" cy="86" r="3.4" fill="url(#gStud)"/>
+                    <circle cx="266" cy="74" r="3.4" fill="url(#gStud)"/>
+                    <circle cx="266" cy="50" r="3.4" fill="url(#gStud)"/>
+                    <circle cx="246" cy="38" r="3.4" fill="url(#gStud)"/>
+                    <circle cx="220" cy="32" r="3.4" fill="url(#gStud)"/>
+                    <circle cx="180" cy="30" r="3.4" fill="url(#gStud)"/>
+                    <circle cx="140" cy="32" r="3.4" fill="url(#gStud)"/>
+                    <circle cx="114" cy="38" r="3.4" fill="url(#gStud)"/>
+                    <circle cx="94" cy="50" r="3.4" fill="url(#gStud)"/>
+                  </g>
+
+                  <!-- 鼓槌 -->
+
+
+                  <g id="drumRipple"></g>
+                </svg>
+<div class="drum-aura" id="drumAura"></div>
+              </div>
+            </div>
+
+            <aside class="rail">
+              <div class="combo-card">
+                <span>连击</span><b id="comboVal">0</b>
+                <i class="combo-fire" id="comboFire"></i>
+              </div>
+              <div class="stat-row">
+                <div><span>完美</span><b id="stPerfect">0</b></div>
+                <div><span>良</span><b id="stGood">0</b></div>
+                <div><span>失</span><b id="stMiss">0</b></div>
+              </div>
+              <div class="acc-bar"><div class="acc-fill" id="accFill"></div></div>
+              <div class="acc-label">准确率 <b id="accVal">--</b></div>
+
+              <button class="btn btn-wave" id="btnWave">
+                <i></i>掌风击鼓 <em id="waveState">关</em>
+              </button>
+              <p class="rail-tip">空格 = 鼓心　J = 鼓边<br>也可直接点击鼓点轨道。</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ---------- 第四艺：面塑赋彩 ---------- -->
+        <section class="view" id="viewS4" data-mark="面">
+          <div class="stage-bg" style="--bg:url('assets/bg-4.jpg')"></div>
+          <div class="view-head">
+            <div class="vh-left">
+              <span class="vh-kicker">第四艺 · 新绛面塑</span>
+              <h2>面塑赋彩</h2>
+            </div>
+            <p class="vh-sub">面为骨，色为魂。<br>调朱、藤黄、石青三色入灯，让面塑与目标同色。</p>
+          </div>
+
+          <div class="view-body">
+            <div class="art art-s4">
+              <div class="dough-stage">
+                <div class="dough-target">
+                  <span class="dt-tag">目标色</span>
+                  <div class="dt-swatch" id="targetSwatch"></div>
+                  <span id="targetName">朱砂虎头</span>
+                </div>
+
+                <div class="mian-card" id="mianCard">
+                  <img id="mianImg" src="assets/mian-1.jpg" alt="新绛面塑 · 虎头">
+                  <div class="mian-tint" id="mianTint"></div>
+                  <div class="mian-veil"></div>
+                </div><div class="mix-badge" id="mixBadge">Δ 0</div>
+              </div>
+
+              <div class="mixer">
+                <div class="ch ch-r">
+                  <label>朱<span>R</span></label>
+                  <input type="range" min="0" max="255" value="228" id="slR">
+                  <b id="vR">228</b>
+                </div>
+                <div class="ch ch-g">
+                  <label>黄<span>G</span></label>
+                  <input type="range" min="0" max="255" value="208" id="slG">
+                  <b id="vG">208</b>
+                </div>
+                <div class="ch ch-b">
+                  <label>青<span>B</span></label>
+                  <input type="range" min="0" max="255" value="178" id="slB">
+                  <b id="vB">178</b>
+                </div>
+                <div class="mix-preview">
+                  <span>当前入灯</span>
+                  <div class="mp-swatch" id="mixSwatch"></div>
+                  <em id="mixHex">#E4D0B2</em>
+                </div>
+              </div>
+            </div>
+
+            <aside class="rail">
+              <div class="round-card">
+                <span>第 <b id="roundNo">1</b> / 3 次调色</span>
+                <div class="round-dots" id="roundDots"><i></i><i></i><i></i></div>
+              </div>
+              <div class="match-card">
+                <div class="pc-label">合色</div>
+                <div class="pc-ring">
+                  <svg viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="52" class="ring-bg"/>
+                    <circle cx="60" cy="60" r="52" class="ring-fg" id="matchRing"/>
+                  </svg>
+                  <span id="matchPct">0<em>%</em></span>
+                </div>
+              </div>
+              <p class="rail-tip">误差 ≤ 18 并保持 1 秒即合色。<br>实物 RGB 灯同步显色。</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ---------- 尾声 ---------- -->
+        <section class="view view-end" id="viewEnd" data-mark="成">
+          <div class="end-grid">
+            <div class="end-art">
+              <div class="end-print-wrap" id="endPrintWrap"></div>
+              <div class="end-seal" id="endSeal">绛州<br>四艺</div>
+            </div>
+            <div class="end-panel">
+              <div class="end-kicker">四艺既成 · 谨以此作</div>
+              <h2 id="endRank">匠作学徒</h2>
+              <div class="end-score">
+                <span>匠心值</span><b id="endScore">0</b>
+              </div>
+              <ul class="end-break" id="endBreak"></ul>
+              <div class="end-facts">
+                <div class="fact"><b>绛州鼓乐</b><span>2006 年列入第一批国家级非遗名录，以「地动山摇、花敲干打」闻名。</span></div>
+                <div class="fact"><b>澄泥砚</b><span>中国四大名砚之一，取汾河澄泥，经淘洗、制坯、烧制而成。</span></div>
+                <div class="fact"><b>绛州木版年画</b><span>起于唐宋，一版一色、层层套印，刀味木味俱在。</span></div>
+                <div class="fact"><b>新绛面塑</b><span>以小麦粉为主料，揉、捏、剪、点，塑成花鸟人物。</span></div>
+              </div>
+              <div class="end-actions">
+                <button class="btn btn-primary" id="btnAgain">再作一幅</button>
+                <button class="btn btn-ghost" id="btnBackHome">返回首页</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div><!-- /frame-inner -->
+
+      <div class="frame-label"><i></i>新绛 · 绛州<i></i></div>
+    </div>
+  </main>
+
+  <!-- ============ 底栏 ============ -->
+  <footer class="bottombar">
+    <div class="hint" id="hintText">
+      <span class="hint-key">※</span> 连接 Arduino 后，传感器将直接驱动画面。
+    </div>
+    <div class="sensor-strip" id="sensorStrip">
+      <div class="ss-item">
+        <span class="ss-name">A0 泥</span>
+        <div class="ss-bar"><i id="ssBarA"></i></div>
+        <b id="ssValA">--</b>
+      </div>
+      <div class="ss-item">
+        <span class="ss-name">A1 光</span>
+        <div class="ss-bar"><i id="ssBarB"></i></div>
+        <b id="ssValB">--</b>
+      </div>
+      <canvas class="scope" id="scope" width="240" height="46"></canvas>
+      <button class="icon-btn" id="btnGear" title="硬件自检 / 校准">⚙</button>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- ============ 硬件弹窗 ============ -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card">
+      <button class="modal-x" id="modalX">✕</button>
+      <h3 id="modalTitle">硬件自检</h3>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <!-- ============ 场景转场：墨幕 ============ -->
+  <div class="wipe" id="wipe" aria-hidden="true">
+    <div class="wipe-ink"></div>
+    <div class="wipe-copy">
+      <span class="wipe-kicker" id="wipeKicker">第 一 艺</span>
+      <span class="wipe-char" id="wipeChar">砚</span>
+    </div>
+  </div>
+
+</div>
+<script src="game.js"></script>
+</body>
+</html>

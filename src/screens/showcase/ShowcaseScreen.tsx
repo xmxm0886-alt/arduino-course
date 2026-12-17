@@ -12,6 +12,15 @@ import './showcase.css';
 const base = import.meta.env.BASE_URL;
 const works = [
   {
+    id: 'jiangzhou-four-arts',
+    title: '绛州四艺，砚鼓面塑',
+    authors: '24级数字媒体艺术2班张育森、24级数字媒体艺术2班刘安涛',
+    cover: base + 'showcase/jiangzhou-four-arts/cover.jpg',
+    interaction: '网页模拟或 Arduino UNO 串口',
+    description: '把澄泥砚、木版年画、绛州鼓乐和新绛面塑做成四关互动。研墨、晒色、击节和赋彩后，叠加色层完成一幅绛州年画。',
+    href: 'showcase/jiangzhou-four-arts/index.html',
+  },
+  {
     id: 'jianggu',
     authors: '24级数媒交互设计郭慧玲、24级数媒交互设计王瑜梓',
     title: '绛鼓传响',
