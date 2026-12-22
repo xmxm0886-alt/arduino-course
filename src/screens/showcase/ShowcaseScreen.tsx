@@ -10,6 +10,7 @@ import '../pages.css';
 import './showcase.css';
 
 const base = import.meta.env.BASE_URL;
+const starlightCover = base + 'showcase/music-dream/cover.jpg?v=f156260f';
 const works = [
   {
     id: 'jianggu',
@@ -24,12 +25,17 @@ const works = [
   {
     id: 'music-dream',
     authors: '24级数媒交互设计 史俐伟、24级数媒2班 白兆祥',
-    title: '奇趣音乐乐园',
-    cover: base + 'showcase/music-dream/1.jpg',
-    interaction: '网页琴键或 Arduino USB 串口',
-    description: '使用彩色琴键试听旋律，再跟着发光的提示逐键演奏。页面可以回放演奏过程，也能查看课程展板和硬件实物。',
-    href: 'showcase/music-dream/index.html',
-    media: { video: base + 'showcase/music-dream/demo.mp4', board: base + 'showcase/music-dream/2.jpg', recording: true },
+    title: '星光按键乐园',
+    cover: starlightCover,
+    coverStyle: { objectFit: 'contain' as const, backgroundColor: '#d6efff' },
+    interaction: '触屏、键盘 1–8 或 Arduino UNO 串口',
+    description: '用八个彩色琴键体验旋律跟弹、快速反应、序列记忆和颜色配对。可以试听儿歌、录制和回放演奏，挑战结束后查看成绩。',
+    href: 'showcase/music-dream/index.html?v=57881dfc',
+    media: {
+      video: base + 'showcase/music-dream/demo.mp4?v=42eebd55',
+      poster: starlightCover,
+      board: base + 'showcase/music-dream/board.jpg',
+    },
   },
   {
     id: 'dongdong',

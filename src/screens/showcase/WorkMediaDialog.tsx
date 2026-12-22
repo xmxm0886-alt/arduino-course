@@ -2,6 +2,7 @@ import { useEffect, useId, useRef } from 'react';
 
 export type WorkMedia = {
   video: string;
+  poster?: string;
   board?: string;
   preview?: string;
   recording?: boolean;
@@ -30,7 +31,7 @@ export function WorkMediaDialog({ title, media, onClose }: {
         </header>
         <section className="work-media-dialog__section" aria-label={videoLabel}>
           <h3>{videoLabel}</h3>
-          <video src={media.video} controls playsInline preload="metadata" aria-label={`${title} ${videoLabel}`} />
+          <video src={media.video} poster={media.poster} controls playsInline preload="metadata" aria-label={`${title} ${videoLabel}`} />
         </section>
         {image && <section className="work-media-dialog__section" aria-label={imageLabel}>
           <h3>{imageLabel}</h3>
