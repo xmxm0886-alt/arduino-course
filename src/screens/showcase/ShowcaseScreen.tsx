@@ -11,6 +11,7 @@ import './showcase.css';
 
 const base = import.meta.env.BASE_URL;
 const starlightCover = base + 'showcase/music-dream/cover.jpg?v=f156260f';
+const clinicCover = base + 'showcase/dongdong/cover.jpg?v=bd9f9bc8';
 const works = [
   {
     id: 'jianggu',
@@ -40,12 +41,17 @@ const works = [
   {
     id: 'dongdong',
     authors: '24级数媒交互设计 杨泓景、24级数媒交互设计 胡毅',
-    title: '咚咚心跳乐园',
-    cover: base + 'showcase/dongdong/2.jpg',
+    title: '咚咚诊所',
+    cover: clinicCover,
+    coverStyle: { objectFit: 'contain' as const, backgroundColor: '#d6edff' },
     interaction: '模拟数据或 Arduino UNO 串口',
-    description: '体验面向儿童的心跳互动装置，观察心率数值和脉搏波形。页面还可查看设计展板、产品效果图和实物搭建照片。',
-    href: 'showcase/dongdong/index.html',
-    media: { video: base + 'showcase/dongdong/demo.mp4', board: base + 'showcase/dongdong/1.jpg', recording: true },
+    description: '观察心率数值和脉搏波形，带着心跳宠物扑扑挑战三关，收集爱心、星星和勋章。可连接 Arduino，也可直接使用模拟数据体验。',
+    href: 'showcase/dongdong/index.html?v=6fee721d',
+    media: {
+      video: base + 'showcase/dongdong/demo.mp4?v=69def757',
+      poster: clinicCover,
+      board: base + 'showcase/dongdong/1.jpg?v=c8aafaf1',
+    },
   },
   {
     id: 'xinjiang-lantern',
