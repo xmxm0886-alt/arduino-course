@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html data-page-node-id="8ohewUTTfKKDoh1iATOfPl" lang="zh-CN">
+<head data-page-node-id="ovx6FU0226rkJ1jU4fTvMm">
+<meta data-page-node-id="F1V2GKFccjkZ3ToYBJzcLC" charset="UTF-8">
+<meta data-page-node-id="Eqo2r1gFYXmVA0bWfzw5fx" content="width=device-width, initial-scale=1.0" name="viewport">
+<title>绛响盲盒</title>
+<style data-page-node-id="ckUlDW8NB1kbPBhqIl4ys8" data-pnid-children="tsMfmJawv1NazKyOOQtksa">
+:root{
+  --bg:#0b1416; --bg2:#101d20; --card:#142326; --line:rgba(216,180,90,.22);
+  --gold:#d8b45a; --gold2:#f0d089; --red:#b0362b; --tx:#e9e3d4; --mut:#8a9a97;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);
+ font-family:"Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+ line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--gold2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px 90px}
+header{padding:44px 0 30px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.eyebrow{font-size:12px;letter-spacing:.34em;color:var(--gold);margin:0 0 12px}
+h1{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:32px;margin:0 0 12px;letter-spacing:.03em}
+header p{margin:0;color:var(--mut);font-size:14px;max-width:820px}
+.tag{display:inline-block;border:1px solid var(--line);color:var(--gold);font-size:12px;
+ padding:3px 10px;margin:14px 8px 0 0;border-radius:2px;letter-spacing:.06em}
+h2{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:23px;margin:50px 0 8px;
+ padding-left:14px;border-left:4px solid var(--red)}
+h2 .num{display:block;font-family:sans-serif;font-size:12px;font-weight:400;
+ letter-spacing:.14em;color:var(--gold);margin-bottom:3px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 20px;padding-left:19px}
+h3{font-size:16px;margin:26px 0 10px;color:var(--gold2)}
+p{margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px 24px;margin:16px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:820px){.grid3{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#1b2f32;color:var(--gold2);font-weight:600;font-size:12px;letter-spacing:.05em}
+td.k{color:var(--gold2);font-weight:600;white-space:nowrap}
+ul{margin:8px 0 14px;padding-left:22px}li{margin-bottom:6px}
+blockquote{margin:16px 0;padding:16px 20px;background:var(--card);border-left:4px solid var(--red);
+ font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:15px;line-height:1.9}
+.warn{background:#241c18;border:1px solid #6b4436;border-left:4px solid var(--red);
+ padding:15px 19px;margin:16px 0;font-size:13px}
+.ok{background:#16271f;border:1px solid #3c6248;border-left:4px solid #6ba36b;
+ padding:15px 19px;margin:16px 0;font-size:13px}
+pre{background:#081012;border:1px solid var(--line);border-radius:4px;padding:18px;
+ overflow:auto;font-size:12px;line-height:1.65;color:#cfe0cf;margin:12px 0;
+ font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+code{background:#1b2f32;padding:1px 5px;border-radius:2px;font-size:12px;color:var(--gold2)}
+footer{margin-top:54px;padding-top:18px;border-top:1px solid var(--line);
+ font-size:12px;color:var(--mut);text-align:center}
+
+/* ============ 屏幕预览 ============ */
+.screen{position:relative;width:100%;aspect-ratio:16/9.6;min-height:540px;
+ background:radial-gradient(circle at 50% 42%,#152427 0%,#0d191c 55%,#081113 100%);
+ border:1px solid rgba(216,180,90,.3);border-radius:6px;overflow:hidden;
+ box-shadow:0 18px 60px rgba(0,0,0,.5),inset 0 0 90px rgba(0,0,0,.4)}
+.screen::before{content:"";position:absolute;inset:0;pointer-events:none;
+ background-image:linear-gradient(rgba(216,180,90,.035) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(216,180,90,.035) 1px,transparent 1px);
+ background-size:38px 38px}
+.scr-top{position:absolute;top:0;left:0;right:0;height:52px;display:flex;
+ align-items:center;justify-content:space-between;padding:0 24px;z-index:6;
+ border-bottom:1px solid rgba(216,180,90,.16);background:rgba(8,17,19,.55);
+ font-size:11px;letter-spacing:.16em}
+.brand{color:var(--gold2);font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:15px;letter-spacing:.14em}
+.chip{padding:4px 12px;border:1px solid rgba(216,180,90,.35);border-radius:20px;color:var(--gold2)}
+.chip.active{background:var(--gold);color:#101d20;border-color:var(--gold)}
+.chip.conn{color:var(--mut);border-color:rgba(138,154,151,.3)}
+.chip.conn.on{color:#8fe0c8;border-color:rgba(143,224,200,.5)}
+.scr-stage{position:absolute;top:52px;bottom:132px;left:0;right:0}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.standby{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+ justify-content:center;z-index:2;transition:opacity .45s;text-align:center;padding:0 20px}
+.standby.hide{opacity:0;pointer-events:none}
+.drumwrap{position:relative;width:250px;height:250px;animation:breathe 3.4s ease-in-out infinite}
+@keyframes breathe{
+ 0%,100%{filter:drop-shadow(0 0 10px rgba(216,180,90,.16));opacity:.84;transform:scale(.985)}
+ 50%{filter:drop-shadow(0 0 34px rgba(216,180,90,.5));opacity:1;transform:scale(1.015)}}
+.drumwrap svg{display:block;width:100%;height:100%}
+.hot{cursor:pointer}.hit{fill:transparent;pointer-events:all}
+.hot:hover .hit{fill:rgba(216,180,90,.13)}
+.wake{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:22px;
+ letter-spacing:.12em;color:var(--tx);margin-top:22px;text-shadow:0 0 24px rgba(216,180,90,.35)}
+.wake-sub{font-size:12px;color:var(--mut);letter-spacing:.1em;margin-top:8px}
+.awake{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+ justify-content:center;z-index:4;opacity:0;pointer-events:none;transition:opacity .3s;text-align:center}
+.awake.show{opacity:1}
+.hero{width:210px;max-height:250px;object-fit:contain;border-radius:8px;
+ box-shadow:0 0 60px rgba(216,180,90,.3);background:rgba(0,0,0,.2)}
+.hero.shake{animation:shk .55s ease-out}
+@keyframes shk{0%{transform:scale(.86) rotate(-2deg);opacity:.2}
+ 45%{transform:scale(1.06) rotate(1.2deg)}70%{transform:scale(.98) rotate(-.6deg)}100%{transform:scale(1)}}
+.awake-title{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:25px;
+ color:var(--gold2);letter-spacing:.08em;margin-top:16px;text-shadow:0 0 30px rgba(240,208,137,.5)}
+.awake-sub{font-size:12px;color:#d8cdb4;margin-top:9px;letter-spacing:.06em;
+ background:rgba(9,18,20,.82);padding:5px 14px;border-radius:20px;
+ border:1px solid rgba(216,180,90,.22)}
+.collect-bar{position:absolute;bottom:0;left:0;right:0;height:132px;z-index:5;
+ display:flex;flex-direction:column;justify-content:center;gap:9px;padding:8px 24px 10px;
+ border-top:1px solid rgba(216,180,90,.16);background:linear-gradient(180deg,rgba(8,17,19,.15),rgba(8,17,19,.85))}
+.collect-label{font-size:11px;letter-spacing:.18em;color:var(--mut);display:flex;
+ justify-content:space-between;align-items:center}
+.collect-label b{color:var(--gold2);font-weight:600}
+.slots{display:flex;gap:12px;justify-content:center}
+.slot{position:relative;flex:1;max-width:190px;height:84px;border:1px solid rgba(138,154,151,.25);
+ border-radius:4px;background:rgba(255,255,255,.025);overflow:hidden;opacity:.42;
+ transition:.45s;display:flex;align-items:center;gap:9px;padding:7px}
+.slot.lit{opacity:1;border-color:var(--gold);box-shadow:0 0 22px rgba(216,180,90,.28);
+ background:rgba(216,180,90,.07)}
+.slot.flash{animation:sf .7s ease-out}
+@keyframes sf{0%{box-shadow:0 0 0 0 rgba(240,208,137,.85)}100%{box-shadow:0 0 0 26px rgba(240,208,137,0)}}
+.slot img{width:56px;height:70px;object-fit:cover;border-radius:3px;filter:grayscale(.75)}
+.slot.lit img{filter:none}
+.slot .meta{font-size:11px;line-height:1.5;min-width:0}
+.slot .meta b{display:block;font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:13px;color:var(--tx)}
+.slot .meta span{color:var(--mut)}
+.slot .lock{font-size:22px;color:var(--mut);margin:auto}
+.slot .chk{position:absolute;top:4px;right:7px;font-size:11px;color:var(--gold2);opacity:0}
+.slot.lit .chk{opacity:1}
+.scr-ctrl{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:14px}
+.scr-ctrl button{font-family:inherit;cursor:pointer;border-radius:3px;font-size:12px;
+ padding:9px 13px;transition:.18s;border:1px solid rgba(216,180,90,.45);
+ background:transparent;color:var(--gold2)}
+.scr-ctrl button:hover{background:var(--gold);color:#101d20}
+.scr-ctrl button.pri{background:var(--red);border-color:var(--red);color:#fff}
+.scr-ctrl button.pri:hover{background:#c94033}
+.scr-ctrl input{font-family:inherit;background:#0b1719;border:1px solid rgba(216,180,90,.3);
+ color:var(--tx);border-radius:3px;padding:9px 11px;font-size:12px;width:230px;outline:none}
+.scr-ctrl input:focus{border-color:var(--gold)}
+.scr-ctrl .note{font-size:11px;color:var(--mut)}
+.legend{margin-left:auto;font-size:11px;color:var(--mut)}
+.legend b{color:var(--gold2);font-weight:600}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
+ margin:18px 0;font-size:13px}
+.flow span{background:var(--card);border:1px solid var(--line);padding:9px 14px;border-radius:3px}
+.flow i{color:var(--gold);font-style:normal}
+
+/* ===== 剪纸戏场景（每款专属画面） ===== */
+.awake{gap:11px}
+.scene-frame{position:relative;width:452px;height:278px;
+ background:radial-gradient(circle at 50% 40%,#f8efdb 0%,#f0e0bd 56%,#dcc49a 100%);
+ border:5px solid #7d1f1a;border-radius:5px;overflow:hidden;
+ box-shadow:0 0 0 2px #d8b45a,0 0 52px rgba(216,180,90,.34),inset 0 0 44px rgba(125,31,26,.16)}
+.scene-frame::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+ background-image:linear-gradient(rgba(125,31,26,.065) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(125,31,26,.065) 1px,transparent 1px);background-size:38px 38px}
+.scene-frame::after{content:"";position:absolute;inset:9px;z-index:4;pointer-events:none;
+ border:2px solid rgba(125,31,26,.34)}
+.scene{position:absolute;inset:0;display:none}
+.scene.show{display:block;animation:sceneIn .46s cubic-bezier(.2,.8,.3,1)}
+@keyframes sceneIn{0%{opacity:0;transform:scale(.9) rotate(-1.2deg)}100%{opacity:1;transform:scale(1)}}
+.scene svg{width:100%;height:100%;display:block}
+.pd-arm{transform-box:fill-box;transform-origin:2% 50%;animation:strike 1.05s ease-in-out infinite}
+.pd-arm.b{animation-delay:.3s}
+@keyframes strike{0%,100%{transform:rotate(0)}50%{transform:rotate(-15deg)}}
+.walnut{transform-box:fill-box;transform-origin:50% 100%;animation:hop 1.25s ease-in-out infinite}
+.walnut.w2{animation-delay:.2s}.walnut.w3{animation-delay:.44s}.walnut.w4{animation-delay:.66s}.walnut.w5{animation-delay:.86s}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-20px) rotate(22deg)}}
+.ribbon{transform-box:fill-box;transform-origin:0% 50%;animation:wave 1.7s ease-in-out infinite}
+.ribbon.b{animation-delay:.35s}
+@keyframes wave{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(9deg)}}
+.spark{transform-box:fill-box;transform-origin:50% 50%;animation:spark .75s ease-out infinite}
+@keyframes spark{0%{opacity:.15;transform:scale(.5)}50%{opacity:1;transform:scale(1.18)}100%{opacity:.15;transform:scale(.6)}}
+
+/* 大画面：普通预览也放大；全屏时动画铺满显示器 */
+.scene-frame{width:min(82vw,760px);height:auto;aspect-ratio:452/280}
+.hero{width:min(50vw,420px);max-height:46vh}
+.screen:fullscreen{width:100vw;height:100vh;min-height:100vh;aspect-ratio:auto;border:0;border-radius:0;background:#081113}
+.screen:fullscreen .scr-stage{top:60px;bottom:0}
+.screen:fullscreen .scr-top{height:60px}
+.screen:fullscreen .scene-frame{width:min(86vw,1500px);height:min(70vh,930px);aspect-ratio:auto}
+.screen:fullscreen .scene svg{width:100%;height:100%}
+.screen:fullscreen .awake-title{font-size:clamp(28px,3vw,52px)}
+.screen:fullscreen .awake-sub{font-size:clamp(14px,1.2vw,22px)}
+.screen:fullscreen .drumwrap{width:min(52vh,480px);height:min(52vh,480px)}
+.screen:fullscreen .wake{font-size:clamp(26px,3vw,48px)}
+.screen:fullscreen .wake-sub{font-size:clamp(14px,1.3vw,22px)}
+#btnFullscreen{cursor:pointer;background:var(--red);color:#fff;border:1px solid var(--red);border-radius:3px;padding:5px 12px;font:inherit;font-size:12px}
+</style>
+</head>
+<body data-page-node-id="b4eAR2K7n70SbmwPt7mCfl">
+<div data-page-node-id="dKwFflTThwzKOsYEB6tPsZ" class="wrap">
+
+<header data-page-node-id="ScDtw4RhEQhq6K2PJ088ow">
+ <p data-page-node-id="aqbAFSigpsyHOOGnIN1NYc" class="eyebrow"><!--pnid:yHAsl0wssgc61dzGfjb6bZ-->绛境山河 · 文旅好物 / 交互演示 v2</p>
+ <h1 data-page-node-id="7rNWnpi6jIaiZqfK3Doh1b"><!--pnid:atFnTL93CQIO93QpCqUQU6-->绛响盲盒 · 唤醒战鼓</h1>
+ <p>轻触鼓面，唤醒三出绛州鼓乐剪纸小戏，点亮三款盲盒。可直接在网页体验，或通过 Arduino 串口连接实体鼓。</p>
+ <div data-page-node-id="Fv1GH2BbjqBdprRgUkHTro">
+  <span data-page-node-id="ZpuG953V6AkUXKCsKvI4jo" class="tag"><!--pnid:ogrVRKnACRtRF7cxPeP8dV-->Standby / Active / Collect</span>
+  <span data-page-node-id="Wy12MONqDVRDCgCW95CEtC" class="tag"><!--pnid:C5KaL2tDl4T0mC85ha3Acr-->剪纸戏剪影 · 每款专属画面</span>
+  <span data-page-node-id="ULmVBN6rns0D2Cf83uwNGg" class="tag"><!--pnid:Yx8FlHaJiTUUeT8mEj07dR-->Web Serial 直连 Arduino</span>
+  <span data-page-node-id="syANStvJ7R8cXZve0jD4cL" class="tag"><!--pnid:5NsgwDEzs0Y70RGOyR2X45-->模拟串口输入（答辩兜底）</span>
+ </div>
+</header>
+
+<h2 data-page-node-id="F7ZDTGIhhvrZK6DGuiFNNb"><span data-page-node-id="jenHFDV6J6D57VQWYIr1en" class="num"><!--pnid:AFXtFzIK4H0Ud63lbUbAIw-->PART 01 / 新版预览</span><!--pnid:MCyMpvu4RLowXDwMRQEwHD-->装置屏幕 · 三状态</h2>
+<p data-page-node-id="Cu906foZRgMiZoREYRwB8U" class="sub"><!--pnid:1lxZWXaZUSB9gPDTvatTVZ-->点击鼓心 / 左 / 右，看三出剪纸小戏：秦王点兵·双将交锋、滚核桃·核桃落鼓、喜庆腰鼓·红白少年击鼓。三款常规款全部点亮即完成收集。</p>
+
+<div data-page-node-id="X0oVGnlYQFCpNAIGoqsJeL" class="screen" id="screen">
+ <div data-page-node-id="51leDmmxEQtnBEaQele1je" class="scr-top">
+  <div data-page-node-id="s90LgUR8htud5FnhHYJWCk" class="brand"><!--pnid:hZrxsOctR4ng6YD5FQCpfV-->绛 响 · 绛 州 鼓 乐</div>
+  <div data-page-node-id="yMheFb2N4lHYfL1H0LzRl1" class="chip" id="chipState"><!--pnid:uxuH7ef2pYSYCUrjQZJLTt-->STANDBY · 待机</div>
+  <div data-page-node-id="UB7hMpTqhDEdwSXeVYVs2f" class="chip conn" id="chipConn"><!--pnid:dpKJiLPBVJj2R7U8MioHZY-->模拟模式 · 未连接硬件</div>
+  <button data-page-node-id="D44s642FRq8CnjFoSqh5pe" id="btnFullscreen" type="button"><!--pnid:b5vTyTvmlkSKJZ9mCRm2gV-->全屏展示</button>
+ </div>
+
+ <div data-page-node-id="Q3LEtDbvqrSewvuDZJOp7f" class="scr-stage" id="stage">
+  <canvas data-page-node-id="w0AoCHlzecAj7tj1daRQDc" id="fx"></canvas>
+
+  <div data-page-node-id="cV0xBugwMFAskhrtQni8fP" class="standby" id="standby">
+   <div data-page-node-id="s5yFlDGu8ZKmsNBX9AAuqA" class="drumwrap">
+    <svg data-page-node-id="0S8uba41eSEME76QAFeTyN" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+     <defs data-page-node-id="Ulv0WUzK0f6pxMDAB85jGm">
+      <radialGradient data-page-node-id="diDejGMGxcf3O6hv9edh8v" id="halo"><stop data-page-node-id="CQEWsOmyPNOx50lRRBMBGs" offset="0%" stop-color="#d8b45a" stop-opacity=".38"/>
+       <stop data-page-node-id="aN5zqoVn2CAqa2I4CCVN1q" offset="100%" stop-color="#d8b45a" stop-opacity="0"/></radialGradient>
+      <radialGradient data-page-node-id="8mdODpIymzkPMkh3wUJTCE" cx="42%" cy="35%" id="face"><stop data-page-node-id="4gykLDk2CVgB3BCacG8bcO" offset="0%" stop-color="#fbf5e6"/>
+       <stop data-page-node-id="fx2lB1YHX4egViFGidlW2B" offset="100%" stop-color="#d9cdb0"/></radialGradient>
+      <linearGradient data-page-node-id="VnHP9VL72bFr3XhrZ07yI6" id="rim" x1="0" x2="0" y1="0" y2="1">
+       <stop data-page-node-id="517whzALqPT1jDj2f4gGo2" offset="0%" stop-color="#c0432f"/><stop data-page-node-id="hDVKy3h1gVcMlTi9HctPXL" offset="100%" stop-color="#7d1f1a"/></linearGradient>
+     </defs>
+     <circle data-page-node-id="kCkoYFzcSQNIPYzNtwt9tZ" cx="150" cy="150" fill="url(#halo)" r="148"/>
+     <circle data-page-node-id="euR52f4pl2vTPolMicD8R4" cx="150" cy="150" fill="url(#rim)" r="128"/>
+     <circle data-page-node-id="aTkEG9qUOy8jcxZD9r1G3n" cx="150" cy="150" fill="url(#face)" r="112"/>
+     <circle data-page-node-id="wGHW0Vtq3yI6BSfXDmsTDl" cx="150" cy="150" fill="none" r="112" stroke="#b9a67c" stroke-width="2"/>
+     <g data-page-node-id="rfFTACuslTR0GFhemHOi0Q" fill="#d8b45a" id="rivets"></g>
+     <g data-page-node-id="YkbvCsl5KmprqNDmH2vZCN" fill="none" opacity=".85" stroke="#a08a5c" stroke-dasharray="5 5" stroke-width="1.6">
+      <circle data-page-node-id="GIleAw261o2LRQ2eaRdVnY" cx="86" cy="150" r="25"/><circle data-page-node-id="Y7nSzEQH8ZS4c7wrfrotZH" cx="150" cy="150" r="29"/><circle data-page-node-id="mnC9zVYIc9M1ZeZZg5i0Ds" cx="214" cy="150" r="25"/>
+     </g>
+     <g data-page-node-id="cgx9YTqCxjFaRSL1VC4Kzz" fill="#7d6b48" font-family="sans-serif" font-size="12" text-anchor="middle">
+      <text data-page-node-id="1hOvWjLpnnSBlzAro5ru4T" x="86" y="154"><!--pnid:4QZFxkbtJY8Vtusg1siLJr-->左</text><text data-page-node-id="psQtpbQNUuztWMIbRGqKIC" x="150" y="154"><!--pnid:Z69HZRROJCk1PZta2n9aF9-->鼓心</text><text data-page-node-id="zM01JXIrMXWl7zuSgzSr4B" x="214" y="154"><!--pnid:XbEUlLJ4ayfhC0prMTgHn7-->右</text>
+     </g>
+     <g data-page-node-id="m2HDqVUtwWokmcN562ks49" id="hotLayer">
+      <g data-page-node-id="ncymlfs4IsqQtTvHy2kQqd" class="hot" data-k="left"><circle data-page-node-id="XbHGbchx3CbdN09JWozD9o" class="hit" cx="86" cy="150" r="27"/></g>
+      <g data-page-node-id="KLKkRYaQJxqkVdbFwwT7oS" class="hot" data-k="core"><circle data-page-node-id="ZHy7WTr9oyWln9lLl3qVuZ" class="hit" cx="150" cy="150" r="31"/></g>
+      <g data-page-node-id="OA5p3qybVj8EpawoS9ZeBU" class="hot" data-k="right"><circle data-page-node-id="nlTjWFmSh1P5eyvjfyFHOP" class="hit" cx="214" cy="150" r="27"/></g>
+     </g>
+    </svg>
+   </div>
+   <div data-page-node-id="wMH3x13lvMyioJAAetLhDr" class="wake" id="wakeText"><!--pnid:WAI3Tw22zVn0sdTR5a2edp-->请敲击战鼓，唤醒绛州非遗……</div>
+   <div data-page-node-id="UA0JwEVzziZ6Sn9LBIoPiY" class="wake-sub" id="wakeSub"><!--pnid:mTkd8gl8becWEeDJz8ASMM-->轻触鼓面不同位置 · 触发不同曲目与音色</div>
+  </div>
+
+  <div data-page-node-id="ygCuLPMT6teCksPa2dVhOv" class="awake" id="awake">
+   <div data-page-node-id="6gRRD5NHlA0asztrwmJhjr" class="scene-frame" id="sceneFrame">
+    <div data-page-node-id="0sEaNFpIVkaecY5H4sgYlA" class="scene" id="scene-core">
+<svg data-page-node-id="XNsvTepl00jQkLWt3YnKMj" viewBox="0 0 452 280" xmlns="http://www.w3.org/2000/svg">
+ <defs data-page-node-id="iEYxttLegNMbwj8BdpZmVl">
+  <g data-page-node-id="NDLx5ps09lxXg5aRI47Hd3" id="pdGen">
+   <path data-page-node-id="OnbW2hRllVSfxbAtTEPnNy" d="M84 132 L102 128 L128 196 L114 202 L86 152 Z" fill="#7d1f1a"/>
+   <path data-page-node-id="KQuWkz43NLlYkWsbJ6yJQU" d="M68 134 L86 130 L58 200 L42 198 L54 150 Z" fill="#a52a20"/>
+   <path data-page-node-id="Wue1OJPsJ8rxs30ZcraGym" d="M40 196 L60 194 L60 206 L34 206 Z" fill="#5a2a16"/>
+   <path data-page-node-id="fLTMS6WUGfL9c6hGQPZqqw" d="M112 196 L132 192 L136 204 L110 206 Z" fill="#5a2a16"/>
+   <path data-page-node-id="9eNI9wHAcYv1DnyDLD2SwY" d="M54 70 L96 66 L106 138 L58 142 Z" fill="#a52a20" stroke="#f8efdb" stroke-width="1.3"/>
+   <g data-page-node-id="tSopv0escpVpfD43w0V6x8" fill="none" opacity=".88" stroke="#f8efdb" stroke-width="1.2">
+    <path data-page-node-id="nZhd57d3OBIfotIwYan7Ji" d="M60 86 L100 82"/><path data-page-node-id="T9RrsTnvW9hbY2y0VEcVbW" d="M60 100 L102 96"/><path data-page-node-id="P7ZTubm4sVWIvkJvJcj2Ov" d="M60 114 L104 110"/><path data-page-node-id="JdA6mD0bBK2uH7BVDoO9yD" d="M60 128 L106 124"/>
+   </g>
+   <g data-page-node-id="nguYVdm8xHwi51y6nkdsAO" fill="#f8efdb" opacity=".8"><circle data-page-node-id="l8FbEuUi5OemAB1a1oDwPe" cx="72" cy="93" r="2"/><circle data-page-node-id="NG5q62coXhGhSl2WXEYteb" cx="88" cy="91" r="2"/><circle data-page-node-id="njjhkWYg4Zv44jeSjj9Jta" cx="72" cy="121" r="2"/><circle data-page-node-id="EpaNeIlpt7sT6Jp2CxgQNp" cx="90" cy="119" r="2"/></g>
+   <path data-page-node-id="tFDVZItF7q4oAd5nvwRYef" d="M58 78 L34 96 L40 106 L66 90 Z" fill="#7d1f1a"/>
+   <path data-page-node-id="goPrqUXSgINwSLteRQ6gju" d="M64 52 q14 -6 24 4 l2 10 -8 6 -16 -2 -6 -10 z" fill="#efd4a6" stroke="#7d1f1a" stroke-width="1"/>
+   <path data-page-node-id="8xwhzaw14xhulM7u8m1xC4" d="M58 52 q4 -18 20 -18 q16 0 18 16 l-4 4 -30 0 z" fill="#7d1f1a"/>
+   <path data-page-node-id="vjAj0dcllBD9afZZXMfuVC" d="M76 34 q4 -22 16 -28 q-8 16 -8 28 z" fill="#c0392b"/>
+   <path data-page-node-id="aAKSkSMN6KxYPByQtknfbT" d="M60 58 l-6 14 8 2 4 -12 z" fill="#7d1f1a"/>
+   <g data-page-node-id="S2AeS8GYYwoAHQ0Bll6pf6" class="pd-arm">
+    <path data-page-node-id="ZBmQ5e1lRrud6FzOpHYhNh" d="M94 76 L128 62 L132 74 L98 90 Z" fill="#a52a20"/>
+    <circle data-page-node-id="f1C5dCCtBswFQ9do6yTe3Y" cx="96" cy="82" fill="#d8b45a" r="3.4"/>
+    <line data-page-node-id="y4lzexMl9ya1l12uISjADM" stroke="#6b3a1a" stroke-linecap="round" stroke-width="5" x1="126" x2="164" y1="68" y2="44"/>
+    <path data-page-node-id="EQHwJyj66OW84KyIYmvp7S" d="M164 44 l16 -12 -5 17 z" fill="#d8b45a"/>
+   </g>
+   <g data-page-node-id="7tRjJT9mfRZX9yDMaNYUMY" fill="#d8b45a"><circle data-page-node-id="5LBh4riYkGrlzagxsI5ymI" cx="60" cy="76" r="3"/><circle data-page-node-id="IA9gSohyA1vETGBdXGXZa0" cx="86" cy="136" r="3"/><circle data-page-node-id="6ZLNpk5a7Igl1qOckrExPj" cx="70" cy="136" r="3"/></g>
+  </g>
+ </defs>
+ <g data-page-node-id="oJ7MtzfmIvyng8STN20bnl" fill="#7d1f1a" opacity=".13"><circle data-page-node-id="WJNuG292mp2DQxW6tj4pWA" cx="226" cy="138" r="96"/><circle data-page-node-id="UPGSrpVWRzGNrmm7Icj7zO" cx="226" cy="138" fill="#f8efdb" r="72"/></g>
+ <g data-page-node-id="Pgn5vXzCHHs58VROgz8DWZ"><rect data-page-node-id="Y8obCVKmZy1DbV2AyD3vWQ" fill="#6b3a1a" height="58" width="3" x="404" y="10"/><path data-page-node-id="6Mzq7wawcJY8XTBW43yket" d="M407 12 L448 21 L407 32 Z" fill="#a52a20"/><text data-page-node-id="qtwhWZf2T06iTse2HomGrd" fill="#f8efdb" font-family="serif" font-size="14" x="415" y="29"><!--pnid:1k6bvBPIcvJp5JFMnjpkbL-->帅</text></g>
+ <use data-page-node-id="QM4nHgS82lXbNbOASgt3ZG" href="#pdGen" transform="translate(24,16)"/>
+ <use data-page-node-id="hgj9zR0IW8sreqmm4rqkH8" href="#pdGen" transform="translate(428,16) scale(-1,1)"/>
+ <g data-page-node-id="rnViT0nYDfiuScbAty0XHQ" transform="translate(226,64)"><g data-page-node-id="VBMcFHBZFkImGn11M2Pasl" class="spark" fill="#d8b45a">
+  <circle data-page-node-id="LhAcyAkhjbmXmfNR1EL6fF" r="7"/><path data-page-node-id="JaH8ewSXvNVEev1pKzdZNG" d="M0 -18 l4 12 12 -4 -9 9 9 9 -12 -4 -4 12 -4 -12 -12 4 9 -9 -9 -9 12 4 z"/>
+ </g></g>
+ <path data-page-node-id="Dg7CJQ1v1vPdpAtkEUne8o" d="M0 250 q28 -18 56 0 q28 18 56 0 q28 -18 56 0 q28 18 56 0 q28 -18 56 0 q28 18 56 0 q28 -18 56 0 q28 18 56 0 L452 280 L0 280 Z" fill="#7d1f1a" opacity=".42"/>
+</svg></div>
+    <div data-page-node-id="7aSffpaichQ5rWzho2UwRR" class="scene" id="scene-left">
+<svg data-page-node-id="iJe18mqKw18LiLykCwmGpD" viewBox="0 0 452 280" xmlns="http://www.w3.org/2000/svg">
+ <defs data-page-node-id="8DejcS2vUSvskA24DtZzx9"><radialGradient data-page-node-id="qd2UUQr9EPCP0t035ko1aA" cx="45%" cy="40%" id="dh"><stop data-page-node-id="xDQ0PHICQOJ90J12BF9BY5" offset="0%" stop-color="#fbf4e2"/><stop data-page-node-id="LxpO5bQFyDq93DXImPPu0Y" offset="100%" stop-color="#e6d3ab"/></radialGradient></defs>
+ <g data-page-node-id="LiW3wut3Fdq0cteokJZLcx" fill="#7d1f1a" opacity=".12"><circle data-page-node-id="7jAniV7625yH1CrQ9LSnPD" cx="226" cy="140" r="100"/><circle data-page-node-id="23XSQ1QPiUVrtStHF68nvn" cx="226" cy="140" fill="#f8efdb" r="76"/></g>
+ <ellipse data-page-node-id="rDnNJGYkfKxhuEmn5MmZcw" cx="226" cy="170" fill="#7d1f1a" rx="152" ry="80"/>
+ <ellipse data-page-node-id="g0W5V3voeMvEbNDrJLPTk7" cx="226" cy="158" fill="#a52a20" rx="152" ry="78" stroke="#d8b45a" stroke-width="3"/>
+ <ellipse data-page-node-id="5Pip312LYuKTUSajxMgoWQ" cx="226" cy="150" fill="url(#dh)" rx="126" ry="62" stroke="#d8b45a" stroke-width="2.5"/>
+ <g data-page-node-id="H6X0y6yuvOhuAGWGn3X2GW" fill="#d8b45a"><circle data-page-node-id="edy6eti698eSb2weO7Tivt" cx="352.0" cy="150.0" r="2.6"/><circle data-page-node-id="m7WetdA83DIOc6htqm1fMS" cx="347.7" cy="166.0" r="2.6"/><circle data-page-node-id="000ATQSYwVtNYfQarxB2mH" cx="335.1" cy="181.0" r="2.6"/><circle data-page-node-id="puvc3chhF1wgFUdZ9SXaWI" cx="315.1" cy="193.8" r="2.6"/><circle data-page-node-id="ZFq2GNyUHSNEwtTapxRn7N" cx="289.0" cy="203.7" r="2.6"/><circle data-page-node-id="UJGyaf3aYAaRjAemhKwn9e" cx="258.6" cy="209.9" r="2.6"/><circle data-page-node-id="tZsSDcCotcDyrIbDQlU9Er" cx="226.0" cy="212.0" r="2.6"/><circle data-page-node-id="BsPVLJnYm7aSH6G0AyTll4" cx="193.4" cy="209.9" r="2.6"/><circle data-page-node-id="17BllY7UlY4mwIXq6z5Pac" cx="163.0" cy="203.7" r="2.6"/><circle data-page-node-id="W24k456KhDcJ9u2NHESLWI" cx="136.9" cy="193.8" r="2.6"/><circle data-page-node-id="et2s5XPGd2UiAK2YMgJbOp" cx="116.9" cy="181.0" r="2.6"/><circle data-page-node-id="5U58toAsZuBgf6dpexL23R" cx="104.3" cy="166.0" r="2.6"/><circle data-page-node-id="m5wz4lDRZ7Yl3F2lrgg8wT" cx="100.0" cy="150.0" r="2.6"/><circle data-page-node-id="uNuecIk2RQPv8BCWc2MYHS" cx="104.3" cy="134.0" r="2.6"/><circle data-page-node-id="5o4frlCuLMpCdytLieVtja" cx="116.9" cy="119.0" r="2.6"/><circle data-page-node-id="GBThJKmxicz3aKAksqTNjT" cx="136.9" cy="106.2" r="2.6"/><circle data-page-node-id="UioZxbZCT8xqAgrrVfm1WE" cx="163.0" cy="96.3" r="2.6"/><circle data-page-node-id="3iACBiLrM77AXDgsXCsH86" cx="193.4" cy="90.1" r="2.6"/><circle data-page-node-id="smzT0XrWcgzBxp0et6s4ap" cx="226.0" cy="88.0" r="2.6"/><circle data-page-node-id="hmIEv4yRyDYPWvJzBDCo6n" cx="258.6" cy="90.1" r="2.6"/><circle data-page-node-id="wh7zmwHwAfLU7wPEBiec8V" cx="289.0" cy="96.3" r="2.6"/><circle data-page-node-id="U0pDwMEee2m63iZ26gIwR6" cx="315.1" cy="106.2" r="2.6"/><circle data-page-node-id="XTsA9fpqzBUK7VH3OB3Q7f" cx="335.1" cy="119.0" r="2.6"/><circle data-page-node-id="8ng40pRA2wqmKQLWfV7cRG" cx="347.7" cy="134.0" r="2.6"/></g>
+ <path data-page-node-id="9nGfiBTmE3DMcW1PLWs3vQ" d="M0 250 q28 -16 56 0 q28 16 56 0 q28 -16 56 0 q28 16 56 0 q28 -16 56 0 q28 16 56 0 q28 -16 56 0 q28 16 56 0 L452 280 L0 280 Z" fill="#7d1f1a" opacity=".38"/>
+ <g data-page-node-id="i49xZVFpEXxVjk9UEyobHs" transform="translate(158,138)"><g data-page-node-id="jICf0tl76AeF09a37uH0wM" class="walnut ">
+ <circle data-page-node-id="DySM1QQg9kaBpO1fhAqA5i" fill="#a9763f" r="17" stroke="#7a5028" stroke-width="1.6"/>
+ <path data-page-node-id="wtvRoaVmjWVMHbnaKzn7oN" d="M0 -17 q10 10 0 17 q-10 7 0 17 M-9 -13 q8 8 0 13 M9 -13 q-8 8 0 13" fill="none" stroke="#7a5028" stroke-width="1.6"/>
+ <path data-page-node-id="t0yAWI0OGb9LChLIrA2VU0" d="M-17 0 q10 7 17 0 M17 0 q-10 7 -17 0" fill="none" stroke="#7a5028" stroke-width="1.4"/>
+ <circle data-page-node-id="rakf3Rrj6jlR0oeYbWCEvD" cx="-5" cy="-6" fill="#cf9f63" opacity=".75" r="3"/>
+</g></g><g data-page-node-id="IMUZFbKTGfSIMrNXHVwIpC" transform="translate(206,126)"><g data-page-node-id="NDa8CK0XZxCihwXE4c8oGY" class="walnut w2">
+ <circle data-page-node-id="CVOqs8cI4qef6NQxal92mE" fill="#a9763f" r="17" stroke="#7a5028" stroke-width="1.6"/>
+ <path data-page-node-id="1SVpywubQqVeKH8FvCYTxk" d="M0 -17 q10 10 0 17 q-10 7 0 17 M-9 -13 q8 8 0 13 M9 -13 q-8 8 0 13" fill="none" stroke="#7a5028" stroke-width="1.6"/>
+ <path data-page-node-id="gQltAo84qofMq0hgccZcrS" d="M-17 0 q10 7 17 0 M17 0 q-10 7 -17 0" fill="none" stroke="#7a5028" stroke-width="1.4"/>
+ <circle data-page-node-id="ostdAF2cCLwZwaCGB7eHPt" cx="-5" cy="-6" fill="#cf9f63" opacity=".75" r="3"/>
+</g></g><g data-page-node-id="7Fhgp1wbddRhuVp3JP9t3R" transform="translate(258,142)"><g data-page-node-id="G9wvm8yoGpHUk73JEjdMOD" class="walnut w3">
+ <circle data-page-node-id="Jv7InhRhUQfjLcPZyDyNqJ" fill="#a9763f" r="17" stroke="#7a5028" stroke-width="1.6"/>
+ <path data-page-node-id="G2unSMIaig9i3kBOn1zlD9" d="M0 -17 q10 10 0 17 q-10 7 0 17 M-9 -13 q8 8 0 13 M9 -13 q-8 8 0 13" fill="none" stroke="#7a5028" stroke-width="1.6"/>
+ <path data-page-node-id="wO0OTHu3owcXmr1GSWzpxK" d="M-17 0 q10 7 17 0 M17 0 q-10 7 -17 0" fill="none" stroke="#7a5028" stroke-width="1.4"/>
+ <circle data-page-node-id="ydyD2PpsE4weA4cGGVjODn" cx="-5" cy="-6" fill="#cf9f63" opacity=".75" r="3"/>
+</g></g><g data-page-node-id="rjM5ycHzuTh6vTnd5UzmK1" transform="translate(296,128)"><g data-page-node-id="DwHYRXS4jYUQy4dU8Xw1Ia" class="walnut w4">
+ <circle data-page-node-id="ohP5xKMzF6t1BhNfnhwJSm" fill="#a9763f" r="17" stroke="#7a5028" stroke-width="1.6"/>
+ <path data-page-node-id="yeW79XwGxrFuUm5CQOpACG" d="M0 -17 q10 10 0 17 q-10 7 0 17 M-9 -13 q8 8 0 13 M9 -13 q-8 8 0 13" fill="none" stroke="#7a5028" stroke-width="1.6"/>
+ <path data-page-node-id="UbXgxCFDk44uy6Fxo133ka" d="M-17 0 q10 7 17 0 M17 0 q-10 7 -17 0" fill="none" stroke="#7a5028" stroke-width="1.4"/>
+ <circle data-page-node-id="jRobyq2XcjIwPMAUqidyok" cx="-5" cy="-6" fill="#cf9f63" opacity=".75" r="3"/>
+</g></g><g data-page-node-id="0gnc6XdbqrZeftFIo6jzWT" transform="translate(226,162)"><g data-page-node-id="LnhhCJ3Chf1gIuJ5aM8bJK" class="walnut w5">
+ <circle data-page-node-id="A5jAYPl1rbcqjk01mSdshq" fill="#a9763f" r="17" stroke="#7a5028" stroke-width="1.6"/>
+ <path data-page-node-id="Ha1Imgo2DlLZcxP5ymbO9b" d="M0 -17 q10 10 0 17 q-10 7 0 17 M-9 -13 q8 8 0 13 M9 -13 q-8 8 0 13" fill="none" stroke="#7a5028" stroke-width="1.6"/>
+ <path data-page-node-id="xGC6BM2fqmTvuBnCe24Eob" d="M-17 0 q10 7 17 0 M17 0 q-10 7 -17 0" fill="none" stroke="#7a5028" stroke-width="1.4"/>
+ <circle data-page-node-id="XbaOlhQLXhCB8FXbxUblW8" cx="-5" cy="-6" fill="#cf9f63" opacity=".75" r="3"/>
+</g></g>
+ <g data-page-node-id="TQ50nn4AH6earqt0utCrbS" stroke="#6b3a1a" stroke-linecap="round" stroke-width="5">
+  <line data-page-node-id="V2RF6cFxJqaJE9pafYy8PY" x1="86" x2="140" y1="212" y2="176"/><line data-page-node-id="PMdTglgEZ1TQoy6x1rskmU" x1="366" x2="312" y1="212" y2="176"/>
+ </g>
+ <g data-page-node-id="WsNQ8Ruvprqr6YtzFaHPrl" fill="#d8b45a"><circle data-page-node-id="2wP5Umj9mNIQS650lyTgn6" cx="86" cy="212" r="7"/><circle data-page-node-id="wC3h9R8oABCTIeQ5e0XwHX" cx="366" cy="212" r="7"/></g>
+</svg></div>
+    <div data-page-node-id="l4eKOEyVvlBc4cExRsfRxH" class="scene" id="scene-right">
+<svg data-page-node-id="6lsr7umW1kRNqIAEbA2Xij" viewBox="0 0 452 280" xmlns="http://www.w3.org/2000/svg">
+ <g data-page-node-id="8IA1p7tHDtpBhMkYBM6OY4" fill="#7d1f1a" opacity=".12"><circle data-page-node-id="pEYBt6TW2GMtsVBRPOljcx" cx="226" cy="140" r="100"/><circle data-page-node-id="EuXKK5naN8E2da9ILMN6hH" cx="226" cy="140" fill="#f8efdb" r="76"/></g>
+ <path data-page-node-id="hz4jeanCDT3kDmj4nIF8xp" d="M200 176 L220 176 L214 226 L196 226 Z" fill="#7d1f1a"/>
+ <path data-page-node-id="gHvGeSrlO7l9TCoVcxvur7" d="M234 176 L254 176 L260 226 L242 226 Z" fill="#7d1f1a"/>
+ <path data-page-node-id="XJs0B0Yx6uFCaRWyszuZHz" d="M194 222 L218 222 L218 232 L192 232 Z" fill="#3a2a20"/>
+ <path data-page-node-id="jgGTesXbHNqQBrI47Swevn" d="M238 222 L262 222 L264 232 L238 232 Z" fill="#3a2a20"/>
+ <path data-page-node-id="JyonX3szUXOkaQeA0EGIuw" d="M196 108 L256 108 L266 180 L186 180 Z" fill="#a52a20" stroke="#f8efdb" stroke-width="1.5"/>
+ <path data-page-node-id="iTamie7fRYoTXCsiI74M5P" d="M226 108 L226 178" stroke="#d8b45a" stroke-width="2"/>
+ <path data-page-node-id="tWo4OfFahRjmaGxrRwxSdA" d="M198 112 L170 140 L182 152 L208 124 Z" fill="#f8efdb" stroke="#7d1f1a" stroke-width="1.5"/>
+ <path data-page-node-id="hUL0fFE4YCBJQr1HxyTFXs" d="M254 112 L282 140 L270 152 L244 124 Z" fill="#f8efdb" stroke="#7d1f1a" stroke-width="1.5"/>
+ <ellipse data-page-node-id="p5rnEGKPgNgYq45qObTMIG" cx="226" cy="168" fill="#a52a20" rx="46" ry="24" stroke="#d8b45a" stroke-width="2.5"/>
+ <ellipse data-page-node-id="ATqwtOyRgK6Miw7zbdRFmk" cx="226" cy="160" fill="#f8efdb" rx="40" ry="19" stroke="#d8b45a" stroke-width="1.6"/>
+ <g data-page-node-id="NgFw9GGI0gyoLO8eJmAicT" fill="#d8b45a"><circle data-page-node-id="rxI98dFAqwCiBzIXRhDdHT" cx="188" cy="166" r="2"/><circle data-page-node-id="r8fvP8hebnPZhEZUWPPhxW" cx="264" cy="166" r="2"/></g>
+ <circle data-page-node-id="WuuLSNDcw6jLtyPmZMPejE" cx="226" cy="78" fill="#efd4a6" r="30" stroke="#7d1f1a" stroke-width="2"/>
+ <circle data-page-node-id="53Xs4xkGMQIPqkNhM5Hc9d" cx="203" cy="46" fill="#3a2a20" r="12"/><circle data-page-node-id="Q4IaiP2yQYSm3mAwcRvTAe" cx="249" cy="46" fill="#3a2a20" r="12"/>
+ <path data-page-node-id="eA2h7vuyRPayMckvF5e5rZ" d="M203 40 q-16 -10 -26 4 M249 40 q16 -10 26 4" fill="none" stroke="#c0392b" stroke-linecap="round" stroke-width="4"/>
+ <path data-page-node-id="7MdypL9usaf8Fzb1UudIX0" d="M198 68 q28 -22 56 0 q-14 -8 -28 -6 q-14 -2 -28 6 z" fill="#3a2a20"/>
+ <circle data-page-node-id="3wv8PvoUlOyqaTMx5ONHQ0" cx="214" cy="80" fill="#2a1c14" r="3.4"/><circle data-page-node-id="6kfgyM2ZZlhYlMhNQh94nu" cx="238" cy="80" fill="#2a1c14" r="3.4"/>
+ <path data-page-node-id="1lpuJYps0x8KQiHmMlB31r" d="M216 92 q10 10 20 0" fill="none" stroke="#a52a20" stroke-linecap="round" stroke-width="2.6"/>
+ <circle data-page-node-id="ww3gUCDwyc4l7Kn6JnkBP5" cx="204" cy="88" fill="#e8a090" opacity=".6" r="5"/><circle data-page-node-id="w1lP9pXpVnEXd2jl9c603d" cx="248" cy="88" fill="#e8a090" opacity=".6" r="5"/>
+ <g data-page-node-id="iG5jOF0JrNbKpvLzQ3ITcy" class="pd-arm">
+  <path data-page-node-id="ePvNvA5rIwdwXAXUhBJuni" d="M182 132 L150 96 L158 88 L192 122 Z" fill="#a52a20"/>
+  <line data-page-node-id="DNOlqkp0JhQGuS5lL9sbv2" stroke="#6b3a1a" stroke-linecap="round" stroke-width="5" x1="154" x2="128" y1="94" y2="66"/>
+  <circle data-page-node-id="qKhwfAMnnZeiTTj4fzZuIP" cx="128" cy="66" fill="#d8b45a" r="6"/>
+ </g>
+ <g data-page-node-id="3mltueXDnKvqxj681b6ufF" class="pd-arm b">
+  <path data-page-node-id="PvXW2q95gEYVfjYGxSAbcv" d="M270 132 L302 96 L294 88 L260 122 Z" fill="#a52a20"/>
+  <line data-page-node-id="4jbGeCgy9yBXi6HXBMHJrI" stroke="#6b3a1a" stroke-linecap="round" stroke-width="5" x1="298" x2="324" y1="94" y2="66"/>
+  <circle data-page-node-id="6cxPZ4k0IU7M1a2H1QaxeU" cx="324" cy="66" fill="#d8b45a" r="6"/>
+ </g>
+ <path data-page-node-id="mFaHSOzLjYgCGuTWdpcT9K" class="ribbon" d="M196 116 q-34 8 -54 30 q26 -8 48 -18 z" fill="#c0392b"/>
+ <path data-page-node-id="SDaHULgnkqzxpViLSaFxiW" class="ribbon b" d="M256 116 q34 8 54 30 q-26 -8 -48 -18 z" fill="#c0392b"/>
+</svg></div>
+   </div>
+    <div data-page-node-id="ob2xU06lo1fdzZoPwyJTQl" class="scene" id="scene-duo">
+<svg data-page-node-id="0LizxP9FxPL4spU4cxWWG2" viewBox="0 0 452 280" xmlns="http://www.w3.org/2000/svg">
+ <g data-page-node-id="94WeL1QW4Xhni2xBH7QBSa" class="pd-arm"><circle data-page-node-id="WfIpfSgiChy1F42oO6Kzhm" cx="96" cy="140" fill="#b0362b" r="48"/><text data-page-node-id="TzOyN71ljtcsnVCqWNpW23" fill="#f8efdb" font-family="serif" font-size="32" text-anchor="middle" x="96" y="150"><!--pnid:PnIWUN3Vi9vgarffGGmCnw-->兵</text></g>
+ <g data-page-node-id="cW7qfSVzf9uLS4kK83pIW3" class="pd-arm b"><circle data-page-node-id="EcMB78We6GNJvfGzRUTSfG" cx="226" cy="140" fill="#d8b45a" r="48"/><text data-page-node-id="tqPeXl3U3MBsZeO83magvx" fill="#4a2a1c" font-family="serif" font-size="25" text-anchor="middle" x="226" y="150"><!--pnid:xnR1PDm3AhHFwUnGfN4pN3-->核桃</text></g>
+ <g data-page-node-id="rm3na0KmZoZcTNTnHcXN2D" class="pd-arm"><circle data-page-node-id="tqrpM3L63bc0qvMP413pgR" cx="356" cy="140" fill="#c0392b" r="48"/><text data-page-node-id="TSJMh5pOHwDeEPCYc83FZr" fill="#f8efdb" font-family="serif" font-size="32" text-anchor="middle" x="356" y="150"><!--pnid:DHfnVfATuMODpvrMV0gaOC-->鼓</text></g>
+ <g data-page-node-id="ZDgCwwle1EepfPbJcT2pBh" fill="#d8b45a"><circle data-page-node-id="2yyu4gIE0Au2M9CgSC7lCf" cx="60" cy="60" r="5"/><circle data-page-node-id="PAd3jSGUwFnCxokJnVRjnW" cx="392" cy="60" r="5"/><circle data-page-node-id="hTHq0Ce0VVWsPlbUvKkHm4" cx="60" cy="220" r="5"/><circle data-page-node-id="L3law3bXwj2XcwSgubrkIv" cx="392" cy="220" r="5"/></g>
+ <path data-page-node-id="Dtgu5A9QERzSip2rNYhVxP" d="M30 238 Q76 214 122 238 T214 238 T306 238 T398 238 T422 238" fill="none" opacity=".8" stroke="#d8b45a" stroke-width="3"/>
+</svg></div>
+   <div data-page-node-id="yHeBoEGc2EnQ8uYyiXPuPD" class="awake-title" id="awakeTitle"><!--pnid:lHJ3biKV1WTGhiVKrPxMpk-->已唤醒：《秦王点兵》！</div>
+   <div data-page-node-id="3VE3Y20cXpxqfbXEC4ipYC" class="awake-sub" id="awakeSub"><!--pnid:hjcGNKEKjFpeJfgGilOUIE-->擂鼓心 · 低沉「咚」 · 绛州鼓乐压轴名曲</div>
+  </div>
+ </div>
+
+ <div data-page-node-id="5rRWQewLIpsB44JmLsAiyG" class="collect-bar">
+  <div data-page-node-id="hRvHk70qpepkX4hHlCd5Kc" class="collect-label"><span data-page-node-id="yXXNP2rg8iPTzf7z1jpZRp"><!--pnid:lQX9S9cn92ZRDqlmYaAeKs-->盲 盒 收 集 / COLLECT</span>
+   <span data-page-node-id="PVA6QEWGQfkynRhpcBQqEd"><!--pnid:aAMZUrmsX5ihA6uM1Drz6z-->已收集 <b data-page-node-id="aeVTN0Ot8DP01GB7hKdk5W" id="cnt"><!--pnid:I6g5eA0XGZ3z1zL3U1cYUl-->0 / 3</b><!--pnid:iHRqk0UJRFsxGe4nrWyEM2--> · 敲一次，对应格子亮起</span></div>
+  <div data-page-node-id="q4sYfVX7gjfxFOC397oHoj" class="slots">
+   <div data-page-node-id="POxsOCljyKD5mgDpvb3m4t" class="slot" id="s0"><img data-page-node-id="I4zmSTwpDoYb2rIzURL2W5" alt src="data:image/jpeg;base64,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"><div data-page-node-id="m86YLTVqlq87V7ebv1XEQh" class="meta"><b data-page-node-id="5gqqecW6JajW3vPn7gz6BP"><!--pnid:wKfQ1VTPcDgBUE2Y7QGbvj-->秦王点兵</b><span data-page-node-id="X7WTOwxgFqi09CnrlCAt4s"><!--pnid:6lSQyRM9ccrUsdwztl7Pel-->黑金武将 · 鼓楼</span></div><div data-page-node-id="fcw3W5YCltOBlnpFNG92aR" class="chk"><!--pnid:dOmNJg39S0fO7dbwHFRyJD-->✓</div></div>
+   <div data-page-node-id="YT2TFF0rQZNrkA0fFIxKsq" class="slot" id="s1"><img data-page-node-id="wRocGdcSlAziGQlVsb0upc" alt src="data:image/jpeg;base64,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"><div data-page-node-id="pFzTqbuOQkGJIDXwlxuQ3T" class="meta"><b data-page-node-id="VaIVJLHMFbFbNaKQcDO2TV"><!--pnid:OCocGmMO00ByjW3t9usnfo-->滚核桃</b><span data-page-node-id="6fitFUIvYsBscWSehCjTSj"><!--pnid:nuZom5TWVGeUlgknMweroR-->木色青铜 · 城门楼</span></div><div data-page-node-id="Nmcdaalglrrwx8ilPkcS9v" class="chk"><!--pnid:vdONqfNBEHDuKAwfYBeYSn-->✓</div></div>
+   <div data-page-node-id="sJO9bWJEpvX4EdrcrH6uFX" class="slot" id="s2"><img data-page-node-id="KqDPtkgcW1vW8AXyRs43O9" alt src="data:image/jpeg;base64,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"><div data-page-node-id="4JXSm29e0Hb60HoLm7QtY9" class="meta"><b data-page-node-id="FtIJEscupXpEh5baQJ5U08"><!--pnid:jA81hn9eoMvFdirCwHqdC4-->喜庆腰鼓</b><span data-page-node-id="LcWFM8QzGMNFIpyCCT5HvZ"><!--pnid:HPBcus9PRpRUfZw0Mxcgif-->红白少年 · 文庙</span></div><div data-page-node-id="a3Viak9HXcuzb61wwtmVKM" class="chk"><!--pnid:2jPs79lFX0R00kiA6xQ3n3-->✓</div></div>
+  </div>
+ </div>
+</div>
+
+<div data-page-node-id="4ZSwmNsjEHbCKjFOhvphu1" class="scr-ctrl">
+ <button data-page-node-id="74xbMttOrvAVeJ6QbkygQN" class="pri" id="btnDuo"><!--pnid:PGPZqzaGRgNcewfU3kZ62g-->双手同按 · 三款合奏</button>
+ <button data-page-node-id="d4kYUCNtNeR5VoyYya29oV" id="btnLeft"><!--pnid:DUUoGe4VXYa94qGAJ8dPWT-->左鼓边</button>
+ <button data-page-node-id="MDNjCqMvHazuf8oTwERbYF" id="btnCore"><!--pnid:z0QiHobRoDQI7OQFRLdlWR-->鼓心</button>
+ <button data-page-node-id="5unpdlUvaT8aKRwmcbBozk" id="btnRight"><!--pnid:xMgyUYajdhGooXcxaaGpyM-->右鼓边</button>
+ <button data-page-node-id="prtpEMz6W8lnwzYfdd8M4z" id="btnConnect"><!--pnid:68ReOmEcsbBOo60iNfsSmE-->连接 Arduino（串口）</button>
+ <button data-page-node-id="ALlZ5xoE4SPq5LZJtkuoeT" id="btnDemo"><!--pnid:H4XTYyb4FGe5BC8Cc1nADq-->自动演示</button>
+ <button data-page-node-id="Wb8hRDURL1pvWUpPzQmd1h" id="btnReset"><!--pnid:VmJ7eQttstigR7ZBtVdUOD-->复位</button>
+ <input data-page-node-id="zWNfIQ0W8LWYMxvVvGT6YJ" id="sim" placeholder="模拟串口：输入 HIT:core 后回车">
+ <span data-page-node-id="8gdiTEZ84fNdzL4k26EmpC" class="note"><!--pnid:hnvBof9lzQi3VdNrvLLWiy-->支持 Chrome / Edge 的 Web Serial；不支持时用左侧输入框模拟</span>
+</div>
+<div data-page-node-id="A4izLgGl2FMHaRXWBoQW4C" class="legend"><!--pnid:NjIfPTycp3AqdAX4FaWb1V-->串口协议 <b data-page-node-id="GcRxWEDtEWdfCZUnUHXTB4"><!--pnid:a77sdHkU7CX6UZlkICv7qT-->HIT:left / core / right / duo</b><!--pnid:sO12RextcM51a9R0ZbKjr7--> · 115200 baud</div>
+
+<h2 data-page-node-id="IexFyuuh7mmYwCrvAOBP0h"><span data-page-node-id="H7aCdE111U2w1aTQ6pELZU" class="num"><!--pnid:oAdNzW3rzJ4583vG4TqOjp-->PART 02 / 三状态对照</span><!--pnid:CHnI8vILPo74Lp1emNB5Jb-->截图要求逐条落地</h2>
+<table data-page-node-id="iJve4sOHXFLlLREWpDAcMM">
+ <tr data-page-node-id="J4kTmvncYUnxYmD2b8B9et"><th data-page-node-id="ZYAHhC5GLNOiOrprjcFfbd" style="width:14%"><!--pnid:NB5Yopmo4gwXIebaH9RTaC-->状态</th><th data-page-node-id="gBjhMKeggB237cILFbYaHE" style="width:43%"><!--pnid:Q2czRo8sPiNBlrQY0TFhQ6-->你给的画面要求</th><th data-page-node-id="qIX3z2xUzWjpFOfJ7uTkXf"><!--pnid:4bbD2Y2MDMDEe5HYtMXBKs-->本预览实现</th></tr>
+ <tr data-page-node-id="OFYadnBaHRcrk5cDEjhfHg"><td data-page-node-id="rkLrZu3IVqx78yog2PrNDT" class="k"><!--pnid:xsrc30cwsI8kDYKgoBfs0V-->Standby 待机</td><td data-page-node-id="NIggt9ThE21hGn9DwNEzXP"><!--pnid:n2r8nTRag73yWjvSPityRY-->极简深色界面（游戏加载页）；中间是新绛红鼓 3D 渲染图或线稿；文字「请敲击战鼓，唤醒绛州非遗……」；微弱呼吸灯闪烁</td><td data-page-node-id="E5Uru7JHF3d8NdtQvA0Cbh"><!--pnid:e8g29wlwXCE3E54N8auPzN-->深青径向渐变 + 细网格；中央朱红战鼓矢量鼓面（金铆钉、米白硅胶鼓面）；3.4s 呼吸灯光晕；文案原样保留</td></tr>
+ <tr data-page-node-id="tIr8mC29RtyrFClCdI0M33"><td data-page-node-id="Z5W5aJmemYnLmGV7tjX3qb" class="k"><!--pnid:YXqQpJhDMFUPN6fTql8vP2-->Active 触发</td><td data-page-node-id="pOhGGcatfcoa2g7E7iAgsi"><!--pnid:GX4XCkhJ3Pr9KzasqYKq7X-->敲击瞬间中央切换为该曲目专属的简约剪纸戏画面：秦王点兵=双将交锋剪影 + 帅旗火花；滚核桃=核桃散落鼓面弹跳；喜庆腰鼓=红白少年剪纸举槌；双手同按播放三款合奏。文字随曲目变化。</td><td data-page-node-id="Z1f57BnXoHQ67ppBUYvexa"><!--pnid:pKaNSkFJVLsB8l5zP5bQQv-->纯 SVG 矢量剪纸：朱红镂空剪影 + 米黄窗纸 + 窗棂边框；关节摆动、核桃弹跳、飘带飞扬、火花闪烁均为 CSS 动画；描边镂空模拟剪纸语言，标题随曲目变化</td></tr>
+ <tr data-page-node-id="y6N2T8wlrJlX5v7NOS0ZvV"><td data-page-node-id="wM9bn3FASzyt1m18zXpr4Y" class="k"><!--pnid:IkyggcqMetm4xRCTVMXTN9-->Collect 收集</td><td data-page-node-id="7AXm8m6au5YjT2V9onE0lK"><!--pnid:ihxrBHyxLDW2pQFCUUTWtA-->屏幕下方三个常规款盲盒格子；敲一次对应格子亮起（打卡收集）</td><td data-page-node-id="ypu8cIUaaIiL51vIONXHac"><!--pnid:0pmFDHwsdF7gY9vrsOmTlU-->底部 3 格常驻；触发对应格子点亮 + 光晕闪动 + ✓ 标记；顶部实时「已收集 n / 3」；三格全亮触发「三款合奏」全套集齐特效</td></tr>
+</table>
+<p data-page-node-id="Js7YP8bcpEvbUxvLqa5hkl" style="font-size:13px; color:var(--mut)"><!--pnid:39JmclezvvhVuYVhLrMfu0-->画面全部是<strong data-page-node-id="l0gvtSCeuT7uyWtTlc7BgH"><!--pnid:YHukQvKzmHeH7x4XPfll1c-->内嵌 SVG 矢量剪纸</strong><!--pnid:1gQI27Y0m38CgNMOkFSHyk-->，不依赖外部图片、不占 5 张提交图名额、也无版权风险；画面偏简约，是为了突出"剪纸戏/皮影"这一非遗视觉语言。若以后有实拍皮影视频，替换对应 <code data-page-node-id="sMiIByXwLorzqpaJuwB69C" data-pnid-children="kOmXTvuqLa53Vg70UdibPB">.scene</code><!--pnid:7Mjn33cjadpJWKk06pAFNF--> 内的内容即可，交互逻辑不用改。
+<div data-page-node-id="yMS6Zi6zgfKOUO1XDngrf9" class="ok" style="margin-top:14px">
+ <strong data-page-node-id="P73UCykrFXLPtXIhK8YYDe"><!--pnid:z4Irl01R55mCi7Cpqmr2cK-->每款配专属原创音效，全部 Web Audio 实时合成——没有采样，就没有版权风险。</strong><!--pnid:a1zBA0xYE3RXw1shYH3xTq-->
+ 秦王点兵＝三通渐强战鼓＋滤波号角＋低频轰鸣（气势磅礴）；滚核桃＝鼓边脆响＋六颗核桃错落弹跳、越滚越密；喜庆腰鼓＝锣鼓经节奏＋五声小旋律＋铃铛点缀；双手同按＝三款鼓乐叠奏＋暖金灯光。大赛要求"原创、无知识产权纠纷"，合成音正好规避采样版权问题。开声音点击体验，或按空格键敲鼓心。
+</div></p>
+
+<h2 data-page-node-id="pbAzzfOReu9IHfmuVTNGCL"><span data-page-node-id="s8MA0w6sIgDndGZmsjg1UV" class="num"><!--pnid:QRf3SsEG1hOgSG1PW0tJiY-->PART 03 / Arduino</span><!--pnid:lqvwsPE8JJ4VRKpiAT0YAY-->能连吗？能，而且这是最标准的做法</h2>
+<div data-page-node-id="Cf0bYP1o9MK77glEbpnDH9" class="ok">
+ <strong data-page-node-id="rnuS7FoWZEDuhSdJtgWe7N"><!--pnid:Fed2c6GDMrluoXAa4Ti4x5-->先给结论：能。</strong><!--pnid:dGLcZXTDVPYyvROljZFyHf-->你要的「点不同位置 → 响不同声音 → 发光」，本质就是<strong data-page-node-id="L9JIBtLmANfF79TufXpu1W"><!--pnid:5zdga8aaji0YksusE1kNm3-->传感器输入 → 主控判断 → 声/光输出</strong><!--pnid:zDKZYev5HXXTAsYs4Jz7ag-->，这正是 Arduino 最擅长的事。而且它正好解释了截图那套界面怎么跑起来——<strong data-page-node-id="hyq9SQD8JbecF2wEM5bzFf"><!--pnid:w7hUHoLOCb6LpusyRiqHVY-->屏幕不是盲盒本体，是景区展台的配套装置</strong><!--pnid:hFiLbdimO9qf52FWEnHCFA-->：游客敲实体鼓，Arduino 通过 USB 串口把「敲了哪个位置」发给电脑，屏幕（本预览 / Figma 原型）收到信号后播放三状态动画。
+</div>
+
+<div data-page-node-id="byAS6xMQakP1u9ed7yaOrL" class="flow">
+ <span data-page-node-id="j6gPPRqfzVUxGMSck6kynz"><!--pnid:lBbBiBACH2ik3fq40h0rUi-->① 实体战鼓<br data-page-node-id="sQ8qfx305u5z67oBYeOlTl"><small data-page-node-id="5FsmbGlJiz0BsEQkpZVhrt"><!--pnid:1wzepsVEEYIjWOEOt3syKI-->3 路电容触摸</small></span><i data-page-node-id="qjJJKm6IcqT1CNks1ePriN"><!--pnid:0RKn3dYVUk7YnB58XZasWg-->→</i>
+ <span data-page-node-id="CxwpNtLwAFKF7auLlgJf4q"><!--pnid:y5JUaw9ef9u06MHK8w3ef3-->② Arduino Nano<br data-page-node-id="khdf8OzTDevC6bdurEHSOy"><small data-page-node-id="hent0fnr5SPq60uEYV38k7"><!--pnid:7A1WWfQ0XpMie5Yak4zpDq-->判断位置</small></span><i data-page-node-id="jDLKrz0AqtAw1EXe1iGIXW"><!--pnid:Y4nX79F37pk0FsEWwRJwAN-->→</i>
+ <span data-page-node-id="yQdrFojkzC9u5SMFYiVV7V"><!--pnid:OVIO59IoXGfLch3sBVWlFF-->③ DFPlayer 播放曲目<br data-page-node-id="OQxRnjPqX6Z5rUtmMhxPae"><small data-page-node-id="b8MIapIUnZ3kCBJhIIjsUv"><!--pnid:Qn5M4t0jUBROyMBEVRPeet-->+ WS2812B 发光</small></span><i data-page-node-id="zuSfnmGrQ5DR3n1Oot2Wfu"><!--pnid:plgU0GhNQiZcSDiQbl2gd1-->→</i>
+ <span data-page-node-id="RAtrEt4gze6gZBQqZeKhq9"><!--pnid:o3WDHyUMfimjzbgu5xVcm7-->④ USB 串口 HIT:xxx<br data-page-node-id="b2IPDxdNAqmr7UmmJeJDmp"><small data-page-node-id="jqx1m1wQcQIC8qNnl8e4hQ"><!--pnid:0OT5tcO83rbwivJ9NHJGQS-->115200</small></span><i data-page-node-id="NPJR6iGwrQ3Q6QHd6z9zTc"><!--pnid:LOU6i5IWIXZJrxAbkcBl1k-->→</i>
+ <span data-page-node-id="khPSOD3VoOKjKXsBhJsN0C"><!--pnid:yptQkWcfkbvTH9RCbsbW8i-->⑤ 展台大屏<br data-page-node-id="YE61sVWasxAPDlOI68P23T"><small data-page-node-id="PorB4d8qZyeZe2C5lI9Q4k"><!--pnid:yZqfuA59niy03WtgggHoZO-->三状态动画</small></span>
+</div>
+
+<h3 data-page-node-id="jLTMI4NIRt9OrKpptOyPOO"><!--pnid:o4CrwrO40YkCGWqIGEZV5t-->打样 BOM（单套，约 60 元）</h3>
+<table data-page-node-id="GdnCqH7i5vR9mE6r2vxwsH">
+ <tr data-page-node-id="UFFYYbbsE42tgCabPlJPwd"><th data-page-node-id="D61rsUx8wEBRLPtWOJ2RtQ" style="width:26%"><!--pnid:1Hkb9yZAIE3OHkThhkaGjl-->模块</th><th data-page-node-id="KeNsP6v1pTEazxSHk2p5OH" style="width:16%"><!--pnid:U0RUznfEPR7A6gNqmf0PH6-->数量</th><th data-page-node-id="dtVLnotd42P4mWc3SGZxJc" style="width:14%"><!--pnid:ZFeefLuB3YLXUffGf5oUwz-->参考价</th><th data-page-node-id="J3bSSuyNY8ocjD7OiHPfuo"><!--pnid:GnZuVRtJUR5Sm1ZwNH6DTg-->作用</th></tr>
+ <tr data-page-node-id="0C3YTLkFLKiIdKJL21TYa9"><td data-page-node-id="5Q1YsMGx85jHhPQXHZYsT7" class="k"><!--pnid:e58ORg0g9Ncn1EN7UZIO0K-->Arduino Nano 兼容板</td><td data-page-node-id="vuJ0ss4XHohs32qK4YYVoQ"><!--pnid:6X0T90AEZ2GylKSPVNog0Y-->1</td><td data-page-node-id="qlypfWxpJ4GnaV70b461Eu"><!--pnid:kPLHHTbQR2Y2FANbASmVpI-->约 18 元</td><td data-page-node-id="13bodJGfFK74YWSqUiOl0I"><!--pnid:efmJ49JQajBOg4MTAXdpxN-->主控，USB 直连电脑</td></tr>
+ <tr data-page-node-id="qahDfs5eCD8ll6dOCLYiiy"><td data-page-node-id="j8Ce1an5p0vBeI9tQu8bpN" class="k"><!--pnid:CoNP3Y4YXcINL85agm7yDW-->TTP223 电容触摸模块</td><td data-page-node-id="7B0VpJ9qXCBi009MYM4LPi"><!--pnid:tKWzgihzNOZptk6XFeWKPL-->3</td><td data-page-node-id="8Fmsvj8UBQpAa6SpC5p8tS"><!--pnid:2D3LwFQy0iYdyPfMbJSEJj-->约 6 元</td><td data-page-node-id="UJt21rOXfwhhQdffj3f05I"><!--pnid:qLQcXu1o3xZs2xTRuIG5F2-->藏在鼓面下，隔树脂感应手指，<strong data-page-node-id="552RGbRYZYjfYUFKjlz4Ie"><!--pnid:dOkMk6eVHW0PL1t2n5leb0-->无需开孔</strong><!--pnid:IG7DAcMu05zvVxz5vOfkHf-->；左 / 中 / 右三点</td></tr>
+ <tr data-page-node-id="cbSLIMWf3Ccm3ErWcGsBf6"><td data-page-node-id="XIpMSYvmCbLRtUagVhtoP3" class="k"><!--pnid:lwmKhEuuJGVWHzpTrRuokZ-->DFPlayer Mini + MicroSD</td><td data-page-node-id="KnRtYEld1NXm0DIssMYJyT"><!--pnid:RyKLUK2vZjVafIGOjreJjV-->1 套</td><td data-page-node-id="cbJd7AXF5U1pNUXxKCgG0h"><!--pnid:hYL801bl1FIE7drRPJxZm5-->约 12 元</td><td data-page-node-id="tRoOpgi6EvC9mDnQ8c7OJf"><!--pnid:WRoH2myJYu9BUw5UgAWFyG-->存 3 段常规款鼓乐音频，按地址播放</td></tr>
+ <tr data-page-node-id="nSsDDMtQp4oBXpZ1hERz3M"><td data-page-node-id="x0BZlx4u2zEpwfDbzUGxtX" class="k"><!--pnid:c1EOWPzpp9Tsvif49pr9kE-->8Ω 小喇叭</td><td data-page-node-id="nUkyPRO9tF9vmyZ2aU9ubT"><!--pnid:RkIAwatvPWya9JPsJogOkF-->1</td><td data-page-node-id="ukjHPn84PssSaXyAgcyudy"><!--pnid:VbifsHhi2lmqOYF8bs90a5-->约 4 元</td><td data-page-node-id="gGKUKlliwMoElVOnmsgZdh"><!--pnid:tWvhDS5mbcnQBUAJZIbVcX-->发声</td></tr>
+ <tr data-page-node-id="QXf0I3NxeK7OaORHqsIHMr"><td data-page-node-id="lkrDvtMQInxZx7QNdkarzS" class="k"><!--pnid:z5OIuLv50zEeaCy7zUuw0u-->WS2812B 灯环（12 珠）</td><td data-page-node-id="SdYfMnG2DXT9PcOYVbPDC6"><!--pnid:ku6XxahEVZ00vVc1EjrYIz-->1</td><td data-page-node-id="h1WGq1bVAuoleRDeUi0crS"><!--pnid:HGzXyuH37YUBdrj8FVIsd8-->约 8 元</td><td data-page-node-id="pExJeNwurgOk7hoZQlN74Z"><!--pnid:SihuoQqpN9cRWVLAXd8hYV-->鼓面内透光，随鼓点变色</td></tr>
+ <tr data-page-node-id="5r2m6Hy4MgcxmIQ3q8IEKu"><td data-page-node-id="TdP3A2IV3guRKDkSSHZCbY" class="k"><!--pnid:m4Q9YxV7fdzaoydDudhgN1-->5V 电源 / 充电宝 + 线材</td><td data-page-node-id="yXXq64DB73CR5wPi3BZosh"><!--pnid:BnD8lgNALY4FiKHLNPUXyE-->1 套</td><td data-page-node-id="rjJKRyoWUWbzP0Yqd6QEbW"><!--pnid:brlUGiFFwWpTMqYwpS6NsZ-->约 12 元</td><td data-page-node-id="6mgZHT6W0VwIBwLBH7g9X4"><!--pnid:JOfLx3rlbkcd7NBkt0aP56-->展台常供电；量产改内置锂电</td></tr>
+ <tr data-page-node-id="talA2wgo4uw7CYH7iDMTxG"><td data-page-node-id="ApAsDoHSKUZNga6OJX4dzV" class="k"><!--pnid:BxlNvMIajfjZqU96i8yQyM-->电阻 / 电容 / 杜邦线</td><td data-page-node-id="MdpIB3s0ZwM85oqnbwReux"><!--pnid:xYn1qSyLal0y43WQvOG49K-->若干</td><td data-page-node-id="LCHLyt1wtA3ykuyoiDCJ5b"><!--pnid:NCnUZf0qbzNyXHJwp6Vwbr-->约 5 元</td><td data-page-node-id="qSNolVgUDv2yST6oqELT92"><!--pnid:7whXIGEEOSN2pvvEcbygK7-->330Ω 数据电阻、1000µF 滤波电容</td></tr>
+</table>
+
+<h3 data-page-node-id="2cnAvujlMGYhdLmYc4eNu5"><!--pnid:dyevzb0MfHXEZdVndsTFzd-->接线表</h3>
+<table data-page-node-id="PnGYasIEWGoMTqR91XQviB">
+ <tr data-page-node-id="omPZO2W8gyvoRyHfRWS7gu"><th data-page-node-id="TDOquf32zfr2a4FYE6E62E" style="width:30%"><!--pnid:NVHiUUg1apSkEJKt7oqLik-->模块引脚</th><th data-page-node-id="z8CXmGttNvsxUErz3SNWza" style="width:22%"><!--pnid:513k8gt2SzHHZF02fSNI0U-->Arduino Nano</th><th data-page-node-id="TmzUGaiIcGxTxKtFbPFPz4"><!--pnid:MagtCjEOUjhXqAsSbvHe6i-->备注</th></tr>
+ <tr data-page-node-id="zdrd7wO1NWmAPftiz5NE4O"><td data-page-node-id="SkdKFz1p3uHi9fEhjjAFVW" class="k"><!--pnid:xWCMJbRMSCD8aViFTWnYOy-->TTP223 左 / 中 / 右 OUT</td><td data-page-node-id="vOupUA4Li43u0SkcNQAIfv"><!--pnid:VXrWQq73x6aJNkRPHnjtGt-->D2 / D3 / D4</td><td data-page-node-id="eUKZ67sknRd0OJxL959GVx"><!--pnid:9TuURxJndDxVuDuQuNjIo6-->VCC→5V，GND→GND；模块贴鼓面内侧</td></tr>
+ <tr data-page-node-id="nix9Cknp7Zh7zzMdi74AQv"><td data-page-node-id="15LNsFz8y1gmyhZEbvNfS0" class="k"><!--pnid:2gFJBSzUOI3uguRGol6iIy-->DFPlayer RX / TX</td><td data-page-node-id="Qv0z7uFqtewSyzvQ2EzsL2"><!--pnid:HNI1q5Ddzp7jCWyix84Vyv-->D11 / D10</td><td data-page-node-id="EKoRgnXSSJSHwHmfchPgVw"><!--pnid:Pmm5Uwabvg1KbYH7SN5lu5-->SoftwareSerial；RX 串 1k 电阻更稳</td></tr>
+ <tr data-page-node-id="BnGXP98MyrltSdtfsWuyNl"><td data-page-node-id="nB4oEadAUk2rZSVzdRWOof" class="k"><!--pnid:8vNgo9kXPeN3jmH4Rka7dY-->DFPlayer SPK1 / SPK2</td><td data-page-node-id="DgZTfMIX5j0p6nzGbcv7W7"><!--pnid:uaoNt5486lrc7Dwta6eapG-->8Ω 喇叭</td><td data-page-node-id="NHEvBsDTqxQtmpMfpv7ewA"><!--pnid:nja22sKkFc9AqiEfPJroyu-->VCC→5V，GND→GND</td></tr>
+ <tr data-page-node-id="7apN96kcWbdbJB5h4JLvYR"><td data-page-node-id="GtHNoF4Ae6H8hK7H647HKj" class="k"><!--pnid:8ZRA0nSgJFCd5mffPLe8Zg-->WS2812B DIN</td><td data-page-node-id="bmUUSC8iuZzvu9eGEYhIKL"><!--pnid:oNYgm5algu7Y6H5pddUobQ-->D6</td><td data-page-node-id="GW0KZAgiEBu7HJLMKtCn3g"><!--pnid:8HZfdfn3TFOGsYgdjF49Ee-->串 330Ω；5V/GND 两端并 1000µF 电容</td></tr>
+ <tr data-page-node-id="7XKqLs80lboATQrpX3iivd"><td data-page-node-id="JcVv3PNG9Lcv7W12fCFSql" class="k"><!--pnid:96EQCt6eZzPofoP53agQBG-->USB</td><td data-page-node-id="nwGjwq3oAgOLjNoZakJLMa"><!--pnid:YsFacoGMZHPeaUAWjrLVkl-->电脑 / 平板</td><td data-page-node-id="LmDwRepjUIWual7wVNvNGl"><!--pnid:BFXzlQxr1x2zNJKppJpz6T-->同时供电 + 上报串口信号</td></tr>
+</table>
+
+<h3 data-page-node-id="Z4aoNRG17IR7i6Muju9qNb"><!--pnid:BbcIRM1Y8yzGb2iKPhcYth-->串口协议（网页已内置解析）</h3>
+<table data-page-node-id="MpLaQFPZ4YiarGzQydmhum">
+ <tr data-page-node-id="4QiBrmhQcKi7kS9KEfsHzf"><th data-page-node-id="Sqf66bbyW0KRb8NDVvFM0o" style="width:24%"><!--pnid:Ec5AfzqeR4au7sNEd5L330-->敲击位置</th><th data-page-node-id="lLXXXMwBPrmw0mLhabrYHv" style="width:24%"><!--pnid:Rd3SJ7p9ClCWyChSWtHtdA-->Arduino 发送</th><th data-page-node-id="e6dAGNrcEyzImdiG9tVzdA" style="width:24%"><!--pnid:fktKocpMSPx2PInUHbh3lX-->播放曲目</th><th data-page-node-id="2Tiz4NSU0IPrgUpPgFXWJH"><!--pnid:RBt0ZLWzrn8IK9RCWOKf4k-->屏幕响应</th></tr>
+ <tr data-page-node-id="opnoFawsodkIFdQM4slBzr"><td data-page-node-id="kPtI2npX5vrFCgijEJgJBw" class="k"><!--pnid:dM5JPxUc8V7fcBNdgSGA7u-->左鼓边</td><td data-page-node-id="WnqFoqdYN6xHoGohgCevFB"><code data-page-node-id="omp64OCr2ftaR1L1mvSax0" data-pnid-children="Zot9ZGsWzEQ6TZh1SZnbrc">HIT:left</code></td><td data-page-node-id="AucKipBbR53NvmCiQI5J7x"><!--pnid:l1jvZ83w1TZ5dPgq3UQdLq-->0001《滚核桃》</td><td data-page-node-id="hvatZhyQk3Xv8aPfFdNoAr"><!--pnid:UmfeKD8gPhmNoOskAWFTgm-->亮第 2 格 · 暖金光</td></tr>
+ <tr data-page-node-id="cGPDUHAHgEC4eacjPoMsYY"><td data-page-node-id="4JG1P1ZuXEeJLyPHmr3iSn" class="k"><!--pnid:2R5BkOJXlb8mkRxgdhYhGE-->鼓心</td><td data-page-node-id="hBpQnEZ7uuQHjWzLEuZ7PQ"><code data-page-node-id="zVVMWbTgbjRJzofyFLdIXI" data-pnid-children="zsFFAMLiGKYCXqkJqaBVJe">HIT:core</code></td><td data-page-node-id="vwrt6xsybgyHb9ticCUBfS"><!--pnid:CJY57nrCokHYjZrk66gl6a-->0002《秦王点兵》</td><td data-page-node-id="GZaQcDmSUjYzgDAFl9aan0"><!--pnid:ls0ZSfOFNy2GlDv2rMvuuh-->亮第 1 格 · 绛红光</td></tr>
+ <tr data-page-node-id="UmIZKLckPAQY0M3ADDqHEz"><td data-page-node-id="YWkQyaQxsi9yKIM13eFXWz" class="k"><!--pnid:YkMPDRmhvpk9ALtcBAmNU4-->右鼓边</td><td data-page-node-id="sc26ywROozPpISJ9QMQ9e9"><code data-page-node-id="rt2KJG2tCXSU4sMptU8phr" data-pnid-children="KuRjvuHcofV2Zu5awMNnyw">HIT:right</code></td><td data-page-node-id="aic6cdSkF4IwNoqmwIfFVS"><!--pnid:hu2OVS33aziEQUuTxqt3FO-->0003《喜庆腰鼓》</td><td data-page-node-id="vfZXJ5I3WCSzCl538DJ8Db"><!--pnid:VX929NhmfJlqchE6EVAiIn-->亮第 3 格 · 暖橙光</td></tr>
+ <tr data-page-node-id="gz1rn5xVlg1jgDsT4U4acF"><td data-page-node-id="xKz8WcpArXJ22W79JX1DDV" class="k"><!--pnid:yIO41rE3p3qVJoKY3LQszL-->左右同时</td><td data-page-node-id="ihOt9Z7Hy15GGalB1ahCMx"><code data-page-node-id="ukYiO9iyfjK0S0LZMuxP39" data-pnid-children="slGxTblw1ZImmEKX10AuG1">HIT:duo</code></td><td data-page-node-id="D6RozyEXtOSyukpdZhFTSj"><!--pnid:swMPyZ5zmJBu5CnqWpiIue-->三款鼓乐叠奏</td><td data-page-node-id="bZYrFN0zqW68e1fKYGeTDL"><!--pnid:YIYhabr7AdrECOFSwf9Kfe-->不新增收集格 · 全屏合奏特效</td></tr>
+</table>
+<p data-page-node-id="UYHnNq1MCFwPStQBGFPi1W" style="font-size:13px; color:var(--mut)"><!--pnid:vaRlpFYKK6Kmgg3bLTBPSQ-->波特率 115200，一行一条、以 <code data-page-node-id="oSpvkATmKRPGiiC9Sjs2v8" data-pnid-children="qPAFHQeBe5i4ZuBbsrGUiI">\n</code><!--pnid:64cyHEDGT6D2T5QFZ9x2EO--> 结尾。本预览的「连接 Arduino」按钮走浏览器 Web Serial API；若预览环境不支持，直接在<strong data-page-node-id="UV8zh3WIdNpmUZWjkIwbkh"><!--pnid:PbPhkEdBsV90arI84L5Yv3-->模拟串口输入框</strong><!--pnid:EB2funIsDrO8Em7gvCWFx8-->敲 <code data-page-node-id="CRfjxpubyUWYLQlC4nKK1i" data-pnid-children="3KmIUSBrYHJr8pFipsxfd7">HIT:core</code><!--pnid:FlXxyh72T4b4fDU1EbBCHt--> 回车，效果完全一致——答辩现场用这个兜底最稳。</p>
+
+<h2 data-page-node-id="1uAyxLm7xgn3A0rrJd9Wlc"><span data-page-node-id="5IRYKuCZe0GkPcgWLUhEb8" class="num"><!--pnid:FflTESP93ojin4xCd7SZxo-->PART 04 / 可复制代码</span><!--pnid:HQU8k684ULa1VtrXunuwkL-->Arduino 端完整示例</h2>
+<p data-page-node-id="ATCRY0Df1FStIrz7Hs4S2x" class="sub"><!--pnid:U8ff7UNHnCP7MtxQbAtw0T-->库：在 Arduino IDE 库管理器安装 <code data-page-node-id="kNO3wtnsKNyQUlVthnSB59" data-pnid-children="QYec21crs3o9OXrZvkPmim">DFRobotDFPlayerMini</code><!--pnid:N5P7aR3xDqPCrG4f3AP6eJ--> 与 <code data-page-node-id="o4rDVFgbYUvNjxQuYOlpgp" data-pnid-children="u33PXPfFctcqy3OMnr8qbs">Adafruit NeoPixel</code><!--pnid:rkhmql2nzwlQ0SR8yJEJRj-->；SD 卡根目录放 0001.mp3 ~ 0003.mp3；双手合奏由程序叠播现有三段音频。</p>
+<pre data-page-node-id="zlyXXkjwtt5jNxUDRXsBAt"><code data-page-node-id="qXN0hVB1QN0pR8ljhAyJDi" data-pnid-children="cS9ye6u7XFcrrmyVhMY2Uu">/* 绛响 · 触控声光鼓 | Arduino Nano
+   敲左 / 中 / 右 -&gt; 播放对应曲目 + 点亮灯环 + 串口上报 HIT:xxx
+   接线：TTP223 OUT -&gt; D2/D3/D4 ; DFPlayer RX/TX -&gt; D11/D10 ; WS2812B DIN -&gt; D6
+   库：Arduino IDE 库管理器安装 DFRobotDFPlayerMini 与 Adafruit NeoPixel
+   SD 卡根目录：0001.mp3 滚核桃 / 0002.mp3 秦王点兵
+                0003.mp3 喜庆腰鼓（双手合奏叠播 0001~0003）
+*/
+#include &lt;SoftwareSerial.h&gt;
+#include &lt;DFRobotDFPlayerMini.h&gt;
+#include &lt;Adafruit_NeoPixel.h&gt;
+
+#define PIN_L      2      // TTP223 左鼓边
+#define PIN_C      3      // TTP223 鼓心
+#define PIN_R      4      // TTP223 右鼓边
+#define PIN_DF_RX 10      // 接 DFPlayer 的 TX
+#define PIN_DF_TX 11      // 接 DFPlayer 的 RX（串 1k 电阻更稳）
+#define PIN_LED    6      // WS2812B DIN
+#define PIXELS    12
+
+SoftwareSerial dfSerial(PIN_DF_RX, PIN_DF_TX);
+DFRobotDFPlayerMini dfp;
+Adafruit_NeoPixel strip(PIXELS, PIN_LED, NEO_GRB + NEO_KHZ800);
+
+unsigned long lastHit = 0;
+const unsigned long DEBOUNCE = 400;   // 防连击
+bool glowing = false;
+unsigned long glowStart = 0;
+uint32_t glowColor = 0;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(PIN_L, INPUT);
+  pinMode(PIN_C, INPUT);
+  pinMode(PIN_R, INPUT);
+
+  dfSerial.begin(9600);
+  if (!dfp.begin(dfSerial)) Serial.println(&quot;WARN: DFPlayer not ready&quot;);
+  dfp.volume(22);                       // 音量 0~30
+
+  strip.begin();
+  strip.show();
+  Serial.println(&quot;READY: Jiangxiang drum&quot;);
+}
+
+/* 触发一次：播放曲目 + 点亮灯环 + 上报串口给大屏 */
+void fire(const char* key, int track, uint32_t color) {
+  if (millis() - lastHit &lt; DEBOUNCE) return;
+  lastHit = millis();
+
+  dfp.play(track);
+  glowColor = color;
+  glowing = true;
+  glowStart = millis();
+  for (int i = 0; i &lt; PIXELS; i++) strip.setPixelColor(i, color);
+  strip.show();
+
+  Serial.print(&quot;HIT:&quot;);
+  Serial.println(key);   // 屏幕收到后播放 Standby-&gt;Active-&gt;Collect 动画
+}
+
+/* 灯光随鼓点余晖渐暗 */
+void updateGlow() {
+  if (!glowing) return;
+  unsigned long e = millis() - glowStart;
+  if (e &gt; 1600) {
+    glowing = false;
+    for (int i = 0; i &lt; PIXELS; i++) strip.setPixelColor(i, 0);
+    strip.show();
+    return;
+  }
+  float k = 1.0 - (float)e / 1600.0;
+  uint8_t r = (uint8_t)((glowColor &gt;&gt; 16) * k);
+  uint8_t g = (uint8_t)((glowColor &gt;&gt;  8) * k);
+  uint8_t b = (uint8_t)( glowColor        * k);
+  for (int i = 0; i &lt; PIXELS; i++)
+    strip.setPixelColor(i, strip.Color(r, g, b));
+  strip.show();
+}
+
+void loop() {
+  bool l = digitalRead(PIN_L);
+  bool c = digitalRead(PIN_C);
+  bool r = digitalRead(PIN_R);
+
+  if (l &amp;&amp; r) fire(&quot;duo&quot;,   4, 0xFFD07A);   // 双手同按 -&gt; 三款合奏（不新增收集格）
+  else if (l) fire(&quot;left&quot;,  1, 0xFFC86A);   // 左鼓边   -&gt; 滚核桃
+  else if (c) fire(&quot;core&quot;,  2, 0xFF5A3C);   // 鼓心     -&gt; 秦王点兵
+  else if (r) fire(&quot;right&quot;, 3, 0xFF9A4A);   // 右鼓边   -&gt; 喜庆腰鼓
+
+  updateGlow();
+  delay(12);
+}</code></pre>
+
+<h2 data-page-node-id="L7oSNSpaHsHjK6iglhUOd4"><span data-page-node-id="1Y9tjtRHQnsmdyAfnpISul" class="num"><!--pnid:gjbcCDdXkLanmaGcy4loCl-->PART 05 / 落地与答辩</span><!--pnid:Ssz0EJKvilPZhgtqUjPMQ6-->三个要主动交代的点</h2>
+<div data-page-node-id="kkfljt4ZOlpDVOxaahGQGS" class="warn">
+ <strong data-page-node-id="FnFE0rtpNShjIQzUztez5W"><!--pnid:Q3Xpuj6uN3o59IDZSvmtr2-->① 打样用 Arduino，量产不用。</strong><!--pnid:wpolrYxZqnYIH7amPl2rhO-->Arduino 是为了答辩能真敲、能改参数、能连大屏；量产换成成品语音 IC + 触摸芯片，电子 BOM 从约 60 元降到 12–18 元，体积也塞得进底座。这一点讲清楚，评委不会觉得"玩具化 / 成本失控"。<br data-page-node-id="LzePjjaE4PAMr0DehUu08x"><br data-page-node-id="YCKgNMGBDJT6wknTXlJnqg">
+ <strong data-page-node-id="AtQQ23lmI5GdTNVcSRu1dm"><!--pnid:AloxUcumm0FesdqW8Ie8vx-->② 屏幕是展台装置，不是盲盒零件。</strong><!--pnid:mMkhT3M09ETWRHOg3hBcEk-->盲盒本体自己就能发声发光（TTP223 + DFPlayer + 灯环全在底座里）；大屏只负责景区展台的视觉反馈与收集打卡。两者可分开部署——没屏幕，盲盒照样完整。<br data-page-node-id="S5IpWjYjjmx9DVIKxEJCX9"><br data-page-node-id="GFITrGU8v4ZdUcAoOU6LSX">
+ <strong data-page-node-id="YQYWZP9vS1ueUSknxw2u8V"><!--pnid:ZUXoVdBeDRGBbqh8apBCqu-->③ 音效版权。</strong><!--pnid:Nb7XyHv0esesjFwbnK8EDg-->大赛要求"原创、无知识产权纠纷"，SD 卡里的鼓乐片段请自录或原创合成，别直接截取网络录音；作品说明里注明素材来源。
+</div>
+
+<blockquote data-page-node-id="xNvRp0EKYc2mJ6mXvZ6bRf"><!--pnid:1PbIL2djsOpYbxQJswhVcP-->
+「我们给鼓面底下藏了三路电容触摸，游客敲左、中、右会响出不同曲目，鼓面同时透光发亮；景区展台上敲实体鼓，Arduino 通过串口把信号发给大屏，屏幕上依次上演三出剪纸小戏、三个盲盒格子逐个点亮——敲一次就是一次打卡收集。原型用 Arduino Nano 搭的，打样就能真敲；量产换专用语音 IC，电子成本十几元。」
+</blockquote>
+
+<footer data-page-node-id="35tZayvil6RwS5xRjbl5r1"><!--pnid:uqjAXTYqYGGd5jErTvBTzq-->
+ 绛境山河 · 文旅好物 / 交互演示 v2 &nbsp;·&nbsp; 屏幕音效为 Web Audio 实时合成，仅用于演示<br data-page-node-id="JsVPUMzA3ETj7uKSDL8Kfg"><!--pnid:4lVMLD6YlYd85X5DfS4449-->
+ 产品图为 AI 辅助渲染，产品设计与交互逻辑为原创；正式提交请注明音频素材来源
+</footer>
+</div>
+
+<script data-page-node-id="QJn26siO5fLFdWSVtFXo58" data-pnid-children="3LVxrjOjGxUCNRnLOtuhWa">
+/* ---------- 金铆钉 ---------- */
+(function(){
+ const g=document.getElementById('rivets');
+ for(let i=0;i<28;i++){
+  const a=i/28*Math.PI*2, c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  c.setAttribute('cx',150+Math.cos(a)*120); c.setAttribute('cy',150+Math.sin(a)*120);
+  c.setAttribute('r',3.4); g.appendChild(c);
+ }
+})();
+
+/* ---------- Web Audio ---------- */
+let AC=null;
+function ac(){ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)();
+ if(AC.state==='suspended') AC.resume(); return AC; }
+function env(n,t,a,d,peak){
+ const g=AC.createGain(); g.gain.setValueAtTime(0.0001,t);
+ g.gain.exponentialRampToValueAtTime(peak,t+a);
+ g.gain.exponentialRampToValueAtTime(0.0001,t+a+d);
+ n.connect(g); g.connect(AC.destination);
+}
+function osc(type,f1,f2,dur,peak,delay){
+ const c=ac(),t=c.currentTime+(delay||0),o=c.createOscillator();
+ o.type=type; o.frequency.setValueAtTime(f1,t);
+ if(f2) o.frequency.exponentialRampToValueAtTime(f2,t+dur*0.8);
+ env(o,t,0.004,dur,peak); o.start(t); o.stop(t+dur+0.05);
+}
+function noise(dur,peak,type,freq,q,delay){
+ const c=ac(),t=c.currentTime+(delay||0),len=Math.ceil(c.sampleRate*dur);
+ const b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
+ const s=c.createBufferSource(); s.buffer=b;
+ const f=c.createBiquadFilter(); f.type=type; f.frequency.value=freq; if(q) f.Q.value=q;
+ s.connect(f); env(f,t,0.003,dur,peak); s.start(t); s.stop(t+dur+0.02);
+}
+
+/* 通用音色：可加滤波的振荡器（用于号角、铃声、脆响等） */
+function voice(type,f1,f2,dur,peak,delay,filter){
+ const c=ac(), t=c.currentTime+(delay||0), o=c.createOscillator();
+ o.type=type; o.frequency.setValueAtTime(f1,t);
+ if(f2) o.frequency.exponentialRampToValueAtTime(f2,t+dur*0.85);
+ const g=c.createGain(); g.gain.setValueAtTime(0.0001,t);
+ g.gain.exponentialRampToValueAtTime(Math.max(peak,0.0002),t+0.008);
+ g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+ let node=o;
+ if(filter){ const b=c.createBiquadFilter(); b.type=filter[0]; b.frequency.value=filter[1];
+  if(filter[2]) b.Q.value=filter[2]; node.connect(b); node=b; }
+ node.connect(g); g.connect(c.destination);
+ o.start(t); o.stop(t+dur+0.05);
+}
+
+/* ============ 三款专属音效 + 合奏（Web Audio 实时合成，无采样版权风险） ============ */
+const SND={
+ /* 秦王点兵：三通渐强战鼓 + 滤波号角 + 战场低频轰鸣 */
+ core:()=>{
+   voice('sine',120,45,.48,.52,0);
+   voice('sine',115,42,.54,.64,.20);
+   voice('sine',128,47,.72,.82,.42);
+   noise(.13,.20,'lowpass',700,0,0);
+   noise(.13,.22,'lowpass',700,0,.20);
+   noise(.18,.28,'lowpass',700,0,.42);
+   [196,246.94,293.66].forEach(f=>voice('sawtooth',f,f*.99,.9,.055,.18,['lowpass',760]));
+   voice('sine',58,36,1.2,.16,.08);
+ },
+ /* 滚核桃：鼓边脆响 + 六颗核桃错落弹跳（越滚越密） */
+ left:()=>{
+   voice('triangle',360,220,.14,.38,0);
+   noise(.08,.26,'highpass',2200,0,0);
+   [.12,.25,.36,.46,.55,.63].forEach((d,i)=>{
+     const f=520+i*45;
+     voice('triangle',f,f*.72,.07,.28,d);
+     voice('sine',f*.45,f*.3,.09,.20,d);
+     noise(.035,.18,'bandpass',3200,2,d);
+   });
+   [0,.06,.12].forEach((o,i)=>noise(.04,.13,'highpass',2600,0,.70+o));
+ },
+ /* 喜庆腰鼓：欢快锣鼓经 + 五声小旋律 + 铃铛点缀 */
+ right:()=>{
+   [[0,1],[.16,0],[.32,1],[.44,0],[.60,1],[.72,0],[.84,1]].forEach(([d,strong])=>{
+     voice('sine',strong?150:260,strong?70:150,strong?.22:.12,strong?.40:.22,d);
+     noise(.05,strong?.15:.18,'highpass',strong?1600:2800,0,d);
+   });
+   [392,440,523.25,587.33,523.25].forEach((f,i)=>voice('triangle',f,f,.12,.11,.10+i*.11));
+   [0,.32,.64].forEach(d=>voice('sine',1568,1568,.25,.05,d,['highpass',1200]));
+ },
+ /* 双手合奏：三款鼓乐叠奏 + 暖金灯光，不对应额外款式 */
+ duo:()=>{
+   [0,.13,.26,.39].forEach((d,i)=>{
+     voice('sine',130-i*8,50,.5,.48,d);
+     noise(.10,.16,'lowpass',800,0,d);
+   });
+   [261.63,329.63,392,523.25,659.25,783.99].forEach((f,i)=>voice('sine',f,f,.6,.085,.10+i*.13));
+   voice('sine',1046.5,1046.5,.8,.045,.5);
+   voice('sine',70,35,1.5,.18,.10);
+ }
+};
+
+/* ---------- 配置 ---------- */
+const HIT={
+ core :{title:'《秦王点兵》',sub:'擂鼓心 · 低沉「咚」 · 绛州鼓乐压轴名曲',slot:0,rgb:'255,90,60'},
+ left :{title:'《滚核桃》',  sub:'击鼓边 · 清脆「哒」 · 指尖碎击模拟核桃滚落',slot:1,rgb:'255,200,106'},
+ right:{title:'《喜庆腰鼓》',sub:'擦挑鼓面 · 脆亮「嗒」 · 红白少年欢腾击节',slot:2,rgb:'255,154,74'},
+ duo  :{title:'《三款合奏》',sub:'双手合奏 · 三款鼓乐叠奏 · 暖金灯光',slot:-1,rgb:'255,208,122'}
+};
+const $=id=>document.getElementById(id);
+let collected=new Set(), timers=[], raf=0, busy=false;
+
+/* ---------- Canvas 金色音波 / 水墨粒子 ---------- */
+function boom(rgb){
+ const cvs=$('fx'), dpr=Math.min(devicePixelRatio||1,2);
+ const W=cvs.clientWidth,H=cvs.clientHeight;
+ cvs.width=W*dpr; cvs.height=H*dpr;
+ const g=cvs.getContext('2d'); g.scale(dpr,dpr);
+ const cx=W/2, cy=H*0.47;
+ const scale=Math.min(W,H)/540;
+ const parts=Array.from({length:180},()=>{
+  const a=Math.random()*Math.PI*2, sp=(2.2+Math.random()*8.5)*scale;
+  return {x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:(1.4+Math.random()*4.2)*scale};
+ });
+ cancelAnimationFrame(raf);
+ const t0=performance.now();
+ function frame(t){
+  g.clearRect(0,0,W,H);
+  const el=t-t0, ink=Math.min(1,el/900);
+   const glowR=(250*ink+20)*scale, maxR=Math.hypot(W,H)*0.62;
+   const rg=g.createRadialGradient(cx,cy,0,cx,cy,glowR);
+   rg.addColorStop(0,'rgba('+rgb+','+(0.40*(1-ink))+')');
+   rg.addColorStop(1,'rgba('+rgb+',0)');
+   g.fillStyle=rg; g.beginPath(); g.arc(cx,cy,glowR,0,Math.PI*2); g.fill();
+  [0,1,2].forEach((o,i)=>{
+   const rr=(el*0.62-o*90)*scale;
+   if(rr>0&&rr<maxR){
+    g.strokeStyle='rgba(240,208,137,'+(0.72*(1-rr/maxR))+')';
+    g.lineWidth=(4-i)*scale; g.beginPath(); g.arc(cx,cy,rr,0,Math.PI*2); g.stroke();
+   }
+  });
+  const life=Math.max(0,1-el/1500);
+  parts.forEach(p=>{
+   p.x+=p.vx; p.y+=p.vy; p.vx*=0.985; p.vy*=0.985; p.vy+=0.018;
+   g.fillStyle='rgba(240,208,137,'+(life*0.9)+')';
+   g.beginPath(); g.arc(p.x,p.y,p.r*life+0.4,0,Math.PI*2); g.fill();
+  });
+  if(el<1700) raf=requestAnimationFrame(frame); else g.clearRect(0,0,W,H);
+ }
+ raf=requestAnimationFrame(frame);
+}
+
+/* ---------- 状态机 ---------- */
+function setChip(txt,on){ const c=$('chipState'); c.textContent=txt; on?c.classList.add('active'):c.classList.remove('active'); }
+function setConn(txt,on){ const c=$('chipConn'); c.textContent=txt; on?c.classList.add('on'):c.classList.remove('on'); }
+function updateCount(){ $('cnt').textContent=collected.size+' / 3'; }
+
+function hit(k){
+ const h=HIT[k]; if(!h) return;
+ lastHit=k;
+ ac(); SND[k](); boom(h.rgb);  // 恢复点击音波、金色粒子与剪纸动画
+ timers.forEach(clearTimeout); timers=[];
+ // Active
+ $('standby').classList.add('hide');
+ $('awakeTitle').textContent='已唤醒：'+h.title+'！';
+ $('awakeSub').textContent=h.sub;
+ document.querySelectorAll('.scene').forEach(e=>e.classList.remove('show'));
+ $('scene-'+k).classList.add('show');
+ const fr=$('sceneFrame'); fr.style.animation='none'; void fr.offsetWidth; fr.style.animation='';
+ $('awake').classList.add('show');
+ setChip('ACTIVE · 已唤醒',true);
+ // 收集格：仅三款常规款计入，双手合奏不新增格
+ if(h.slot>=0){
+  const s=$('s'+h.slot); s.classList.add('lit','flash');
+  setTimeout(()=>s.classList.remove('flash'),750);
+  collected.add(h.slot); updateCount();
+ }
+ // Active -> Collect
+ timers.push(setTimeout(()=>{
+  $('awake').classList.remove('show');
+  $('standby').classList.remove('hide');
+  setChip('COLLECT · 收集',false);
+  if(collected.size===3){
+   $('wakeText').textContent='三款集齐 · 绛州鼓乐全套收集完成！';
+   $('wakeSub').textContent='感谢唤醒 · 再次敲击可重新体验';
+   // 集齐：保留剪纸画面，不再叠加粒子
+  }else{
+   $('wakeText').textContent='已收集 '+collected.size+' / 3 · 继续敲击体验其余款';
+   $('wakeSub').textContent='轻触鼓面不同位置 · 或左右同时按欣赏三款合奏';
+  }
+ },2300));
+ // Collect -> Standby
+ timers.push(setTimeout(()=>{
+  setChip(collected.size===3?'COMPLETE · 集齐':'STANDBY · 待机',false);
+  if(collected.size<3){
+   $('wakeText').textContent='请敲击战鼓，唤醒绛州非遗……';
+   $('wakeSub').textContent='轻触鼓面不同位置 · 触发不同曲目与音色';
+  }
+ },5600));
+}
+
+function reset(){
+ timers.forEach(clearTimeout); timers=[]; cancelAnimationFrame(raf);
+ const cvs=$('fx'),g=cvs.getContext('2d'); g.clearRect(0,0,cvs.width,cvs.height);
+ collected=new Set(); updateCount();
+ document.querySelectorAll('.slot').forEach(e=>e.classList.remove('lit','flash'));
+ $('awake').classList.remove('show'); $('standby').classList.remove('hide');
+ $('wakeText').textContent='请敲击战鼓，唤醒绛州非遗……';
+ $('wakeSub').textContent='轻触鼓面不同位置 · 触发不同曲目与音色';
+ setChip('STANDBY · 待机',false);
+}
+
+/* ---------- 全屏展示 ---------- */
+$('btnFullscreen').onclick=async()=>{
+ try{
+  if(document.fullscreenElement) await document.exitFullscreen();
+  else if($('screen').requestFullscreen) await $('screen').requestFullscreen();
+  else setConn('当前浏览器不支持全屏，请使用 Chrome / Edge',false);
+ }catch(err){ setConn('无法进入全屏：'+err.message,false); }
+};
+document.addEventListener('fullscreenchange',()=>{
+ $('btnFullscreen').textContent=document.fullscreenElement?'退出全屏':'全屏展示';
+ requestAnimationFrame(()=>{ if(collected.size>0) boom(HIT[lastHit]?.rgb||'255,208,122'); });
+});
+
+/* ---------- 触发入口 ---------- */
+let lastHit='core';
+document.querySelectorAll('.hot').forEach(el=>el.addEventListener('click',()=>hit(el.dataset.k)));
+$('btnLeft').onclick =()=>hit('left');
+$('btnCore').onclick =()=>hit('core');
+$('btnRight').onclick=()=>hit('right');
+$('btnDuo').onclick  =()=>hit('duo');
+$('btnReset').onclick=reset;
+$('btnDemo').onclick =()=>{
+ reset();
+ ['left','core','right','duo'].forEach((k,i)=>timers.push(setTimeout(()=>hit(k),i*3600)));
+};
+document.addEventListener('keydown',e=>{
+ if(e.code==='Space'&&document.activeElement!==$('sim')){ e.preventDefault(); hit('core'); }
+});
+
+/* ---------- 串口：Web Serial + 模拟输入 ---------- */
+function parseLine(l){
+ l=(l||'').trim();
+ const m=/^HIT:(left|core|right|duo)$/i.exec(l);
+ if(m){ hit(m[1].toLowerCase()); setConn('收到串口：'+l,true); return true; }
+ return false;
+}
+$('sim').addEventListener('keydown',e=>{
+ if(e.key==='Enter'){
+  const v=$('sim').value; $('sim').value='';
+  if(!parseLine(v)) setConn('无效指令 · 试试 HIT:core',false);
+ }
+});
+
+let port=null, reading=false;
+$('btnConnect').onclick=async()=>{
+ if(!('serial' in navigator)){
+  setConn('当前环境不支持 Web Serial · 请用 Chrome / Edge 打开，或用模拟输入',false);
+  return;
+ }
+ try{
+  port=await navigator.serial.requestPort();
+  await port.open({baudRate:115200});
+  setConn('Arduino 已连接 · 115200',true);
+  $('btnConnect').textContent='Arduino 已连接';
+  if(reading) return; reading=true;
+  const dec=new TextDecoder();
+  while(port.readable){
+   const reader=port.readable.getReader(); let buf='';
+   try{
+    while(true){
+     const {value,done}=await reader.read(); if(done) break;
+     buf+=dec.decode(value,{stream:true});
+     const lines=buf.split('\n'); buf=lines.pop();
+     lines.forEach(parseLine);
+    }
+   }catch(err){ setConn('串口读取中断：'+err.message,false); }
+   finally{ reader.releaseLock(); }
+  }
+  reading=false;
+ }catch(err){
+  setConn('连接失败 / 已取消：'+err.message,false);
+ }
+};
+</script>
+</body>
+</html>

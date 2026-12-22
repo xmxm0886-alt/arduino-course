@@ -68,6 +68,15 @@ const examples: Record<string, Example> = {
       ['interaction', '许愿后如果在保存按钮旁示意一下成片范围，就容易知道寄语和花灯会不会一起出现在照片里。'],
     ],
   },
+  'jiangxiang-blind-box': {
+    likes: 21,
+    comments: [
+      ['idea', '敲不同位置，就能看见不同的剪纸小戏，把绛州鼓乐和盲盒收集连在了一起。每解锁一款，还可以给观众一句曲目的小介绍。'],
+      ['interaction', '第一次试敲时，可以用一圈短暂的高亮标出鼓心和左右鼓边，方便观众找到三个触发点。'],
+      ['technical', '实体鼓和屏幕同时响应很适合展台。建议给维护人员留三个输入指示，哪一路没响应时能更快定位。'],
+      ['interaction', '三款都亮起后，如果在完成提示旁放个「试试双手合奏」，观众更容易发现还有这一种玩法。'],
+    ],
+  },
   'jiangzhou-four-arts': {
     likes: 17,
     comments: [
