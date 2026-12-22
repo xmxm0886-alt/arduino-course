@@ -34,7 +34,7 @@ const works = [
     media: {
       video: base + 'showcase/music-dream/demo.mp4?v=42eebd55',
       poster: starlightCover,
-      board: base + 'showcase/music-dream/board.jpg',
+      board: base + 'showcase/music-dream/board.jpg?v=44937c56',
     },
   },
   {
