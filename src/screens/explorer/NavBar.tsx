@@ -14,7 +14,7 @@ export type Screen = 'home' | 'projects' | 'components' | 'build' | 'showcase';
 export function NavBar({ current = 'home', onNavigate }: { current?: Screen; onNavigate?(s: Screen): void }) {
   return (
     <nav className="navbar" aria-label={t('nav.main')}>
-      {(['home', 'projects', 'components', 'build', 'showcase'] as const).map((id) => (
+      {(['home', 'components', 'projects', 'build', 'showcase'] as const).map((id) => (
         <button key={id} type="button" aria-label={t(`nav.${id}` as StringKey)} aria-current={id === current ? 'page' : undefined}
           className={id === current ? 'is-on' : ''}
           onClick={() => onNavigate?.(id)}>
