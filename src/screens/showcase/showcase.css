@@ -71,6 +71,8 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 .work-feedback__actions > .work-feedback__button { white-space: nowrap; }
 .work-feedback__button {
@@ -191,7 +193,6 @@
 .work-feedback__example-likes:hover { border-color: var(--line); }
 .work-feedback__experience {
   background: var(--accent-soft);
-  color: #124733;
   text-decoration: none;
 }
 .work-feedback__experience:is(:hover, :focus-visible) {

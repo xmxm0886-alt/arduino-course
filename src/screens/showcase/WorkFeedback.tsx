@@ -52,9 +52,9 @@ export function WorkFeedback({ work, experienceHref, media, summary, example, on
           <Icon name="comment" /> <span>评论</span> <b>{example?.comments.length ?? summary?.comments ?? '—'}</b>
         </button>
         <a className="work-feedback__button work-feedback__experience" href={experienceHref}
-          target="_blank" rel="noopener" aria-label={`体验${work.title}`}>体验</a>
+          target="_blank" rel="noopener" aria-label={`体验${work.title}`}><span>体验</span></a>
         <button type="button" className="work-feedback__button" aria-haspopup="dialog"
-          onClick={() => setMediaOpen(true)}>演示视频</button>
+          onClick={() => setMediaOpen(true)}><span>演示视频</span></button>
       </div>
       {error && <p className="work-feedback__error" role="alert">{error}</p>}
       {open && <FeedbackDialog work={work} examples={example?.comments} onClose={() => setOpen(false)} onChange={onChange} />}

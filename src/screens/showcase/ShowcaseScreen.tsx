@@ -98,8 +98,8 @@ const works = [
     description: '敲击鼓心和左右鼓边，唤醒《秦王点兵》《滚核桃》《喜庆腰鼓》三出剪纸小戏，点亮三款盲盒。双手同按可触发合奏。',
     href: 'showcase/jiangxiang-blind-box/index.html',
     media: {
-      video: base + 'showcase/jiangxiang-blind-box/demo.mp4',
-      poster: base + 'showcase/jiangxiang-blind-box/video-poster.jpg',
+      video: base + 'showcase/jiangxiang-blind-box/demo.mp4?v=6b5b3f1f',
+      poster: base + 'showcase/jiangxiang-blind-box/cover.jpg',
       board: base + 'showcase/jiangxiang-blind-box/board.jpg',
     },
   },
