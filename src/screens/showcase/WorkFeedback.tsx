@@ -58,7 +58,6 @@ export function WorkFeedback({ work, experienceHref, media, summary, example, on
         <button type="button" className="work-feedback__button" aria-haspopup="dialog"
           onClick={() => setMediaOpen(true)}><span>演示视频</span></button>
       </div>
-      {demo && <div style={{textAlign:'right',color:'#737c79',fontSize:12,lineHeight:1.5,marginTop:5}}>含教学演示数据</div>}
       {error && <p className="work-feedback__error" role="alert">{error}</p>}
       {open && <FeedbackDialog work={work} examples={example?.comments} onClose={() => setOpen(false)} onChange={onChange} />}
       {mediaOpen && <WorkMediaDialog title={work.title} media={media} onClose={() => setMediaOpen(false)} />}
