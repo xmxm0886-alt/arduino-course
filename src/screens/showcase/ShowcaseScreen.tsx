@@ -120,19 +120,30 @@ export function ShowcaseScreen({ onNavigate }: { onNavigate(screen: Screen): voi
   const [counts, setCounts] = useState<Record<string, Summary>>({});
   const [countError, setCountError] = useState('');
   const countVersion = useRef(0);
+  const changedAt = useRef<Record<string, number>>({});
   const refreshCounts = useCallback(async () => {
     const version = ++countVersion.current;
     try {
-      const next = await feedback.counts();
+      const next = await feedback.counts().catch(async () => {
+        await new Promise(resolve => window.setTimeout(resolve, 1200));
+        if (version !== countVersion.current) return {};
+        return feedback.counts();
+      });
       if (version !== countVersion.current) return;
-      setCounts(next);
+      setCounts(previous => {
+        const merged = { ...previous };
+        for (const [id, summary] of Object.entries(next as Record<string, Summary>)) {
+          if ((changedAt.current[id] ?? -1) < version) merged[id] = summary;
+        }
+        return merged;
+      });
       setCountError('');
     } catch {
-      if (version === countVersion.current) setCountError('互动数据暂时无法加载。');
+      if (version === countVersion.current) setCountError('互动数量暂未同步，请尝试点赞或评论。');
     }
   }, []);
   const updateCount = (id: string, value: Summary) => {
-    countVersion.current++;
+    changedAt.current[id] = countVersion.current;
     setCounts((previous) => ({ ...previous, [id]: value }));
   };
   useEffect(() => {
@@ -140,9 +151,14 @@ export function ShowcaseScreen({ onNavigate }: { onNavigate(screen: Screen): voi
     void refreshCounts();
     const refreshWhenVisible = () => { if (!document.hidden) void refreshCounts(); };
     window.addEventListener('focus', refreshWhenVisible);
+    window.addEventListener('online', refreshWhenVisible);
+    document.addEventListener('visibilitychange', refreshWhenVisible);
     const timer = window.setInterval(refreshWhenVisible, 30000);
     return () => {
+      countVersion.current++;
       window.removeEventListener('focus', refreshWhenVisible);
+      window.removeEventListener('online', refreshWhenVisible);
+      document.removeEventListener('visibilitychange', refreshWhenVisible);
       window.clearInterval(timer);
     };
   }, [exampleMode, refreshCounts]);
