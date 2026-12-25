@@ -1,4 +1,4 @@
-const API = 'https://arduino-course-feedback.zxy15848244482.chatgpt.site/api';
+const API = 'https://michaelzx71-course-feedback.pages.dev/api';
 const VISITOR_KEY = 'arduino-course-feedback-visitor';
 let visitor: string | undefined;
 
