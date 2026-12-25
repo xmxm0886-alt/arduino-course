@@ -44,7 +44,7 @@ export function WorkFeedback({ work, experienceHref, media, summary, example, on
           </span>
         ) : (
           <button type="button" className="work-feedback__button work-feedback__like" aria-pressed={summary?.liked ?? false}
-            disabled={saving || !summary} onClick={() => void toggleLike()}>
+            disabled={saving} onClick={() => void toggleLike()}>
             <Icon name="like" /> <span>点赞</span> <b>{summary?.likes ?? '—'}</b>
           </button>
         )}
