@@ -1,3 +1,4 @@
+import { feedbackExample } from './feedbackExamples';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { CATEGORIES, feedback, type Category, type Comment, type Summary } from './feedbackApi';
 import { WorkMediaDialog, type WorkMedia } from './WorkMediaDialog';
@@ -23,6 +24,7 @@ export function WorkFeedback({ work, experienceHref, media, summary, example, on
   example?: FeedbackExample;
   onChange(value: Summary): void;
 }) {
+  const demo = feedbackExample(work.id);
   const [open, setOpen] = useState(false);
   const [mediaOpen, setMediaOpen] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -45,17 +47,18 @@ export function WorkFeedback({ work, experienceHref, media, summary, example, on
         ) : (
           <button type="button" className="work-feedback__button work-feedback__like" aria-pressed={summary?.liked ?? false}
             disabled={saving} onClick={() => void toggleLike()}>
-            <Icon name="like" /> <span>点赞</span> <b>{summary?.likes ?? '—'}</b>
+            <Icon name="like" /> <span>点赞</span> <b>{(summary?.likes ?? 0) + (demo?.likes ?? 0)}</b>
           </button>
         )}
         <button type="button" className="work-feedback__button" aria-haspopup="dialog" onClick={() => setOpen(true)}>
-          <Icon name="comment" /> <span>评论</span> <b>{example?.comments.length ?? summary?.comments ?? '—'}</b>
+          <Icon name="comment" /> <span>评论</span> <b>{example?.comments.length ?? ((summary?.comments ?? 0) + (demo?.comments.length ?? 0))}</b>
         </button>
         <a className="work-feedback__button work-feedback__experience" href={experienceHref}
           target="_blank" rel="noopener" aria-label={`体验${work.title}`}><span>体验</span></a>
         <button type="button" className="work-feedback__button" aria-haspopup="dialog"
           onClick={() => setMediaOpen(true)}><span>演示视频</span></button>
       </div>
+      {demo && <div style={{textAlign:'right',color:'#737c79',fontSize:12,lineHeight:1.5,marginTop:5}}>含教学演示数据</div>}
       {error && <p className="work-feedback__error" role="alert">{error}</p>}
       {open && <FeedbackDialog work={work} examples={example?.comments} onClose={() => setOpen(false)} onChange={onChange} />}
       {mediaOpen && <WorkMediaDialog title={work.title} media={media} onClose={() => setMediaOpen(false)} />}
@@ -69,11 +72,12 @@ function FeedbackDialog({ work, examples, onClose, onChange }: {
   onClose(): void;
   onChange(value: Summary): void;
 }) {
+  const samples = examples ?? feedbackExample(work.id)?.comments ?? [];
   const dialog = useRef<HTMLDialogElement>(null);
   const textBox = useRef<HTMLTextAreaElement>(null);
   const attempt = useRef<{ key: string; draft: string } | null>(null);
   const initialRequest = useRef<AbortController | null>(null);
-  const [entries, setEntries] = useState<Comment[]>(examples ?? []);
+  const [entries, setEntries] = useState<Comment[]>([]);
   const [before, setBefore] = useState<number | null>(null);
   const [loading, setLoading] = useState(!examples);
   const [loadError, setLoadError] = useState('');
@@ -189,19 +193,19 @@ function FeedbackDialog({ work, examples, onClose, onChange }: {
         <section className="work-feedback-comments" aria-label="评论列表" aria-busy={loading}>
           {loading && entries.length === 0 && <p role="status">正在加载评论…</p>}
           {loadError && <p className="work-feedback__error" role="alert">{loadError} <button type="button" onClick={() => void loadPage()}>重试</button></p>}
-          {!loading && !loadError && entries.length === 0 && <p>{examples ? '暂无互评示例。' : '还没有评论。体验作品后，欢迎留下你的观察和建议。'}</p>}
+          {!loading && !loadError && !samples.length && entries.length === 0 && <p>{examples ? '暂无互评示例。' : '还没有评论。体验作品后，欢迎留下你的观察和建议。'}</p>}
           <ul>
-            {entries.map((entry) => (
+            {[...entries, ...samples].map((entry) => (
               <li key={entry.id} className="work-feedback-comment">
                 <div className="work-feedback-comment__meta">
                   <strong>{entry.name}</strong>
                   <span className="work-feedback-comment__category">{CATEGORIES[entry.category]}</span>
-                  {!examples && <time dateTime={new Date(entry.createdAt).toISOString()}>{commentDate.format(entry.createdAt)}</time>}
+                  {entry.id > 0 && <time dateTime={new Date(entry.createdAt).toISOString()}>{commentDate.format(entry.createdAt)}</time>}
                 </div>
                 {entry.parentId && <p className="work-feedback-comment__reply">回复 {entry.parentName ?? '已删除的评论'}</p>}
                 <p className="work-feedback-comment__body">{entry.body}</p>
                 <div className="work-feedback-comment__actions">
-                  {!examples && !entry.parentId && <button type="button" disabled={posting} onClick={() => startReply(entry)}>回复</button>}
+                  {entry.id > 0 && !entry.parentId && <button type="button" disabled={posting} onClick={() => startReply(entry)}>回复</button>}
                   {entry.mine && <button type="button" disabled={deleting !== null} onClick={() => void remove(entry)}>{deleting === entry.id ? '删除中…' : '删除'}</button>}
                 </div>
               </li>
