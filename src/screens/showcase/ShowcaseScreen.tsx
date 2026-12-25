@@ -5,7 +5,6 @@ import starshipCover from './covers/starship.webp';
 import drumCover from './covers/drum.webp';
 import { feedback, type Summary } from './feedbackApi';
 import { WorkFeedback } from './WorkFeedback';
-import { feedbackExample } from './feedbackExamples';
 import '../pages.css';
 import './showcase.css';
 
@@ -116,7 +115,6 @@ const works = [
 ];
 
 export function ShowcaseScreen({ onNavigate }: { onNavigate(screen: Screen): void }) {
-  const exampleMode = new URLSearchParams(window.location.search).get('feedback') === 'example';
   const [counts, setCounts] = useState<Record<string, Summary>>({});
   const [countError, setCountError] = useState('');
   const countVersion = useRef(0);
@@ -147,7 +145,6 @@ export function ShowcaseScreen({ onNavigate }: { onNavigate(screen: Screen): voi
     setCounts((previous) => ({ ...previous, [id]: value }));
   };
   useEffect(() => {
-    if (exampleMode) return;
     void refreshCounts();
     const refreshWhenVisible = () => { if (!document.hidden) void refreshCounts(); };
     window.addEventListener('focus', refreshWhenVisible);
@@ -161,7 +158,7 @@ export function ShowcaseScreen({ onNavigate }: { onNavigate(screen: Screen): voi
       document.removeEventListener('visibilitychange', refreshWhenVisible);
       window.clearInterval(timer);
     };
-  }, [exampleMode, refreshCounts]);
+  }, [refreshCounts]);
 
   return (
     <main className="app page">
@@ -184,7 +181,6 @@ export function ShowcaseScreen({ onNavigate }: { onNavigate(screen: Screen): voi
                     <p className="showcase-card__description">{work.description}</p>
                     <p className="showcase-card__interaction">{work.interaction}</p>
                     <WorkFeedback work={work} experienceHref={base + work.href} media={work.media} summary={counts[work.id]}
-                      example={exampleMode ? feedbackExample(work.id) ?? { likes: 0, comments: [] } : undefined}
                       onChange={(value) => updateCount(work.id, value)} />
                   </div>
                 </article>
