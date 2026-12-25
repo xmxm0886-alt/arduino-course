@@ -116,7 +116,7 @@ const works = [
 ];
 
 export function ShowcaseScreen({ onNavigate }: { onNavigate(screen: Screen): void }) {
-  const exampleMode = new URLSearchParams(window.location.search).get('feedback') !== 'live';
+  const exampleMode = new URLSearchParams(window.location.search).get('feedback') === 'example';
   const [counts, setCounts] = useState<Record<string, Summary>>({});
   const [countError, setCountError] = useState('');
   const countVersion = useRef(0);
